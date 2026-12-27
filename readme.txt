@@ -1,10 +1,10 @@
-=== mobile.de Sync ===
+=== Fahrzeugsync ===
 Contributors: dmnktoe
 Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 2.11.0
+Stable tag: 2.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,12 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 2.12.0 =
+* Changed: the plugin is now called Fahrzeugsync. Settings, vehicles,
+  addresses, blocks, shortcodes and updates work as before, and the plugin
+  folder is still wp-mobile-de-sync.
+* Changed: the author is now yl33ly (yl33ly.dev).
 
 = 2.11.0 =
 * Added: filters and pages change without reloading the page; the address,

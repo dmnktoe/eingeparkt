@@ -149,10 +149,10 @@ class WMDS_Updater {
 		}
 
 		return (object) array(
-			'name'          => 'mobile.de Sync',
+			'name'          => 'Fahrzeugsync',
 			'slug'          => self::$slug,
 			'version'       => $release['version'],
-			'author'        => '<a href="https://github.com/dmnktoe">Domenik Töfflinger</a>',
+			'author'        => '<a href="https://yl33ly.dev">yl33ly</a>',
 			'homepage'      => 'https://' . self::HOST . '/' . self::REPO,
 			'requires'      => $release['requires'],
 			'requires_php'  => $release['requires_php'],

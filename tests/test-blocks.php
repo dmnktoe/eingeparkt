@@ -90,7 +90,7 @@ foreach ( $GLOBALS['wmds_boot_categories'] as $category ) {
 		$slugs[] = $category['slug'];
 	}
 }
-wmds_assert( 'the inserter has a mobile.de Sync category', true, in_array( 'wmds', $slugs, true ) );
+wmds_assert( 'the inserter has a Fahrzeugsync category', true, in_array( 'wmds', $slugs, true ) );
 
 wmds_section( 'Attributes reach the shortcodes as they expect them' );
 

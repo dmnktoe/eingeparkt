@@ -3,6 +3,18 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.12.0] – 2026-12-27
+
+### Changed
+- **The plugin is now called Fahrzeugsync.** The new name appears in the plugin
+  list, on the settings screen, under *Tools & system*, in the admin bar, on the
+  dashboard, in the block inserter and on the update screen. mobile.de is still
+  where the vehicles come from, and is named wherever the source is meant.
+  There is nothing to set up: settings, vehicles, page addresses, blocks,
+  shortcodes, template overrides and updates work as before, and the plugin
+  folder is still `wp-mobile-de-sync`.
+- **The author is now yl33ly**, linked to [yl33ly.dev](https://yl33ly.dev).
+
 ## [2.11.0] – 2026-12-11
 
 ### Added

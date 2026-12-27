@@ -214,7 +214,7 @@ models with the right counts.
 
 ## Blocks
 
-Under **mobile.de Sync** in the block inserter. Each block renders the
+Under **Fahrzeugsync** in the block inserter. Each block renders the
 shortcode it stands for, and its sidebar controls map onto the attributes.
 
 | Block | Shortcode |

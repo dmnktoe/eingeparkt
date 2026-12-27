@@ -264,7 +264,7 @@ class WMDS_Tab_Tools {
 		$counts = wp_count_posts( WMDS_CPT );
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'mobile.de Sync', 'wp-mobile-de-sync' ); ?></h2>
+			<h2><?php esc_html_e( 'Fahrzeugsync', 'wp-mobile-de-sync' ); ?></h2>
 
 			<p>
 				<?php esc_html_e( 'Synchronises a dealer\'s inventory on mobile.de with this site. The mobile.de Search API is queried on a schedule, and each listing is created as a regular WordPress post, compatible with themes, FacetWP and the block editor.', 'wp-mobile-de-sync' ); ?>
@@ -310,7 +310,7 @@ class WMDS_Tab_Tools {
 					<tr>
 						<td><?php esc_html_e( 'Author', 'wp-mobile-de-sync' ); ?></td>
 						<td>
-							<a href="https://github.com/dmnktoe" target="_blank" rel="noopener noreferrer">Domenik Töfflinger</a>
+							<a href="https://yl33ly.dev" target="_blank" rel="noopener noreferrer">yl33ly</a>
 						</td>
 					</tr>
 					<tr>

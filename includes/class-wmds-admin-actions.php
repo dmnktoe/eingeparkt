@@ -299,7 +299,7 @@ class WMDS_Admin_Actions {
 			$to,
 			/* translators: %s: site name. */
 			sprintf( __( '[%s] Test mail', 'wp-mobile-de-sync' ), $site ),
-			__( 'This is a test mail from the mobile.de Sync plugin. It was sent the same way as enquiries and sync alerts.', 'wp-mobile-de-sync' )
+			__( 'This is a test mail from the Fahrzeugsync plugin. It was sent the same way as enquiries and sync alerts.', 'wp-mobile-de-sync' )
 		);
 
 		if ( $sent ) {

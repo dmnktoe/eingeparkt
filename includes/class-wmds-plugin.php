@@ -117,7 +117,7 @@ class WMDS_Plugin {
 				$schedules[ $key ] = array(
 					'interval' => $minutes * 60,
 					/* translators: %d: number of minutes between sync runs. */
-					'display'  => sprintf( __( 'Every %d minutes (mobile.de Sync)', 'wp-mobile-de-sync' ), $minutes ),
+					'display'  => sprintf( __( 'Every %d minutes (Fahrzeugsync)', 'wp-mobile-de-sync' ), $minutes ),
 				);
 			}
 		}

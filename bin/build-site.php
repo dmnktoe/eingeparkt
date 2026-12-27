@@ -545,7 +545,7 @@ class WMDS_Site_Builder {
 			'url'                  => $this->site_url,
 			'image'                => $this->image ? $this->site_url . $this->image['src'] : '',
 			'author'               => array(
-				'@type' => 'Person',
+				'@type' => 'Organization',
 				'name'  => $this->meta['author'],
 				'url'   => $this->meta['author_url'],
 			),

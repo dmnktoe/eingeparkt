@@ -99,7 +99,7 @@ PHP
 wpcli db reset --yes || wpcli db create
 wpcli core install \
 	--url="http://wmds.test" \
-	--title="mobile.de sync integration" \
+	--title="Fahrzeugsync integration" \
 	--admin_user=admin \
 	--admin_email=admin@example.invalid \
 	--admin_password=integration-secret \

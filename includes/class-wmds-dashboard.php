@@ -22,7 +22,7 @@ class WMDS_Dashboard {
 
 		wp_add_dashboard_widget(
 			self::WIDGET,
-			__( 'mobile.de — newest vehicles', 'wp-mobile-de-sync' ),
+			__( 'Fahrzeugsync — newest vehicles', 'wp-mobile-de-sync' ),
 			array( __CLASS__, 'render' ),
 			array( __CLASS__, 'configure' )
 		);
@@ -92,7 +92,7 @@ class WMDS_Dashboard {
 		</p>
 		<div class="wmds-widget-guide">
 			<p class="description">
-				<?php esc_html_e( 'On the site: blocks under mobile.de Sync, or shortcodes such as [vehicles] and [vehicle-filter].', 'wp-mobile-de-sync' ); ?>
+				<?php esc_html_e( 'On the site: blocks under Fahrzeugsync, or shortcodes such as [vehicles] and [vehicle-filter].', 'wp-mobile-de-sync' ); ?>
 			</p>
 			<?php if ( current_user_can( 'manage_options' ) ) : ?>
 				<p>

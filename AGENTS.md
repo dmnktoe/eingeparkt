@@ -2,9 +2,9 @@
 
 Rules, domain decisions and cross-file gotchas for this repo. Mirror existing conventions; don't invent new patterns without a strong reason. State each rule once and edit the existing entry instead of appending. How a single file works doesn't belong here, and neither does it belong in a code comment: the code carries no explanatory comments (see Code conventions).
 
-## Product intent (mobile.de Sync)
+## Product intent (Fahrzeugsync)
 
-A WordPress plugin that keeps a car dealer's inventory from the **mobile.de Search API** ([manual](https://services.mobile.de/manual/search-api.html)) in WordPress as ordinary posts of the custom post type `fahrzeuge`, and brings what a dealer site needs around it: vehicle overview with filters, vehicle page, enquiry form, blocks and shortcodes, structured data. It works with any theme, classic or block. Not affiliated with mobile.de; Search API access is arranged with mobile.de per dealer.
+A WordPress plugin that keeps a car dealer's inventory from the **mobile.de Search API** ([manual](https://services.mobile.de/manual/search-api.html)) in WordPress as ordinary posts of the custom post type `fahrzeuge`, and brings what a dealer site needs around it: vehicle overview with filters, vehicle page, enquiry form, blocks and shortcodes, structured data. It works with any theme, classic or block. Its name is **Fahrzeugsync**, published by yl33ly. "mobile.de" names only the source of the data, never the plugin. The slug, folder, text domain and repository stay `wp-mobile-de-sync` and the prefixes `wmds_` / `WMDS_`: installed sites find their updates, settings and template overrides by them. Not affiliated with mobile.de; Search API access is arranged with mobile.de per dealer.
 
 Who it serves: the dealer's site visitors (browse, filter, enquire), the site owner (status, enquiries, settings) and the developer building the theme (templates, hooks, meta keys). User-facing documentation lives in `docs/*.md`; the project site is built from it.
 

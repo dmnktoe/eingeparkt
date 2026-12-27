@@ -35,7 +35,7 @@ class WMDS_Blocks {
 
 		$categories[] = array(
 			'slug'  => self::CATEGORY,
-			'title' => 'mobile.de Sync',
+			'title' => 'Fahrzeugsync',
 			'icon'  => 'car',
 		);
 

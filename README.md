@@ -2,7 +2,7 @@
 
 <img src="docs/icon.svg" alt="" width="72" height="72">
 
-# mobile.de Sync
+# Fahrzeugsync
 
 **A dealer's mobile.de inventory on a WordPress site — synced, searchable and ready for enquiries.**
 
@@ -19,7 +19,7 @@
 
 <br>
 
-<img src="docs/screenshots/cover.jpg" alt="mobile.de Sync: a vehicle card on the dealer's own site, in sync with mobile.de" width="860">
+<img src="docs/screenshots/cover.jpg" alt="Fahrzeugsync: a vehicle card on the dealer's own site, in sync with mobile.de" width="860">
 
 </div>
 
@@ -122,7 +122,7 @@ the safety guards, error handling and the e-mail alerts.
 The overview at `/fahrzeuge/` and every vehicle page work without anything to
 set up. To place vehicles anywhere else:
 
-| Block (inserter → *mobile.de Sync*) | Shortcode |
+| Block (inserter → *Fahrzeugsync*) | Shortcode |
 |---|---|
 | Vehicles | `[vehicles posts_per_page="6" columns="3"]` |
 | Vehicle filter | `[vehicle-filter layout="sidebar"]` |
@@ -168,6 +168,6 @@ and **[AGENTS.md](AGENTS.md)** for the rules every change follows.
 ## License
 
 [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html) ·
-made by [Domenik Töfflinger](https://github.com/dmnktoe)
+made by [yl33ly](https://yl33ly.dev)
 
 <sub>Not affiliated with mobile.de. Access to the Search API is arranged with mobile.de directly.</sub>

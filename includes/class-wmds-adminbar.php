@@ -51,7 +51,7 @@ class WMDS_Adminbar {
 	 */
 	private static function title( array $status ) {
 		$text = ( WMDS_Status::UNCONFIGURED === $status['level'] )
-			? __( 'mobile.de', 'wp-mobile-de-sync' )
+			? __( 'Fahrzeugsync', 'wp-mobile-de-sync' )
 			: sprintf(
 				/* translators: %d: number of vehicles in the inventory. */
 				_n( '%d vehicle', '%d vehicles', $status['count'], 'wp-mobile-de-sync' ),
