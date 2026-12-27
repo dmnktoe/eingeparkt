@@ -7,7 +7,7 @@ if ( ! defined( 'WMDS_VERSION' ) ) {
 }
 
 if ( ! defined( 'WMDS_FILE' ) ) {
-	define( 'WMDS_FILE', '/wp-content/plugins/wp-mobile-de-sync/wp-mobile-de-sync.php' );
+	define( 'WMDS_FILE', '/wp-content/plugins/fahrzeugsync/fahrzeugsync.php' );
 }
 
 if ( ! defined( 'WMDS_DIR' ) ) {
@@ -15,7 +15,7 @@ if ( ! defined( 'WMDS_DIR' ) ) {
 }
 
 if ( ! defined( 'WMDS_URL' ) ) {
-	define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/wp-mobile-de-sync/' );
+	define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/fahrzeugsync/' );
 }
 
 if ( ! function_exists( 'plugin_basename' ) ) {
@@ -95,8 +95,8 @@ function release_json( array $overrides = array() ) {
 			'body'         => "## New\n- Something\n\nRequires PHP: 7.2\nTested up to: 6.9\n",
 			'assets'       => array(
 				array(
-					'name'                 => 'wp-mobile-de-sync.zip',
-					'browser_download_url' => 'https://github.com/x/y/releases/download/v2.1.0/wp-mobile-de-sync.zip',
+					'name'                 => 'fahrzeugsync.zip',
+					'browser_download_url' => 'https://github.com/x/y/releases/download/v2.1.0/fahrzeugsync.zip',
 				),
 			),
 		),
@@ -112,7 +112,7 @@ $release = WMDS_Updater::parse( 200, release_json() );
 
 wmds_assert( 'recognised', true, is_array( $release ) );
 wmds_assert( 'version without the v', '2.1.0', $release['version'] );
-wmds_assert_contains( 'package is the asset', 'wp-mobile-de-sync.zip', $release['package'] );
+wmds_assert_contains( 'package is the asset', 'fahrzeugsync.zip', $release['package'] );
 wmds_assert( 'date', '2026-08-01T10:00:00Z', $release['date'] );
 wmds_assert( 'Requires PHP read from the notes', '7.2', $release['requires_php'] );
 wmds_assert( 'Tested up to read from the notes', '6.9', $release['tested'] );
@@ -193,7 +193,7 @@ function wmds_seed_lookup( $version, $installed = '1.0.0' ) {
 			'error'     => '',
 			'release'   => array(
 				'version'      => $version,
-				'package'      => 'https://example.invalid/wp-mobile-de-sync.zip',
+				'package'      => 'https://example.invalid/fahrzeugsync.zip',
 				'date'         => '2026-07-31T12:22:05Z',
 				'changelog'    => '',
 				'requires'     => '5.8',
@@ -207,7 +207,7 @@ function wmds_seed_lookup( $version, $installed = '1.0.0' ) {
 
 WMDS_Updater::init();
 
-$basename = 'wp-mobile-de-sync/wp-mobile-de-sync.php';
+$basename = 'fahrzeugsync/fahrzeugsync.php';
 
 wmds_section( 'What WordPress is handed' );
 
@@ -218,9 +218,9 @@ wmds_assert( 'version', '2.1.0', $update['version'] );
 wmds_assert( 'new_version alongside it', '2.1.0', $update['new_version'] );
 wmds_assert( 'the WordPress version it needs', '5.8', $update['requires'] );
 wmds_assert( 'the PHP version it needs', '7.0', $update['requires_php'] );
-wmds_assert( 'slug', 'wp-mobile-de-sync', $update['slug'] );
+wmds_assert( 'slug', 'fahrzeugsync', $update['slug'] );
 wmds_assert( 'plugin file', $basename, $update['plugin'] );
-wmds_assert_contains( 'ZIP', 'wp-mobile-de-sync.zip', $update['package'] );
+wmds_assert_contains( 'ZIP', 'fahrzeugsync.zip', $update['package'] );
 wmds_assert( 'a different plugin is left alone', false, WMDS_Updater::check( false, array(), 'other/other.php' ) );
 wmds_assert(
 	'the icon address changes with the icon, so no browser keeps an old one',

@@ -38,80 +38,80 @@ class WMDS_Facets {
 		$facets = array(
 			'q'         => array(
 				'type'  => 'search',
-				'label' => __( 'Search', 'wp-mobile-de-sync' ),
+				'label' => __( 'Search', 'fahrzeugsync' ),
 			),
 			'class'     => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Vehicle category', 'wp-mobile-de-sync' ),
+				'label' => __( 'Vehicle category', 'fahrzeugsync' ),
 				'meta'  => 'class',
 				'icons' => 'class_key',
 			),
 			'make'      => array(
 				'type'  => 'select',
-				'label' => __( 'Make', 'wp-mobile-de-sync' ),
+				'label' => __( 'Make', 'fahrzeugsync' ),
 				'meta'  => 'make',
 				'logos' => true,
 			),
 			'model'     => array(
 				'type'  => 'select',
-				'label' => __( 'Model', 'wp-mobile-de-sync' ),
+				'label' => __( 'Model', 'fahrzeugsync' ),
 				'meta'  => 'model',
 			),
 			'category'  => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Body type', 'wp-mobile-de-sync' ),
+				'label' => __( 'Body type', 'fahrzeugsync' ),
 				'meta'  => 'category',
 				'icons' => 'category_key',
 			),
 			'condition' => array(
 				'type'  => 'radio',
-				'label' => __( 'Condition', 'wp-mobile-de-sync' ),
+				'label' => __( 'Condition', 'fahrzeugsync' ),
 				'meta'  => 'condition',
 			),
 			'fuel'      => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Fuel', 'wp-mobile-de-sync' ),
+				'label' => __( 'Fuel', 'fahrzeugsync' ),
 				'meta'  => 'fuel',
 			),
 			'gearbox'   => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Transmission', 'wp-mobile-de-sync' ),
+				'label' => __( 'Transmission', 'fahrzeugsync' ),
 				'meta'  => 'gearbox',
 			),
 			'colour'    => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Exterior colour', 'wp-mobile-de-sync' ),
+				'label' => __( 'Exterior colour', 'fahrzeugsync' ),
 				'meta'  => 'exteriorColor',
 			),
 			'price'     => array(
 				'type'  => 'range',
-				'label' => __( 'Price', 'wp-mobile-de-sync' ),
+				'label' => __( 'Price', 'fahrzeugsync' ),
 				'meta'  => 'price_raw',
 				'unit'  => '€',
 				'step'  => 500,
 			),
 			'rating'    => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Price rating', 'wp-mobile-de-sync' ),
+				'label' => __( 'Price rating', 'fahrzeugsync' ),
 				'meta'  => 'priceRating_badge',
 			),
 			'mileage'   => array(
 				'type'  => 'range',
-				'label' => __( 'Mileage', 'wp-mobile-de-sync' ),
+				'label' => __( 'Mileage', 'fahrzeugsync' ),
 				'meta'  => 'mileage_raw',
-				'unit'  => __( 'km', 'wp-mobile-de-sync' ),
+				'unit'  => __( 'km', 'fahrzeugsync' ),
 				'step'  => 5000,
 			),
 			'power'     => array(
 				'type'  => 'range',
-				'label' => __( 'Power', 'wp-mobile-de-sync' ),
+				'label' => __( 'Power', 'fahrzeugsync' ),
 				'meta'  => 'power',
-				'unit'  => __( 'kW', 'wp-mobile-de-sync' ),
+				'unit'  => __( 'kW', 'fahrzeugsync' ),
 				'step'  => 5,
 			),
 			'year'      => array(
 				'type'     => 'range',
-				'label'    => __( 'First registration', 'wp-mobile-de-sync' ),
+				'label'    => __( 'First registration', 'fahrzeugsync' ),
 				'meta'     => 'firstRegistration_year',
 				'unit'     => '',
 				'step'     => 1,
@@ -132,49 +132,49 @@ class WMDS_Facets {
 	public static function sorts() {
 		$sorts = array(
 			'newest'       => array(
-				'label' => __( 'Newest first', 'wp-mobile-de-sync' ),
+				'label' => __( 'Newest first', 'fahrzeugsync' ),
 				'meta'  => '',
 				'order' => 'DESC',
 				'type'  => '',
 			),
 			'price-asc'    => array(
-				'label' => __( 'Price, lowest first', 'wp-mobile-de-sync' ),
+				'label' => __( 'Price, lowest first', 'fahrzeugsync' ),
 				'meta'  => 'price_raw',
 				'order' => 'ASC',
 				'type'  => 'NUMERIC',
 			),
 			'price-desc'   => array(
-				'label' => __( 'Price, highest first', 'wp-mobile-de-sync' ),
+				'label' => __( 'Price, highest first', 'fahrzeugsync' ),
 				'meta'  => 'price_raw',
 				'order' => 'DESC',
 				'type'  => 'NUMERIC',
 			),
 			'mileage-asc'  => array(
-				'label' => __( 'Mileage, lowest first', 'wp-mobile-de-sync' ),
+				'label' => __( 'Mileage, lowest first', 'fahrzeugsync' ),
 				'meta'  => 'mileage_raw',
 				'order' => 'ASC',
 				'type'  => 'NUMERIC',
 			),
 			'mileage-desc' => array(
-				'label' => __( 'Mileage, highest first', 'wp-mobile-de-sync' ),
+				'label' => __( 'Mileage, highest first', 'fahrzeugsync' ),
 				'meta'  => 'mileage_raw',
 				'order' => 'DESC',
 				'type'  => 'NUMERIC',
 			),
 			'year-desc'    => array(
-				'label' => __( 'First registration, newest first', 'wp-mobile-de-sync' ),
+				'label' => __( 'First registration, newest first', 'fahrzeugsync' ),
 				'meta'  => 'firstRegistration_year',
 				'order' => 'DESC',
 				'type'  => 'NUMERIC',
 			),
 			'year-asc'     => array(
-				'label' => __( 'First registration, oldest first', 'wp-mobile-de-sync' ),
+				'label' => __( 'First registration, oldest first', 'fahrzeugsync' ),
 				'meta'  => 'firstRegistration_year',
 				'order' => 'ASC',
 				'type'  => 'NUMERIC',
 			),
 			'power-desc'   => array(
-				'label' => __( 'Power, highest first', 'wp-mobile-de-sync' ),
+				'label' => __( 'Power, highest first', 'fahrzeugsync' ),
 				'meta'  => 'power',
 				'order' => 'DESC',
 				'type'  => 'NUMERIC',
@@ -269,11 +269,11 @@ class WMDS_Facets {
 	 */
 	public static function button_label( $total ) {
 		if ( $total < 1 ) {
-			return __( 'No matching vehicles', 'wp-mobile-de-sync' );
+			return __( 'No matching vehicles', 'fahrzeugsync' );
 		}
 
 		/* translators: %s: number of vehicles */
-		return sprintf( _n( 'Show %s vehicle', 'Show %s vehicles', $total, 'wp-mobile-de-sync' ), number_format_i18n( $total ) );
+		return sprintf( _n( 'Show %s vehicle', 'Show %s vehicles', $total, 'fahrzeugsync' ), number_format_i18n( $total ) );
 	}
 
 	/**

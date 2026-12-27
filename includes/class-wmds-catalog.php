@@ -9,38 +9,38 @@ class WMDS_Catalog {
 		return array(
 			array(
 				'tag'         => 'vehicles',
-				'title'       => __( 'Vehicle list', 'wp-mobile-de-sync' ),
-				'description' => __( 'A list or grid from the synced inventory.', 'wp-mobile-de-sync' ),
+				'title'       => __( 'Vehicle list', 'fahrzeugsync' ),
+				'description' => __( 'A list or grid from the synced inventory.', 'fahrzeugsync' ),
 				'example'     => '[vehicles posts_per_page="12" layout="grid" filters="yes"]',
 			),
 			array(
 				'tag'         => 'vehicle-filter',
-				'title'       => __( 'Vehicle filter', 'wp-mobile-de-sync' ),
-				'description' => __( 'Filter controls for the inventory.', 'wp-mobile-de-sync' ),
+				'title'       => __( 'Vehicle filter', 'fahrzeugsync' ),
+				'description' => __( 'Filter controls for the inventory.', 'fahrzeugsync' ),
 				'example'     => '[vehicle-filter layout="sidebar" facets="make,price,fuel"]',
 			),
 			array(
 				'tag'         => 'vehicle-count',
-				'title'       => __( 'Vehicle count', 'wp-mobile-de-sync' ),
-				'description' => __( 'Number of vehicles matching the current filters.', 'wp-mobile-de-sync' ),
+				'title'       => __( 'Vehicle count', 'fahrzeugsync' ),
+				'description' => __( 'Number of vehicles matching the current filters.', 'fahrzeugsync' ),
 				'example'     => '[vehicle-count]',
 			),
 			array(
 				'tag'         => 'vehicle-enquiry',
-				'title'       => __( 'Vehicle enquiry', 'wp-mobile-de-sync' ),
-				'description' => __( 'Enquiry form for the current vehicle.', 'wp-mobile-de-sync' ),
+				'title'       => __( 'Vehicle enquiry', 'fahrzeugsync' ),
+				'description' => __( 'Enquiry form for the current vehicle.', 'fahrzeugsync' ),
 				'example'     => '[vehicle-enquiry]',
 			),
 			array(
 				'tag'         => 'vehicle-logo',
-				'title'       => __( 'Manufacturer logo', 'wp-mobile-de-sync' ),
-				'description' => __( 'Logo for a make, or for the vehicle in the loop.', 'wp-mobile-de-sync' ),
+				'title'       => __( 'Manufacturer logo', 'fahrzeugsync' ),
+				'description' => __( 'Logo for a make, or for the vehicle in the loop.', 'fahrzeugsync' ),
 				'example'     => '[vehicle-logo make="Audi"]',
 			),
 			array(
 				'tag'         => 'emission-sticker',
-				'title'       => __( 'Emission sticker', 'wp-mobile-de-sync' ),
-				'description' => __( 'German emission sticker for the current vehicle.', 'wp-mobile-de-sync' ),
+				'title'       => __( 'Emission sticker', 'fahrzeugsync' ),
+				'description' => __( 'German emission sticker for the current vehicle.', 'fahrzeugsync' ),
 				'example'     => '[emission-sticker]',
 			),
 		);
@@ -66,9 +66,9 @@ class WMDS_Catalog {
 		return array(
 			array(
 				'id'          => WMDS_Dashboard::WIDGET,
-				'title'       => __( 'mobile.de — newest vehicles', 'wp-mobile-de-sync' ),
-				'where'       => __( 'WordPress dashboard', 'wp-mobile-de-sync' ),
-				'description' => __( 'Newest synced vehicles and the current sync status.', 'wp-mobile-de-sync' ),
+				'title'       => __( 'fahrzeugsync — newest vehicles', 'fahrzeugsync' ),
+				'where'       => __( 'WordPress dashboard', 'fahrzeugsync' ),
+				'description' => __( 'Newest synced vehicles and the current sync status.', 'fahrzeugsync' ),
 			),
 		);
 	}

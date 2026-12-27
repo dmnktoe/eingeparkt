@@ -43,20 +43,20 @@ class WMDS_Cf7 {
 	/** @return array<string, string> */
 	public static function properties() {
 		return array(
-			'title'        => __( 'Title', 'wp-mobile-de-sync' ),
-			'url'          => __( 'Address of the vehicle page', 'wp-mobile-de-sync' ),
-			'id'           => __( 'Post ID', 'wp-mobile-de-sync' ),
-			'listing'      => __( 'Listing number', 'wp-mobile-de-sync' ),
-			'price'        => __( 'Price', 'wp-mobile-de-sync' ),
-			'make'         => __( 'Make', 'wp-mobile-de-sync' ),
-			'model'        => __( 'Model', 'wp-mobile-de-sync' ),
-			'year'         => __( 'First registration', 'wp-mobile-de-sync' ),
-			'mileage'      => __( 'Mileage', 'wp-mobile-de-sync' ),
-			'fuel'         => __( 'Fuel', 'wp-mobile-de-sync' ),
-			'gearbox'      => __( 'Transmission', 'wp-mobile-de-sync' ),
-			'seller'       => __( 'Seller', 'wp-mobile-de-sync' ),
-			'seller_email' => __( 'Seller e-mail', 'wp-mobile-de-sync' ),
-			'seller_phone' => __( 'Seller phone', 'wp-mobile-de-sync' ),
+			'title'        => __( 'Title', 'fahrzeugsync' ),
+			'url'          => __( 'Address of the vehicle page', 'fahrzeugsync' ),
+			'id'           => __( 'Post ID', 'fahrzeugsync' ),
+			'listing'      => __( 'Listing number', 'fahrzeugsync' ),
+			'price'        => __( 'Price', 'fahrzeugsync' ),
+			'make'         => __( 'Make', 'fahrzeugsync' ),
+			'model'        => __( 'Model', 'fahrzeugsync' ),
+			'year'         => __( 'First registration', 'fahrzeugsync' ),
+			'mileage'      => __( 'Mileage', 'fahrzeugsync' ),
+			'fuel'         => __( 'Fuel', 'fahrzeugsync' ),
+			'gearbox'      => __( 'Transmission', 'fahrzeugsync' ),
+			'seller'       => __( 'Seller', 'fahrzeugsync' ),
+			'seller_email' => __( 'Seller e-mail', 'fahrzeugsync' ),
+			'seller_phone' => __( 'Seller phone', 'fahrzeugsync' ),
 		);
 	}
 

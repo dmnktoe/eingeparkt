@@ -32,7 +32,7 @@ while ( have_posts() ) :
 		<nav class="wmds-single__back">
 			<a href="<?php echo esc_url( $archive ); ?>">
 				<?php WMDS_Templates::the_icon( 'arrow-left' ); ?>
-				<?php esc_html_e( 'All vehicles', 'wp-mobile-de-sync' ); ?>
+				<?php esc_html_e( 'All vehicles', 'fahrzeugsync' ); ?>
 			</a>
 		</nav>
 	<?php endif; ?>
@@ -71,7 +71,7 @@ while ( have_posts() ) :
 			<?php if ( $vehicle->price() ) : ?>
 				<p class="wmds-price">
 					<?php if ( $vehicle->previous_price() ) : ?>
-						<s class="wmds-price__was"><span class="screen-reader-text"><?php esc_html_e( 'Previous price:', 'wp-mobile-de-sync' ); ?></span> <?php echo esc_html( $vehicle->previous_price() ); ?></s>
+						<s class="wmds-price__was"><span class="screen-reader-text"><?php esc_html_e( 'Previous price:', 'fahrzeugsync' ); ?></span> <?php echo esc_html( $vehicle->previous_price() ); ?></s>
 					<?php endif; ?>
 					<span class="wmds-price__amount<?php echo $vehicle->previous_price() ? ' wmds-price--reduced' : ''; ?>"><?php echo esc_html( $vehicle->price() ); ?></span>
 					<small><?php echo esc_html( $vehicle->vat_note() ); ?></small>
@@ -79,7 +79,7 @@ while ( have_posts() ) :
 						<small class="wmds-price__reference">
 							<?php
 							/* translators: %s: the lowest price of the 30 days before the reduction, with currency. */
-							echo esc_html( sprintf( __( 'Lowest price in the 30 days before the reduction: %s', 'wp-mobile-de-sync' ), $vehicle->previous_price() ) );
+							echo esc_html( sprintf( __( 'Lowest price in the 30 days before the reduction: %s', 'fahrzeugsync' ), $vehicle->previous_price() ) );
 							?>
 						</small>
 					<?php endif; ?>
@@ -131,7 +131,7 @@ while ( have_posts() ) :
 					<?php if ( $enquiry ) : ?>
 						<a class="wmds-button wmds-button--primary wmds-button--block" href="#wmds-enquiry">
 							<?php WMDS_Templates::the_icon( 'message' ); ?>
-							<?php esc_html_e( 'Enquire now', 'wp-mobile-de-sync' ); ?>
+							<?php esc_html_e( 'Enquire now', 'fahrzeugsync' ); ?>
 						</a>
 					<?php endif; ?>
 					<?php if ( $phone ) : ?>
@@ -143,9 +143,9 @@ while ( have_posts() ) :
 					<?php endif; ?>
 					<?php if ( $email && ! $enquiry ) : ?>
 						<a class="wmds-button wmds-button--block"
-							href="mailto:<?php echo esc_attr( $email ); ?>?subject=<?php /* translators: %s: the vehicle title. */ echo rawurlencode( sprintf( __( 'Enquiry about %s', 'wp-mobile-de-sync' ), get_the_title() ) ); ?>">
+							href="mailto:<?php echo esc_attr( $email ); ?>?subject=<?php /* translators: %s: the vehicle title. */ echo rawurlencode( sprintf( __( 'Enquiry about %s', 'fahrzeugsync' ), get_the_title() ) ); ?>">
 							<?php WMDS_Templates::the_icon( 'mail' ); ?>
-							<?php esc_html_e( 'Send an e-mail', 'wp-mobile-de-sync' ); ?>
+							<?php esc_html_e( 'Send an e-mail', 'fahrzeugsync' ); ?>
 						</a>
 					<?php endif; ?>
 				</div>
@@ -165,7 +165,7 @@ while ( have_posts() ) :
 
 	<?php if ( $vehicle->get( 'enriched_description' ) ) : ?>
 		<section class="wmds-section wmds-description">
-			<h2 class="wmds-section__title"><?php esc_html_e( 'Description', 'wp-mobile-de-sync' ); ?></h2>
+			<h2 class="wmds-section__title"><?php esc_html_e( 'Description', 'fahrzeugsync' ); ?></h2>
 			<div class="wmds-description__body">
 				<?php echo wp_kses_post( $vehicle->get( 'enriched_description' ) ); ?>
 			</div>
@@ -175,7 +175,7 @@ while ( have_posts() ) :
 	<?php $specs = $vehicle->specifications( false ); ?>
 	<?php if ( $specs ) : ?>
 		<section class="wmds-section wmds-specs">
-			<h2 class="wmds-section__title"><?php esc_html_e( 'Specifications', 'wp-mobile-de-sync' ); ?></h2>
+			<h2 class="wmds-section__title"><?php esc_html_e( 'Specifications', 'fahrzeugsync' ); ?></h2>
 			<div class="wmds-specs__groups">
 				<?php foreach ( $specs as $group => $rows ) : ?>
 					<div class="wmds-specs__group">
@@ -199,7 +199,7 @@ while ( have_posts() ) :
 	<?php $features = $vehicle->features(); ?>
 	<?php if ( $features ) : ?>
 		<section class="wmds-section wmds-features">
-			<h2 class="wmds-section__title"><?php esc_html_e( 'Features', 'wp-mobile-de-sync' ); ?></h2>
+			<h2 class="wmds-section__title"><?php esc_html_e( 'Features', 'fahrzeugsync' ); ?></h2>
 			<ul>
 				<?php foreach ( $features as $feature ) : ?>
 					<li><?php WMDS_Templates::the_icon( 'check' ); ?><span><?php echo esc_html( $feature ); ?></span></li>
@@ -226,7 +226,7 @@ while ( have_posts() ) :
 				<?php
 				printf(
 					/* translators: %s: link to the guide, already marked up as an anchor. */
-					esc_html__( 'Further information on the official fuel consumption and the official specific CO₂ emissions of new passenger cars can be found in the guide on fuel consumption, CO₂ emissions and electricity consumption of new passenger cars, available free of charge at all points of sale and at %s.', 'wp-mobile-de-sync' ),
+					esc_html__( 'Further information on the official fuel consumption and the official specific CO₂ emissions of new passenger cars can be found in the guide on fuel consumption, CO₂ emissions and electricity consumption of new passenger cars, available free of charge at all points of sale and at %s.', 'fahrzeugsync' ),
 					'<a href="https://www.dat.de/" rel="noopener" target="_blank">www.dat.de</a>'
 				);
 				?>

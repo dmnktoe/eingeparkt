@@ -3,7 +3,7 @@
 require_once __DIR__ . '/bootstrap.php';
 
 define( 'WMDS_DIR', dirname( __DIR__ ) . '/' );
-define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/wp-mobile-de-sync/' );
+define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/fahrzeugsync/' );
 
 require_once __DIR__ . '/../includes/class-wmds-stickers.php';
 

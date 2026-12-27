@@ -75,15 +75,15 @@ class WMDS_Facetwp {
 	/** @return array<string, string> */
 	public static function extra() {
 		return array(
-			'make_key'         => __( 'Make (key)', 'wp-mobile-de-sync' ),
-			'vehicleListingID' => __( 'Listing number', 'wp-mobile-de-sync' ),
-			'emissionClass'    => __( 'Emission class', 'wp-mobile-de-sync' ),
-			'emissionSticker'  => __( 'Emissions sticker', 'wp-mobile-de-sync' ),
-			'door_count'       => __( 'Doors', 'wp-mobile-de-sync' ),
-			'num_seats'        => __( 'Seats', 'wp-mobile-de-sync' ),
-			'owners'           => __( 'Previous owners', 'wp-mobile-de-sync' ),
-			'interior_type'    => __( 'Interior', 'wp-mobile-de-sync' ),
-			'seller'           => __( 'Seller', 'wp-mobile-de-sync' ),
+			'make_key'         => __( 'Make (key)', 'fahrzeugsync' ),
+			'vehicleListingID' => __( 'Listing number', 'fahrzeugsync' ),
+			'emissionClass'    => __( 'Emission class', 'fahrzeugsync' ),
+			'emissionSticker'  => __( 'Emissions sticker', 'fahrzeugsync' ),
+			'door_count'       => __( 'Doors', 'fahrzeugsync' ),
+			'num_seats'        => __( 'Seats', 'fahrzeugsync' ),
+			'owners'           => __( 'Previous owners', 'fahrzeugsync' ),
+			'interior_type'    => __( 'Interior', 'fahrzeugsync' ),
+			'seller'           => __( 'Seller', 'fahrzeugsync' ),
 		);
 	}
 

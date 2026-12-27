@@ -51,10 +51,10 @@ class WMDS_Adminbar {
 	 */
 	private static function title( array $status ) {
 		$text = ( WMDS_Status::UNCONFIGURED === $status['level'] )
-			? __( 'mobile.de', 'wp-mobile-de-sync' )
+			? __( 'fahrzeugsync', 'fahrzeugsync' )
 			: sprintf(
 				/* translators: %d: number of vehicles in the inventory. */
-				_n( '%d vehicle', '%d vehicles', $status['count'], 'wp-mobile-de-sync' ),
+				_n( '%d vehicle', '%d vehicles', $status['count'], 'fahrzeugsync' ),
 				$status['count']
 			);
 
@@ -92,7 +92,7 @@ class WMDS_Adminbar {
 				array(
 					'parent' => self::ID,
 					'id'     => self::ID . '-setup',
-					'title'  => __( 'Enter credentials', 'wp-mobile-de-sync' ),
+					'title'  => __( 'Enter credentials', 'fahrzeugsync' ),
 					'href'   => WMDS_Status::settings_url( 'settings' ),
 				)
 			);
@@ -107,7 +107,7 @@ class WMDS_Adminbar {
 					'id'     => self::ID . '-last',
 					'title'  => sprintf(
 						/* translators: 1: date and time of the last run, 2: its result. */
-						esc_html__( 'Last run: %1$s — %2$s', 'wp-mobile-de-sync' ),
+						esc_html__( 'Last run: %1$s — %2$s', 'fahrzeugsync' ),
 						esc_html( WMDS_Status::local_time( $status['last_ts'] ) ),
 						esc_html( WMDS_Status::summarise( $status['last'] ) )
 					),
@@ -132,7 +132,7 @@ class WMDS_Adminbar {
 					'id'     => self::ID . '-pending',
 					'title'  => sprintf(
 						/* translators: %d: number of vehicles still queued. */
-						esc_html__( '%d vehicles still queued', 'wp-mobile-de-sync' ),
+						esc_html__( '%d vehicles still queued', 'fahrzeugsync' ),
 						$status['pending']
 					),
 					'href'   => WMDS_Status::settings_url( 'overview' ),
@@ -150,7 +150,7 @@ class WMDS_Adminbar {
 			array(
 				'parent' => self::ID,
 				'id'     => self::ID . '-list',
-				'title'  => __( 'All vehicles', 'wp-mobile-de-sync' ),
+				'title'  => __( 'All vehicles', 'fahrzeugsync' ),
 				'href'   => WMDS_Status::list_url(),
 			)
 		);
@@ -160,7 +160,7 @@ class WMDS_Adminbar {
 				array(
 					'parent' => self::ID,
 					'id'     => self::ID . '-sync',
-					'title'  => __( 'Sync now', 'wp-mobile-de-sync' ),
+					'title'  => __( 'Sync now', 'fahrzeugsync' ),
 					'href'   => WMDS_Status::action_url( 'sync' ),
 				)
 			);
@@ -170,7 +170,7 @@ class WMDS_Adminbar {
 			array(
 				'parent' => self::ID,
 				'id'     => self::ID . '-settings',
-				'title'  => __( 'Sync settings', 'wp-mobile-de-sync' ),
+				'title'  => __( 'Sync settings', 'fahrzeugsync' ),
 				'href'   => WMDS_Status::settings_url(),
 			)
 		);
@@ -198,7 +198,7 @@ class WMDS_Adminbar {
 			array(
 				'parent' => self::ID,
 				'id'     => self::ID . '-refresh',
-				'title'  => __( 'Reload this vehicle', 'wp-mobile-de-sync' ),
+				'title'  => __( 'Reload this vehicle', 'fahrzeugsync' ),
 				'href'   => WMDS_Status::action_url( 'refresh', array( 'post' => $post_id ) ),
 			)
 		);
@@ -209,7 +209,7 @@ class WMDS_Adminbar {
 				array(
 					'parent' => self::ID,
 					'id'     => self::ID . '-source',
-					'title'  => __( 'View the ad on mobile.de', 'wp-mobile-de-sync' ),
+					'title'  => __( 'View the ad on mobile.de', 'fahrzeugsync' ),
 					'href'   => $detail,
 					'meta'   => array(
 						'target' => '_blank',
@@ -227,20 +227,20 @@ class WMDS_Adminbar {
 	 */
 	public static function next_run( $next, $now ) {
 		if ( ! $next ) {
-			return esc_html__( 'No run scheduled', 'wp-mobile-de-sync' );
+			return esc_html__( 'No run scheduled', 'fahrzeugsync' );
 		}
 
 		if ( $next < $now - 60 ) {
 			return sprintf(
 				/* translators: %s: a human-readable duration, e.g. "3 hours". */
-				esc_html__( 'Run overdue by %s', 'wp-mobile-de-sync' ),
+				esc_html__( 'Run overdue by %s', 'fahrzeugsync' ),
 				esc_html( human_time_diff( $next, $now ) )
 			);
 		}
 
 		return sprintf(
 			/* translators: %s: a human-readable duration, e.g. "12 mins". */
-			esc_html__( 'Next run in %s', 'wp-mobile-de-sync' ),
+			esc_html__( 'Next run in %s', 'fahrzeugsync' ),
 			esc_html( human_time_diff( $now, $next ) )
 		);
 	}

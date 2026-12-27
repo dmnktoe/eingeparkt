@@ -169,19 +169,19 @@ class WMDS_Spam {
 		$entry = self::blocked( $email, $blocked );
 		if ( '' !== $entry ) {
 			/* translators: %s: the blocklist entry that matched. */
-			return sprintf( __( 'Sender is on the blocklist (%s)', 'wp-mobile-de-sync' ), $entry );
+			return sprintf( __( 'Sender is on the blocklist (%s)', 'fahrzeugsync' ), $entry );
 		}
 
 		$word = self::word( $name . "\n" . $message, $words );
 		if ( '' !== $word ) {
 			/* translators: %s: the word that was found. */
-			return sprintf( __( 'Contains "%s"', 'wp-mobile-de-sync' ), $word );
+			return sprintf( __( 'Contains "%s"', 'fahrzeugsync' ), $word );
 		}
 
 		$links = self::links( $message );
 		if ( $links >= self::MAX_LINKS ) {
 			/* translators: %d: number of links. */
-			return sprintf( _n( 'Contains %d link', 'Contains %d links', $links, 'wp-mobile-de-sync' ), $links );
+			return sprintf( _n( 'Contains %d link', 'Contains %d links', $links, 'fahrzeugsync' ), $links );
 		}
 
 		return '';

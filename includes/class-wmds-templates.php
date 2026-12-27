@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WMDS_Templates {
 	const HANDLE = 'wmds';
 
-	const SUBDIR = 'wp-mobile-de-sync';
+	const SUBDIR = 'fahrzeugsync';
 
 	/** @var string[] */
 	private static $tags = array( 'vehicles' );

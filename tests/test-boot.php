@@ -29,7 +29,7 @@ function plugin_dir_path( $file ) {
 }
 
 function plugin_dir_url( $file ) {
-	return 'https://example.invalid/wp-content/plugins/wp-mobile-de-sync/';
+	return 'https://example.invalid/wp-content/plugins/fahrzeugsync/';
 }
 
 function content_url( $path = '' ) {
@@ -58,7 +58,7 @@ function spl_autoload_registered() {
 	return false;
 }
 
-require_once dirname( __DIR__ ) . '/wp-mobile-de-sync.php';
+require_once dirname( __DIR__ ) . '/fahrzeugsync.php';
 
 wmds_section( 'The plugin file wires itself up' );
 

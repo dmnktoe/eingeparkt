@@ -51,20 +51,20 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'php',
-			__( 'Platform', 'wp-mobile-de-sync' ),
-			__( 'PHP version', 'wp-mobile-de-sync' ),
+			__( 'Platform', 'fahrzeugsync' ),
+			__( 'PHP version', 'fahrzeugsync' ),
 			$php,
 			$too_old ? self::FAIL : ( $unpatched ? self::WARN : self::OK ),
 			$too_old
 				? sprintf(
 					/* translators: %s: minimum PHP version. */
-					__( 'The plugin needs at least PHP %s.', 'wp-mobile-de-sync' ),
+					__( 'The plugin needs at least PHP %s.', 'fahrzeugsync' ),
 					self::MIN_PHP
 				)
 				: ( $unpatched
 					? sprintf(
 						/* translators: %s: oldest PHP version still receiving security fixes. */
-						__( 'This PHP version no longer receives security updates. Please ask your host for PHP %s or later.', 'wp-mobile-de-sync' ),
+						__( 'This PHP version no longer receives security updates. Please ask your host for PHP %s or later.', 'fahrzeugsync' ),
 						self::SUPPORTED_PHP
 					)
 					: '' )
@@ -75,14 +75,14 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'wp',
-			__( 'Platform', 'wp-mobile-de-sync' ),
-			__( 'WordPress version', 'wp-mobile-de-sync' ),
+			__( 'Platform', 'fahrzeugsync' ),
+			__( 'WordPress version', 'fahrzeugsync' ),
 			$wp,
 			$wp_old ? self::FAIL : self::OK,
 			$wp_old
 				? sprintf(
 					/* translators: %s: minimum WordPress version. */
-					__( 'The plugin needs at least WordPress %s.', 'wp-mobile-de-sync' ),
+					__( 'The plugin needs at least WordPress %s.', 'fahrzeugsync' ),
 					self::MIN_WP
 				)
 				: ''
@@ -94,10 +94,10 @@ class WMDS_Requirements {
 	/** @return array */
 	private static function extensions() {
 		$extensions = array(
-			'json'     => array( self::FAIL, __( 'Required to process the API responses.', 'wp-mobile-de-sync' ) ),
-			'openssl'  => array( self::FAIL, __( 'Needed for the HTTPS calls to mobile.de.', 'wp-mobile-de-sync' ) ),
-			'curl'     => array( self::WARN, __( 'Without this extension, WordPress uses PHP streams, which is slower.', 'wp-mobile-de-sync' ) ),
-			'mbstring' => array( self::WARN, __( 'Without this extension, umlauts in descriptions may be corrupted when text is shortened.', 'wp-mobile-de-sync' ) ),
+			'json'     => array( self::FAIL, __( 'Required to process the API responses.', 'fahrzeugsync' ) ),
+			'openssl'  => array( self::FAIL, __( 'Needed for the HTTPS calls to mobile.de.', 'fahrzeugsync' ) ),
+			'curl'     => array( self::WARN, __( 'Without this extension, WordPress uses PHP streams, which is slower.', 'fahrzeugsync' ) ),
+			'mbstring' => array( self::WARN, __( 'Without this extension, umlauts in descriptions may be corrupted when text is shortened.', 'fahrzeugsync' ) ),
 		);
 
 		$checks = array();
@@ -108,9 +108,9 @@ class WMDS_Requirements {
 			$loaded   = extension_loaded( $name );
 			$checks[] = self::check(
 				'ext-' . $name,
-				__( 'PHP extensions', 'wp-mobile-de-sync' ),
+				__( 'PHP extensions', 'fahrzeugsync' ),
 				$name,
-				$loaded ? __( 'available', 'wp-mobile-de-sync' ) : __( 'missing', 'wp-mobile-de-sync' ),
+				$loaded ? __( 'available', 'fahrzeugsync' ) : __( 'missing', 'fahrzeugsync' ),
 				$loaded ? self::OK : $level,
 				$loaded ? '' : $hint
 			);
@@ -120,13 +120,13 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'image-editor',
-			__( 'PHP extensions', 'wp-mobile-de-sync' ),
-			__( 'Image processing', 'wp-mobile-de-sync' ),
+			__( 'PHP extensions', 'fahrzeugsync' ),
+			__( 'Image processing', 'fahrzeugsync' ),
 			$editor
 				? ( extension_loaded( 'imagick' ) ? 'Imagick' : 'GD' )
-				: __( 'missing', 'wp-mobile-de-sync' ),
+				: __( 'missing', 'fahrzeugsync' ),
 			$editor ? self::OK : self::FAIL,
-			$editor ? '' : __( 'Without GD or Imagick, WordPress cannot make the thumbnail sizes for vehicle images.', 'wp-mobile-de-sync' )
+			$editor ? '' : __( 'Without GD or Imagick, WordPress cannot make the thumbnail sizes for vehicle images.', 'fahrzeugsync' )
 		);
 
 		return $checks;
@@ -141,28 +141,28 @@ class WMDS_Requirements {
 
 		if ( 0 === $execution ) {
 			$status = self::OK;
-			$value  = __( 'no limit', 'wp-mobile-de-sync' );
+			$value  = __( 'no limit', 'fahrzeugsync' );
 			$hint   = '';
 		} elseif ( $execution >= self::WANTED_EXECUTION || $liftable ) {
 			$status = self::OK;
 			$value  = $execution . ' s';
 			$hint   = $liftable && $execution < self::WANTED_EXECUTION
-				? __( 'Low, but the plugin can increase it for the duration of a run.', 'wp-mobile-de-sync' )
+				? __( 'Low, but the plugin can increase it for the duration of a run.', 'fahrzeugsync' )
 				: '';
 		} else {
 			$status = self::WARN;
 			$value  = $execution . ' s';
 			$hint   = sprintf(
 				/* translators: %d: seconds of execution time worth having. */
-				__( 'set_time_limit() is disabled on this server. A run is therefore interrupted after a few vehicles and continued in the next one. With %d seconds, a complete batch can be processed in one run.', 'wp-mobile-de-sync' ),
+				__( 'set_time_limit() is disabled on this server. A run is therefore interrupted after a few vehicles and continued in the next one. With %d seconds, a complete batch can be processed in one run.', 'fahrzeugsync' ),
 				self::WANTED_EXECUTION
 			);
 		}
 
 		$checks[] = self::check(
 			'execution-time',
-			__( 'Limits', 'wp-mobile-de-sync' ),
-			__( 'Execution time', 'wp-mobile-de-sync' ),
+			__( 'Limits', 'fahrzeugsync' ),
+			__( 'Execution time', 'fahrzeugsync' ),
 			$value,
 			$status,
 			$hint
@@ -173,13 +173,13 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'memory',
-			__( 'Limits', 'wp-mobile-de-sync' ),
-			__( 'Memory limit', 'wp-mobile-de-sync' ),
-			$memory > 0 ? size_format( $memory ) : __( 'no limit', 'wp-mobile-de-sync' ),
+			__( 'Limits', 'fahrzeugsync' ),
+			__( 'Memory limit', 'fahrzeugsync' ),
+			$memory > 0 ? size_format( $memory ) : __( 'no limit', 'fahrzeugsync' ),
 			$enough ? self::OK : self::WARN,
 			$enough ? '' : sprintf(
 				/* translators: %s: recommended memory limit. */
-				__( 'Below %s, there may not be enough memory to resize large vehicle photos.', 'wp-mobile-de-sync' ),
+				__( 'Below %s, there may not be enough memory to resize large vehicle photos.', 'fahrzeugsync' ),
 				size_format( self::WANTED_MEMORY )
 			)
 		);
@@ -196,11 +196,11 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'uploads',
-			__( 'WordPress', 'wp-mobile-de-sync' ),
-			__( 'Uploads folder', 'wp-mobile-de-sync' ),
-			$writable ? __( 'writable', 'wp-mobile-de-sync' ) : __( 'not writable', 'wp-mobile-de-sync' ),
+			__( 'WordPress', 'fahrzeugsync' ),
+			__( 'Uploads folder', 'fahrzeugsync' ),
+			$writable ? __( 'writable', 'fahrzeugsync' ) : __( 'not writable', 'fahrzeugsync' ),
 			$writable ? self::OK : self::FAIL,
-			$writable ? '' : __( 'Vehicle images are stored in the media library, which requires write access.', 'wp-mobile-de-sync' )
+			$writable ? '' : __( 'Vehicle images are stored in the media library, which requires write access.', 'fahrzeugsync' )
 		);
 
 		$permalinks = (string) get_option( 'permalink_structure', '' );
@@ -208,19 +208,19 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'permalinks',
-			__( 'WordPress', 'wp-mobile-de-sync' ),
-			__( 'Permalinks', 'wp-mobile-de-sync' ),
-			$pretty ? __( 'pretty', 'wp-mobile-de-sync' ) : __( 'plain', 'wp-mobile-de-sync' ),
+			__( 'WordPress', 'fahrzeugsync' ),
+			__( 'Permalinks', 'fahrzeugsync' ),
+			$pretty ? __( 'pretty', 'fahrzeugsync' ) : __( 'plain', 'fahrzeugsync' ),
 			$pretty ? self::OK : self::WARN,
-			$pretty ? '' : __( 'Vehicle pages work without it, but their addresses remain numeric.', 'wp-mobile-de-sync' )
+			$pretty ? '' : __( 'Vehicle pages work without it, but their addresses remain numeric.', 'fahrzeugsync' )
 		);
 
 		$rewrite = self::rewrite();
 
 		$checks[] = self::check(
 			'rewrite',
-			__( 'WordPress', 'wp-mobile-de-sync' ),
-			__( 'URL rewriting', 'wp-mobile-de-sync' ),
+			__( 'WordPress', 'fahrzeugsync' ),
+			__( 'URL rewriting', 'fahrzeugsync' ),
 			$rewrite['value'],
 			$rewrite['status'],
 			$rewrite['hint']
@@ -230,13 +230,13 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'cron',
-			__( 'WordPress', 'wp-mobile-de-sync' ),
-			__( 'WP-Cron', 'wp-mobile-de-sync' ),
-			$cron_off ? __( 'disabled', 'wp-mobile-de-sync' ) : __( 'enabled', 'wp-mobile-de-sync' ),
+			__( 'WordPress', 'fahrzeugsync' ),
+			__( 'WP-Cron', 'fahrzeugsync' ),
+			$cron_off ? __( 'disabled', 'fahrzeugsync' ) : __( 'enabled', 'fahrzeugsync' ),
 			self::OK,
 			$cron_off
-				? __( 'The recommended setting, as long as a system cron calls wp-cron.php regularly.', 'wp-mobile-de-sync' )
-				: __( 'Runs are triggered by page views and are delayed on sites with little traffic.', 'wp-mobile-de-sync' )
+				? __( 'The recommended setting, as long as a system cron calls wp-cron.php regularly.', 'fahrzeugsync' )
+				: __( 'Runs are triggered by page views and are delayed on sites with little traffic.', 'fahrzeugsync' )
 		);
 
 		$checks[] = self::outbound();
@@ -250,24 +250,24 @@ class WMDS_Requirements {
 			return array(
 				'value'  => 'nginx',
 				'status' => self::OK,
-				'hint'   => __( 'URL rewriting is handled by the server configuration.', 'wp-mobile-de-sync' ),
+				'hint'   => __( 'URL rewriting is handled by the server configuration.', 'fahrzeugsync' ),
 			);
 		}
 
 		if ( ! function_exists( 'apache_get_modules' ) ) {
 			return array(
-				'value'  => __( 'not detectable', 'wp-mobile-de-sync' ),
+				'value'  => __( 'not detectable', 'fahrzeugsync' ),
 				'status' => self::OK,
-				'hint'   => __( 'The server does not report its modules. If vehicle pages open, URL rewriting works.', 'wp-mobile-de-sync' ),
+				'hint'   => __( 'The server does not report its modules. If vehicle pages open, URL rewriting works.', 'fahrzeugsync' ),
 			);
 		}
 
 		$loaded = in_array( 'mod_rewrite', apache_get_modules(), true );
 
 		return array(
-			'value'  => $loaded ? __( 'mod_rewrite active', 'wp-mobile-de-sync' ) : __( 'mod_rewrite missing', 'wp-mobile-de-sync' ),
+			'value'  => $loaded ? __( 'mod_rewrite active', 'fahrzeugsync' ) : __( 'mod_rewrite missing', 'fahrzeugsync' ),
 			'status' => $loaded ? self::OK : self::WARN,
-			'hint'   => $loaded ? '' : __( 'Without this module, pretty permalinks for vehicle pages do not work.', 'wp-mobile-de-sync' ),
+			'hint'   => $loaded ? '' : __( 'Without this module, pretty permalinks for vehicle pages do not work.', 'fahrzeugsync' ),
 		);
 	}
 
@@ -284,14 +284,14 @@ class WMDS_Requirements {
 
 		return self::check(
 			'outbound',
-			__( 'WordPress', 'wp-mobile-de-sync' ),
-			__( 'Outbound requests', 'wp-mobile-de-sync' ),
-			$blocked ? __( 'blocked', 'wp-mobile-de-sync' ) : __( 'allowed', 'wp-mobile-de-sync' ),
+			__( 'WordPress', 'fahrzeugsync' ),
+			__( 'Outbound requests', 'fahrzeugsync' ),
+			$blocked ? __( 'blocked', 'fahrzeugsync' ) : __( 'allowed', 'fahrzeugsync' ),
 			$blocked ? self::FAIL : self::OK,
 			$blocked
 				? sprintf(
 					/* translators: %s: comma-separated list of host names. */
-					__( 'WP_HTTP_BLOCK_EXTERNAL is set and these hosts are not in WP_ACCESSIBLE_HOSTS: %s', 'wp-mobile-de-sync' ),
+					__( 'WP_HTTP_BLOCK_EXTERNAL is set and these hosts are not in WP_ACCESSIBLE_HOSTS: %s', 'fahrzeugsync' ),
 					implode( ', ', $blocked )
 				)
 				: ''

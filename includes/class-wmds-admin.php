@@ -24,8 +24,8 @@ class WMDS_Admin {
 	public static function menu() {
 		add_submenu_page(
 			'edit.php?post_type=' . WMDS_CPT,
-			'mobile.de Sync',
-			__( 'Sync Settings', 'wp-mobile-de-sync' ),
+			'fahrzeugsync',
+			__( 'Sync Settings', 'fahrzeugsync' ),
 			'manage_options',
 			self::PAGE,
 			array( __CLASS__, 'render' )
@@ -42,14 +42,14 @@ class WMDS_Admin {
 			sprintf(
 				'<a href="%s">%s</a>',
 				esc_url( WMDS_Status::settings_url() ),
-				esc_html__( 'Settings', 'wp-mobile-de-sync' )
+				esc_html__( 'Settings', 'fahrzeugsync' )
 			)
 		);
 
 		$links[] = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( WMDS_Status::action_url( 'check-update' ) ),
-			esc_html__( 'Check for updates', 'wp-mobile-de-sync' )
+			esc_html__( 'Check for updates', 'fahrzeugsync' )
 		);
 
 		return $links;
@@ -74,16 +74,16 @@ class WMDS_Admin {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => current_user_can( 'manage_options' ) ? wp_create_nonce( self::NONCE ) : '',
 				'i18n'    => array(
-					'testing'    => __( 'Testing the connection…', 'wp-mobile-de-sync' ),
-					'starting'   => __( 'Starting…', 'wp-mobile-de-sync' ),
+					'testing'    => __( 'Testing the connection…', 'fahrzeugsync' ),
+					'starting'   => __( 'Starting…', 'fahrzeugsync' ),
 					/* translators: 1: vehicles processed so far, 2: total to process. */
-					'progress'   => __( '%1$d of %2$d vehicles processed', 'wp-mobile-de-sync' ),
-					'done'       => __( 'Sync finished.', 'wp-mobile-de-sync' ),
-					'failed'     => __( 'The request failed. The browser could not reach WordPress.', 'wp-mobile-de-sync' ),
+					'progress'   => __( '%1$d of %2$d vehicles processed', 'fahrzeugsync' ),
+					'done'       => __( 'Sync finished.', 'fahrzeugsync' ),
+					'failed'     => __( 'The request failed. The browser could not reach WordPress.', 'fahrzeugsync' ),
 					/* translators: %1$d: HTTP status code. */
-					'unexpected' => __( 'WordPress returned an unexpected response (HTTP %1$d). Your session may have expired; please reload the page and try again.', 'wp-mobile-de-sync' ),
+					'unexpected' => __( 'WordPress returned an unexpected response (HTTP %1$d). Your session may have expired; please reload the page and try again.', 'fahrzeugsync' ),
 					/* translators: %1$d: number of vehicles still to be imported. */
-					'unfinished' => __( '%1$d vehicles are still pending. The scheduled runs will continue processing.', 'wp-mobile-de-sync' ),
+					'unfinished' => __( '%1$d vehicles are still pending. The scheduled runs will continue processing.', 'fahrzeugsync' ),
 				),
 			)
 		);
@@ -117,12 +117,12 @@ class WMDS_Admin {
 	/** @return array<string,string> */
 	public static function tabs() {
 		return array(
-			'overview'  => __( 'Overview', 'wp-mobile-de-sync' ),
-			'settings'  => __( 'Settings', 'wp-mobile-de-sync' ),
-			'design'    => __( 'Design', 'wp-mobile-de-sync' ),
-			'enquiries' => __( 'Enquiries', 'wp-mobile-de-sync' ),
-			'embed'     => __( 'Embedding', 'wp-mobile-de-sync' ),
-			'tools'     => __( 'Tools & system', 'wp-mobile-de-sync' ),
+			'overview'  => __( 'Overview', 'fahrzeugsync' ),
+			'settings'  => __( 'Settings', 'fahrzeugsync' ),
+			'design'    => __( 'Design', 'fahrzeugsync' ),
+			'enquiries' => __( 'Enquiries', 'fahrzeugsync' ),
+			'embed'     => __( 'Embedding', 'fahrzeugsync' ),
+			'tools'     => __( 'Tools & system', 'fahrzeugsync' ),
 		);
 	}
 
@@ -149,11 +149,11 @@ class WMDS_Admin {
 		$new    = WMDS_Leads::count_new();
 		?>
 		<div class="wrap wmds-wrap">
-			<h1><?php echo esc_html__( 'mobile.de Sync', 'wp-mobile-de-sync' ); ?></h1>
+			<h1><?php echo esc_html__( 'fahrzeugsync', 'fahrzeugsync' ); ?></h1>
 
 			<?php WMDS_Admin_Notices::render_notices(); ?>
 
-			<nav class="nav-tab-wrapper wp-clearfix" aria-label="<?php esc_attr_e( 'Settings sections', 'wp-mobile-de-sync' ); ?>">
+			<nav class="nav-tab-wrapper wp-clearfix" aria-label="<?php esc_attr_e( 'Settings sections', 'fahrzeugsync' ); ?>">
 				<?php foreach ( self::tabs() as $key => $label ) : ?>
 					<a class="nav-tab <?php echo $key === $tab ? 'nav-tab-active' : ''; ?>"
 						href="<?php echo esc_url( WMDS_Status::settings_url( $key ) ); ?>">

@@ -65,9 +65,9 @@ class WMDS_Stickers {
 	 */
 	public static function label( $key ) {
 		$labels = array(
-			'red'    => __( 'Emission sticker red', 'wp-mobile-de-sync' ),
-			'yellow' => __( 'Emission sticker yellow', 'wp-mobile-de-sync' ),
-			'green'  => __( 'Emission sticker green', 'wp-mobile-de-sync' ),
+			'red'    => __( 'Emission sticker red', 'fahrzeugsync' ),
+			'yellow' => __( 'Emission sticker yellow', 'fahrzeugsync' ),
+			'green'  => __( 'Emission sticker green', 'fahrzeugsync' ),
 		);
 
 		$colour = self::normalize( $key );

@@ -2,24 +2,24 @@
 
 <img src="docs/icon.svg" alt="" width="72" height="72">
 
-# mobile.de Sync
+# fahrzeugsync
 
 **A dealer's mobile.de inventory on a WordPress site — synced, searchable and ready for enquiries.**
 
-[![Release](https://img.shields.io/github/v/release/dmnktoe/wp-mobile-de-sync?label=release&color=21759b)](https://github.com/dmnktoe/wp-mobile-de-sync/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/dmnktoe/wp-mobile-de-sync/ci.yml?branch=main&label=CI)](https://github.com/dmnktoe/wp-mobile-de-sync/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/dmnktoe/fahrzeugsync?label=release&color=21759b)](https://github.com/dmnktoe/fahrzeugsync/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/dmnktoe/fahrzeugsync/ci.yml?branch=main&label=CI)](https://github.com/dmnktoe/fahrzeugsync/actions/workflows/ci.yml)
 [![WordPress](https://img.shields.io/badge/WordPress-5.8%2B-21759b)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.0%2B-777bb4)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://www.gnu.org/licenses/gpl-2.0.html)
 
-[Project page](https://dmnktoe.github.io/wp-mobile-de-sync/) ·
-[Download](https://github.com/dmnktoe/wp-mobile-de-sync/releases/latest) ·
+[Project page](https://dmnktoe.github.io/fahrzeugsync/) ·
+[Download](https://github.com/dmnktoe/fahrzeugsync/releases/latest) ·
 [Changelog](CHANGELOG.md) ·
 [Documentation](#documentation)
 
 <br>
 
-<img src="docs/screenshots/cover.jpg" alt="mobile.de Sync: a vehicle card on the dealer's own site, in sync with mobile.de" width="860">
+<img src="docs/screenshots/cover.jpg" alt="fahrzeugsync: a vehicle card on the dealer's own site, in sync with mobile.de" width="860">
 
 </div>
 
@@ -81,7 +81,7 @@ shortcodes — and works with any theme, including block themes.
 
 ## Getting started
 
-1. **Install.** Download `wp-mobile-de-sync.zip` from the [latest release](https://github.com/dmnktoe/wp-mobile-de-sync/releases/latest) and upload it under *Plugins → Add New → Upload Plugin*. Updates then arrive like any other plugin update.
+1. **Install.** Download `fahrzeugsync.zip` from the [latest release](https://github.com/dmnktoe/fahrzeugsync/releases/latest) and upload it under *Plugins → Add New → Upload Plugin*. Updates then arrive like any other plugin update.
 2. **Connect.** Under *Vehicles → Sync Settings → Settings*: API username, password and seller ID.
 3. **Test.** *Tools & system → Test connection* should answer *Connection OK – N vehicles in the inventory*.
 4. **Import.** *Overview → Sync now*, or for a large inventory on the command line:
@@ -122,7 +122,7 @@ the safety guards, error handling and the e-mail alerts.
 The overview at `/fahrzeuge/` and every vehicle page work without anything to
 set up. To place vehicles anywhere else:
 
-| Block (inserter → *mobile.de Sync*) | Shortcode |
+| Block (inserter → *fahrzeugsync*) | Shortcode |
 |---|---|
 | Vehicles | `[vehicles posts_per_page="6" columns="3"]` |
 | Vehicle filter | `[vehicle-filter layout="sidebar"]` |
@@ -168,6 +168,6 @@ and **[AGENTS.md](AGENTS.md)** for the rules every change follows.
 ## License
 
 [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html) ·
-made by [Domenik Töfflinger](https://github.com/dmnktoe)
+made by [yl33ly](https://yl33ly.dev)
 
 <sub>Not affiliated with mobile.de. Access to the Search API is arranged with mobile.de directly.</sub>

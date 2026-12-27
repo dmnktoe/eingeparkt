@@ -84,7 +84,7 @@ $callers = array_merge(
 	$files,
 	glob( $root . '/templates/*.php' ),
 	glob( $root . '/templates/parts/*.php' ),
-	array( $root . '/wp-mobile-de-sync.php' )
+	array( $root . '/fahrzeugsync.php' )
 );
 
 $undefined = array();

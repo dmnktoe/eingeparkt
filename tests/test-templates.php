@@ -149,7 +149,7 @@ class WP_Post {
 require_once __DIR__ . '/bootstrap.php';
 
 define( 'WMDS_DIR', dirname( __DIR__ ) . '/' );
-define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/wp-mobile-de-sync/' );
+define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/fahrzeugsync/' );
 define( 'WMDS_VERSION', '0.0.0-test' );
 define( 'WMDS_CPT', 'fahrzeuge' );
 
@@ -183,10 +183,10 @@ wmds_assert(
 	WMDS_Templates::locate( 'vehicle-list.php' )
 );
 
-$GLOBALS['wmds_test_theme_files']['wp-mobile-de-sync/vehicle-list.php'] = '/theme/wp-mobile-de-sync/vehicle-list.php';
+$GLOBALS['wmds_test_theme_files']['fahrzeugsync/vehicle-list.php'] = '/theme/fahrzeugsync/vehicle-list.php';
 wmds_assert(
 	'the subdirectory beats the theme root',
-	'/theme/wp-mobile-de-sync/vehicle-list.php',
+	'/theme/fahrzeugsync/vehicle-list.php',
 	WMDS_Templates::locate( 'vehicle-list.php' )
 );
 

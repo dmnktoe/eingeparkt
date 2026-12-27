@@ -27,13 +27,13 @@ class WMDS_Tab_Overview {
 	private static function sync_card() {
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Synchronisation', 'wp-mobile-de-sync' ); ?></h2>
+			<h2><?php esc_html_e( 'Synchronisation', 'fahrzeugsync' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'Runs the sync in batches of 20 vehicles until all are processed. Leaving this page interrupts the process; the schedule processes the remaining vehicles automatically.', 'wp-mobile-de-sync' ); ?>
+				<?php esc_html_e( 'Runs the sync in batches of 20 vehicles until all are processed. Leaving this page interrupts the process; the schedule processes the remaining vehicles automatically.', 'fahrzeugsync' ); ?>
 			</p>
 			<p>
 				<button type="button" class="button button-primary" id="wmds-sync">
-					<?php esc_html_e( 'Sync now', 'wp-mobile-de-sync' ); ?>
+					<?php esc_html_e( 'Sync now', 'fahrzeugsync' ); ?>
 				</button>
 			</p>
 			<div class="wmds-progress" id="wmds-progress" hidden>
@@ -42,14 +42,14 @@ class WMDS_Tab_Overview {
 			</div>
 			<div class="wmds-result" id="wmds-sync-result" role="status" aria-live="polite"></div>
 			<noscript>
-				<?php WMDS_Admin_Ui::action_button( 'sync', __( 'Sync now', 'wp-mobile-de-sync' ), 'primary' ); ?>
+				<?php WMDS_Admin_Ui::action_button( 'sync', __( 'Sync now', 'fahrzeugsync' ), 'primary' ); ?>
 			</noscript>
 			<?php WMDS_Admin_Ui::render_lock_notice(); ?>
 			<p class="description">
 				<?php
 				printf(
 					/* translators: %s: the WP-CLI command, already marked up. */
-					esc_html__( 'For the initial import of a large inventory, the command line is recommended because it has no time limit: %s', 'wp-mobile-de-sync' ),
+					esc_html__( 'For the initial import of a large inventory, the command line is recommended because it has no time limit: %s', 'fahrzeugsync' ),
 					'<code>wp wmds sync --full --all</code>'
 				);
 				?>
@@ -73,14 +73,14 @@ class WMDS_Tab_Overview {
 		?>
 		<div class="wmds-card">
 			<div class="wmds-card-head">
-				<h2><?php esc_html_e( 'Recent enquiries', 'wp-mobile-de-sync' ); ?></h2>
+				<h2><?php esc_html_e( 'Recent enquiries', 'fahrzeugsync' ); ?></h2>
 				<?php if ( $new ) : ?>
 					<span class="wmds-pill-count">
 						<?php
 						echo esc_html(
 							sprintf(
 								/* translators: %d: number of enquiries not yet answered. */
-								_n( '%d new', '%d new', $new, 'wp-mobile-de-sync' ),
+								_n( '%d new', '%d new', $new, 'fahrzeugsync' ),
 								$new
 							)
 						);
@@ -90,7 +90,7 @@ class WMDS_Tab_Overview {
 			</div>
 
 			<?php if ( ! $leads ) : ?>
-				<p><em><?php esc_html_e( 'No enquiries yet', 'wp-mobile-de-sync' ); ?></em></p>
+				<p><em><?php esc_html_e( 'No enquiries yet', 'fahrzeugsync' ); ?></em></p>
 			<?php else : ?>
 				<ul class="wmds-recent">
 					<?php foreach ( $leads as $lead ) : ?>
@@ -107,7 +107,7 @@ class WMDS_Tab_Overview {
 
 			<p>
 				<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=' . WMDS_Leads::CPT ) ); ?>">
-					<?php esc_html_e( 'All enquiries', 'wp-mobile-de-sync' ); ?>
+					<?php esc_html_e( 'All enquiries', 'fahrzeugsync' ); ?>
 				</a>
 			</p>
 		</div>
@@ -118,10 +118,10 @@ class WMDS_Tab_Overview {
 		$log = WMDS_Log::entries( self::RECENT );
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Recent log entries', 'wp-mobile-de-sync' ); ?></h2>
+			<h2><?php esc_html_e( 'Recent log entries', 'fahrzeugsync' ); ?></h2>
 
 			<?php if ( ! $log ) : ?>
-				<p><em><?php esc_html_e( 'The log is empty.', 'wp-mobile-de-sync' ); ?></em></p>
+				<p><em><?php esc_html_e( 'The log is empty.', 'fahrzeugsync' ); ?></em></p>
 			<?php else : ?>
 				<ul class="wmds-recent">
 					<?php foreach ( $log as $entry ) : ?>
@@ -137,7 +137,7 @@ class WMDS_Tab_Overview {
 
 			<p>
 				<a href="<?php echo esc_url( WMDS_Status::settings_url( 'tools' ) . '#wmds-log' ); ?>">
-					<?php esc_html_e( 'Full log', 'wp-mobile-de-sync' ); ?>
+					<?php esc_html_e( 'Full log', 'fahrzeugsync' ); ?>
 				</a>
 			</p>
 		</div>

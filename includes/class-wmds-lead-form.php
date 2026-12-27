@@ -40,34 +40,34 @@ class WMDS_Lead_Form {
 
 		$name = isset( $data['name'] ) ? trim( (string) $data['name'] ) : '';
 		if ( '' === $name ) {
-			$errors['name'] = __( 'Please tell us your name.', 'wp-mobile-de-sync' );
+			$errors['name'] = __( 'Please tell us your name.', 'fahrzeugsync' );
 		} elseif ( self::length( $name ) > self::MAX_FIELD ) {
-			$errors['name'] = __( 'That name is too long.', 'wp-mobile-de-sync' );
+			$errors['name'] = __( 'That name is too long.', 'fahrzeugsync' );
 		}
 
 		$email = isset( $data['email'] ) ? trim( (string) $data['email'] ) : '';
 		if ( '' === $email ) {
-			$errors['email'] = __( 'Please enter an e-mail address so that we can reply.', 'wp-mobile-de-sync' );
+			$errors['email'] = __( 'Please enter an e-mail address so that we can reply.', 'fahrzeugsync' );
 		} elseif ( ! is_email( $email ) ) {
-			$errors['email'] = __( 'Please enter a valid e-mail address.', 'wp-mobile-de-sync' );
+			$errors['email'] = __( 'Please enter a valid e-mail address.', 'fahrzeugsync' );
 		}
 
 		$phone = isset( $data['phone'] ) ? trim( (string) $data['phone'] ) : '';
 		if ( '' !== $phone && ( self::length( $phone ) > self::MAX_PHONE || ! preg_match( '/^[0-9 +()\/-]+$/', $phone ) ) ) {
-			$errors['phone'] = __( 'Please enter a valid phone number.', 'wp-mobile-de-sync' );
+			$errors['phone'] = __( 'Please enter a valid phone number.', 'fahrzeugsync' );
 		}
 
 		$message = isset( $data['message'] ) ? trim( (string) $data['message'] ) : '';
 		if ( '' === $message ) {
-			$errors['message'] = __( 'Please enter a message.', 'wp-mobile-de-sync' );
+			$errors['message'] = __( 'Please enter a message.', 'fahrzeugsync' );
 		} elseif ( self::length( $message ) < self::MIN_MESSAGE ) {
-			$errors['message'] = __( 'Please enter a more detailed message.', 'wp-mobile-de-sync' );
+			$errors['message'] = __( 'Please enter a more detailed message.', 'fahrzeugsync' );
 		} elseif ( self::length( $message ) > self::MAX_MESSAGE ) {
-			$errors['message'] = __( 'That message is too long.', 'wp-mobile-de-sync' );
+			$errors['message'] = __( 'That message is too long.', 'fahrzeugsync' );
 		}
 
 		if ( $consent_required && empty( $data['consent'] ) ) {
-			$errors['consent'] = __( 'Please agree to the privacy notice.', 'wp-mobile-de-sync' );
+			$errors['consent'] = __( 'Please agree to the privacy notice.', 'fahrzeugsync' );
 		}
 
 		return $errors;
@@ -155,7 +155,7 @@ class WMDS_Lead_Form {
 			if ( $stored ) {
 				WMDS_Leads::set_status( $stored, WMDS_Leads::SPAM );
 				update_post_meta( $stored, WMDS_Leads::META_SPAM, wp_slash( $spam ) );
-				update_post_meta( $stored, '_wmds_delivery', __( 'Not sent: recognised as spam', 'wp-mobile-de-sync' ) );
+				update_post_meta( $stored, '_wmds_delivery', __( 'Not sent: recognised as spam', 'fahrzeugsync' ) );
 			}
 
 			WMDS_Leads::purge_spam();
@@ -174,7 +174,7 @@ class WMDS_Lead_Form {
 		}
 
 		if ( ! $stored && ! $mailed ) {
-			self::bounce( $back, array( 'form' => __( 'Unfortunately, the enquiry could not be sent. Please contact us by phone.', 'wp-mobile-de-sync' ) ), $posted );
+			self::bounce( $back, array( 'form' => __( 'Unfortunately, the enquiry could not be sent. Please contact us by phone.', 'fahrzeugsync' ) ), $posted );
 		}
 
 		set_transient( $key, $sent + 1, self::RATE_TTL );
@@ -254,11 +254,11 @@ class WMDS_Lead_Form {
 	/** @return array<string, string> */
 	private static function refusals() {
 		return array(
-			'expired' => __( 'The form has expired. Please send it again.', 'wp-mobile-de-sync' ),
-			'off'     => __( 'Enquiries are switched off.', 'wp-mobile-de-sync' ),
-			'quick'   => __( 'The form was submitted too quickly. Please try again.', 'wp-mobile-de-sync' ),
-			'limit'   => __( 'Several enquiries have already been sent. Please try again later.', 'wp-mobile-de-sync' ),
-			'check'   => __( 'The security check did not succeed. Please send the enquiry again; JavaScript has to be enabled for it. Alternatively, call us.', 'wp-mobile-de-sync' ),
+			'expired' => __( 'The form has expired. Please send it again.', 'fahrzeugsync' ),
+			'off'     => __( 'Enquiries are switched off.', 'fahrzeugsync' ),
+			'quick'   => __( 'The form was submitted too quickly. Please try again.', 'fahrzeugsync' ),
+			'limit'   => __( 'Several enquiries have already been sent. Please try again later.', 'fahrzeugsync' ),
+			'check'   => __( 'The security check did not succeed. Please send the enquiry again; JavaScript has to be enabled for it. Alternatively, call us.', 'fahrzeugsync' ),
 		);
 	}
 

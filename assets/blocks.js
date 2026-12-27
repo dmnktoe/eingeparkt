@@ -37,9 +37,9 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Display', 'wp-mobile-de-sync' ), initialOpen: true },
+						{ title: __( 'Display', 'fahrzeugsync' ), initialOpen: true },
 						el( RangeControl, {
-							label: __( 'Vehicles per page', 'wp-mobile-de-sync' ),
+							label: __( 'Vehicles per page', 'fahrzeugsync' ),
 							value: attributes.postsPerPage,
 							min: 1,
 							max: 48,
@@ -48,21 +48,21 @@
 							},
 						} ),
 						el( SelectControl, {
-							label: __( 'Layout', 'wp-mobile-de-sync' ),
+							label: __( 'Layout', 'fahrzeugsync' ),
 							value: attributes.layout,
 							options: [
-								{ label: __( 'Grid', 'wp-mobile-de-sync' ), value: 'grid' },
-								{ label: __( 'List', 'wp-mobile-de-sync' ), value: 'list' },
+								{ label: __( 'Grid', 'fahrzeugsync' ), value: 'grid' },
+								{ label: __( 'List', 'fahrzeugsync' ), value: 'list' },
 							],
 							onChange: function ( value ) {
 								setAttributes( { layout: value } );
 							},
 						} ),
 						el( SelectControl, {
-							label: __( 'Columns', 'wp-mobile-de-sync' ),
+							label: __( 'Columns', 'fahrzeugsync' ),
 							value: attributes.columns,
 							options: [
-								{ label: __( 'Theme default', 'wp-mobile-de-sync' ), value: '' },
+								{ label: __( 'Theme default', 'fahrzeugsync' ), value: '' },
 								{ label: '2', value: '2' },
 								{ label: '3', value: '3' },
 								{ label: '4', value: '4' },
@@ -72,7 +72,7 @@
 							},
 						} ),
 						el( SelectControl, {
-							label: __( 'Title level', 'wp-mobile-de-sync' ),
+							label: __( 'Title level', 'fahrzeugsync' ),
 							value: attributes.heading,
 							options: [
 								{ label: 'H2', value: 'h2' },
@@ -84,14 +84,14 @@
 							},
 						} ),
 						el( ToggleControl, {
-							label: __( 'Show filters', 'wp-mobile-de-sync' ),
+							label: __( 'Show filters', 'fahrzeugsync' ),
 							checked: !! attributes.filters,
 							onChange: function ( value ) {
 								setAttributes( { filters: value } );
 							},
 						} ),
 						el( ToggleControl, {
-							label: __( 'Pagination', 'wp-mobile-de-sync' ),
+							label: __( 'Pagination', 'fahrzeugsync' ),
 							checked: !! attributes.pagination,
 							onChange: function ( value ) {
 								setAttributes( { pagination: value } );
@@ -100,20 +100,20 @@
 					),
 					el(
 						PanelBody,
-						{ title: __( 'Order', 'wp-mobile-de-sync' ), initialOpen: false },
+						{ title: __( 'Order', 'fahrzeugsync' ), initialOpen: false },
 						el( TextControl, {
-							label: __( 'Order by', 'wp-mobile-de-sync' ),
+							label: __( 'Order by', 'fahrzeugsync' ),
 							value: attributes.orderby,
 							onChange: function ( value ) {
 								setAttributes( { orderby: value } );
 							},
 						} ),
 						el( SelectControl, {
-							label: __( 'Direction', 'wp-mobile-de-sync' ),
+							label: __( 'Direction', 'fahrzeugsync' ),
 							value: attributes.order,
 							options: [
-								{ label: __( 'Descending', 'wp-mobile-de-sync' ), value: 'DESC' },
-								{ label: __( 'Ascending', 'wp-mobile-de-sync' ), value: 'ASC' },
+								{ label: __( 'Descending', 'fahrzeugsync' ), value: 'DESC' },
+								{ label: __( 'Ascending', 'fahrzeugsync' ), value: 'ASC' },
 							],
 							onChange: function ( value ) {
 								setAttributes( { order: value } );
@@ -142,35 +142,35 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Filter', 'wp-mobile-de-sync' ), initialOpen: true },
+						{ title: __( 'Filter', 'fahrzeugsync' ), initialOpen: true },
 						el( SelectControl, {
-							label: __( 'Layout', 'wp-mobile-de-sync' ),
+							label: __( 'Layout', 'fahrzeugsync' ),
 							value: attributes.layout,
 							options: [
-								{ label: __( 'Bar', 'wp-mobile-de-sync' ), value: 'bar' },
-								{ label: __( 'Sidebar', 'wp-mobile-de-sync' ), value: 'sidebar' },
+								{ label: __( 'Bar', 'fahrzeugsync' ), value: 'bar' },
+								{ label: __( 'Sidebar', 'fahrzeugsync' ), value: 'sidebar' },
 							],
 							onChange: function ( value ) {
 								setAttributes( { layout: value } );
 							},
 						} ),
 						el( TextControl, {
-							label: __( 'Facets', 'wp-mobile-de-sync' ),
+							label: __( 'Facets', 'fahrzeugsync' ),
 							value: attributes.facets,
-							help: __( 'Comma-separated, e.g. make,price,fuel. Empty = all.', 'wp-mobile-de-sync' ),
+							help: __( 'Comma-separated, e.g. make,price,fuel. Empty = all.', 'fahrzeugsync' ),
 							onChange: function ( value ) {
 								setAttributes( { facets: value } );
 							},
 						} ),
 						el( TextControl, {
-							label: __( 'Heading', 'wp-mobile-de-sync' ),
+							label: __( 'Heading', 'fahrzeugsync' ),
 							value: attributes.heading,
 							onChange: function ( value ) {
 								setAttributes( { heading: value } );
 							},
 						} ),
 						el( ToggleControl, {
-							label: __( 'Show counts', 'wp-mobile-de-sync' ),
+							label: __( 'Show counts', 'fahrzeugsync' ),
 							checked: false !== attributes.counts,
 							onChange: function ( value ) {
 								setAttributes( { counts: value } );
@@ -199,9 +199,9 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Count', 'wp-mobile-de-sync' ), initialOpen: true },
+						{ title: __( 'Count', 'fahrzeugsync' ), initialOpen: true },
 						el( ToggleControl, {
-							label: __( 'Respect current filters', 'wp-mobile-de-sync' ),
+							label: __( 'Respect current filters', 'fahrzeugsync' ),
 							checked: false !== attributes.filtered,
 							onChange: function ( value ) {
 								setAttributes( { filtered: value } );
@@ -230,18 +230,18 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Enquiry', 'wp-mobile-de-sync' ), initialOpen: true },
+						{ title: __( 'Enquiry', 'fahrzeugsync' ), initialOpen: true },
 						el( TextControl, {
-							label: __( 'Vehicle ID', 'wp-mobile-de-sync' ),
+							label: __( 'Vehicle ID', 'fahrzeugsync' ),
 							type: 'number',
 							value: attributes.vehicle || '',
-							help: __( 'Empty = current vehicle.', 'wp-mobile-de-sync' ),
+							help: __( 'Empty = current vehicle.', 'fahrzeugsync' ),
 							onChange: function ( value ) {
 								setAttributes( { vehicle: parseInt( value, 10 ) || 0 } );
 							},
 						} ),
 						el( TextControl, {
-							label: __( 'Heading', 'wp-mobile-de-sync' ),
+							label: __( 'Heading', 'fahrzeugsync' ),
 							value: attributes.heading,
 							onChange: function ( value ) {
 								setAttributes( { heading: value } );

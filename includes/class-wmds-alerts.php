@@ -127,11 +127,11 @@ class WMDS_Alerts {
 
 		if ( self::RECOVERY === $kind ) {
 			/* translators: %s: site name. */
-			$subject = sprintf( __( '[%s] The vehicle sync is working again', 'wp-mobile-de-sync' ), $site );
+			$subject = sprintf( __( '[%s] The vehicle sync is working again', 'fahrzeugsync' ), $site );
 		} else {
 			$subject = sprintf(
 				/* translators: 1: site name, 2: the health state, e.g. "Sync overdue". */
-				__( '[%1$s] Vehicle sync: %2$s', 'wp-mobile-de-sync' ),
+				__( '[%1$s] Vehicle sync: %2$s', 'fahrzeugsync' ),
 				$site,
 				$label
 			);
@@ -148,7 +148,7 @@ class WMDS_Alerts {
 
 		if ( $log ) {
 			$lines[] = '';
-			$lines[] = __( 'From the log:', 'wp-mobile-de-sync' );
+			$lines[] = __( 'From the log:', 'fahrzeugsync' );
 			foreach ( array_slice( $log, 0, self::LOG_LINES ) as $entry ) {
 				$lines[] = '  ' . ( is_array( $entry ) ? WMDS_Log::line( $entry ) : (string) $entry );
 			}
@@ -171,17 +171,17 @@ class WMDS_Alerts {
 		$lines = array(
 			sprintf(
 				/* translators: %d: number of published vehicles. */
-				__( 'Vehicles published: %d', 'wp-mobile-de-sync' ),
+				__( 'Vehicles published: %d', 'fahrzeugsync' ),
 				isset( $status['count'] ) ? (int) $status['count'] : 0
 			),
 		);
 
 		if ( ! empty( $status['last'] ) && is_array( $status['last'] ) ) {
-			$lines[] = __( 'Last run', 'wp-mobile-de-sync' ) . ': ' . WMDS_Status::summarise( $status['last'] );
+			$lines[] = __( 'Last run', 'fahrzeugsync' ) . ': ' . WMDS_Status::summarise( $status['last'] );
 		}
 
 		if ( ! empty( $status['last_ts'] ) ) {
-			$lines[] = __( 'Last run at', 'wp-mobile-de-sync' ) . ': ' . WMDS_Status::local_time( (int) $status['last_ts'] );
+			$lines[] = __( 'Last run at', 'fahrzeugsync' ) . ': ' . WMDS_Status::local_time( (int) $status['last_ts'] );
 		}
 
 		return $lines;
@@ -195,7 +195,7 @@ class WMDS_Alerts {
 	 */
 	public static function compose_summary( array $status, $site, $url ) {
 		/* translators: %s: site name. */
-		$subject = sprintf( __( '[%s] Vehicle sync: weekly summary', 'wp-mobile-de-sync' ), $site );
+		$subject = sprintf( __( '[%s] Vehicle sync: weekly summary', 'fahrzeugsync' ), $site );
 
 		$lines = array_merge(
 			array(
@@ -206,7 +206,7 @@ class WMDS_Alerts {
 		);
 
 		if ( ! empty( $status['next'] ) ) {
-			$lines[] = __( 'Next run', 'wp-mobile-de-sync' ) . ': ' . WMDS_Status::local_time( (int) $status['next'] );
+			$lines[] = __( 'Next run', 'fahrzeugsync' ) . ': ' . WMDS_Status::local_time( (int) $status['next'] );
 		}
 
 		$lines[] = '';

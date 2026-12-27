@@ -22,7 +22,7 @@ class WMDS_Dashboard {
 
 		wp_add_dashboard_widget(
 			self::WIDGET,
-			__( 'mobile.de — newest vehicles', 'wp-mobile-de-sync' ),
+			__( 'fahrzeugsync — newest vehicles', 'fahrzeugsync' ),
 			array( __CLASS__, 'render' ),
 			array( __CLASS__, 'configure' )
 		);
@@ -50,9 +50,9 @@ class WMDS_Dashboard {
 	/** @return array<string,string> */
 	private static function orders() {
 		return array(
-			'date'     => __( 'Newest import first', 'wp-mobile-de-sync' ),
-			'modified' => __( 'Most recently changed first', 'wp-mobile-de-sync' ),
-			'price'    => __( 'Most expensive first', 'wp-mobile-de-sync' ),
+			'date'     => __( 'Newest import first', 'fahrzeugsync' ),
+			'modified' => __( 'Most recently changed first', 'fahrzeugsync' ),
+			'price'    => __( 'Most expensive first', 'fahrzeugsync' ),
 		);
 	}
 
@@ -73,7 +73,7 @@ class WMDS_Dashboard {
 		$options = self::options();
 		?>
 		<p>
-			<label for="wmds-widget-count"><?php esc_html_e( 'Number of vehicles', 'wp-mobile-de-sync' ); ?></label>
+			<label for="wmds-widget-count"><?php esc_html_e( 'Number of vehicles', 'fahrzeugsync' ); ?></label>
 			<input type="number" class="small-text" id="wmds-widget-count"
 				name="<?php echo esc_attr( self::WIDGET ); ?>[count]"
 				min="<?php echo esc_attr( self::MIN_ITEMS ); ?>"
@@ -81,7 +81,7 @@ class WMDS_Dashboard {
 				value="<?php echo esc_attr( $options['count'] ); ?>">
 		</p>
 		<p>
-			<label for="wmds-widget-orderby"><?php esc_html_e( 'Sort by', 'wp-mobile-de-sync' ); ?></label>
+			<label for="wmds-widget-orderby"><?php esc_html_e( 'Sort by', 'fahrzeugsync' ); ?></label>
 			<select id="wmds-widget-orderby" name="<?php echo esc_attr( self::WIDGET ); ?>[orderby]">
 				<?php foreach ( self::orders() as $key => $label ) : ?>
 					<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $options['orderby'], $key ); ?>>
@@ -92,12 +92,12 @@ class WMDS_Dashboard {
 		</p>
 		<div class="wmds-widget-guide">
 			<p class="description">
-				<?php esc_html_e( 'On the site: blocks under mobile.de Sync, or shortcodes such as [vehicles] and [vehicle-filter].', 'wp-mobile-de-sync' ); ?>
+				<?php esc_html_e( 'On the site: blocks under fahrzeugsync, or shortcodes such as [vehicles] and [vehicle-filter].', 'fahrzeugsync' ); ?>
 			</p>
 			<?php if ( current_user_can( 'manage_options' ) ) : ?>
 				<p>
 					<a href="<?php echo esc_url( WMDS_Status::settings_url( 'embed' ) ); ?>">
-						<?php esc_html_e( 'Usage guide', 'wp-mobile-de-sync' ); ?>
+						<?php esc_html_e( 'Usage guide', 'fahrzeugsync' ); ?>
 					</a>
 				</p>
 			<?php endif; ?>
@@ -113,7 +113,7 @@ class WMDS_Dashboard {
 		$vehicles = self::query( $options['count'], $options['orderby'] );
 
 		if ( ! $vehicles ) {
-			echo '<p class="wmds-widget-empty">' . esc_html__( 'No vehicles yet.', 'wp-mobile-de-sync' ) . '</p>';
+			echo '<p class="wmds-widget-empty">' . esc_html__( 'No vehicles yet.', 'fahrzeugsync' ) . '</p>';
 			self::render_footer();
 			return;
 		}
@@ -144,7 +144,7 @@ class WMDS_Dashboard {
 			);
 			printf(
 				/* translators: %s: how long ago the last run was, e.g. "12 mins ago". */
-				esc_html__( 'last run %s', 'wp-mobile-de-sync' ),
+				esc_html__( 'last run %s', 'fahrzeugsync' ),
 				esc_html( WMDS_Status::relative_time( $status['last_ts'] ) )
 			);
 			echo '</span>';
@@ -157,7 +157,7 @@ class WMDS_Dashboard {
 				'<p class="wmds-widget-hint">%s <a href="%s">%s</a></p>',
 				esc_html( $status['explanation'] ),
 				esc_url( WMDS_Status::settings_url( 'overview' ) ),
-				esc_html__( 'Open sync settings', 'wp-mobile-de-sync' )
+				esc_html__( 'Open sync settings', 'fahrzeugsync' )
 			);
 		}
 	}
@@ -232,19 +232,19 @@ class WMDS_Dashboard {
 		printf(
 			'<a href="%s">%s</a>',
 			esc_url( WMDS_Status::list_url() ),
-			esc_html__( 'All vehicles', 'wp-mobile-de-sync' )
+			esc_html__( 'All vehicles', 'fahrzeugsync' )
 		);
 
 		if ( current_user_can( 'manage_options' ) ) {
 			printf(
 				' <span class="wmds-muted">|</span> <a href="%s">%s</a>',
 				esc_url( WMDS_Status::settings_url() ),
-				esc_html__( 'Sync settings', 'wp-mobile-de-sync' )
+				esc_html__( 'Sync settings', 'fahrzeugsync' )
 			);
 			printf(
 				' <span class="wmds-muted">|</span> <a href="%s">%s</a>',
 				esc_url( WMDS_Status::settings_url( 'embed' ) ),
-				esc_html__( 'Blocks & shortcodes', 'wp-mobile-de-sync' )
+				esc_html__( 'Blocks & shortcodes', 'fahrzeugsync' )
 			);
 		}
 
@@ -260,7 +260,7 @@ class WMDS_Dashboard {
 
 		$text = sprintf(
 			/* translators: %s: number of vehicles, already formatted. */
-			_n( '%s Vehicle', '%s Vehicles', $count, 'wp-mobile-de-sync' ),
+			_n( '%s Vehicle', '%s Vehicles', $count, 'fahrzeugsync' ),
 			number_format_i18n( $count )
 		);
 

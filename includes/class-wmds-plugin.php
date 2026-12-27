@@ -58,7 +58,7 @@ class WMDS_Plugin {
 	}
 
 	public static function load_textdomain() {
-		load_plugin_textdomain( 'wp-mobile-de-sync', false, dirname( plugin_basename( self::$file ) ) . '/languages' );
+		load_plugin_textdomain( 'fahrzeugsync', false, dirname( plugin_basename( self::$file ) ) . '/languages' );
 	}
 
 	public static function register_post_type() {
@@ -66,16 +66,16 @@ class WMDS_Plugin {
 			WMDS_CPT,
 			array(
 				'labels'             => array(
-					'name'          => __( 'Vehicles', 'wp-mobile-de-sync' ),
-					'singular_name' => __( 'Vehicle', 'wp-mobile-de-sync' ),
-					'menu_name'     => __( 'Vehicles', 'wp-mobile-de-sync' ),
-					'all_items'     => __( 'All Vehicles', 'wp-mobile-de-sync' ),
-					'add_new'       => __( 'Add New', 'wp-mobile-de-sync' ),
-					'add_new_item'  => __( 'Add New Vehicle', 'wp-mobile-de-sync' ),
-					'edit_item'     => __( 'Edit Vehicle', 'wp-mobile-de-sync' ),
-					'view_item'     => __( 'View Vehicle', 'wp-mobile-de-sync' ),
-					'search_items'  => __( 'Search Vehicles', 'wp-mobile-de-sync' ),
-					'not_found'     => __( 'No vehicles found', 'wp-mobile-de-sync' ),
+					'name'          => __( 'Vehicles', 'fahrzeugsync' ),
+					'singular_name' => __( 'Vehicle', 'fahrzeugsync' ),
+					'menu_name'     => __( 'Vehicles', 'fahrzeugsync' ),
+					'all_items'     => __( 'All Vehicles', 'fahrzeugsync' ),
+					'add_new'       => __( 'Add New', 'fahrzeugsync' ),
+					'add_new_item'  => __( 'Add New Vehicle', 'fahrzeugsync' ),
+					'edit_item'     => __( 'Edit Vehicle', 'fahrzeugsync' ),
+					'view_item'     => __( 'View Vehicle', 'fahrzeugsync' ),
+					'search_items'  => __( 'Search Vehicles', 'fahrzeugsync' ),
+					'not_found'     => __( 'No vehicles found', 'fahrzeugsync' ),
 				),
 				'public'             => true,
 				'publicly_queryable' => true,
@@ -117,7 +117,7 @@ class WMDS_Plugin {
 				$schedules[ $key ] = array(
 					'interval' => $minutes * 60,
 					/* translators: %d: number of minutes between sync runs. */
-					'display'  => sprintf( __( 'Every %d minutes (mobile.de Sync)', 'wp-mobile-de-sync' ), $minutes ),
+					'display'  => sprintf( __( 'Every %d minutes (fahrzeugsync)', 'fahrzeugsync' ), $minutes ),
 				);
 			}
 		}

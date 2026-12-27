@@ -2,8 +2,8 @@
 
 require_once __DIR__ . '/bootstrap.php';
 
-$po = dirname( __DIR__ ) . '/languages/wp-mobile-de-sync-de_DE.po';
-$mo = dirname( __DIR__ ) . '/languages/wp-mobile-de-sync-de_DE.mo';
+$po = dirname( __DIR__ ) . '/languages/fahrzeugsync-de_DE.po';
+$mo = dirname( __DIR__ ) . '/languages/fahrzeugsync-de_DE.mo';
 
 /**
  * @param string $path

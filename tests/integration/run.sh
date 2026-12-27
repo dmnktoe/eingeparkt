@@ -99,23 +99,23 @@ PHP
 wpcli db reset --yes || wpcli db create
 wpcli core install \
 	--url="http://wmds.test" \
-	--title="mobile.de sync integration" \
+	--title="fahrzeugsync integration" \
 	--admin_user=admin \
 	--admin_email=admin@example.invalid \
 	--admin_password=integration-secret \
 	--skip-email
 
 say "Plugin and harness in place"
-plugin_dir="$wp_path/wp-content/plugins/wp-mobile-de-sync"
+plugin_dir="$wp_path/wp-content/plugins/fahrzeugsync"
 mkdir -p "$plugin_dir"
-for item in wp-mobile-de-sync.php uninstall.php readme.txt includes templates assets languages; do
+for item in fahrzeugsync.php uninstall.php readme.txt includes templates assets languages; do
 	if [ -e "$root/$item" ]; then
 		cp -R "$root/$item" "$plugin_dir/"
 	fi
 done
 mkdir -p "$wp_path/wp-content/mu-plugins"
 cp "$root/tests/integration/mu-plugin.php" "$wp_path/wp-content/mu-plugins/wmds-mock-transport.php"
-wpcli plugin activate wp-mobile-de-sync
+wpcli plugin activate fahrzeugsync
 
 phase unconfigured
 
@@ -240,7 +240,7 @@ fi
 
 kill "$web_pid" 2> /dev/null || true
 
-if grep -vE '\[wp-mobile-de-sync\] ' "$wp_path/wp-content/debug.log" | grep -E 'PHP (Fatal|Warning|Notice|Deprecated|Parse)' | grep -v 'wp_update_\|wp_version_check\|WordPress.org' > "$work/php-errors.log"; then
+if grep -vE '\[fahrzeugsync\] ' "$wp_path/wp-content/debug.log" | grep -E 'PHP (Fatal|Warning|Notice|Deprecated|Parse)' | grep -v 'wp_update_\|wp_version_check\|WordPress.org' > "$work/php-errors.log"; then
 	cat "$work/php-errors.log"
 	fail "Rendering the pages wrote PHP errors to the log."
 fi
@@ -296,10 +296,10 @@ wpcli option update wmds_dashboard --format=json '{"count":5,"orderby":"date"}'
 wpcli transient set wmds_makes VOLVO
 wpcli transient set wmds_notices_probe held
 wpcli user meta update admin wmds_dismissed stale
-wpcli plugin uninstall wp-mobile-de-sync --deactivate --skip-delete
+wpcli plugin uninstall fahrzeugsync --deactivate --skip-delete
 phase uninstalled
 
-[ -f "$root/wp-mobile-de-sync.php" ] || fail "The uninstall reached the working tree."
+[ -f "$root/fahrzeugsync.php" ] || fail "The uninstall reached the working tree."
 
 echo
 echo "All integration phases passed."

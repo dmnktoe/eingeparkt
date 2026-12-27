@@ -35,7 +35,7 @@ class WMDS_Blocks {
 
 		$categories[] = array(
 			'slug'  => self::CATEGORY,
-			'title' => 'mobile.de Sync',
+			'title' => 'fahrzeugsync',
 			'icon'  => 'car',
 		);
 
@@ -65,7 +65,7 @@ class WMDS_Blocks {
 		);
 
 		if ( function_exists( 'wp_set_script_translations' ) ) {
-			wp_set_script_translations( self::HANDLE, 'wp-mobile-de-sync', WMDS_DIR . 'languages' );
+			wp_set_script_translations( self::HANDLE, 'fahrzeugsync', WMDS_DIR . 'languages' );
 		}
 
 		foreach ( self::definitions() as $name => $definition ) {
@@ -94,8 +94,8 @@ class WMDS_Blocks {
 	public static function definitions() {
 		return array(
 			'wmds/vehicles'        => array(
-				'title'       => __( 'Vehicles', 'wp-mobile-de-sync' ),
-				'description' => __( 'A list of vehicles from the synced inventory.', 'wp-mobile-de-sync' ),
+				'title'       => __( 'Vehicles', 'fahrzeugsync' ),
+				'description' => __( 'A list of vehicles from the synced inventory.', 'fahrzeugsync' ),
 				'icon'        => 'car',
 				'keywords'    => array( 'vehicle', 'inventory', 'mobile.de', 'cars' ),
 				'attributes'  => array(
@@ -135,8 +135,8 @@ class WMDS_Blocks {
 				'render'      => array( __CLASS__, 'render_vehicles' ),
 			),
 			'wmds/vehicle-filter'  => array(
-				'title'       => __( 'Vehicle filter', 'wp-mobile-de-sync' ),
-				'description' => __( 'Filter controls for the vehicle inventory.', 'wp-mobile-de-sync' ),
+				'title'       => __( 'Vehicle filter', 'fahrzeugsync' ),
+				'description' => __( 'Filter controls for the vehicle inventory.', 'fahrzeugsync' ),
 				'icon'        => 'filter',
 				'keywords'    => array( 'filter', 'facets', 'search' ),
 				'attributes'  => array(
@@ -160,8 +160,8 @@ class WMDS_Blocks {
 				'render'      => array( __CLASS__, 'render_filter' ),
 			),
 			'wmds/vehicle-count'   => array(
-				'title'       => __( 'Vehicle count', 'wp-mobile-de-sync' ),
-				'description' => __( 'Number of vehicles remaining with the current filters.', 'wp-mobile-de-sync' ),
+				'title'       => __( 'Vehicle count', 'fahrzeugsync' ),
+				'description' => __( 'Number of vehicles remaining with the current filters.', 'fahrzeugsync' ),
 				'icon'        => 'editor-ol',
 				'keywords'    => array( 'count', 'number' ),
 				'attributes'  => array(
@@ -173,8 +173,8 @@ class WMDS_Blocks {
 				'render'      => array( __CLASS__, 'render_count' ),
 			),
 			'wmds/vehicle-enquiry' => array(
-				'title'       => __( 'Vehicle enquiry', 'wp-mobile-de-sync' ),
-				'description' => __( 'An enquiry form for a vehicle.', 'wp-mobile-de-sync' ),
+				'title'       => __( 'Vehicle enquiry', 'fahrzeugsync' ),
+				'description' => __( 'An enquiry form for a vehicle.', 'fahrzeugsync' ),
 				'icon'        => 'email',
 				'keywords'    => array( 'enquiry', 'form', 'contact' ),
 				'attributes'  => array(

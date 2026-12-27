@@ -290,21 +290,21 @@ class WMDS_Merchant {
 
 		if ( '' !== $class && 'Car' !== $class ) {
 			$problems['class'] = array(
-				'label'    => __( 'Not a passenger car: Google only takes cars in vehicle ads.', 'wp-mobile-de-sync' ),
+				'label'    => __( 'Not a passenger car: Google only takes cars in vehicle ads.', 'fahrzeugsync' ),
 				'blocking' => true,
 			);
 		}
 
 		$required = array(
-			'id'         => __( 'No mobile.de ad number', 'wp-mobile-de-sync' ),
-			'link'       => __( 'No address on the site', 'wp-mobile-de-sync' ),
-			'image_link' => __( 'No picture', 'wp-mobile-de-sync' ),
-			'price'      => __( 'No price', 'wp-mobile-de-sync' ),
-			'brand'      => __( 'No make', 'wp-mobile-de-sync' ),
-			'model'      => __( 'No model', 'wp-mobile-de-sync' ),
-			'year'       => __( 'No year: neither first registration nor year of manufacture', 'wp-mobile-de-sync' ),
-			'mileage'    => __( 'No mileage', 'wp-mobile-de-sync' ),
-			'color'      => __( 'No colour', 'wp-mobile-de-sync' ),
+			'id'         => __( 'No mobile.de ad number', 'fahrzeugsync' ),
+			'link'       => __( 'No address on the site', 'fahrzeugsync' ),
+			'image_link' => __( 'No picture', 'fahrzeugsync' ),
+			'price'      => __( 'No price', 'fahrzeugsync' ),
+			'brand'      => __( 'No make', 'fahrzeugsync' ),
+			'model'      => __( 'No model', 'fahrzeugsync' ),
+			'year'       => __( 'No year: neither first registration nor year of manufacture', 'fahrzeugsync' ),
+			'mileage'    => __( 'No mileage', 'fahrzeugsync' ),
+			'color'      => __( 'No colour', 'fahrzeugsync' ),
 		);
 
 		foreach ( $required as $column => $label ) {
@@ -318,14 +318,14 @@ class WMDS_Merchant {
 
 		if ( empty( $row['vin'] ) ) {
 			$problems['vin'] = array(
-				'label'    => __( 'No VIN: Google asks for it in most countries.', 'wp-mobile-de-sync' ),
+				'label'    => __( 'No VIN: Google asks for it in most countries.', 'fahrzeugsync' ),
 				'blocking' => false,
 			);
 		}
 
 		if ( self::needs_certification( $vehicle ) && empty( $row['certification:certification_value'] ) ) {
 			$problems['certification'] = array(
-				'label'    => __( 'No CO₂ class: required in Germany for new and nearly new cars.', 'wp-mobile-de-sync' ),
+				'label'    => __( 'No CO₂ class: required in Germany for new and nearly new cars.', 'fahrzeugsync' ),
 				'blocking' => false,
 			);
 		}

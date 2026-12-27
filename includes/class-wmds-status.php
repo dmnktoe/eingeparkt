@@ -79,14 +79,14 @@ class WMDS_Status {
 	 */
 	public static function label( $level ) {
 		$labels = array(
-			self::UNCONFIGURED => __( 'Not configured', 'wp-mobile-de-sync' ),
-			self::RUNNING      => __( 'Sync running', 'wp-mobile-de-sync' ),
-			self::NEVER        => __( 'Waiting for the first run', 'wp-mobile-de-sync' ),
-			self::STALE        => __( 'Sync overdue', 'wp-mobile-de-sync' ),
-			self::ABORTED      => __( 'Last run was aborted', 'wp-mobile-de-sync' ),
-			self::FAILED       => __( 'Last run had failures', 'wp-mobile-de-sync' ),
-			self::CATCHING_UP  => __( 'Sync in progress', 'wp-mobile-de-sync' ),
-			self::OK           => __( 'Up to date', 'wp-mobile-de-sync' ),
+			self::UNCONFIGURED => __( 'Not configured', 'fahrzeugsync' ),
+			self::RUNNING      => __( 'Sync running', 'fahrzeugsync' ),
+			self::NEVER        => __( 'Waiting for the first run', 'fahrzeugsync' ),
+			self::STALE        => __( 'Sync overdue', 'fahrzeugsync' ),
+			self::ABORTED      => __( 'Last run was aborted', 'fahrzeugsync' ),
+			self::FAILED       => __( 'Last run had failures', 'fahrzeugsync' ),
+			self::CATCHING_UP  => __( 'Sync in progress', 'fahrzeugsync' ),
+			self::OK           => __( 'Up to date', 'fahrzeugsync' ),
 		);
 
 		return isset( $labels[ $level ] ) ? $labels[ $level ] : $level;
@@ -105,20 +105,20 @@ class WMDS_Status {
 					'%d vehicle is still to be processed. The next pass starts automatically; vehicles sold in the meantime are removed once the entire inventory has been read.',
 					'%d vehicles are still to be processed. The next pass starts automatically; vehicles sold in the meantime are removed once the entire inventory has been read.',
 					max( 1, (int) $pending ),
-					'wp-mobile-de-sync'
+					'fahrzeugsync'
 				),
 				max( 1, (int) $pending )
 			);
 		}
 
 		$texts = array(
-			self::UNCONFIGURED => __( 'Username, password and seller ID (or dealer name) are missing. No vehicles will be imported until they are saved.', 'wp-mobile-de-sync' ),
-			self::RUNNING      => __( 'An import is in progress. Large inventories are processed in batches across several runs.', 'wp-mobile-de-sync' ),
-			self::NEVER        => __( 'The credentials are saved, but no run has been completed yet. Please start the first import using the tools below.', 'wp-mobile-de-sync' ),
-			self::STALE        => __( 'The last run is significantly overdue. The schedule is probably not being triggered; please check the cron setup.', 'wp-mobile-de-sync' ),
-			self::ABORTED      => __( 'mobile.de could not be reached or rejected the request; nothing was imported. The log below shows the cause — incorrect credentials are the most common one.', 'wp-mobile-de-sync' ),
-			self::FAILED       => __( 'Some vehicles could not be processed in the last run. See the log below for details.', 'wp-mobile-de-sync' ),
-			self::OK           => __( 'The inventory is in sync.', 'wp-mobile-de-sync' ),
+			self::UNCONFIGURED => __( 'Username, password and seller ID (or dealer name) are missing. No vehicles will be imported until they are saved.', 'fahrzeugsync' ),
+			self::RUNNING      => __( 'An import is in progress. Large inventories are processed in batches across several runs.', 'fahrzeugsync' ),
+			self::NEVER        => __( 'The credentials are saved, but no run has been completed yet. Please start the first import using the tools below.', 'fahrzeugsync' ),
+			self::STALE        => __( 'The last run is significantly overdue. The schedule is probably not being triggered; please check the cron setup.', 'fahrzeugsync' ),
+			self::ABORTED      => __( 'mobile.de could not be reached or rejected the request; nothing was imported. The log below shows the cause — incorrect credentials are the most common one.', 'fahrzeugsync' ),
+			self::FAILED       => __( 'Some vehicles could not be processed in the last run. See the log below for details.', 'fahrzeugsync' ),
+			self::OK           => __( 'The inventory is in sync.', 'fahrzeugsync' ),
 		);
 
 		return isset( $texts[ $level ] ) ? $texts[ $level ] : '';
@@ -188,11 +188,11 @@ class WMDS_Status {
 	 */
 	public static function next_run_label( $next, $now ) {
 		if ( ! $next ) {
-			return __( 'not scheduled', 'wp-mobile-de-sync' );
+			return __( 'not scheduled', 'fahrzeugsync' );
 		}
 
 		if ( $next < $now - 60 ) {
-			return __( 'overdue', 'wp-mobile-de-sync' );
+			return __( 'overdue', 'fahrzeugsync' );
 		}
 
 		return self::relative_time( $next );
@@ -254,7 +254,7 @@ class WMDS_Status {
 
 		return sprintf(
 			/* translators: 1: date in the site's format, 2: time in the site's format. */
-			__( '%1$s at %2$s', 'wp-mobile-de-sync' ),
+			__( '%1$s at %2$s', 'fahrzeugsync' ),
 			wp_date( (string) get_option( 'date_format', 'Y-m-d' ), $timestamp ),
 			wp_date( (string) get_option( 'time_format', 'H:i' ), $timestamp )
 		);
@@ -275,14 +275,14 @@ class WMDS_Status {
 		if ( $timestamp > $now ) {
 			return sprintf(
 				/* translators: %s: a human-readable duration, e.g. "12 mins". */
-				__( 'in %s', 'wp-mobile-de-sync' ),
+				__( 'in %s', 'fahrzeugsync' ),
 				human_time_diff( $now, $timestamp )
 			);
 		}
 
 		return sprintf(
 			/* translators: %s: a human-readable duration, e.g. "12 mins". */
-			__( '%s ago', 'wp-mobile-de-sync' ),
+			__( '%s ago', 'fahrzeugsync' ),
 			human_time_diff( $timestamp, $now )
 		);
 	}
@@ -308,7 +308,7 @@ class WMDS_Status {
 
 		return sprintf(
 			/* translators: 1: seen, 2: created, 3: updated, 4: skipped, 5: removed, 6: images. */
-			__( '%1$d seen · %2$d created · %3$d updated · %4$d skipped · %5$d removed · %6$d images', 'wp-mobile-de-sync' ),
+			__( '%1$d seen · %2$d created · %3$d updated · %4$d skipped · %5$d removed · %6$d images', 'fahrzeugsync' ),
 			isset( $stats['seen'] ) ? (int) $stats['seen'] : 0,
 			isset( $stats['created'] ) ? (int) $stats['created'] : 0,
 			isset( $stats['updated'] ) ? (int) $stats['updated'] : 0,

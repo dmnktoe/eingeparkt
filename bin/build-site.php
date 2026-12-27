@@ -15,7 +15,7 @@ if ( 'cli' !== PHP_SAPI ) {
 
 class WMDS_Site_Builder {
 
-	const ZIP = 'wp-mobile-de-sync.zip';
+	const ZIP = 'fahrzeugsync.zip';
 
 	/** @var string */
 	private $root;
@@ -77,10 +77,10 @@ class WMDS_Site_Builder {
 		$this->out  = rtrim( $out, '/' );
 
 		$url            = getenv( 'SITE_URL' );
-		$this->site_url = rtrim( $url ? $url : 'https://dmnktoe.github.io/wp-mobile-de-sync', '/' ) . '/';
+		$this->site_url = rtrim( $url ? $url : 'https://dmnktoe.github.io/fahrzeugsync', '/' ) . '/';
 
 		$repo       = getenv( 'GITHUB_REPOSITORY' );
-		$this->repo = $repo ? $repo : 'dmnktoe/wp-mobile-de-sync';
+		$this->repo = $repo ? $repo : 'dmnktoe/fahrzeugsync';
 
 		$environment = new Environment(
 			array(
@@ -145,7 +145,7 @@ class WMDS_Site_Builder {
 
 	/** @return array<string,string> */
 	private function read_meta() {
-		$plugin = $this->read( 'wp-mobile-de-sync.php' );
+		$plugin = $this->read( 'fahrzeugsync.php' );
 		$readme = $this->read( 'readme.txt' );
 
 		$header = function ( $text, $name ) {
@@ -545,7 +545,7 @@ class WMDS_Site_Builder {
 			'url'                  => $this->site_url,
 			'image'                => $this->image ? $this->site_url . $this->image['src'] : '',
 			'author'               => array(
-				'@type' => 'Person',
+				'@type' => 'Organization',
 				'name'  => $this->meta['author'],
 				'url'   => $this->meta['author_url'],
 			),

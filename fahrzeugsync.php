@@ -1,24 +1,24 @@
 <?php
 /**
- * Plugin Name: mobile.de Sync
- * Plugin URI:  https://github.com/dmnktoe/wp-mobile-de-sync
+ * Plugin Name: fahrzeugsync
+ * Plugin URI:  https://github.com/dmnktoe/fahrzeugsync
  * Description: Synchronises a dealer's vehicle inventory from the mobile.de Search API into a "fahrzeuge" custom post type. Brings its own filters, templates, blocks and shortcodes, and works with existing theme templates.
- * Version:     2.11.0
- * Author:      Domenik Töfflinger
- * Author URI:  https://github.com/dmnktoe
+ * Version:     3.0.0
+ * Author:      yl33ly
+ * Author URI:  https://yl33ly.dev
  * License:     GPL-2.0-or-later
- * Text Domain: wp-mobile-de-sync
+ * Text Domain: fahrzeugsync
  * Domain Path: /languages
  * Requires at least: 5.8
  * Requires PHP: 7.0
- * Update URI: https://github.com/dmnktoe/wp-mobile-de-sync
+ * Update URI: https://github.com/dmnktoe/fahrzeugsync
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WMDS_VERSION', '2.11.0' );
+define( 'WMDS_VERSION', '3.0.0' );
 define( 'WMDS_FILE', __FILE__ );
 define( 'WMDS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WMDS_URL', plugin_dir_url( __FILE__ ) );

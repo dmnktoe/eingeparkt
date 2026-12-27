@@ -264,7 +264,7 @@ if ( ! function_exists( 'wp_localize_script' ) ) {
 
 if ( ! function_exists( 'plugin_basename' ) ) {
 	function plugin_basename( $file ) {
-		return 'wp-mobile-de-sync/wp-mobile-de-sync.php';
+		return 'fahrzeugsync/fahrzeugsync.php';
 	}
 }
 

@@ -51,7 +51,7 @@ if ( ! defined( 'WMDS_VERSION' ) ) {
 	define( 'WMDS_VERSION', '0.0.0' );
 }
 if ( ! defined( 'WMDS_URL' ) ) {
-	define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/wp-mobile-de-sync/' );
+	define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/fahrzeugsync/' );
 }
 if ( ! defined( 'WMDS_DIR' ) ) {
 	define( 'WMDS_DIR', dirname( __DIR__ ) . '/' );
@@ -90,7 +90,7 @@ foreach ( $GLOBALS['wmds_boot_categories'] as $category ) {
 		$slugs[] = $category['slug'];
 	}
 }
-wmds_assert( 'the inserter has a mobile.de Sync category', true, in_array( 'wmds', $slugs, true ) );
+wmds_assert( 'the inserter has a fahrzeugsync category', true, in_array( 'wmds', $slugs, true ) );
 
 wmds_section( 'Attributes reach the shortcodes as they expect them' );
 

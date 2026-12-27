@@ -4,7 +4,7 @@ require_once __DIR__ . '/bootstrap.php';
 
 $root = dirname( __DIR__ );
 
-$plugin    = (string) file_get_contents( $root . '/wp-mobile-de-sync.php' );
+$plugin    = (string) file_get_contents( $root . '/fahrzeugsync.php' );
 $readme    = (string) file_get_contents( $root . '/readme.txt' );
 $changelog = (string) file_get_contents( $root . '/CHANGELOG.md' );
 

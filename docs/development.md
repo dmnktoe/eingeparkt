@@ -18,7 +18,7 @@ composer install                # tooling: coding standards, site build (PHP 8.2
 composer lint                   # phpcs (WordPress standards + PHP compatibility)
 php bin/build-site.php          # the project site into build/site, failing on dead links
 sh bin/bump.sh 2.5.1            # set the version everywhere it is stated
-php bin/po2mo.php languages/wp-mobile-de-sync-de_DE.po   # rebuild a catalogue
+php bin/po2mo.php languages/fahrzeugsync-de_DE.po   # rebuild a catalogue
 ```
 
 ## How the code is put together
@@ -137,12 +137,12 @@ from the fixture, enough to see pagination, facet counts and sliders work.
 
 ## Translations
 
-Source strings are English and translatable through the `wp-mobile-de-sync`
+Source strings are English and translatable through the `fahrzeugsync`
 text domain; a German catalogue ships in `languages/`. After editing the
 `.po`, rebuild the binary catalogue WordPress reads:
 
 ```sh
-php bin/po2mo.php languages/wp-mobile-de-sync-de_DE.po
+php bin/po2mo.php languages/fahrzeugsync-de_DE.po
 ```
 
 That tool exists because the project has no build step and `msgfmt` is not
@@ -164,7 +164,7 @@ fails before it reaches `main`.
 
 ## Project site
 
-The [project site](https://dmnktoe.github.io/wp-mobile-de-sync/) is built
+The [project site](https://dmnktoe.github.io/fahrzeugsync/) is built
 from the files this repository keeps current anyway, so it cannot fall behind
 them:
 

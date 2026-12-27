@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WMDS_Admin_Actions {
 	public static function handle() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to do this.', 'wp-mobile-de-sync' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'fahrzeugsync' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( WMDS_Admin::NONCE );
 
@@ -14,7 +14,7 @@ class WMDS_Admin_Actions {
 
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
 		if ( 'POST' !== $method && ! in_array( $action, array( 'sync', 'refresh', 'check-update', 'export-log' ), true ) ) {
-			wp_die( esc_html__( 'This action must be submitted from its form.', 'wp-mobile-de-sync' ), '', array( 'response' => 405 ) );
+			wp_die( esc_html__( 'This action must be submitted from its form.', 'fahrzeugsync' ), '', array( 'response' => 405 ) );
 		}
 
 		if ( 'export-log' === $action ) {
@@ -96,7 +96,7 @@ class WMDS_Admin_Actions {
 		// phpcs:enable WordPress.Security.NonceVerification
 
 		if ( ! isset( $forms[ $tab ] ) ) {
-			WMDS_Admin_Notices::notice( 'error', __( 'Nothing was saved: the form did not specify which settings it contains.', 'wp-mobile-de-sync' ) );
+			WMDS_Admin_Notices::notice( 'error', __( 'Nothing was saved: the form did not specify which settings it contains.', 'fahrzeugsync' ) );
 
 			return;
 		}
@@ -122,7 +122,7 @@ class WMDS_Admin_Actions {
 
 		self::after_save( $before );
 
-		WMDS_Admin_Notices::notice( 'success', __( 'Settings saved.', 'wp-mobile-de-sync' ) );
+		WMDS_Admin_Notices::notice( 'success', __( 'Settings saved.', 'fahrzeugsync' ) );
 	}
 
 	/** @param array $before */
@@ -167,13 +167,13 @@ class WMDS_Admin_Actions {
 
 		delete_option( WMDS_Status::OPT_LAST_TEST );
 
-		WMDS_Admin_Notices::notice( 'success', __( 'Credentials deleted. No vehicles will be imported until new credentials are saved.', 'wp-mobile-de-sync' ) );
+		WMDS_Admin_Notices::notice( 'success', __( 'Credentials deleted. No vehicles will be imported until new credentials are saved.', 'fahrzeugsync' ) );
 	}
 
 	private static function do_unlock() {
 		WMDS_Importer::unlock();
 
-		WMDS_Admin_Notices::notice( 'success', __( 'The import lock has been released. You can start a new run.', 'wp-mobile-de-sync' ) );
+		WMDS_Admin_Notices::notice( 'success', __( 'The import lock has been released. You can start a new run.', 'fahrzeugsync' ) );
 	}
 
 	private static function do_test() {
@@ -193,7 +193,7 @@ class WMDS_Admin_Actions {
 				'ok'      => false,
 				'message' => sprintf(
 					/* translators: %s: error message returned by the API. */
-					__( 'Connection test failed: %s', 'wp-mobile-de-sync' ),
+					__( 'Connection test failed: %s', 'fahrzeugsync' ),
 					$result->get_error_message()
 				),
 			);
@@ -201,14 +201,14 @@ class WMDS_Admin_Actions {
 
 		$message = sprintf(
 			/* translators: %d: number of vehicles in the inventory. */
-			__( 'Connection OK – %d vehicles in the inventory.', 'wp-mobile-de-sync' ),
+			__( 'Connection OK – %d vehicles in the inventory.', 'fahrzeugsync' ),
 			$result['total']
 		);
 
 		if ( ! empty( $result['capped'] ) ) {
 			$message .= ' ' . sprintf(
 				/* translators: %d: maximum number of ads reachable through pagination. */
-				__( 'Note: the API returns at most %d vehicles across paginated requests, so a reconciliation would be incomplete.', 'wp-mobile-de-sync' ),
+				__( 'Note: the API returns at most %d vehicles across paginated requests, so a reconciliation would be incomplete.', 'fahrzeugsync' ),
 				WMDS_Client::PAGINATION_CAP
 			);
 		}
@@ -227,7 +227,7 @@ class WMDS_Admin_Actions {
 				'error',
 				sprintf(
 					/* translators: %s: error message from the import run. */
-					__( 'Run failed: %s', 'wp-mobile-de-sync' ),
+					__( 'Run failed: %s', 'fahrzeugsync' ),
 					$stats->get_error_message()
 				)
 			);
@@ -239,7 +239,7 @@ class WMDS_Admin_Actions {
 		if ( $stats['pending'] > 0 ) {
 			$message .= ' ' . sprintf(
 				/* translators: %d: number of vehicles still pending. */
-				__( '%d vehicles pending. Processing will continue automatically.', 'wp-mobile-de-sync' ),
+				__( '%d vehicles pending. Processing will continue automatically.', 'fahrzeugsync' ),
 				$stats['pending']
 			);
 		}
@@ -273,7 +273,7 @@ class WMDS_Admin_Actions {
 
 		WMDS_Admin_Notices::notice(
 			'success',
-			__( 'Change marker reset. The next run reads the entire inventory and removes sold vehicles.', 'wp-mobile-de-sync' )
+			__( 'Change marker reset. The next run reads the entire inventory and removes sold vehicles.', 'fahrzeugsync' )
 		);
 	}
 
@@ -282,7 +282,7 @@ class WMDS_Admin_Actions {
 		WMDS_Logos::flush();
 		WMDS_Posts::flush_makes();
 
-		WMDS_Admin_Notices::notice( 'success', __( 'Reference data reset. It will be retrieved again on the next run.', 'wp-mobile-de-sync' ) );
+		WMDS_Admin_Notices::notice( 'success', __( 'Reference data reset. It will be retrieved again on the next run.', 'fahrzeugsync' ) );
 	}
 
 	private static function do_check_update() {
@@ -298,19 +298,19 @@ class WMDS_Admin_Actions {
 		$sent = WMDS_Mail::send(
 			$to,
 			/* translators: %s: site name. */
-			sprintf( __( '[%s] Test mail', 'wp-mobile-de-sync' ), $site ),
-			__( 'This is a test mail from the mobile.de Sync plugin. It was sent the same way as enquiries and sync alerts.', 'wp-mobile-de-sync' )
+			sprintf( __( '[%s] Test mail', 'fahrzeugsync' ), $site ),
+			__( 'This is a test mail from the fahrzeugsync plugin. It was sent the same way as enquiries and sync alerts.', 'fahrzeugsync' )
 		);
 
 		if ( $sent ) {
 			/* translators: %s: the addresses the test mail was sent to. */
-			WMDS_Admin_Notices::notice( 'success', sprintf( __( 'The test mail to %s has been handed over for delivery. If it does not arrive within a few minutes, please check the spam folder and the mail settings of the site.', 'wp-mobile-de-sync' ), $list ) );
+			WMDS_Admin_Notices::notice( 'success', sprintf( __( 'The test mail to %s has been handed over for delivery. If it does not arrive within a few minutes, please check the spam folder and the mail settings of the site.', 'fahrzeugsync' ), $list ) );
 
 			return;
 		}
 
 		/* translators: %s: the addresses the test mail was meant for. */
-		WMDS_Admin_Notices::notice( 'error', sprintf( __( 'WordPress could not send the test mail to %s.', 'wp-mobile-de-sync' ), $list ) );
+		WMDS_Admin_Notices::notice( 'error', sprintf( __( 'WordPress could not send the test mail to %s.', 'fahrzeugsync' ), $list ) );
 	}
 
 	private static function do_clean_images() {
@@ -320,7 +320,7 @@ class WMDS_Admin_Actions {
 			'success',
 			sprintf(
 				/* translators: %d: number of pictures deleted. */
-				_n( '%d unused vehicle picture deleted.', '%d unused vehicle pictures deleted.', $deleted, 'wp-mobile-de-sync' ),
+				_n( '%d unused vehicle picture deleted.', '%d unused vehicle pictures deleted.', $deleted, 'fahrzeugsync' ),
 				$deleted
 			)
 		);
@@ -330,26 +330,26 @@ class WMDS_Admin_Actions {
 		WMDS_Settings::update( array( 'merchant_key' => '' ) );
 		WMDS_Merchant::key();
 
-		WMDS_Admin_Notices::notice( 'success', __( 'The feed has a new address. Enter it in Merchant Center; the old one no longer works.', 'wp-mobile-de-sync' ) );
+		WMDS_Admin_Notices::notice( 'success', __( 'The feed has a new address. Enter it in Merchant Center; the old one no longer works.', 'fahrzeugsync' ) );
 	}
 
 	private static function do_clear_log() {
 		WMDS_Log::clear();
 
-		WMDS_Admin_Notices::notice( 'success', __( 'Log cleared.', 'wp-mobile-de-sync' ) );
+		WMDS_Admin_Notices::notice( 'success', __( 'Log cleared.', 'fahrzeugsync' ) );
 	}
 
 	private static function do_refresh() {
 		$post_id = isset( $_REQUEST['post'] ) ? (int) $_REQUEST['post'] : 0; // phpcs:ignore WordPress.Security.NonceVerification -- verified in handle() before this runs.
 
 		if ( ! $post_id || WMDS_CPT !== get_post_type( $post_id ) ) {
-			WMDS_Admin_Notices::notice( 'error', __( 'This entry is not a vehicle.', 'wp-mobile-de-sync' ) );
+			WMDS_Admin_Notices::notice( 'error', __( 'This entry is not a vehicle.', 'fahrzeugsync' ) );
 			return;
 		}
 
 		$ad_id = (string) get_post_meta( $post_id, WMDS_Importer::META_AD_ID, true );
 		if ( '' === $ad_id ) {
-			WMDS_Admin_Notices::notice( 'error', __( 'This vehicle has no mobile.de ad ID and cannot be reloaded.', 'wp-mobile-de-sync' ) );
+			WMDS_Admin_Notices::notice( 'error', __( 'This vehicle has no mobile.de ad ID and cannot be reloaded.', 'fahrzeugsync' ) );
 			return;
 		}
 
@@ -364,7 +364,7 @@ class WMDS_Admin_Actions {
 				'error',
 				sprintf(
 					/* translators: %s: error message from the API. */
-					__( 'Reload failed: %s', 'wp-mobile-de-sync' ),
+					__( 'Reload failed: %s', 'fahrzeugsync' ),
 					$result->get_error_message()
 				)
 			);
@@ -377,7 +377,7 @@ class WMDS_Admin_Actions {
 			'success',
 			sprintf(
 				/* translators: %s: the vehicle title. */
-				__( '“%s” was read again from mobile.de.', 'wp-mobile-de-sync' ),
+				__( '“%s” was read again from mobile.de.', 'fahrzeugsync' ),
 				get_the_title( $post_id )
 			)
 		);
@@ -386,7 +386,7 @@ class WMDS_Admin_Actions {
 	private static function export_log() {
 		nocache_headers();
 		header( 'Content-Type: text/plain; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename="mobile-de-sync-log.txt"' );
+		header( 'Content-Disposition: attachment; filename="fahrzeugsync-log.txt"' );
 
 		foreach ( WMDS_Log::entries() as $entry ) {
 			echo WMDS_Log::line( $entry ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text/plain, sent as an attachment.

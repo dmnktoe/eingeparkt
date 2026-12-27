@@ -26,7 +26,7 @@ class WMDS_Share {
 				'icon'  => 'facebook',
 			),
 			'email'    => array(
-				'label' => __( 'E-mail', 'wp-mobile-de-sync' ),
+				'label' => __( 'E-mail', 'fahrzeugsync' ),
 				'url'   => 'mailto:?subject=' . rawurlencode( $title ) . '&body=' . rawurlencode( $title . "\n" . $url ),
 				'icon'  => 'mail',
 			),

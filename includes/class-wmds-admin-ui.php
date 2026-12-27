@@ -73,13 +73,13 @@ class WMDS_Admin_Ui {
 	 */
 	public static function requirement_marker( $status ) {
 		if ( WMDS_Requirements::FAIL === $status ) {
-			return _x( 'Problem', 'requirement check', 'wp-mobile-de-sync' );
+			return _x( 'Problem', 'requirement check', 'fahrzeugsync' );
 		}
 		if ( WMDS_Requirements::WARN === $status ) {
-			return _x( 'Note', 'requirement check', 'wp-mobile-de-sync' );
+			return _x( 'Note', 'requirement check', 'fahrzeugsync' );
 		}
 
-		return _x( 'OK', 'requirement check', 'wp-mobile-de-sync' );
+		return _x( 'OK', 'requirement check', 'fahrzeugsync' );
 	}
 
 	/** @param array $status */
@@ -95,13 +95,13 @@ class WMDS_Admin_Ui {
 			<ul class="wmds-metrics">
 				<li>
 					<span class="wmds-metric-value"><?php echo esc_html( number_format_i18n( $status['count'] ) ); ?></span>
-					<span class="wmds-metric-label"><?php esc_html_e( 'Vehicles published', 'wp-mobile-de-sync' ); ?></span>
+					<span class="wmds-metric-label"><?php esc_html_e( 'Vehicles published', 'fahrzeugsync' ); ?></span>
 				</li>
 				<li>
 					<span class="wmds-metric-value">
 						<?php self::print_time( $status['last_ts'], 'relative' ); ?>
 					</span>
-					<span class="wmds-metric-label"><?php esc_html_e( 'Last run', 'wp-mobile-de-sync' ); ?></span>
+					<span class="wmds-metric-label"><?php esc_html_e( 'Last run', 'fahrzeugsync' ); ?></span>
 					<?php if ( $status['last_ts'] ) : ?>
 						<span class="wmds-metric-note"><?php echo esc_html( WMDS_Status::local_time( $status['last_ts'] ) ); ?></span>
 					<?php endif; ?>
@@ -114,7 +114,7 @@ class WMDS_Admin_Ui {
 						);
 						?>
 					</span>
-					<span class="wmds-metric-label"><?php esc_html_e( 'Next run', 'wp-mobile-de-sync' ); ?></span>
+					<span class="wmds-metric-label"><?php esc_html_e( 'Next run', 'fahrzeugsync' ); ?></span>
 					<?php if ( $status['next'] ) : ?>
 						<span class="wmds-metric-note"><?php echo esc_html( WMDS_Status::local_time( $status['next'] ) ); ?></span>
 					<?php endif; ?>
@@ -124,12 +124,12 @@ class WMDS_Admin_Ui {
 						<?php
 						echo esc_html(
 							$status['incremental']
-								? __( 'changes only', 'wp-mobile-de-sync' )
-								: __( 'full', 'wp-mobile-de-sync' )
+								? __( 'changes only', 'fahrzeugsync' )
+								: __( 'full', 'fahrzeugsync' )
 						);
 						?>
 					</span>
-					<span class="wmds-metric-label"><?php esc_html_e( 'Next run type', 'wp-mobile-de-sync' ); ?></span>
+					<span class="wmds-metric-label"><?php esc_html_e( 'Next run type', 'fahrzeugsync' ); ?></span>
 				</li>
 			</ul>
 		</div>
@@ -147,7 +147,7 @@ class WMDS_Admin_Ui {
 				<?php
 				printf(
 					/* translators: %s: how long ago the running import started, e.g. "20 mins". */
-					esc_html__( 'The import lock has been set since %s. It remains in place if a run was interrupted by a PHP time limit. Once it is released, the next run can start.', 'wp-mobile-de-sync' ),
+					esc_html__( 'The import lock has been set since %s. It remains in place if a run was interrupted by a PHP time limit. Once it is released, the next run can start.', 'fahrzeugsync' ),
 					esc_html( WMDS_Status::relative_time( $locked_since ) )
 				);
 				?>
@@ -155,9 +155,9 @@ class WMDS_Admin_Ui {
 			<?php
 			self::action_button(
 				'unlock',
-				__( 'Release the lock', 'wp-mobile-de-sync' ),
+				__( 'Release the lock', 'fahrzeugsync' ),
 				'secondary',
-				__( 'Only release the lock if you are certain that no import is running. Two simultaneous runs can interfere with each other. Continue?', 'wp-mobile-de-sync' )
+				__( 'Only release the lock if you are certain that no import is running. Two simultaneous runs can interfere with each other. Continue?', 'fahrzeugsync' )
 			);
 			?>
 		</div>
@@ -173,32 +173,32 @@ class WMDS_Admin_Ui {
 		$steps = array(
 			array(
 				'done'  => $status['configured'],
-				'label' => __( 'Store the mobile.de credentials', 'wp-mobile-de-sync' ),
+				'label' => __( 'Store the mobile.de credentials', 'fahrzeugsync' ),
 				'url'   => WMDS_Status::settings_url( 'settings' ),
-				'cta'   => __( 'Enter now', 'wp-mobile-de-sync' ),
+				'cta'   => __( 'Enter now', 'fahrzeugsync' ),
 			),
 			array(
 				'done'  => ! empty( $status['tested'] ),
-				'label' => __( 'Test the connection', 'wp-mobile-de-sync' ),
+				'label' => __( 'Test the connection', 'fahrzeugsync' ),
 				'url'   => WMDS_Status::settings_url( 'tools' ),
-				'cta'   => __( 'Run the test', 'wp-mobile-de-sync' ),
+				'cta'   => __( 'Run the test', 'fahrzeugsync' ),
 			),
 			array(
 				'done'  => $status['count'] > 0,
-				'label' => __( 'Import the inventory once', 'wp-mobile-de-sync' ),
+				'label' => __( 'Import the inventory once', 'fahrzeugsync' ),
 				'url'   => WMDS_Status::settings_url( 'overview' ),
-				'cta'   => __( 'Start the import', 'wp-mobile-de-sync' ),
+				'cta'   => __( 'Start the import', 'fahrzeugsync' ),
 			),
 			array(
 				'done'  => $status['count'] > 0 && $status['next'],
-				'label' => __( 'Confirm the schedule is running', 'wp-mobile-de-sync' ),
+				'label' => __( 'Confirm the schedule is running', 'fahrzeugsync' ),
 				'url'   => WMDS_Status::settings_url( 'settings' ),
-				'cta'   => __( 'Check', 'wp-mobile-de-sync' ),
+				'cta'   => __( 'Check', 'fahrzeugsync' ),
 			),
 		);
 		?>
 		<div class="wmds-card wmds-checklist-card">
-			<h2><?php esc_html_e( 'Getting started', 'wp-mobile-de-sync' ); ?></h2>
+			<h2><?php esc_html_e( 'Getting started', 'fahrzeugsync' ); ?></h2>
 			<ol class="wmds-checklist">
 				<?php foreach ( $steps as $step ) : ?>
 					<li class="<?php echo $step['done'] ? 'wmds-step-done' : 'wmds-step-open'; ?>">

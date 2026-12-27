@@ -99,9 +99,9 @@ class WMDS_Leads {
 	 */
 	public static function status_label( $post_id ) {
 		$labels = array(
-			self::NEW_LEAD => __( 'New', 'wp-mobile-de-sync' ),
-			self::ANSWERED => __( 'Answered', 'wp-mobile-de-sync' ),
-			self::SPAM     => __( 'Spam', 'wp-mobile-de-sync' ),
+			self::NEW_LEAD => __( 'New', 'fahrzeugsync' ),
+			self::ANSWERED => __( 'Answered', 'fahrzeugsync' ),
+			self::SPAM     => __( 'Spam', 'fahrzeugsync' ),
 		);
 
 		return $labels[ self::status( $post_id ) ];
@@ -300,7 +300,7 @@ class WMDS_Leads {
 		check_admin_referer( self::STATUS_ACTION . '_' . $post_id );
 
 		if ( ! $post_id || self::CPT !== get_post_type( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_die( esc_html__( 'You do not have permission to do this.', 'wp-mobile-de-sync' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'fahrzeugsync' ), '', array( 'response' => 403 ) );
 		}
 
 		self::mark( $post_id, $status );
@@ -323,18 +323,18 @@ class WMDS_Leads {
 		$vehicle = (int) get_post_meta( (int) $post_id, '_wmds_vehicle', true );
 		$subject = $vehicle
 			/* translators: %s: vehicle title. */
-			? sprintf( __( 'Your enquiry about %s', 'wp-mobile-de-sync' ), get_the_title( $vehicle ) )
-			: __( 'Your enquiry', 'wp-mobile-de-sync' );
+			? sprintf( __( 'Your enquiry about %s', 'fahrzeugsync' ), get_the_title( $vehicle ) )
+			: __( 'Your enquiry', 'fahrzeugsync' );
 
 		$name     = (string) get_post_meta( (int) $post_id, '_wmds_name', true );
 		$message  = (string) get_post_field( 'post_content', (int) $post_id );
 		$greeting = '' !== $name
 			/* translators: %s: the name the enquirer gave. */
-			? sprintf( __( 'Hello %s,', 'wp-mobile-de-sync' ), $name )
-			: __( 'Hello,', 'wp-mobile-de-sync' );
+			? sprintf( __( 'Hello %s,', 'fahrzeugsync' ), $name )
+			: __( 'Hello,', 'fahrzeugsync' );
 
 		$quoted = '> ' . str_replace( "\n", "\n> ", str_replace( "\r", '', $message ) );
-		$body   = $greeting . "\n\n\n\n" . __( 'Your message:', 'wp-mobile-de-sync' ) . "\n" . $quoted;
+		$body   = $greeting . "\n\n\n\n" . __( 'Your message:', 'fahrzeugsync' ) . "\n" . $quoted;
 
 		return 'mailto:' . rawurlencode( $email ) . '?subject=' . rawurlencode( $subject ) . '&body=' . rawurlencode( $body );
 	}
@@ -350,21 +350,21 @@ class WMDS_Leads {
 		}
 
 		if ( self::is_spam( $post->ID ) ) {
-			$actions['wmds_status'] = sprintf( '<a href="%s">%s</a>', esc_url( self::status_url( $post->ID, self::NEW_LEAD ) ), esc_html__( 'Not spam', 'wp-mobile-de-sync' ) );
+			$actions['wmds_status'] = sprintf( '<a href="%s">%s</a>', esc_url( self::status_url( $post->ID, self::NEW_LEAD ) ), esc_html__( 'Not spam', 'fahrzeugsync' ) );
 
 			return $actions;
 		}
 
 		$reply = self::reply_url( $post->ID );
 		if ( '' !== $reply ) {
-			$actions['wmds_reply'] = sprintf( '<a href="%s">%s</a>', esc_attr( $reply ), esc_html__( 'Reply', 'wp-mobile-de-sync' ) );
+			$actions['wmds_reply'] = sprintf( '<a href="%s">%s</a>', esc_attr( $reply ), esc_html__( 'Reply', 'fahrzeugsync' ) );
 		}
 
 		$actions['wmds_status'] = self::is_new( $post->ID )
-			? sprintf( '<a href="%s">%s</a>', esc_url( self::status_url( $post->ID, self::ANSWERED ) ), esc_html__( 'Mark as answered', 'wp-mobile-de-sync' ) )
-			: sprintf( '<a href="%s">%s</a>', esc_url( self::status_url( $post->ID, self::NEW_LEAD ) ), esc_html__( 'Mark as new', 'wp-mobile-de-sync' ) );
+			? sprintf( '<a href="%s">%s</a>', esc_url( self::status_url( $post->ID, self::ANSWERED ) ), esc_html__( 'Mark as answered', 'fahrzeugsync' ) )
+			: sprintf( '<a href="%s">%s</a>', esc_url( self::status_url( $post->ID, self::NEW_LEAD ) ), esc_html__( 'Mark as new', 'fahrzeugsync' ) );
 
-		$actions['spam'] = sprintf( '<a href="%s">%s</a>', esc_url( self::status_url( $post->ID, self::SPAM ) ), esc_html__( 'Spam', 'wp-mobile-de-sync' ) );
+		$actions['spam'] = sprintf( '<a href="%s">%s</a>', esc_url( self::status_url( $post->ID, self::SPAM ) ), esc_html__( 'Spam', 'fahrzeugsync' ) );
 
 		return $actions;
 	}
@@ -376,9 +376,9 @@ class WMDS_Leads {
 	public static function bulk_actions( $actions ) {
 		$actions = is_array( $actions ) ? $actions : array();
 
-		$actions['wmds_answered'] = __( 'Mark as answered', 'wp-mobile-de-sync' );
-		$actions['wmds_spam']     = __( 'Mark as spam', 'wp-mobile-de-sync' );
-		$actions['wmds_not_spam'] = __( 'Not spam', 'wp-mobile-de-sync' );
+		$actions['wmds_answered'] = __( 'Mark as answered', 'fahrzeugsync' );
+		$actions['wmds_spam']     = __( 'Mark as spam', 'fahrzeugsync' );
+		$actions['wmds_not_spam'] = __( 'Not spam', 'fahrzeugsync' );
 
 		return $actions;
 	}
@@ -446,8 +446,8 @@ class WMDS_Leads {
 		$views   = is_array( $views ) ? $views : array();
 		$current = self::current_view();
 		$counts  = array(
-			self::VIEW_UNDELIVERED => array( self::count_undelivered(), __( 'Not delivered', 'wp-mobile-de-sync' ) ),
-			self::VIEW_SPAM        => array( self::count_spam(), __( 'Spam', 'wp-mobile-de-sync' ) ),
+			self::VIEW_UNDELIVERED => array( self::count_undelivered(), __( 'Not delivered', 'fahrzeugsync' ) ),
+			self::VIEW_SPAM        => array( self::count_spam(), __( 'Spam', 'fahrzeugsync' ) ),
 		);
 
 		if ( '' !== $current ) {
@@ -551,16 +551,16 @@ class WMDS_Leads {
 
 		printf(
 			'<div class="notice notice-warning"><p><strong>%s</strong> %s <a href="%s">%s</a></p></div>',
-			esc_html__( 'Enquiries:', 'wp-mobile-de-sync' ),
+			esc_html__( 'Enquiries:', 'fahrzeugsync' ),
 			esc_html(
 				sprintf(
 					/* translators: %d: number of enquiries. */
-					_n( '%d enquiry could not be sent by e-mail and is only stored here.', '%d enquiries could not be sent by e-mail and are only stored here.', $count, 'wp-mobile-de-sync' ),
+					_n( '%d enquiry could not be sent by e-mail and is only stored here.', '%d enquiries could not be sent by e-mail and are only stored here.', $count, 'fahrzeugsync' ),
 					$count
 				)
 			),
 			esc_url( self::view_url( self::VIEW_UNDELIVERED ) ),
-			esc_html__( 'Show them', 'wp-mobile-de-sync' )
+			esc_html__( 'Show them', 'fahrzeugsync' )
 		);
 	}
 
@@ -571,11 +571,11 @@ class WMDS_Leads {
 	public static function columns( $columns ) {
 		return array(
 			'cb'           => isset( $columns['cb'] ) ? $columns['cb'] : '',
-			'title'        => __( 'Enquiry', 'wp-mobile-de-sync' ),
-			'wmds_status'  => __( 'Status', 'wp-mobile-de-sync' ),
-			'wmds_contact' => __( 'Contact', 'wp-mobile-de-sync' ),
-			'wmds_vehicle' => __( 'Vehicle', 'wp-mobile-de-sync' ),
-			'date'         => isset( $columns['date'] ) ? $columns['date'] : __( 'Received', 'wp-mobile-de-sync' ),
+			'title'        => __( 'Enquiry', 'fahrzeugsync' ),
+			'wmds_status'  => __( 'Status', 'fahrzeugsync' ),
+			'wmds_contact' => __( 'Contact', 'fahrzeugsync' ),
+			'wmds_vehicle' => __( 'Vehicle', 'fahrzeugsync' ),
+			'date'         => isset( $columns['date'] ) ? $columns['date'] : __( 'Received', 'fahrzeugsync' ),
 		);
 	}
 
@@ -597,7 +597,7 @@ class WMDS_Leads {
 					printf( '<br><small>%s</small>', esc_html( $reason ) );
 				}
 			} elseif ( self::is_undelivered( $post_id ) ) {
-				printf( '<br><small class="wmds-lead-undelivered">%s</small>', esc_html__( 'Not delivered by e-mail', 'wp-mobile-de-sync' ) );
+				printf( '<br><small class="wmds-lead-undelivered">%s</small>', esc_html__( 'Not delivered by e-mail', 'fahrzeugsync' ) );
 			}
 
 			return;
@@ -638,7 +638,7 @@ class WMDS_Leads {
 	public static function meta_box() {
 		add_meta_box(
 			'wmds-lead',
-			__( 'The enquiry', 'wp-mobile-de-sync' ),
+			__( 'The enquiry', 'fahrzeugsync' ),
 			array( __CLASS__, 'render_meta_box' ),
 			self::CPT,
 			'normal',
@@ -649,7 +649,7 @@ class WMDS_Leads {
 	/** @return array<string, string> */
 	public static function sources() {
 		return array(
-			self::SOURCE     => __( 'Enquiry form', 'wp-mobile-de-sync' ),
+			self::SOURCE     => __( 'Enquiry form', 'fahrzeugsync' ),
 			WMDS_Cf7::SOURCE => 'Contact Form 7',
 		);
 	}
@@ -676,19 +676,19 @@ class WMDS_Leads {
 	/** @param WP_Post $post */
 	public static function render_meta_box( $post ) {
 		$rows = array(
-			__( 'Name', 'wp-mobile-de-sync' )             => (string) get_post_meta( $post->ID, '_wmds_name', true ),
-			__( 'E-mail', 'wp-mobile-de-sync' )           => (string) get_post_meta( $post->ID, '_wmds_email', true ),
-			__( 'Phone', 'wp-mobile-de-sync' )            => (string) get_post_meta( $post->ID, '_wmds_phone', true ),
-			__( 'Listing number', 'wp-mobile-de-sync' )   => (string) get_post_meta( $post->ID, '_wmds_ad_id', true ),
-			__( 'Vehicle', 'wp-mobile-de-sync' )          => (string) get_post_meta( $post->ID, '_wmds_url', true ),
-			__( 'Consent', 'wp-mobile-de-sync' )          => wp_strip_all_tags( (string) get_post_meta( $post->ID, '_wmds_consent', true ) ),
-			__( 'Received through', 'wp-mobile-de-sync' ) => self::source_label(
+			__( 'Name', 'fahrzeugsync' )             => (string) get_post_meta( $post->ID, '_wmds_name', true ),
+			__( 'E-mail', 'fahrzeugsync' )           => (string) get_post_meta( $post->ID, '_wmds_email', true ),
+			__( 'Phone', 'fahrzeugsync' )            => (string) get_post_meta( $post->ID, '_wmds_phone', true ),
+			__( 'Listing number', 'fahrzeugsync' )   => (string) get_post_meta( $post->ID, '_wmds_ad_id', true ),
+			__( 'Vehicle', 'fahrzeugsync' )          => (string) get_post_meta( $post->ID, '_wmds_url', true ),
+			__( 'Consent', 'fahrzeugsync' )          => wp_strip_all_tags( (string) get_post_meta( $post->ID, '_wmds_consent', true ) ),
+			__( 'Received through', 'fahrzeugsync' ) => self::source_label(
 				(string) get_post_meta( $post->ID, '_wmds_source', true ),
 				(string) get_post_meta( $post->ID, '_wmds_form', true )
 			),
-			__( 'From', 'wp-mobile-de-sync' )             => (string) get_post_meta( $post->ID, '_wmds_ip', true ),
-			__( 'Delivery', 'wp-mobile-de-sync' )         => (string) get_post_meta( $post->ID, '_wmds_delivery', true ),
-			__( 'Spam', 'wp-mobile-de-sync' )             => self::is_spam( $post->ID ) ? (string) get_post_meta( $post->ID, self::META_SPAM, true ) : '',
+			__( 'From', 'fahrzeugsync' )             => (string) get_post_meta( $post->ID, '_wmds_ip', true ),
+			__( 'Delivery', 'fahrzeugsync' )         => (string) get_post_meta( $post->ID, '_wmds_delivery', true ),
+			__( 'Spam', 'fahrzeugsync' )             => self::is_spam( $post->ID ) ? (string) get_post_meta( $post->ID, self::META_SPAM, true ) : '',
 		);
 
 		echo '<table class="form-table" role="presentation">';
@@ -704,7 +704,7 @@ class WMDS_Leads {
 		}
 		echo '</table>';
 
-		printf( '<p><strong>%s</strong></p>', esc_html_x( 'Message', 'what the enquirer wrote', 'wp-mobile-de-sync' ) );
+		printf( '<p><strong>%s</strong></p>', esc_html_x( 'Message', 'what the enquirer wrote', 'fahrzeugsync' ) );
 		printf( '<p style="white-space:pre-wrap">%s</p>', esc_html( $post->post_content ) );
 
 		self::render_actions( $post->ID );
@@ -720,24 +720,24 @@ class WMDS_Leads {
 			<span class="wmds-lead-status wmds-lead-status-<?php echo esc_attr( self::status( $post_id ) ); ?>"><?php echo esc_html( self::status_label( $post_id ) ); ?></span>
 			<?php if ( $spam ) : ?>
 				<a class="button" href="<?php echo esc_url( self::status_url( $post_id, self::NEW_LEAD ) ); ?>">
-					<?php esc_html_e( 'Not spam', 'wp-mobile-de-sync' ); ?>
+					<?php esc_html_e( 'Not spam', 'fahrzeugsync' ); ?>
 				</a>
 			<?php else : ?>
 				<?php if ( '' !== $reply ) : ?>
-					<a class="button button-primary" href="<?php echo esc_attr( $reply ); ?>"><?php esc_html_e( 'Reply by e-mail', 'wp-mobile-de-sync' ); ?></a>
+					<a class="button button-primary" href="<?php echo esc_attr( $reply ); ?>"><?php esc_html_e( 'Reply by e-mail', 'fahrzeugsync' ); ?></a>
 				<?php endif; ?>
 				<a class="button" href="<?php echo esc_url( self::status_url( $post_id, $new ? self::ANSWERED : self::NEW_LEAD ) ); ?>">
-					<?php echo esc_html( $new ? __( 'Mark as answered', 'wp-mobile-de-sync' ) : __( 'Mark as new', 'wp-mobile-de-sync' ) ); ?>
+					<?php echo esc_html( $new ? __( 'Mark as answered', 'fahrzeugsync' ) : __( 'Mark as new', 'fahrzeugsync' ) ); ?>
 				</a>
 				<a class="button wmds-button-spam" href="<?php echo esc_url( self::status_url( $post_id, self::SPAM ) ); ?>">
-					<?php esc_html_e( 'Mark as spam', 'wp-mobile-de-sync' ); ?>
+					<?php esc_html_e( 'Mark as spam', 'fahrzeugsync' ); ?>
 				</a>
 			<?php endif; ?>
 		</p>
 		<?php if ( $spam ) : ?>
-			<p class="description"><?php esc_html_e( 'No e-mail was sent for this enquiry. "Not spam" moves it back to the enquiries and takes the sender off the blocklist; it is not sent afterwards.', 'wp-mobile-de-sync' ); ?></p>
+			<p class="description"><?php esc_html_e( 'No e-mail was sent for this enquiry. "Not spam" moves it back to the enquiries and takes the sender off the blocklist; it is not sent afterwards.', 'fahrzeugsync' ); ?></p>
 		<?php elseif ( $new ) : ?>
-			<p class="description"><?php esc_html_e( '"Mark as spam" also puts the sender on the blocklist: their next enquiries are sorted out straight away.', 'wp-mobile-de-sync' ); ?></p>
+			<p class="description"><?php esc_html_e( '"Mark as spam" also puts the sender on the blocklist: their next enquiries are sorted out straight away.', 'fahrzeugsync' ); ?></p>
 		<?php endif; ?>
 		<?php
 	}
@@ -747,13 +747,13 @@ class WMDS_Leads {
 			self::CPT,
 			array(
 				'labels'          => array(
-					'name'          => __( 'Enquiries', 'wp-mobile-de-sync' ),
-					'singular_name' => __( 'Enquiry', 'wp-mobile-de-sync' ),
-					'menu_name'     => __( 'Enquiries', 'wp-mobile-de-sync' ),
-					'all_items'     => __( 'Enquiries', 'wp-mobile-de-sync' ),
-					'edit_item'     => __( 'Enquiry', 'wp-mobile-de-sync' ),
-					'search_items'  => __( 'Search enquiries', 'wp-mobile-de-sync' ),
-					'not_found'     => __( 'No enquiries yet', 'wp-mobile-de-sync' ),
+					'name'          => __( 'Enquiries', 'fahrzeugsync' ),
+					'singular_name' => __( 'Enquiry', 'fahrzeugsync' ),
+					'menu_name'     => __( 'Enquiries', 'fahrzeugsync' ),
+					'all_items'     => __( 'Enquiries', 'fahrzeugsync' ),
+					'edit_item'     => __( 'Enquiry', 'fahrzeugsync' ),
+					'search_items'  => __( 'Search enquiries', 'fahrzeugsync' ),
+					'not_found'     => __( 'No enquiries yet', 'fahrzeugsync' ),
 				),
 				'public'          => false,
 				'show_ui'         => true,
@@ -828,12 +828,12 @@ class WMDS_Leads {
 		$name = isset( $data['name'] ) ? (string) $data['name'] : '';
 
 		if ( '' === $name ) {
-			$name = isset( $data['email'] ) ? (string) $data['email'] : __( 'Enquiry', 'wp-mobile-de-sync' );
+			$name = isset( $data['email'] ) ? (string) $data['email'] : __( 'Enquiry', 'fahrzeugsync' );
 		}
 
 		$title = '' !== $context['title']
 			/* translators: 1: the name the enquirer gave, 2: vehicle title. */
-			? sprintf( __( '%1$s about %2$s', 'wp-mobile-de-sync' ), $name, $context['title'] )
+			? sprintf( __( '%1$s about %2$s', 'fahrzeugsync' ), $name, $context['title'] )
 			: $name;
 
 		$lead = wp_insert_post(
@@ -882,8 +882,8 @@ class WMDS_Leads {
 	public static function privacy_exporters( $exporters ) {
 		$exporters = is_array( $exporters ) ? $exporters : array();
 
-		$exporters['wp-mobile-de-sync'] = array(
-			'exporter_friendly_name' => __( 'Vehicle enquiries', 'wp-mobile-de-sync' ),
+		$exporters['fahrzeugsync'] = array(
+			'exporter_friendly_name' => __( 'Vehicle enquiries', 'fahrzeugsync' ),
 			'callback'               => array( __CLASS__, 'privacy_export' ),
 		);
 
@@ -897,8 +897,8 @@ class WMDS_Leads {
 	public static function privacy_erasers( $erasers ) {
 		$erasers = is_array( $erasers ) ? $erasers : array();
 
-		$erasers['wp-mobile-de-sync'] = array(
-			'eraser_friendly_name' => __( 'Vehicle enquiries', 'wp-mobile-de-sync' ),
+		$erasers['fahrzeugsync'] = array(
+			'eraser_friendly_name' => __( 'Vehicle enquiries', 'fahrzeugsync' ),
 			'callback'             => array( __CLASS__, 'privacy_erase' ),
 		);
 
@@ -944,22 +944,22 @@ class WMDS_Leads {
 		$data = array();
 
 		$fields = array(
-			'_wmds_name'    => __( 'Name', 'wp-mobile-de-sync' ),
-			'_wmds_email'   => __( 'E-mail', 'wp-mobile-de-sync' ),
-			'_wmds_phone'   => __( 'Phone', 'wp-mobile-de-sync' ),
-			'_wmds_url'     => __( 'Vehicle', 'wp-mobile-de-sync' ),
-			'_wmds_consent' => __( 'Consent', 'wp-mobile-de-sync' ),
-			'_wmds_ip'      => __( 'From', 'wp-mobile-de-sync' ),
+			'_wmds_name'    => __( 'Name', 'fahrzeugsync' ),
+			'_wmds_email'   => __( 'E-mail', 'fahrzeugsync' ),
+			'_wmds_phone'   => __( 'Phone', 'fahrzeugsync' ),
+			'_wmds_url'     => __( 'Vehicle', 'fahrzeugsync' ),
+			'_wmds_consent' => __( 'Consent', 'fahrzeugsync' ),
+			'_wmds_ip'      => __( 'From', 'fahrzeugsync' ),
 		);
 
 		foreach ( $ids as $id ) {
 			$rows = array(
 				array(
-					'name'  => __( 'Received', 'wp-mobile-de-sync' ),
+					'name'  => __( 'Received', 'fahrzeugsync' ),
 					'value' => (string) get_post_field( 'post_date', $id ),
 				),
 				array(
-					'name'  => __( 'Your message', 'wp-mobile-de-sync' ),
+					'name'  => __( 'Your message', 'fahrzeugsync' ),
 					'value' => (string) get_post_field( 'post_content', $id ),
 				),
 			);
@@ -976,7 +976,7 @@ class WMDS_Leads {
 
 			$data[] = array(
 				'group_id'    => 'wmds-enquiries',
-				'group_label' => __( 'Vehicle enquiries', 'wp-mobile-de-sync' ),
+				'group_label' => __( 'Vehicle enquiries', 'fahrzeugsync' ),
 				'item_id'     => 'wmds-enquiry-' . $id,
 				'data'        => $rows,
 			);

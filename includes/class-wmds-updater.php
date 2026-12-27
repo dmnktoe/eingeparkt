@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class WMDS_Updater {
-	const REPO  = 'dmnktoe/wp-mobile-de-sync';
+	const REPO  = 'dmnktoe/fahrzeugsync';
 	const HOST  = 'github.com';
 	const API   = 'https://api.github.com/repos/';
 	const CACHE = 'wmds_release';
@@ -149,10 +149,10 @@ class WMDS_Updater {
 		}
 
 		return (object) array(
-			'name'          => 'mobile.de Sync',
+			'name'          => 'fahrzeugsync',
 			'slug'          => self::$slug,
 			'version'       => $release['version'],
-			'author'        => '<a href="https://github.com/dmnktoe">Domenik Töfflinger</a>',
+			'author'        => '<a href="https://yl33ly.dev">yl33ly</a>',
 			'homepage'      => 'https://' . self::HOST . '/' . self::REPO,
 			'requires'      => $release['requires'],
 			'requires_php'  => $release['requires_php'],
@@ -161,7 +161,7 @@ class WMDS_Updater {
 			'download_link' => $release['package'],
 			'icons'         => self::icons(),
 			'sections'      => array(
-				'description' => wpautop( esc_html__( 'Synchronises a dealer\'s vehicle inventory from the mobile.de Search API into a "fahrzeuge" custom post type. Brings its own filters, templates, blocks and shortcodes, and works with existing theme templates.', 'wp-mobile-de-sync' ) ),
+				'description' => wpautop( esc_html__( 'Synchronises a dealer\'s vehicle inventory from the mobile.de Search API into a "fahrzeuge" custom post type. Brings its own filters, templates, blocks and shortcodes, and works with existing theme templates.', 'fahrzeugsync' ) ),
 				'changelog'   => $release['changelog'],
 			),
 		);
@@ -260,7 +260,7 @@ class WMDS_Updater {
 				'timeout' => 15,
 				'headers' => array(
 					'Accept'     => 'application/vnd.github+json',
-					'User-Agent' => 'wp-mobile-de-sync/' . WMDS_VERSION,
+					'User-Agent' => 'fahrzeugsync/' . WMDS_VERSION,
 				),
 			)
 		);
@@ -294,29 +294,29 @@ class WMDS_Updater {
 	public static function reason( $code, $body, $transport = '' ) {
 		if ( '' !== $transport ) {
 			/* translators: %s: error message of the failed HTTP request. */
-			return sprintf( __( 'GitHub could not be reached: %s', 'wp-mobile-de-sync' ), $transport );
+			return sprintf( __( 'GitHub could not be reached: %s', 'fahrzeugsync' ), $transport );
 		}
 
 		if ( 403 === (int) $code || 429 === (int) $code ) {
-			return __( 'GitHub rejected the request. The API rate limit for this server has probably been reached; it resets within an hour.', 'wp-mobile-de-sync' );
+			return __( 'GitHub rejected the request. The API rate limit for this server has probably been reached; it resets within an hour.', 'fahrzeugsync' );
 		}
 
 		if ( 200 !== (int) $code ) {
 			/* translators: %d: HTTP status code GitHub answered with. */
-			return sprintf( __( 'GitHub answered with HTTP %d.', 'wp-mobile-de-sync' ), (int) $code );
+			return sprintf( __( 'GitHub answered with HTTP %d.', 'fahrzeugsync' ), (int) $code );
 		}
 
 		$data = json_decode( (string) $body, true );
 
 		if ( ! is_array( $data ) || empty( $data['tag_name'] ) ) {
-			return __( 'GitHub did not return a release.', 'wp-mobile-de-sync' );
+			return __( 'GitHub did not return a release.', 'fahrzeugsync' );
 		}
 
 		if ( ! empty( $data['draft'] ) || ! empty( $data['prerelease'] ) ) {
-			return __( 'The latest release on GitHub is a draft or pre-release and is skipped.', 'wp-mobile-de-sync' );
+			return __( 'The latest release on GitHub is a draft or pre-release and is skipped.', 'fahrzeugsync' );
 		}
 
-		return __( 'The latest release on GitHub does not contain an installable ZIP file.', 'wp-mobile-de-sync' );
+		return __( 'The latest release on GitHub does not contain an installable ZIP file.', 'fahrzeugsync' );
 	}
 
 	/** @param string $plugin_file */
@@ -340,7 +340,7 @@ class WMDS_Updater {
 			absint( $columns ),
 			sprintf(
 				/* translators: %s: reason the update check failed. */
-				esc_html__( 'The update check against GitHub failed, so no new version can be offered here: %s', 'wp-mobile-de-sync' ),
+				esc_html__( 'The update check against GitHub failed, so no new version can be offered here: %s', 'fahrzeugsync' ),
 				esc_html( $state['error'] )
 			)
 		);
@@ -401,7 +401,7 @@ class WMDS_Updater {
 			if ( ! is_array( $asset ) || empty( $asset['name'] ) || empty( $asset['browser_download_url'] ) ) {
 				continue;
 			}
-			if ( preg_match( '/^wp-mobile-de-sync.*\.zip$/i', (string) $asset['name'] ) ) {
+			if ( preg_match( '/^fahrzeugsync.*\.zip$/i', (string) $asset['name'] ) ) {
 				return (string) $asset['browser_download_url'];
 			}
 		}
@@ -429,7 +429,7 @@ class WMDS_Updater {
 	public static function changelog( $notes ) {
 		$notes = trim( (string) $notes );
 		if ( '' === $notes ) {
-			return '<p>' . esc_html__( 'No notes for this version.', 'wp-mobile-de-sync' ) . '</p>';
+			return '<p>' . esc_html__( 'No notes for this version.', 'fahrzeugsync' ) . '</p>';
 		}
 
 		$notes = wp_kses_post( $notes );

@@ -48,13 +48,13 @@ class WMDS_Importer {
 	 */
 	public function run( array $args = array() ) {
 		if ( ! $this->client->has_credentials() ) {
-			return new WP_Error( 'wmds_no_credentials', __( 'No credentials stored.', 'wp-mobile-de-sync' ) );
+			return new WP_Error( 'wmds_no_credentials', __( 'No credentials stored.', 'fahrzeugsync' ) );
 		}
 		if ( ! $this->client->has_seller() ) {
-			return new WP_Error( 'wmds_no_seller', __( 'Neither seller ID nor dealer name stored.', 'wp-mobile-de-sync' ) );
+			return new WP_Error( 'wmds_no_seller', __( 'Neither seller ID nor dealer name stored.', 'fahrzeugsync' ) );
 		}
 		if ( get_transient( self::LOCK ) ) {
-			return new WP_Error( 'wmds_locked', __( 'An import is already running.', 'wp-mobile-de-sync' ) );
+			return new WP_Error( 'wmds_locked', __( 'An import is already running.', 'fahrzeugsync' ) );
 		}
 
 		self::touch_lock();
@@ -255,7 +255,7 @@ class WMDS_Importer {
 			WMDS_Log::problem(
 				sprintf(
 					/* translators: %d: the maximum number of vehicles the API returns. */
-					__( 'Warning: the inventory exceeds the %d vehicles the API returns across paginated requests. This reconciliation is incomplete.', 'wp-mobile-de-sync' ),
+					__( 'Warning: the inventory exceeds the %d vehicles the API returns across paginated requests. This reconciliation is incomplete.', 'fahrzeugsync' ),
 					WMDS_Client::PAGINATION_CAP
 				)
 			);
@@ -295,7 +295,7 @@ class WMDS_Importer {
 				WMDS_Log::write(
 					sprintf(
 						/* translators: 1: vehicles processed, 2: vehicles left. */
-						__( 'Pass stopped after %1$d vehicles because of the execution time limit; %2$d remaining.', 'wp-mobile-de-sync' ),
+						__( 'Pass stopped after %1$d vehicles because of the execution time limit; %2$d remaining.', 'fahrzeugsync' ),
 						$done,
 						$left
 					)
@@ -377,7 +377,7 @@ class WMDS_Importer {
 		update_option( self::OPT_MAPPING, WMDS_Json_Mapper::VERSION, false );
 
 		if ( $stored > 0 || false !== get_option( self::OPT_WATERMARK, false ) ) {
-			WMDS_Log::write( __( 'The plugin now reads more fields from mobile.de. This run reads every vehicle again.', 'wp-mobile-de-sync' ) );
+			WMDS_Log::write( __( 'The plugin now reads more fields from mobile.de. This run reads every vehicle again.', 'fahrzeugsync' ) );
 		}
 
 		return true;
@@ -390,7 +390,7 @@ class WMDS_Importer {
 	public static function describe_run( array $stats ) {
 		$summary = sprintf(
 			/* translators: 1: vehicles seen, 2: created, 3: updated, 4: skipped, 5: removed, 6: images. */
-			__( '%1$d seen, %2$d created, %3$d updated, %4$d skipped, %5$d removed, %6$d images', 'wp-mobile-de-sync' ),
+			__( '%1$d seen, %2$d created, %3$d updated, %4$d skipped, %5$d removed, %6$d images', 'fahrzeugsync' ),
 			$stats['seen'],
 			$stats['created'],
 			$stats['updated'],
@@ -401,18 +401,18 @@ class WMDS_Importer {
 
 		if ( ! empty( $stats['failed'] ) ) {
 			/* translators: %d: vehicles that could not be processed. */
-			$summary .= sprintf( __( ', %d failed', 'wp-mobile-de-sync' ), $stats['failed'] );
+			$summary .= sprintf( __( ', %d failed', 'fahrzeugsync' ), $stats['failed'] );
 		}
 
 		if ( ! empty( $stats['pending'] ) ) {
 			/* translators: %d: vehicles still to be processed. */
-			$summary .= sprintf( __( ', %d still to process', 'wp-mobile-de-sync' ), $stats['pending'] );
+			$summary .= sprintf( __( ', %d still to process', 'fahrzeugsync' ), $stats['pending'] );
 		}
 
 		return sprintf(
 			/* translators: 1: kind of run, 2: the counts. */
-			__( '%1$s: %2$s.', 'wp-mobile-de-sync' ),
-			$stats['full'] ? __( 'Full sync', 'wp-mobile-de-sync' ) : __( 'Changes sync', 'wp-mobile-de-sync' ),
+			__( '%1$s: %2$s.', 'fahrzeugsync' ),
+			$stats['full'] ? __( 'Full sync', 'fahrzeugsync' ) : __( 'Changes sync', 'fahrzeugsync' ),
 			$summary
 		);
 	}
@@ -436,7 +436,7 @@ class WMDS_Importer {
 			$result = $this->client->search( $page, WMDS_Client::MAX_PAGE_SIZE, $watermark );
 			if ( is_wp_error( $result ) ) {
 				/* translators: 1: page number, 2: the error message. */
-				WMDS_Log::problem( sprintf( __( 'Aborted on page %1$d: %2$s', 'wp-mobile-de-sync' ), $page, $result->get_error_message() ) );
+				WMDS_Log::problem( sprintf( __( 'Aborted on page %1$d: %2$s', 'fahrzeugsync' ), $page, $result->get_error_message() ) );
 				return $result;
 			}
 
@@ -451,7 +451,7 @@ class WMDS_Importer {
 				WMDS_Log::write(
 					sprintf(
 						/* translators: 1: pages read, 2: pages in total. */
-						__( 'Listing stopped after %1$d of %2$d pages because of the execution time limit. This pass only processes what it has read and removes nothing.', 'wp-mobile-de-sync' ),
+						__( 'Listing stopped after %1$d of %2$d pages because of the execution time limit. This pass only processes what it has read and removes nothing.', 'fahrzeugsync' ),
 						$page - 1,
 						$pages
 					)
@@ -481,7 +481,7 @@ class WMDS_Importer {
 		WMDS_Log::write(
 			sprintf(
 				/* translators: 1: vehicles listed on mobile.de, 2: vehicles on the site. */
-				__( 'mobile.de lists %1$d vehicles, the site would hold %2$d. This pass reads the full inventory.', 'wp-mobile-de-sync' ),
+				__( 'mobile.de lists %1$d vehicles, the site would hold %2$d. This pass reads the full inventory.', 'fahrzeugsync' ),
 				$total,
 				(int) $expected
 			)
@@ -498,16 +498,16 @@ class WMDS_Importer {
 		$ad_id = trim( (string) $ad_id );
 
 		if ( '' === $ad_id ) {
-			return new WP_Error( 'wmds_no_ad_id', __( 'No ad ID given.', 'wp-mobile-de-sync' ) );
+			return new WP_Error( 'wmds_no_ad_id', __( 'No ad ID given.', 'fahrzeugsync' ) );
 		}
 		if ( ! $this->client->has_credentials() ) {
-			return new WP_Error( 'wmds_no_credentials', __( 'No credentials stored.', 'wp-mobile-de-sync' ) );
+			return new WP_Error( 'wmds_no_credentials', __( 'No credentials stored.', 'fahrzeugsync' ) );
 		}
 
 		$detail = $this->client->ad( $ad_id );
 		if ( is_wp_error( $detail ) ) {
 			/* translators: 1: mobile.de ad ID, 2: the error message. */
-			WMDS_Log::problem( sprintf( __( 'Reload failed for %1$s: %2$s', 'wp-mobile-de-sync' ), $ad_id, $detail->get_error_message() ) );
+			WMDS_Log::problem( sprintf( __( 'Reload failed for %1$s: %2$s', 'fahrzeugsync' ), $ad_id, $detail->get_error_message() ) );
 			return $detail;
 		}
 
@@ -523,11 +523,11 @@ class WMDS_Importer {
 		}
 
 		if ( 'error' === $outcome ) {
-			return new WP_Error( 'wmds_refresh_failed', __( 'The vehicle could not be saved.', 'wp-mobile-de-sync' ) );
+			return new WP_Error( 'wmds_refresh_failed', __( 'The vehicle could not be saved.', 'fahrzeugsync' ) );
 		}
 
 		/* translators: 1: mobile.de ad ID, 2: outcome (created, updated, skipped), 3: number of images. */
-		WMDS_Log::write( sprintf( __( 'Reloaded %1$s on request: %2$s, %3$d images.', 'wp-mobile-de-sync' ), $ad_id, self::outcome_label( $outcome ), $images ) );
+		WMDS_Log::write( sprintf( __( 'Reloaded %1$s on request: %2$s, %3$d images.', 'fahrzeugsync' ), $ad_id, self::outcome_label( $outcome ), $images ) );
 
 		return array(
 			'outcome' => $outcome,
@@ -553,7 +553,7 @@ class WMDS_Importer {
 
 		if ( is_wp_error( $detail ) ) {
 			/* translators: 1: mobile.de ad ID, 2: the error message. */
-			WMDS_Log::problem( sprintf( __( 'Detail call failed for %1$s: %2$s', 'wp-mobile-de-sync' ), $ad_id, $detail->get_error_message() ) );
+			WMDS_Log::problem( sprintf( __( 'Detail call failed for %1$s: %2$s', 'fahrzeugsync' ), $ad_id, $detail->get_error_message() ) );
 
 			return 'error';
 		}
@@ -630,9 +630,9 @@ class WMDS_Importer {
 			WMDS_Log::problem(
 				is_wp_error( $result )
 					/* translators: 1: mobile.de ad ID, 2: the error message. */
-					? sprintf( __( 'Could not save the vehicle %1$s: %2$s', 'wp-mobile-de-sync' ), $ad_id, $result->get_error_message() )
+					? sprintf( __( 'Could not save the vehicle %1$s: %2$s', 'fahrzeugsync' ), $ad_id, $result->get_error_message() )
 					/* translators: %s: mobile.de ad ID. */
-					: sprintf( __( 'Could not save the vehicle %s.', 'wp-mobile-de-sync' ), $ad_id )
+					: sprintf( __( 'Could not save the vehicle %s.', 'fahrzeugsync' ), $ad_id )
 			);
 
 			return null;
@@ -760,8 +760,8 @@ class WMDS_Importer {
 	 */
 	private static function outcome_label( $outcome ) {
 		$labels = array(
-			'created' => __( 'created', 'wp-mobile-de-sync' ),
-			'updated' => __( 'updated', 'wp-mobile-de-sync' ),
+			'created' => __( 'created', 'fahrzeugsync' ),
+			'updated' => __( 'updated', 'fahrzeugsync' ),
 		);
 
 		return isset( $labels[ $outcome ] ) ? $labels[ $outcome ] : (string) $outcome;

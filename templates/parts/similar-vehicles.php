@@ -23,7 +23,7 @@ $wmds_query = new WP_Query(
 );
 ?>
 <section class="wmds-section wmds-similar">
-	<h2 class="wmds-section__title"><?php esc_html_e( 'Similar vehicles', 'wp-mobile-de-sync' ); ?></h2>
+	<h2 class="wmds-section__title"><?php esc_html_e( 'Similar vehicles', 'fahrzeugsync' ); ?></h2>
 	<ul class="wmds-grid">
 		<?php
 		while ( $wmds_query->have_posts() ) :

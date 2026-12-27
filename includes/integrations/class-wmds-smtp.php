@@ -132,7 +132,7 @@ class WMDS_Smtp {
 	 */
 	public static function describe( array $found, $transport ) {
 		if ( ! $found ) {
-			return __( 'PHP mail()', 'wp-mobile-de-sync' );
+			return __( 'PHP mail()', 'fahrzeugsync' );
 		}
 
 		$name = isset( $found['name'] ) ? (string) $found['name'] : '';
@@ -143,7 +143,7 @@ class WMDS_Smtp {
 
 		if ( 'mail' === (string) $transport ) {
 			/* translators: %s: name and version of the mailer plugin. */
-			return sprintf( __( '%s, still set to PHP mail()', 'wp-mobile-de-sync' ), $name );
+			return sprintf( __( '%s, still set to PHP mail()', 'fahrzeugsync' ), $name );
 		}
 
 		if ( '' === (string) $transport ) {
@@ -151,12 +151,12 @@ class WMDS_Smtp {
 		}
 
 		/* translators: 1: name and version of the mailer plugin, 2: the transport it is configured for, e.g. smtp. */
-		return sprintf( __( '%1$s, sending through %2$s', 'wp-mobile-de-sync' ), $name, $transport );
+		return sprintf( __( '%1$s, sending through %2$s', 'fahrzeugsync' ), $name, $transport );
 	}
 
 	/** @return array<int, array{key:string,group:string,label:string,value:string,status:string,hint:string}> */
 	public static function checks() {
-		$group = __( 'E-mail', 'wp-mobile-de-sync' );
+		$group = __( 'E-mail', 'fahrzeugsync' );
 
 		$found     = self::detect();
 		$transport = $found ? self::transport( $found['key'] ) : '';
@@ -166,12 +166,12 @@ class WMDS_Smtp {
 			array(
 				'key'    => 'mail-delivery',
 				'group'  => $group,
-				'label'  => __( 'Mail delivery', 'wp-mobile-de-sync' ),
+				'label'  => __( 'Mail delivery', 'fahrzeugsync' ),
 				'value'  => self::describe( $found, $transport ),
 				'status' => $sound ? WMDS_Requirements::OK : WMDS_Requirements::WARN,
 				'hint'   => $sound
 					? ''
-					: __( 'PHP mail() is unauthenticated, so many e-mail providers classify enquiries and alerts as spam or reject them without notice. An SMTP plugin that sends through the site\'s mailbox is recommended.', 'wp-mobile-de-sync' ),
+					: __( 'PHP mail() is unauthenticated, so many e-mail providers classify enquiries and alerts as spam or reject them without notice. An SMTP plugin that sends through the site\'s mailbox is recommended.', 'fahrzeugsync' ),
 			),
 		);
 
@@ -181,10 +181,10 @@ class WMDS_Smtp {
 			$checks[] = array(
 				'key'    => 'mail-failure',
 				'group'  => $group,
-				'label'  => __( 'Last mail error', 'wp-mobile-de-sync' ),
+				'label'  => __( 'Last mail error', 'fahrzeugsync' ),
 				'value'  => $failure['message'],
 				'status' => WMDS_Requirements::WARN,
-				'hint'   => __( 'Reported by WordPress when an e-mail could not be handed over. The notice is removed automatically once the plugin has sent an e-mail successfully.', 'wp-mobile-de-sync' ),
+				'hint'   => __( 'Reported by WordPress when an e-mail could not be handed over. The notice is removed automatically once the plugin has sent an e-mail successfully.', 'fahrzeugsync' ),
 			);
 		}
 
