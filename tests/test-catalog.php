@@ -1,29 +1,29 @@
 <?php
 
-$GLOBALS['fahrzeugsync_test_options']   = array();
-$GLOBALS['fahrzeugsync_test_redirects'] = array();
-$GLOBALS['fahrzeugsync_test_updates']   = array();
+$GLOBALS['wmds_test_options']   = array();
+$GLOBALS['wmds_test_redirects'] = array();
+$GLOBALS['wmds_test_updates']   = array();
 
 function get_option( $key, $default = false ) {
-	return array_key_exists( $key, $GLOBALS['fahrzeugsync_test_options'] )
-		? $GLOBALS['fahrzeugsync_test_options'][ $key ]
+	return array_key_exists( $key, $GLOBALS['wmds_test_options'] )
+		? $GLOBALS['wmds_test_options'][ $key ]
 		: $default;
 }
 
 function update_option( $key, $value, $autoload = true ) {
-	$GLOBALS['fahrzeugsync_test_options'][ $key ] = $value;
+	$GLOBALS['wmds_test_options'][ $key ] = $value;
 
 	return true;
 }
 
 function flush_rewrite_rules( $hard = true ) {
-	$GLOBALS['fahrzeugsync_test_options']['flushed'] = true;
+	$GLOBALS['wmds_test_options']['flushed'] = true;
 
 	return true;
 }
 
 function is_admin() {
-	return ! empty( $GLOBALS['fahrzeugsync_test_is_admin'] );
+	return ! empty( $GLOBALS['wmds_test_is_admin'] );
 }
 
 function wp_doing_ajax() {
@@ -39,7 +39,7 @@ function get_post_type_archive_link( $post_type ) {
 }
 
 function apply_filters( $hook, $value ) {
-	if ( 'fahrzeugsync_migrate_exit' === $hook ) {
+	if ( 'wmds_migrate_exit' === $hook ) {
 		return false;
 	}
 
@@ -47,7 +47,7 @@ function apply_filters( $hook, $value ) {
 }
 
 function wp_safe_redirect( $url, $status = 302 ) {
-	$GLOBALS['fahrzeugsync_test_redirects'][] = array(
+	$GLOBALS['wmds_test_redirects'][] = array(
 		'url'    => $url,
 		'status' => $status,
 	);
@@ -69,11 +69,11 @@ function wp_unslash( $value ) {
 	return $value;
 }
 
-class Fahrzeugsync_Test_Wpdb {
+class WMDS_Test_Wpdb {
 	public $posts = 'wp_posts';
 
 	public function update( $table, $data, $where, $format = null, $where_format = null ) {
-		$GLOBALS['fahrzeugsync_test_updates'][] = array(
+		$GLOBALS['wmds_test_updates'][] = array(
 			'table' => $table,
 			'data'  => $data,
 			'where' => $where,
@@ -83,51 +83,51 @@ class Fahrzeugsync_Test_Wpdb {
 	}
 }
 
-$wpdb = new Fahrzeugsync_Test_Wpdb(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- a stand-in for the tests.
+$wpdb = new WMDS_Test_Wpdb(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- a stand-in for the tests.
 
 require_once __DIR__ . '/bootstrap.php';
 
-if ( ! defined( 'FAHRZEUGSYNC_VERSION' ) ) {
-	define( 'FAHRZEUGSYNC_VERSION', '2.3.0' );
+if ( ! defined( 'WMDS_VERSION' ) ) {
+	define( 'WMDS_VERSION', '2.3.0' );
 }
-if ( ! defined( 'FAHRZEUGSYNC_CPT' ) ) {
-	define( 'FAHRZEUGSYNC_CPT', 'fahrzeuge' );
+if ( ! defined( 'WMDS_CPT' ) ) {
+	define( 'WMDS_CPT', 'fahrzeuge' );
 }
-if ( ! defined( 'FAHRZEUGSYNC_URL' ) ) {
-	define( 'FAHRZEUGSYNC_URL', 'https://example.invalid/wp-content/plugins/fahrzeugsync/' );
+if ( ! defined( 'WMDS_URL' ) ) {
+	define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/fahrzeugsync/' );
 }
-if ( ! defined( 'FAHRZEUGSYNC_DIR' ) ) {
-	define( 'FAHRZEUGSYNC_DIR', dirname( __DIR__ ) . '/' );
+if ( ! defined( 'WMDS_DIR' ) ) {
+	define( 'WMDS_DIR', dirname( __DIR__ ) . '/' );
 }
 
-require_once dirname( __DIR__ ) . '/includes/class-fahrzeugsync-dashboard.php';
-require_once dirname( __DIR__ ) . '/includes/class-fahrzeugsync-blocks.php';
-require_once dirname( __DIR__ ) . '/includes/class-fahrzeugsync-catalog.php';
+require_once dirname( __DIR__ ) . '/includes/class-wmds-dashboard.php';
+require_once dirname( __DIR__ ) . '/includes/class-wmds-blocks.php';
+require_once dirname( __DIR__ ) . '/includes/class-wmds-catalog.php';
 
-fahrzeugsync_section( 'The catalogue lists every public surface' );
+wmds_section( 'The catalogue lists every public surface' );
 
 $tags = array();
-foreach ( Fahrzeugsync_Catalog::shortcodes() as $shortcode ) {
+foreach ( WMDS_Catalog::shortcodes() as $shortcode ) {
 	$tags[] = $shortcode['tag'];
 }
-fahrzeugsync_assert(
+wmds_assert(
 	'every English shortcode is documented',
 	array( 'vehicles', 'vehicle-filter', 'vehicle-count', 'vehicle-enquiry', 'vehicle-logo', 'emission-sticker' ),
 	$tags
 );
 
 $blocks = array();
-foreach ( Fahrzeugsync_Catalog::blocks() as $block ) {
+foreach ( WMDS_Catalog::blocks() as $block ) {
 	$blocks[] = $block['name'];
 }
-fahrzeugsync_assert(
+wmds_assert(
 	'every block is documented',
-	array( 'fahrzeugsync/vehicles', 'fahrzeugsync/vehicle-filter', 'fahrzeugsync/vehicle-count', 'fahrzeugsync/vehicle-enquiry' ),
+	array( 'wmds/vehicles', 'wmds/vehicle-filter', 'wmds/vehicle-count', 'wmds/vehicle-enquiry' ),
 	$blocks
 );
 
-$widgets = Fahrzeugsync_Catalog::widgets();
-fahrzeugsync_assert( 'the dashboard widget is documented', 1, count( $widgets ) );
-fahrzeugsync_assert( 'under its real id', Fahrzeugsync_Dashboard::WIDGET, $widgets[0]['id'] );
+$widgets = WMDS_Catalog::widgets();
+wmds_assert( 'the dashboard widget is documented', 1, count( $widgets ) );
+wmds_assert( 'under its real id', WMDS_Dashboard::WIDGET, $widgets[0]['id'] );
 
-fahrzeugsync_result();
+wmds_result();

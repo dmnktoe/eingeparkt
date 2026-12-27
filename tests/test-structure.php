@@ -10,11 +10,11 @@ $files = array_merge(
 	glob( $root . '/includes/integrations/*.php' )
 );
 
-fahrzeugsync_section( 'Every class file is readable' );
+wmds_section( 'Every class file is readable' );
 
-fahrzeugsync_assert( 'there are class files to check', true, count( $files ) > 20 );
+wmds_assert( 'there are class files to check', true, count( $files ) > 20 );
 
-fahrzeugsync_section( 'A static property is declared where it is used' );
+wmds_section( 'A static property is declared where it is used' );
 
 $orphans = array();
 
@@ -38,9 +38,9 @@ foreach ( $files as $file ) {
 	}
 }
 
-fahrzeugsync_assert( 'no class reaches for a property it does not have', array(), $orphans );
+wmds_assert( 'no class reaches for a property it does not have', array(), $orphans );
 
-fahrzeugsync_section( 'A class that is referred to exists' );
+wmds_section( 'A class that is referred to exists' );
 
 $known   = array();
 $missing = array();
@@ -52,7 +52,7 @@ foreach ( $files as $file ) {
 }
 
 foreach ( $files as $file ) {
-	preg_match_all( '/\b(FAHRZEUGSYNC_\w+)::/', (string) file_get_contents( $file ), $m );
+	preg_match_all( '/\b(WMDS_\w+)::/', (string) file_get_contents( $file ), $m );
 
 	foreach ( array_unique( $m[1] ) as $class ) {
 		if ( ! in_array( $class, $known, true ) && ! in_array( $class, $missing, true ) ) {
@@ -61,9 +61,9 @@ foreach ( $files as $file ) {
 	}
 }
 
-fahrzeugsync_assert( 'no class calls one that does not exist', array(), $missing );
+wmds_assert( 'no class calls one that does not exist', array(), $missing );
 
-fahrzeugsync_section( 'A method that is called exists' );
+wmds_section( 'A method that is called exists' );
 
 $members = array();
 
@@ -93,7 +93,7 @@ foreach ( $callers as $file ) {
 	$source = (string) file_get_contents( $file );
 	$owner  = preg_match( '/^class (\w+)/m', $source, $m ) ? $m[1] : '';
 
-	preg_match_all( '/\b(FAHRZEUGSYNC_\w+|self|static)::(\w+)/', $source, $calls, PREG_SET_ORDER );
+	preg_match_all( '/\b(WMDS_\w+|self|static)::(\w+)/', $source, $calls, PREG_SET_ORDER );
 
 	foreach ( $calls as $call ) {
 		$class = ( 'self' === $call[1] || 'static' === $call[1] ) ? $owner : $call[1];
@@ -110,6 +110,6 @@ foreach ( $callers as $file ) {
 	}
 }
 
-fahrzeugsync_assert( 'no method or constant is called that was left behind', array(), $undefined );
+wmds_assert( 'no method or constant is called that was left behind', array(), $undefined );
 
-fahrzeugsync_result();
+wmds_result();

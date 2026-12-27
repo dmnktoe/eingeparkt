@@ -86,7 +86,7 @@ shortcodes — and works with any theme, including block themes.
 3. **Test.** *Tools & system → Test connection* should answer *Connection OK – N vehicles in the inventory*.
 4. **Import.** *Overview → Sync now*, or for a large inventory on the command line:
    ```sh
-   wp fahrzeugsync sync --full --all
+   wp wmds sync --full --all
    ```
 5. **Done.** The vehicles are at `/fahrzeuge/`, and the schedule keeps them current.
 

@@ -104,7 +104,7 @@
 	}
 
 		function setUp( form, url ) {
-		var field = form.querySelector( 'input[name="fahrzeugsync_pow"]' );
+		var field = form.querySelector( 'input[name="wmds_pow"]' );
 		var button = form.querySelector( '[type="submit"]' );
 		var state = 'idle';
 		var waiting = false;
@@ -114,7 +114,7 @@
 		if ( ! field ) {
 			field = document.createElement( 'input' );
 			field.type = 'hidden';
-			field.name = 'fahrzeugsync_pow';
+			field.name = 'wmds_pow';
 			form.appendChild( field );
 		}
 
@@ -197,8 +197,8 @@
 	}
 
 	function init() {
-		var settings = root.fahrzeugsyncEnquiry || {};
-		var actions = document.querySelectorAll( 'form input[name="action"][value="fahrzeugsync_enquiry"]' );
+		var settings = root.wmdsEnquiry || {};
+		var actions = document.querySelectorAll( 'form input[name="action"][value="wmds_enquiry"]' );
 		var index;
 
 		if ( ! settings.challenge ) {

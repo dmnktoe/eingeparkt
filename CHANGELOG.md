@@ -6,29 +6,27 @@ versioning follows [Semantic Versioning](https://semver.org/).
 ## [3.0.0] – 2026-12-27
 
 ### Changed
-- **The plugin is now called fahrzeugsync**, everywhere: in the plugin list, on
-  the settings screen, under *Tools & system*, in the admin bar, on the
-  dashboard, in the block inserter and on the update screen. mobile.de is still
-  where the vehicles come from, and is named wherever the source is meant.
-- **The technical names follow, without a transition.** The plugin folder, text
-  domain, WP-CLI command and theme template folder are `fahrzeugsync` instead of
-  `wp-mobile-de-sync` or `wmds`; hooks, options, constants, CSS classes, custom
-  properties, block names and filter parameters in addresses start with
-  `fahrzeugsync` instead of `wmds`.
+- **The plugin is now called fahrzeugsync**: in the plugin list, on the settings
+  screen, under *Tools & system*, in the admin bar, on the dashboard, in the
+  block inserter and on the update screen. mobile.de is still where the vehicles
+  come from, and is named wherever the source is meant.
+- **The plugin folder, text domain and theme template folder are now
+  `fahrzeugsync`** instead of `wp-mobile-de-sync`. Hooks, CSS classes, block
+  names, shortcodes, Contact Form 7 mail tags and the `wp wmds` command keep
+  their names.
 - **The author is now yl33ly**, linked to [yl33ly.dev](https://yl33ly.dev).
 
 ### Upgrading
-- **This version is not offered as an update to 2.11.0 and earlier.** Back up
-  the site, deactivate the old plugin, install this one by hand and delete the
-  old one.
-- Settings and credentials have to be entered again. Vehicles keep their address
-  and are read again with the first full sync, pictures included. Enquiries and
-  the price history of the old plugin are not taken over.
-- Blocks have to be inserted again; the shortcodes keep their names. Contact
-  Form 7 mail tags start with `_fahrzeugsync_vehicle_`. Template
-  overrides move to `fahrzeugsync/` in the theme, own logos to
-  `wp-content/uploads/fahrzeugsync-logos/`, and own CSS or code needs the new
-  prefix.
+- **This version is not offered as an update to 2.11.0 and earlier**, because
+  the plugin folder has a new name. Back up the site, deactivate the old plugin,
+  then install and activate this one.
+- **Do not delete the old plugin on the *Plugins* screen**: that removes the
+  settings both versions share. Delete its folder
+  `wp-content/plugins/wp-mobile-de-sync` over FTP or the host's file manager, or
+  leave it deactivated.
+- Settings, credentials, vehicles, pictures, enquiries and price history are
+  kept. Template overrides move from `wp-mobile-de-sync/` to `fahrzeugsync/` in
+  the theme.
 
 ## [2.11.0] – 2026-12-11
 

@@ -24,7 +24,7 @@
 		);
 	}
 
-	registerBlockType( 'fahrzeugsync/vehicles', {
+	registerBlockType( 'wmds/vehicles', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
@@ -121,7 +121,7 @@
 						} )
 					)
 				),
-				preview( 'fahrzeugsync/vehicles', attributes )
+				preview( 'wmds/vehicles', attributes )
 			);
 		},
 		save: function () {
@@ -129,7 +129,7 @@
 		},
 	} );
 
-	registerBlockType( 'fahrzeugsync/vehicle-filter', {
+	registerBlockType( 'wmds/vehicle-filter', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
@@ -178,7 +178,7 @@
 						} )
 					)
 				),
-				preview( 'fahrzeugsync/vehicle-filter', attributes )
+				preview( 'wmds/vehicle-filter', attributes )
 			);
 		},
 		save: function () {
@@ -186,7 +186,7 @@
 		},
 	} );
 
-	registerBlockType( 'fahrzeugsync/vehicle-count', {
+	registerBlockType( 'wmds/vehicle-count', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
@@ -209,7 +209,7 @@
 						} )
 					)
 				),
-				preview( 'fahrzeugsync/vehicle-count', attributes )
+				preview( 'wmds/vehicle-count', attributes )
 			);
 		},
 		save: function () {
@@ -217,7 +217,7 @@
 		},
 	} );
 
-	registerBlockType( 'fahrzeugsync/vehicle-enquiry', {
+	registerBlockType( 'wmds/vehicle-enquiry', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
@@ -249,7 +249,7 @@
 						} )
 					)
 				),
-				preview( 'fahrzeugsync/vehicle-enquiry', attributes )
+				preview( 'wmds/vehicle-enquiry', attributes )
 			);
 		},
 		save: function () {

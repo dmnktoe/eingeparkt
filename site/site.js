@@ -110,7 +110,7 @@
 			} );
 
 			diagrams.forEach( function ( diagram, index ) {
-				mermaid.render( 'fahrzeugsync-diagram-' + index, diagram.source ).then( function ( result ) {
+				mermaid.render( 'wmds-diagram-' + index, diagram.source ).then( function ( result ) {
 					diagram.holder.innerHTML = result.svg;
 					diagram.pre.parentNode.replaceChild( diagram.holder, diagram.pre );
 				} );

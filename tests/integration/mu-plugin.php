@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: fahrzeugsync integration test transport
+ * Plugin Name: wmds integration test transport
  * Description: Routes every mobile.de request at the local mock server and blocks the rest.
  */
 
@@ -14,12 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string               $url
  * @return false|array|WP_Error
  */
-function fahrzeugsync_mock_transport( $preempt, $args, $url ) {
+function wmds_mock_transport( $preempt, $args, $url ) {
 	if ( false !== $preempt ) {
 		return $preempt;
 	}
 
-	$base = rtrim( (string) getenv( 'FAHRZEUGSYNC_MOCK_BASE' ), '/' );
+	$base = rtrim( (string) getenv( 'WMDS_MOCK_BASE' ), '/' );
 	if ( '' === $base || 0 === strpos( $url, $base ) ) {
 		return $preempt;
 	}
@@ -33,8 +33,8 @@ function fahrzeugsync_mock_transport( $preempt, $args, $url ) {
 	}
 
 	return new WP_Error(
-		'fahrzeugsync_mock_blocked',
+		'wmds_mock_blocked',
 		'Blocked by the integration test harness: ' . $url
 	);
 }
-add_filter( 'pre_http_request', 'fahrzeugsync_mock_transport', 10, 3 );
+add_filter( 'pre_http_request', 'wmds_mock_transport', 10, 3 );

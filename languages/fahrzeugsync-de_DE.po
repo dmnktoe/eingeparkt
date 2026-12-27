@@ -13,7 +13,7 @@ msgstr ""
 msgid "Vehicles"
 msgstr "Fahrzeuge"
 
-#: fahrzeugsync.php:80 includes/class-fahrzeugsync-vehicle.php:158
+#: fahrzeugsync.php:80 includes/class-wmds-vehicle.php:158
 msgid "Vehicle"
 msgstr "Fahrzeug"
 
@@ -50,950 +50,950 @@ msgstr "Keine Fahrzeuge gefunden"
 msgid "Every %d minutes (fahrzeugsync)"
 msgstr "Alle %d Minuten (fahrzeugsync)"
 
-#: includes/class-fahrzeugsync-admin.php:33
+#: includes/class-wmds-admin.php:33
 msgid "Sync Settings"
 msgstr "Sync-Einstellungen"
 
-#: includes/class-fahrzeugsync-admin.php:50
+#: includes/class-wmds-admin.php:50
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: includes/class-fahrzeugsync-admin.php:82
+#: includes/class-wmds-admin.php:82
 msgid "Testing the connection…"
 msgstr "Verbindung wird getestet …"
 
-#: includes/class-fahrzeugsync-admin.php:83
+#: includes/class-wmds-admin.php:83
 msgid "Starting…"
 msgstr "Wird gestartet …"
 
 #. translators: 1: vehicles processed so far, 2: total to process.
-#: includes/class-fahrzeugsync-admin.php:85
+#: includes/class-wmds-admin.php:85
 msgid "%1$d of %2$d vehicles processed"
 msgstr "%1$d von %2$d Fahrzeugen verarbeitet"
 
 #. translators: 1: vehicles processed so far, 2: total to process.
-#: includes/class-fahrzeugsync-admin.php:86
+#: includes/class-wmds-admin.php:86
 msgid "Sync finished."
 msgstr "Sync abgeschlossen."
 
 #. translators: 1: vehicles processed so far, 2: total to process.
-#: includes/class-fahrzeugsync-admin.php:87
+#: includes/class-wmds-admin.php:87
 msgid "The request failed. The browser could not reach WordPress."
 msgstr "Die Anfrage ist fehlgeschlagen. Der Browser konnte WordPress nicht erreichen."
 
-#: includes/class-fahrzeugsync-admin.php:101 includes/class-fahrzeugsync-admin.php:408
+#: includes/class-wmds-admin.php:101 includes/class-wmds-admin.php:408
 msgid "You do not have permission to do this."
 msgstr "Dafür fehlen die erforderlichen Berechtigungen."
 
-#: includes/class-fahrzeugsync-admin.php:196
+#: includes/class-wmds-admin.php:196
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
-#: includes/class-fahrzeugsync-admin.php:209
+#: includes/class-wmds-admin.php:209
 msgid "Credentials deleted. No vehicles will be imported until new credentials are saved."
 msgstr "Zugangsdaten gelöscht. Bis neue hinterlegt sind, wird nichts importiert."
 
 #. translators: %s: error message returned by the API.
-#: includes/class-fahrzeugsync-admin.php:241
+#: includes/class-wmds-admin.php:241
 msgid "Connection test failed: %s"
 msgstr "Verbindungstest fehlgeschlagen: %s"
 
 #. translators: %d: number of vehicles in the inventory.
-#: includes/class-fahrzeugsync-admin.php:249
+#: includes/class-wmds-admin.php:249
 msgid "Connection OK – %d vehicles in the inventory."
 msgstr "Verbindung in Ordnung – %d Fahrzeuge im Bestand."
 
 #. translators: %d: maximum number of ads reachable through pagination.
-#: includes/class-fahrzeugsync-admin.php:256
+#: includes/class-wmds-admin.php:256
 msgid "Note: the API returns at most %d vehicles across paginated requests, so a reconciliation would be incomplete."
 msgstr "Hinweis: Die API liefert über paginierte Abfragen höchstens %d Fahrzeuge; ein Abgleich wäre daher unvollständig."
 
 #. translators: %s: error message from the import run.
-#: includes/class-fahrzeugsync-admin.php:275
+#: includes/class-wmds-admin.php:275
 msgid "Run failed: %s"
 msgstr "Lauf fehlgeschlagen: %s"
 
 #. translators: %d: number of vehicles still pending.
-#: includes/class-fahrzeugsync-admin.php:287
+#: includes/class-wmds-admin.php:287
 msgid "%d vehicles pending. Processing will continue automatically."
 msgstr "Noch %d Fahrzeuge ausstehend. Die Verarbeitung wird automatisch fortgesetzt."
 
-#: includes/class-fahrzeugsync-admin.php:315
+#: includes/class-wmds-admin.php:315
 msgid "Change marker reset. The next run reads the entire inventory and removes sold vehicles."
 msgstr "Änderungsstand zurückgesetzt. Der nächste Lauf liest den gesamten Bestand neu ein und entfernt dabei verkaufte Fahrzeuge."
 
-#: includes/class-fahrzeugsync-admin.php:324
+#: includes/class-wmds-admin.php:324
 msgid "Reference data reset. It will be retrieved again on the next run."
 msgstr "Referenzdaten zurückgesetzt. Sie werden beim nächsten Lauf neu abgerufen."
 
-#: includes/class-fahrzeugsync-admin.php:330
+#: includes/class-wmds-admin.php:330
 msgid "Log cleared."
 msgstr "Protokoll geleert."
 
-#: includes/class-fahrzeugsync-admin.php:342
+#: includes/class-wmds-admin.php:342
 msgid "This entry is not a vehicle."
 msgstr "Dieser Eintrag ist kein Fahrzeug."
 
-#: includes/class-fahrzeugsync-admin.php:348
+#: includes/class-wmds-admin.php:348
 msgid "This vehicle has no mobile.de ad ID and cannot be reloaded."
 msgstr "Für dieses Fahrzeug ist keine mobile.de-Anzeigen-ID hinterlegt; es kann nicht neu eingelesen werden."
 
 #. translators: %s: error message from the API.
-#: includes/class-fahrzeugsync-admin.php:363
+#: includes/class-wmds-admin.php:363
 msgid "Reload failed: %s"
 msgstr "Neu einlesen fehlgeschlagen: %s"
 
 #. translators: %s: the vehicle title.
-#: includes/class-fahrzeugsync-admin.php:376
+#: includes/class-wmds-admin.php:376
 msgid "“%s” was read again from mobile.de."
 msgstr "„%s“ wurde erneut von mobile.de eingelesen."
 
-#: includes/class-fahrzeugsync-admin.php:526
+#: includes/class-wmds-admin.php:526
 msgid "fahrzeugsync:"
 msgstr "fahrzeugsync:"
 
-#: includes/class-fahrzeugsync-admin.php:529
+#: includes/class-wmds-admin.php:529
 msgid "Open settings"
 msgstr "Einstellungen öffnen"
 
-#: includes/class-fahrzeugsync-admin.php:540 includes/class-fahrzeugsync-admin.php:1083
+#: includes/class-wmds-admin.php:540 includes/class-wmds-admin.php:1083
 msgid "Connection"
 msgstr "Verbindung"
 
-#: includes/class-fahrzeugsync-admin.php:559
+#: includes/class-wmds-admin.php:559
 msgid "fahrzeugsync"
 msgstr "fahrzeugsync"
 
-#: includes/class-fahrzeugsync-admin.php:565
+#: includes/class-wmds-admin.php:565
 msgid "Settings sections"
 msgstr "Bereiche der Einstellungen"
 
-#: includes/class-fahrzeugsync-admin.php:606
+#: includes/class-wmds-admin.php:606
 msgid "Vehicles published"
 msgstr "Veröffentlichte Fahrzeuge"
 
-#: includes/class-fahrzeugsync-admin.php:604 includes/class-fahrzeugsync-admin.php:917
+#: includes/class-wmds-admin.php:604 includes/class-wmds-admin.php:917
 msgid "Last run"
 msgstr "Letzter Lauf"
 
-#: includes/class-fahrzeugsync-admin.php:620 includes/class-fahrzeugsync-admin.php:926
+#: includes/class-wmds-admin.php:620 includes/class-wmds-admin.php:926
 msgid "not scheduled"
 msgstr "nicht eingeplant"
 
-#: includes/class-fahrzeugsync-admin.php:624
+#: includes/class-wmds-admin.php:624
 msgid "Next run"
 msgstr "Nächster Lauf"
 
-#: includes/class-fahrzeugsync-admin.php:632
+#: includes/class-wmds-admin.php:632
 msgid "full"
 msgstr "vollständig"
 
-#: includes/class-fahrzeugsync-admin.php:636
+#: includes/class-wmds-admin.php:636
 msgid "Next run type"
 msgstr "Art des nächsten Laufs"
 
-#: includes/class-fahrzeugsync-admin.php:657
+#: includes/class-wmds-admin.php:657
 msgid "Store the mobile.de credentials"
 msgstr "Zugangsdaten von mobile.de hinterlegen"
 
-#: includes/class-fahrzeugsync-admin.php:659
+#: includes/class-wmds-admin.php:659
 msgid "Enter now"
 msgstr "Jetzt eintragen"
 
-#: includes/class-fahrzeugsync-admin.php:663
+#: includes/class-wmds-admin.php:663
 msgid "Test the connection"
 msgstr "Verbindung testen"
 
-#: includes/class-fahrzeugsync-admin.php:665
+#: includes/class-wmds-admin.php:665
 msgid "Run the test"
 msgstr "Test starten"
 
-#: includes/class-fahrzeugsync-admin.php:669
+#: includes/class-wmds-admin.php:669
 msgid "Import the inventory once"
 msgstr "Bestand einmal importieren"
 
-#: includes/class-fahrzeugsync-admin.php:671
+#: includes/class-wmds-admin.php:671
 msgid "Start the import"
 msgstr "Import starten"
 
-#: includes/class-fahrzeugsync-admin.php:675
+#: includes/class-wmds-admin.php:675
 msgid "Confirm the schedule is running"
 msgstr "Prüfen, ob der Zeitplan läuft"
 
-#: includes/class-fahrzeugsync-admin.php:677
+#: includes/class-wmds-admin.php:677
 msgid "Check"
 msgstr "Prüfen"
 
-#: includes/class-fahrzeugsync-admin.php:682
+#: includes/class-wmds-admin.php:682
 msgid "Getting started"
 msgstr "Erste Schritte"
 
-#: includes/class-fahrzeugsync-admin.php:715
+#: includes/class-wmds-admin.php:715
 msgid "API credentials"
 msgstr "API-Zugangsdaten"
 
-#: includes/class-fahrzeugsync-admin.php:719
+#: includes/class-wmds-admin.php:719
 msgid "Username"
 msgstr "Benutzername"
 
-#: includes/class-fahrzeugsync-admin.php:724
+#: includes/class-wmds-admin.php:724
 msgid "Your mobile.de API username."
 msgstr "Der API-Benutzername von mobile.de."
 
-#: includes/class-fahrzeugsync-admin.php:729
+#: includes/class-wmds-admin.php:729
 msgid "Password"
 msgstr "Passwort"
 
-#: includes/class-fahrzeugsync-admin.php:735
+#: includes/class-wmds-admin.php:735
 msgid "········ (stored)"
 msgstr "········ (hinterlegt)"
 
-#: includes/class-fahrzeugsync-admin.php:738
+#: includes/class-wmds-admin.php:738
 msgid "Show password"
 msgstr "Passwort anzeigen"
 
-#: includes/class-fahrzeugsync-admin.php:743
+#: includes/class-wmds-admin.php:743
 msgid "Stored unencrypted in the WordPress database, as is usual for options. Leave empty to keep the stored password."
 msgstr "Wird unverschlüsselt in der WordPress-Datenbank abgelegt, wie bei Optionen üblich. Leer lassen, um das hinterlegte Passwort zu behalten."
 
-#: includes/class-fahrzeugsync-admin.php:751
+#: includes/class-wmds-admin.php:751
 msgid "Which inventory"
 msgstr "Welcher Bestand"
 
-#: includes/class-fahrzeugsync-admin.php:753
+#: includes/class-wmds-admin.php:753
 msgid "Use only one of the two options. Saving clears the other."
 msgstr "Bitte nur eine der beiden Angaben verwenden. Beim Speichern wird die jeweils andere geleert."
 
-#: includes/class-fahrzeugsync-admin.php:759
+#: includes/class-wmds-admin.php:759
 msgid "Seller ID"
 msgstr "Verkäufer-ID"
 
-#: includes/class-fahrzeugsync-admin.php:760
+#: includes/class-wmds-admin.php:760
 msgid "recommended"
 msgstr "empfohlen"
 
-#: includes/class-fahrzeugsync-admin.php:764
+#: includes/class-wmds-admin.php:764
 msgid "e.g. 12345678"
 msgstr "z. B. 12345678"
 
-#: includes/class-fahrzeugsync-admin.php:767
+#: includes/class-wmds-admin.php:767
 msgid "The dealer's numeric identifier. This is the method mobile.de documents for querying an inventory."
 msgstr "Die numerische Kennung des Händlers. Dies ist die von mobile.de dokumentierte Methode, einen Bestand abzufragen."
 
-#: includes/class-fahrzeugsync-admin.php:773
+#: includes/class-wmds-admin.php:773
 msgid "Dealer name (vanity)"
 msgstr "Händlername (Vanity)"
 
-#: includes/class-fahrzeugsync-admin.php:774
+#: includes/class-wmds-admin.php:774
 msgid "undocumented"
 msgstr "undokumentiert"
 
-#: includes/class-fahrzeugsync-admin.php:778
+#: includes/class-wmds-admin.php:778
 msgid "e.g. EXAMPLEDEALER"
 msgstr "z. B. BEISPIELHAENDLER"
 
 #. translators: %s: the URL pattern home.mobile.de/NAME, already marked up.
-#: includes/class-fahrzeugsync-admin.php:784
+#: includes/class-wmds-admin.php:784
 msgid "The name from %s. This parameter is undocumented and may not be supported by mobile.de in the long term."
 msgstr "Der Name aus %s. Dieser Parameter ist nicht dokumentiert und wird von mobile.de möglicherweise nicht dauerhaft unterstützt."
 
-#: includes/class-fahrzeugsync-admin.php:793 includes/class-fahrzeugsync-admin.php:869
+#: includes/class-wmds-admin.php:793 includes/class-wmds-admin.php:869
 msgid "Save"
 msgstr "Speichern"
 
-#: includes/class-fahrzeugsync-admin.php:798 includes/class-fahrzeugsync-admin.php:805
+#: includes/class-wmds-admin.php:798 includes/class-wmds-admin.php:805
 msgid "Delete credentials"
 msgstr "Zugangsdaten löschen"
 
-#: includes/class-fahrzeugsync-admin.php:800
+#: includes/class-wmds-admin.php:800
 msgid "Removes the username, password and seller ID or dealer name from the database. Vehicles already imported are kept."
 msgstr "Entfernt Benutzername, Passwort sowie Verkäufer-ID bzw. Händlername aus der Datenbank. Bereits importierte Fahrzeuge bleiben erhalten."
 
-#: includes/class-fahrzeugsync-admin.php:807
+#: includes/class-wmds-admin.php:807
 msgid "Delete the stored credentials?"
 msgstr "Die hinterlegten Zugangsdaten löschen?"
 
-#: includes/class-fahrzeugsync-admin.php:825
+#: includes/class-wmds-admin.php:825
 msgid "Run every"
 msgstr "Lauf alle"
 
-#: includes/class-fahrzeugsync-admin.php:830
+#: includes/class-wmds-admin.php:830
 msgid "Every 5 minutes"
 msgstr "Alle 5 Minuten"
 
-#: includes/class-fahrzeugsync-admin.php:831
+#: includes/class-wmds-admin.php:831
 msgid "Every 15 minutes (recommended)"
 msgstr "Alle 15 Minuten (empfohlen)"
 
-#: includes/class-fahrzeugsync-admin.php:832
+#: includes/class-wmds-admin.php:832
 msgid "Every 30 minutes"
 msgstr "Alle 30 Minuten"
 
-#: includes/class-fahrzeugsync-admin.php:833
+#: includes/class-wmds-admin.php:833
 msgid "Hourly"
 msgstr "Stündlich"
 
-#: includes/class-fahrzeugsync-admin.php:812
+#: includes/class-wmds-admin.php:812
 msgid "Once a day"
 msgstr "Einmal täglich"
 
-#: includes/class-fahrzeugsync-admin.php:851
+#: includes/class-wmds-admin.php:851
 msgid "Label language"
 msgstr "Sprache der Bezeichnungen"
 
-#: includes/class-fahrzeugsync-admin.php:855
+#: includes/class-wmds-admin.php:855
 msgid "Site language"
 msgstr "Sprache der Website"
 
-#: includes/class-fahrzeugsync-admin.php:864
+#: includes/class-wmds-admin.php:864
 msgid "Language of the reference data labels (transmission, fuel, colours …). Labels are applied during import, so a change takes effect after the next full sync."
 msgstr "Sprache der Bezeichnungen aus den Referenzdaten (Getriebe, Kraftstoff, Farben …). Sie werden beim Import übernommen; eine Änderung wirkt sich daher erst nach dem nächsten vollständigen Sync aus."
 
-#: includes/class-fahrzeugsync-admin.php:874
+#: includes/class-wmds-admin.php:874
 msgid "How runs are triggered"
 msgstr "Auslösung der Läufe"
 
-#: includes/class-fahrzeugsync-admin.php:885
+#: includes/class-wmds-admin.php:885
 msgid "German"
 msgstr "Deutsch"
 
-#: includes/class-fahrzeugsync-admin.php:886
+#: includes/class-wmds-admin.php:886
 msgid "English"
 msgstr "Englisch"
 
-#: includes/class-fahrzeugsync-admin.php:887
+#: includes/class-wmds-admin.php:887
 msgid "French"
 msgstr "Französisch"
 
-#: includes/class-fahrzeugsync-admin.php:888
+#: includes/class-wmds-admin.php:888
 msgid "Italian"
 msgstr "Italienisch"
 
-#: includes/class-fahrzeugsync-admin.php:889
+#: includes/class-wmds-admin.php:889
 msgid "Spanish"
 msgstr "Spanisch"
 
-#: includes/class-fahrzeugsync-admin.php:890
+#: includes/class-wmds-admin.php:890
 msgid "Dutch"
 msgstr "Niederländisch"
 
-#: includes/class-fahrzeugsync-admin.php:891
+#: includes/class-wmds-admin.php:891
 msgid "Polish"
 msgstr "Polnisch"
 
 #. translators: 1: DISABLE_WP_CRON, 2: wp cron event run --due-now, 3: wp-cron.php - all marked up as code.
-#: includes/class-fahrzeugsync-admin.php:906
+#: includes/class-wmds-admin.php:906
 msgid "<strong>WP-Cron is disabled</strong> (%1$s). This is the recommended setting, provided a system cron calls %2$s or %3$s regularly. Otherwise, no synchronisation takes place."
 msgstr "<strong>WP-Cron ist deaktiviert</strong> (%1$s). Das ist die empfohlene Einstellung – vorausgesetzt, ein System-Cron ruft regelmäßig %2$s oder %3$s auf. Andernfalls findet keine Synchronisation statt."
 
 #. translators: %s: the DISABLE_WP_CRON define, already marked up as code.
-#: includes/class-fahrzeugsync-admin.php:916
+#: includes/class-wmds-admin.php:916
 msgid "<strong>WP-Cron is triggered by page views, not by a timer.</strong> On sites with little traffic, runs are delayed accordingly. A more reliable option is %s together with a cron job at your host."
 msgstr "<strong>WP-Cron wird durch Seitenaufrufe ausgelöst, nicht zeitgesteuert.</strong> Bei geringem Besucheraufkommen verzögern sich die Läufe entsprechend. Zuverlässiger ist %s in Verbindung mit einem Cronjob beim Hoster."
 
-#: includes/class-fahrzeugsync-admin.php:925
+#: includes/class-wmds-admin.php:925
 msgid "Next scheduled run:"
 msgstr "Nächster geplanter Lauf:"
 
-#: includes/class-fahrzeugsync-admin.php:947 includes/class-fahrzeugsync-admin.php:1033
+#: includes/class-wmds-admin.php:947 includes/class-wmds-admin.php:1033
 msgid "Time"
 msgstr "Zeitpunkt"
 
 #. translators: %d: number of vehicles still pending.
-#: includes/class-fahrzeugsync-admin.php:990
+#: includes/class-wmds-admin.php:990
 msgid "%d vehicles"
 msgstr "%d Fahrzeuge"
 
-#: includes/class-fahrzeugsync-admin.php:1005
+#: includes/class-wmds-admin.php:1005
 msgid "Log"
 msgstr "Protokoll"
 
-#: includes/class-fahrzeugsync-admin.php:1010
+#: includes/class-wmds-admin.php:1010
 msgid "Problems only"
 msgstr "Nur Probleme"
 
-#: includes/class-fahrzeugsync-admin.php:1013
+#: includes/class-wmds-admin.php:1013
 msgid "Download"
 msgstr "Herunterladen"
 
-#: includes/class-fahrzeugsync-admin.php:1018
+#: includes/class-wmds-admin.php:1018
 msgid "Clear"
 msgstr "Leeren"
 
-#: includes/class-fahrzeugsync-admin.php:1020
+#: includes/class-wmds-admin.php:1020
 msgid "Clear the log?"
 msgstr "Das Protokoll leeren?"
 
-#: includes/class-fahrzeugsync-admin.php:1028
+#: includes/class-wmds-admin.php:1028
 msgid "The log is empty."
 msgstr "Das Protokoll ist leer."
 
-#: includes/class-fahrzeugsync-admin.php:1034
+#: includes/class-wmds-admin.php:1034
 msgid "Message"
 msgstr "Meldung"
 
-#: includes/class-fahrzeugsync-admin.php:1084
+#: includes/class-wmds-admin.php:1084
 msgid "Asks mobile.de for a single vehicle. Writes nothing."
 msgstr "Fragt bei mobile.de ein einzelnes Fahrzeug ab. Schreibt nichts."
 
-#: includes/class-fahrzeugsync-admin.php:1087 includes/class-fahrzeugsync-admin.php:1092
+#: includes/class-wmds-admin.php:1087 includes/class-wmds-admin.php:1092
 msgid "Test connection"
 msgstr "Verbindung testen"
 
-#: includes/class-fahrzeugsync-admin.php:1099
+#: includes/class-wmds-admin.php:1099
 msgid "Runs the sync in batches of 20 vehicles until all are processed. Leaving this page interrupts the process; the schedule processes the remaining vehicles automatically."
 msgstr "Führt den Sync in Paketen von 20 Fahrzeugen aus, bis alle verarbeitet sind. Beim Verlassen dieser Seite wird der Vorgang unterbrochen; die verbleibenden Fahrzeuge verarbeitet der Zeitplan automatisch."
 
-#: includes/class-fahrzeugsync-admin.php:1103 includes/class-fahrzeugsync-admin.php:1112 includes/class-fahrzeugsync-adminbar.php:178
+#: includes/class-wmds-admin.php:1103 includes/class-wmds-admin.php:1112 includes/class-wmds-adminbar.php:178
 msgid "Sync now"
 msgstr "Jetzt synchronisieren"
 
 #. translators: %s: the WP-CLI command, already marked up.
-#: includes/class-fahrzeugsync-admin.php:1118
+#: includes/class-wmds-admin.php:1118
 msgid "For the initial import of a large inventory, the command line is recommended because it has no time limit: %s"
 msgstr "Für den ersten Import eines großen Bestands empfiehlt sich die Kommandozeile, da dort kein Zeitlimit gilt: %s"
 
-#: includes/class-fahrzeugsync-admin.php:1126
+#: includes/class-wmds-admin.php:1126
 msgid "Maintenance"
 msgstr "Wartung"
 
-#: includes/class-fahrzeugsync-admin.php:1131
+#: includes/class-wmds-admin.php:1131
 msgid "Force a full sync"
 msgstr "Vollständigen Sync erzwingen"
 
-#: includes/class-fahrzeugsync-admin.php:1133
+#: includes/class-wmds-admin.php:1133
 msgid "Resets the change marker. The next run reads all listings instead of only changed ones and removes sold vehicles."
 msgstr "Setzt den Änderungsstand zurück. Der nächste Lauf liest alle Anzeigen statt nur der geänderten und entfernt dabei verkaufte Fahrzeuge."
 
-#: includes/class-fahrzeugsync-admin.php:1140
+#: includes/class-wmds-admin.php:1140
 msgid "Force"
 msgstr "Erzwingen"
 
-#: includes/class-fahrzeugsync-admin.php:1142
+#: includes/class-wmds-admin.php:1142
 msgid "The change marker will be reset and the next run will read the entire inventory. Continue?"
 msgstr "Der Änderungsstand wird zurückgesetzt; der nächste Lauf liest den gesamten Bestand neu ein. Fortfahren?"
 
-#: includes/class-fahrzeugsync-admin.php:1149
+#: includes/class-wmds-admin.php:1149
 msgid "Re-fetch reference data"
 msgstr "Referenzdaten neu holen"
 
-#: includes/class-fahrzeugsync-admin.php:1151
+#: includes/class-wmds-admin.php:1151
 msgid "Deletes the cached labels for transmission, fuel and colours, as well as the logo index."
 msgstr "Löscht die zwischengespeicherten Bezeichnungen für Getriebe, Kraftstoff und Farben sowie den Logo-Index."
 
-#: includes/class-fahrzeugsync-admin.php:1155
+#: includes/class-wmds-admin.php:1155
 msgid "Discard"
 msgstr "Verwerfen"
 
 #. translators: %d: number of vehicles in the inventory.
-#: includes/class-fahrzeugsync-adminbar.php:66 templates/archive-fahrzeuge.php:23
+#: includes/class-wmds-adminbar.php:66 templates/archive-fahrzeuge.php:23
 msgid "%d vehicle"
 msgid_plural "%d vehicles"
 msgstr[0] "%d Fahrzeug"
 msgstr[1] "%d Fahrzeuge"
 
-#: includes/class-fahrzeugsync-adminbar.php:104
+#: includes/class-wmds-adminbar.php:104
 msgid "Enter credentials"
 msgstr "Zugangsdaten eintragen"
 
 #. translators: 1: date and time of the last run, 2: its result.
-#: includes/class-fahrzeugsync-adminbar.php:119
+#: includes/class-wmds-adminbar.php:119
 msgid "Last run: %1$s — %2$s"
 msgstr "Letzter Lauf: %1$s — %2$s"
 
 #. translators: %s: a human-readable duration, e.g. "12 mins".
-#: includes/class-fahrzeugsync-adminbar.php:135
+#: includes/class-wmds-adminbar.php:135
 msgid "Next run in %s"
 msgstr "Nächster Lauf in %s"
 
-#: includes/class-fahrzeugsync-adminbar.php:138
+#: includes/class-wmds-adminbar.php:138
 msgid "No run scheduled"
 msgstr "Kein Lauf eingeplant"
 
 #. translators: %d: number of vehicles still queued.
-#: includes/class-fahrzeugsync-adminbar.php:150
+#: includes/class-wmds-adminbar.php:150
 msgid "%d vehicles still queued"
 msgstr "Noch %d Fahrzeuge in der Warteschlange"
 
-#: includes/class-fahrzeugsync-adminbar.php:168 includes/class-fahrzeugsync-dashboard.php:237
+#: includes/class-wmds-adminbar.php:168 includes/class-wmds-dashboard.php:237
 msgid "All vehicles"
 msgstr "Alle Fahrzeuge"
 
-#: includes/class-fahrzeugsync-adminbar.php:188 includes/class-fahrzeugsync-dashboard.php:244
+#: includes/class-wmds-adminbar.php:188 includes/class-wmds-dashboard.php:244
 msgid "Sync settings"
 msgstr "Sync-Einstellungen"
 
-#: includes/class-fahrzeugsync-adminbar.php:219 includes/class-fahrzeugsync-posts.php:426
+#: includes/class-wmds-adminbar.php:219 includes/class-wmds-posts.php:426
 msgid "Reload this vehicle"
 msgstr "Dieses Fahrzeug neu einlesen"
 
-#: includes/class-fahrzeugsync-adminbar.php:230 includes/class-fahrzeugsync-posts.php:418
+#: includes/class-wmds-adminbar.php:230 includes/class-wmds-posts.php:418
 msgid "View the ad on mobile.de"
 msgstr "Anzeige auf mobile.de ansehen"
 
 #. translators: %s: number of vehicles, already formatted.
-#: includes/class-fahrzeugsync-dashboard.php:260
+#: includes/class-wmds-dashboard.php:260
 msgid "%s Vehicle"
 msgid_plural "%s Vehicles"
 msgstr[0] "%s Fahrzeug"
 msgstr[1] "%s Fahrzeuge"
 
-#: includes/class-fahrzeugsync-dashboard.php:29
+#: includes/class-wmds-dashboard.php:29
 msgid "fahrzeugsync — newest vehicles"
 msgstr "fahrzeugsync – neueste Fahrzeuge"
 
-#: includes/class-fahrzeugsync-dashboard.php:61
+#: includes/class-wmds-dashboard.php:61
 msgid "Newest import first"
 msgstr "Zuletzt importierte zuerst"
 
-#: includes/class-fahrzeugsync-dashboard.php:62
+#: includes/class-wmds-dashboard.php:62
 msgid "Most recently changed first"
 msgstr "Zuletzt geänderte zuerst"
 
-#: includes/class-fahrzeugsync-dashboard.php:63
+#: includes/class-wmds-dashboard.php:63
 msgid "Most expensive first"
 msgstr "Teuerste zuerst"
 
-#: includes/class-fahrzeugsync-dashboard.php:87
+#: includes/class-wmds-dashboard.php:87
 msgid "Number of vehicles"
 msgstr "Anzahl der Fahrzeuge"
 
-#: includes/class-fahrzeugsync-dashboard.php:95
+#: includes/class-wmds-dashboard.php:95
 msgid "Sort by"
 msgstr "Sortierung"
 
-#: includes/class-fahrzeugsync-dashboard.php:115
+#: includes/class-wmds-dashboard.php:115
 msgid "No vehicles yet."
 msgstr "Noch keine Fahrzeuge."
 
 #. translators: %s: date and time of the last run.
-#: includes/class-fahrzeugsync-dashboard.php:147
+#: includes/class-wmds-dashboard.php:147
 msgid "last run %s"
 msgstr "letzter Lauf %s"
 
-#: includes/class-fahrzeugsync-dashboard.php:160
+#: includes/class-wmds-dashboard.php:160
 msgid "Open sync settings"
 msgstr "Sync-Einstellungen öffnen"
 
-#: includes/class-fahrzeugsync-json-mapper.php:194
+#: includes/class-wmds-json-mapper.php:194
 msgid "New inspection on purchase"
 msgstr "HU/AU neu bei Kauf"
 
-#: includes/class-fahrzeugsync-json-mapper.php:226
+#: includes/class-wmds-json-mapper.php:226
 msgid "Immediately"
 msgstr "Sofort"
 
-#: includes/class-fahrzeugsync-json-mapper.php:288
+#: includes/class-wmds-json-mapper.php:288
 msgid "ABS"
 msgstr "ABS"
 
-#: includes/class-fahrzeugsync-json-mapper.php:289
+#: includes/class-wmds-json-mapper.php:289
 msgid "Rain sensor"
 msgstr "Regensensor"
 
-#: includes/class-fahrzeugsync-json-mapper.php:290
+#: includes/class-wmds-json-mapper.php:290
 msgid "Auxiliary heating"
 msgstr "Standheizung"
 
-#: includes/class-fahrzeugsync-json-mapper.php:291
+#: includes/class-wmds-json-mapper.php:291
 msgid "Central locking"
 msgstr "Zentralverriegelung"
 
-#: includes/class-fahrzeugsync-json-mapper.php:292
+#: includes/class-wmds-json-mapper.php:292
 msgid "Electrically adjustable seats"
 msgstr "Elektrisch verstellbare Sitze"
 
-#: includes/class-fahrzeugsync-json-mapper.php:293
+#: includes/class-wmds-json-mapper.php:293
 msgid "Electrically adjustable mirrors"
 msgstr "Elektrisch verstellbare Außenspiegel"
 
-#: includes/class-fahrzeugsync-json-mapper.php:294
+#: includes/class-wmds-json-mapper.php:294
 msgid "Heated seats"
 msgstr "Sitzheizung"
 
-#: includes/class-fahrzeugsync-json-mapper.php:295
+#: includes/class-wmds-json-mapper.php:295
 msgid "Electric windows"
 msgstr "Elektrische Fensterheber"
 
-#: includes/class-fahrzeugsync-json-mapper.php:296
+#: includes/class-wmds-json-mapper.php:296
 msgid "ESP"
 msgstr "ESP"
 
-#: includes/class-fahrzeugsync-json-mapper.php:297
+#: includes/class-wmds-json-mapper.php:297
 msgid "Front fog lights"
 msgstr "Nebelscheinwerfer"
 
-#: includes/class-fahrzeugsync-json-mapper.php:298
+#: includes/class-wmds-json-mapper.php:298
 msgid "Full service history"
 msgstr "Scheckheftgepflegt"
 
-#: includes/class-fahrzeugsync-json-mapper.php:299
+#: includes/class-wmds-json-mapper.php:299
 msgid "Head-up display"
 msgstr "Head-up-Display"
 
-#: includes/class-fahrzeugsync-json-mapper.php:300
+#: includes/class-wmds-json-mapper.php:300
 msgid "Immobiliser"
 msgstr "Wegfahrsperre"
 
-#: includes/class-fahrzeugsync-json-mapper.php:301
+#: includes/class-wmds-json-mapper.php:301
 msgid "Isofix"
 msgstr "Isofix"
 
-#: includes/class-fahrzeugsync-json-mapper.php:302
+#: includes/class-wmds-json-mapper.php:302
 msgid "Light sensor"
 msgstr "Lichtsensor"
 
-#: includes/class-fahrzeugsync-json-mapper.php:303
+#: includes/class-wmds-json-mapper.php:303
 msgid "Metallic paint"
 msgstr "Metallic-Lackierung"
 
-#: includes/class-fahrzeugsync-json-mapper.php:304
+#: includes/class-wmds-json-mapper.php:304
 msgid "Multifunction steering wheel"
 msgstr "Multifunktionslenkrad"
 
-#: includes/class-fahrzeugsync-json-mapper.php:305
+#: includes/class-wmds-json-mapper.php:305
 msgid "Navigation system"
 msgstr "Navigationssystem"
 
-#: includes/class-fahrzeugsync-json-mapper.php:306
+#: includes/class-wmds-json-mapper.php:306
 msgid "Panoramic glass roof"
 msgstr "Panorama-Glasdach"
 
-#: includes/class-fahrzeugsync-json-mapper.php:307
+#: includes/class-wmds-json-mapper.php:307
 msgid "Power steering"
 msgstr "Servolenkung"
 
-#: includes/class-fahrzeugsync-json-mapper.php:308
+#: includes/class-wmds-json-mapper.php:308
 msgid "Start/stop system"
 msgstr "Start-Stopp-Automatik"
 
-#: includes/class-fahrzeugsync-json-mapper.php:309
+#: includes/class-wmds-json-mapper.php:309
 msgid "Sunroof"
 msgstr "Schiebedach"
 
-#: includes/class-fahrzeugsync-json-mapper.php:310
+#: includes/class-wmds-json-mapper.php:310
 msgid "Traction control"
 msgstr "Traktionskontrolle"
 
-#: includes/class-fahrzeugsync-json-mapper.php:311
+#: includes/class-wmds-json-mapper.php:311
 msgid "Xenon headlights"
 msgstr "Xenon-Scheinwerfer"
 
-#: includes/class-fahrzeugsync-json-mapper.php:312
+#: includes/class-wmds-json-mapper.php:312
 msgid "Cornering lights"
 msgstr "Kurvenlicht"
 
-#: includes/class-fahrzeugsync-json-mapper.php:313
+#: includes/class-wmds-json-mapper.php:313
 msgid "Daytime running lights"
 msgstr "Tagfahrlicht"
 
-#: includes/class-fahrzeugsync-json-mapper.php:314
+#: includes/class-wmds-json-mapper.php:314
 msgid "Cruise control"
 msgstr "Tempomat"
 
-#: includes/class-fahrzeugsync-json-mapper.php:315
+#: includes/class-wmds-json-mapper.php:315
 msgid "Parking sensors"
 msgstr "Einparkhilfe"
 
-#: includes/class-fahrzeugsync-posts.php:57
+#: includes/class-wmds-posts.php:57
 msgid "Photo"
 msgstr "Foto"
 
-#: includes/class-fahrzeugsync-posts.php:63
+#: includes/class-wmds-posts.php:63
 msgid "Make & model"
 msgstr "Marke & Modell"
 
-#: includes/class-fahrzeugsync-posts.php:64
+#: includes/class-wmds-posts.php:64
 msgid "Price"
 msgstr "Preis"
 
-#: includes/class-fahrzeugsync-posts.php:65 includes/class-fahrzeugsync-vehicle.php:144 includes/class-fahrzeugsync-vehicle.php:163
+#: includes/class-wmds-posts.php:65 includes/class-wmds-vehicle.php:144 includes/class-wmds-vehicle.php:163
 msgid "Mileage"
 msgstr "Kilometerstand"
 
-#: includes/class-fahrzeugsync-posts.php:66 includes/class-fahrzeugsync-vehicle.php:145 includes/class-fahrzeugsync-vehicle.php:161
+#: includes/class-wmds-posts.php:66 includes/class-wmds-vehicle.php:145 includes/class-wmds-vehicle.php:161
 msgid "First registration"
 msgstr "Erstzulassung"
 
-#: includes/class-fahrzeugsync-posts.php:67
+#: includes/class-wmds-posts.php:67
 msgid "mobile.de ad"
 msgstr "mobile.de-Anzeige"
 
-#: includes/class-fahrzeugsync-posts.php:131
+#: includes/class-wmds-posts.php:131
 msgid "No photo imported"
 msgstr "Kein Foto importiert"
 
-#: includes/class-fahrzeugsync-posts.php:166
+#: includes/class-wmds-posts.php:166
 msgid "Created manually, not imported. The sync does not modify this entry."
 msgstr "Manuell angelegt, nicht importiert. Der Sync verändert diesen Eintrag nicht."
 
-#: includes/class-fahrzeugsync-posts.php:167
+#: includes/class-wmds-posts.php:167
 msgid "not synced"
 msgstr "nicht synchronisiert"
 
-#: includes/class-fahrzeugsync-posts.php:232
+#: includes/class-wmds-posts.php:232
 msgid "Filter by make"
 msgstr "Nach Marke filtern"
 
-#: includes/class-fahrzeugsync-posts.php:234
+#: includes/class-wmds-posts.php:234
 msgid "All makes"
 msgstr "Alle Marken"
 
-#: includes/class-fahrzeugsync-posts.php:359
+#: includes/class-wmds-posts.php:359
 msgid "Reload from mobile.de"
 msgstr "Von mobile.de neu einlesen"
 
-#: includes/class-fahrzeugsync-posts.php:367
+#: includes/class-wmds-posts.php:367
 msgid "View on mobile.de"
 msgstr "Auf mobile.de ansehen"
 
-#: includes/class-fahrzeugsync-posts.php:377
+#: includes/class-wmds-posts.php:377
 msgid "mobile.de source"
 msgstr "Quelle bei mobile.de"
 
-#: includes/class-fahrzeugsync-posts.php:392
+#: includes/class-wmds-posts.php:392
 msgid "This vehicle was not imported. The sync does not modify it."
 msgstr "Dieses Fahrzeug wurde nicht importiert. Der Sync verändert es nicht."
 
-#: includes/class-fahrzeugsync-posts.php:398
+#: includes/class-wmds-posts.php:398
 msgid "Ad ID"
 msgstr "Anzeigen-ID"
 
-#: includes/class-fahrzeugsync-posts.php:399
+#: includes/class-wmds-posts.php:399
 msgid "Changed on mobile.de"
 msgstr "Geändert auf mobile.de"
 
-#: includes/class-fahrzeugsync-posts.php:400
+#: includes/class-wmds-posts.php:400
 msgid "Photos imported"
 msgstr "Importierte Fotos"
 
-#: includes/class-fahrzeugsync-posts.php:452
+#: includes/class-wmds-posts.php:452
 msgid "Managed by the import."
 msgstr "Wird durch den Import verwaltet."
 
-#: includes/class-fahrzeugsync-posts.php:453
+#: includes/class-wmds-posts.php:453
 msgid "Title, description, fields and photos are overwritten as soon as the listing changes on mobile.de. Please make changes in the listing on mobile.de."
 msgstr "Titel, Beschreibung, Felder und Fotos werden überschrieben, sobald sich die Anzeige auf mobile.de ändert. Änderungen bitte direkt in der Anzeige auf mobile.de vornehmen."
 
-#: includes/class-fahrzeugsync-status.php:80
+#: includes/class-wmds-status.php:80
 msgid "Not configured"
 msgstr "Nicht konfiguriert"
 
-#: includes/class-fahrzeugsync-status.php:81
+#: includes/class-wmds-status.php:81
 msgid "Sync running"
 msgstr "Sync läuft"
 
-#: includes/class-fahrzeugsync-status.php:82
+#: includes/class-wmds-status.php:82
 msgid "Waiting for the first run"
 msgstr "Wartet auf den ersten Lauf"
 
-#: includes/class-fahrzeugsync-status.php:83
+#: includes/class-wmds-status.php:83
 msgid "Sync overdue"
 msgstr "Sync überfällig"
 
-#: includes/class-fahrzeugsync-status.php:84
+#: includes/class-wmds-status.php:84
 msgid "Last run had failures"
 msgstr "Letzter Lauf mit Fehlern"
 
-#: includes/class-fahrzeugsync-status.php:85
+#: includes/class-wmds-status.php:85
 msgid "Up to date"
 msgstr "Aktuell"
 
-#: includes/class-fahrzeugsync-status.php:99
+#: includes/class-wmds-status.php:99
 msgid "Username, password and seller ID (or dealer name) are missing. No vehicles will be imported until they are saved."
 msgstr "Benutzername, Passwort und die Verkäufer-ID (oder ersatzweise ein Händlername) fehlen. Bis sie hinterlegt sind, wird nichts importiert."
 
-#: includes/class-fahrzeugsync-status.php:100
+#: includes/class-wmds-status.php:100
 msgid "An import is in progress. Large inventories are processed in batches across several runs."
 msgstr "Ein Import läuft gerade. Große Bestände werden in Paketen über mehrere Läufe verarbeitet."
 
-#: includes/class-fahrzeugsync-status.php:101
+#: includes/class-wmds-status.php:101
 msgid "The credentials are saved, but no run has been completed yet. Please start the first import using the tools below."
 msgstr "Die Zugangsdaten sind hinterlegt, es wurde jedoch noch kein Lauf ausgeführt. Bitte den ersten Import unten unter „Werkzeuge“ starten."
 
-#: includes/class-fahrzeugsync-status.php:103
+#: includes/class-wmds-status.php:103
 msgid "Some vehicles could not be processed in the last run. See the log below for details."
 msgstr "Im letzten Lauf konnten einige Fahrzeuge nicht verarbeitet werden. Details enthält das Protokoll unten."
 
-#: includes/class-fahrzeugsync-status.php:104
+#: includes/class-wmds-status.php:104
 msgid "The inventory is in sync."
 msgstr "Der Bestand ist synchron."
 
 #. translators: 1: seen, 2: created, 3: updated, 4: skipped, 5: removed, 6: images.
-#: includes/class-fahrzeugsync-status.php:179
+#: includes/class-wmds-status.php:179
 msgid "%1$d seen · %2$d created · %3$d updated · %4$d skipped · %5$d removed · %6$d images"
 msgstr "%1$d gesehen · %2$d angelegt · %3$d aktualisiert · %4$d übersprungen · %5$d entfernt · %6$d Bilder"
 
-#: includes/class-fahrzeugsync-updater.php:233
+#: includes/class-wmds-updater.php:233
 msgid "No notes for this version."
 msgstr "Keine Hinweise zu dieser Version."
 
-#: includes/class-fahrzeugsync-vehicle.php:64
+#: includes/class-wmds-vehicle.php:64
 msgid "VAT not reclaimable"
 msgstr "MwSt. nicht ausweisbar"
 
-#: includes/class-fahrzeugsync-vehicle.php:69
+#: includes/class-wmds-vehicle.php:69
 msgid "incl. VAT"
 msgstr "inkl. MwSt."
 
 #. translators: %s: VAT rate as a number, e.g. 19.
-#: includes/class-fahrzeugsync-vehicle.php:73
+#: includes/class-wmds-vehicle.php:73
 msgid "incl. %s%% VAT"
 msgstr "inkl. %s %% MwSt."
 
 #. translators: %s: mileage, already formatted with separators.
-#: includes/class-fahrzeugsync-vehicle.php:83
+#: includes/class-wmds-vehicle.php:83
 msgid "%s km"
 msgstr "%s km"
 
 #. translators: 1: power in kilowatts, 2: the same power in metric horsepower.
-#: includes/class-fahrzeugsync-vehicle.php:94
+#: includes/class-wmds-vehicle.php:94
 msgid "%1$d kW (%2$d hp)"
 msgstr "%1$d kW (%2$d PS)"
 
 #. translators: %s: expiry month and year, e.g. 11.2027.
-#: includes/class-fahrzeugsync-vehicle.php:110
+#: includes/class-wmds-vehicle.php:110
 msgid "Inspection valid until %s"
 msgstr "HU gültig bis %s"
 
-#: includes/class-fahrzeugsync-vehicle.php:126
+#: includes/class-wmds-vehicle.php:126
 msgid "Available immediately"
 msgstr "Sofort verfügbar"
 
 #. translators: %s: a date, e.g. 01.09.2026.
-#: includes/class-fahrzeugsync-vehicle.php:135
+#: includes/class-wmds-vehicle.php:135
 msgid "Available from %s"
 msgstr "Verfügbar ab %s"
 
-#: includes/class-fahrzeugsync-vehicle.php:146 includes/class-fahrzeugsync-vehicle.php:168
+#: includes/class-wmds-vehicle.php:146 includes/class-wmds-vehicle.php:168
 msgid "Power"
 msgstr "Leistung"
 
-#: includes/class-fahrzeugsync-vehicle.php:147 includes/class-fahrzeugsync-vehicle.php:169
+#: includes/class-wmds-vehicle.php:147 includes/class-wmds-vehicle.php:169
 msgid "Transmission"
 msgstr "Getriebe"
 
-#: includes/class-fahrzeugsync-vehicle.php:148 includes/class-fahrzeugsync-vehicle.php:170
+#: includes/class-wmds-vehicle.php:148 includes/class-wmds-vehicle.php:170
 msgid "Fuel"
 msgstr "Kraftstoff"
 
-#: includes/class-fahrzeugsync-vehicle.php:159
+#: includes/class-wmds-vehicle.php:159
 msgid "Body type"
 msgstr "Fahrzeugtyp"
 
-#: includes/class-fahrzeugsync-vehicle.php:160
+#: includes/class-wmds-vehicle.php:160
 msgid "Condition"
 msgstr "Zustand"
 
-#: includes/class-fahrzeugsync-vehicle.php:162
+#: includes/class-wmds-vehicle.php:162
 msgid "Model year"
 msgstr "Baujahr"
 
-#: includes/class-fahrzeugsync-vehicle.php:164
+#: includes/class-wmds-vehicle.php:164
 msgid "Previous owners"
 msgstr "Fahrzeughalter"
 
-#: includes/class-fahrzeugsync-vehicle.php:165
+#: includes/class-wmds-vehicle.php:165
 msgid "Inspection"
 msgstr "HU"
 
-#: includes/class-fahrzeugsync-vehicle.php:167
+#: includes/class-wmds-vehicle.php:167
 msgid "Engine & transmission"
 msgstr "Motor & Getriebe"
 
-#: includes/class-fahrzeugsync-vehicle.php:171
+#: includes/class-wmds-vehicle.php:171
 msgid "Displacement"
 msgstr "Hubraum"
 
-#: includes/class-fahrzeugsync-vehicle.php:171
+#: includes/class-wmds-vehicle.php:171
 msgid "cm³"
 msgstr "cm³"
 
-#: includes/class-fahrzeugsync-vehicle.php:173
+#: includes/class-wmds-vehicle.php:173
 msgid "Exterior & interior"
 msgstr "Außen & Innen"
 
-#: includes/class-fahrzeugsync-vehicle.php:174
+#: includes/class-wmds-vehicle.php:174
 msgid "Exterior colour"
 msgstr "Außenfarbe"
 
-#: includes/class-fahrzeugsync-vehicle.php:175
+#: includes/class-wmds-vehicle.php:175
 msgid "Paint name"
 msgstr "Farbbezeichnung"
 
-#: includes/class-fahrzeugsync-vehicle.php:176
+#: includes/class-wmds-vehicle.php:176
 msgid "Interior"
 msgstr "Innenausstattung"
 
-#: includes/class-fahrzeugsync-vehicle.php:177
+#: includes/class-wmds-vehicle.php:177
 msgid "Doors"
 msgstr "Türen"
 
-#: includes/class-fahrzeugsync-vehicle.php:178
+#: includes/class-wmds-vehicle.php:178
 msgid "Seats"
 msgstr "Sitzplätze"
 
-#: includes/class-fahrzeugsync-vehicle.php:180
+#: includes/class-wmds-vehicle.php:180
 msgid "Energy & environment"
 msgstr "Energie & Umwelt"
 
-#: includes/class-fahrzeugsync-vehicle.php:181
+#: includes/class-wmds-vehicle.php:181
 msgid "Emission class"
 msgstr "Schadstoffklasse"
 
-#: includes/class-fahrzeugsync-vehicle.php:182
+#: includes/class-wmds-vehicle.php:182
 msgid "Emissions sticker"
 msgstr "Umweltplakette"
 
-#: includes/class-fahrzeugsync-vehicle.php:183
+#: includes/class-wmds-vehicle.php:183
 msgid "Consumption, combined"
 msgstr "Verbrauch, kombiniert"
 
-#: includes/class-fahrzeugsync-vehicle.php:183 includes/class-fahrzeugsync-vehicle.php:184 includes/class-fahrzeugsync-vehicle.php:185
+#: includes/class-wmds-vehicle.php:183 includes/class-wmds-vehicle.php:184 includes/class-wmds-vehicle.php:185
 msgid "l/100 km"
 msgstr "l/100 km"
 
-#: includes/class-fahrzeugsync-vehicle.php:184
+#: includes/class-wmds-vehicle.php:184
 msgid "Consumption, urban"
 msgstr "Verbrauch, innerorts"
 
-#: includes/class-fahrzeugsync-vehicle.php:185
+#: includes/class-wmds-vehicle.php:185
 msgid "Consumption, extra-urban"
 msgstr "Verbrauch, außerorts"
 
-#: includes/class-fahrzeugsync-vehicle.php:186
+#: includes/class-wmds-vehicle.php:186
 msgid "CO₂ emissions, combined"
 msgstr "CO₂-Emissionen, kombiniert"
 
-#: includes/class-fahrzeugsync-vehicle.php:186
+#: includes/class-wmds-vehicle.php:186
 msgid "g/km"
 msgstr "g/km"
 
-#: includes/class-fahrzeugsync-vehicle.php:187
+#: includes/class-wmds-vehicle.php:187
 msgid "Power consumption, combined"
 msgstr "Stromverbrauch, kombiniert"
 
-#: includes/class-fahrzeugsync-vehicle.php:187
+#: includes/class-wmds-vehicle.php:187
 msgid "kWh/100 km"
 msgstr "kWh/100 km"
 
-#: includes/class-fahrzeugsync-vehicle.php:189
+#: includes/class-wmds-vehicle.php:189
 msgid "Other"
 msgstr "Sonstiges"
 
-#: includes/class-fahrzeugsync-vehicle.php:190
+#: includes/class-wmds-vehicle.php:190
 msgid "Listing number"
 msgstr "Anzeigennummer"
 
-#: includes/class-fahrzeugsync-vehicle.php:191
+#: includes/class-wmds-vehicle.php:191
 msgid "Schwacke code"
 msgstr "Schwacke-Code"
 
-#: includes/class-fahrzeugsync-vehicle.php:232
+#: includes/class-wmds-vehicle.php:232
 msgid "Damaged, unrepaired"
 msgstr "Beschädigt, nicht repariert"
 
-#: includes/class-fahrzeugsync-vehicle.php:235
+#: includes/class-wmds-vehicle.php:235
 msgid "Not roadworthy"
 msgstr "Nicht fahrtauglich"
 
@@ -1031,15 +1031,15 @@ msgstr "Ausstattung"
 msgid "Further information on the official fuel consumption and the official specific CO₂ emissions of new passenger cars can be found in the guide on fuel consumption, CO₂ emissions and electricity consumption of new passenger cars, available free of charge at all points of sale and at %s."
 msgstr "Weitere Informationen zum offiziellen Kraftstoffverbrauch und zu den offiziellen spezifischen CO₂-Emissionen neuer Personenkraftwagen können dem „Leitfaden über den Kraftstoffverbrauch, die CO₂-Emissionen und den Stromverbrauch neuer Personenkraftwagen“ entnommen werden, der an allen Verkaufsstellen und bei der Deutschen Automobil Treuhand GmbH unter %s unentgeltlich erhältlich ist."
 
-#: includes/class-fahrzeugsync-status.php:160
+#: includes/class-wmds-status.php:160
 msgid "%1$s at %2$s"
 msgstr "%1$s um %2$s"
 
-#: includes/class-fahrzeugsync-status.php:181
+#: includes/class-wmds-status.php:181
 msgid "in %s"
 msgstr "in %s"
 
-#: includes/class-fahrzeugsync-status.php:188
+#: includes/class-wmds-status.php:188
 msgid "%s ago"
 msgstr "vor %s"
 
@@ -1172,354 +1172,354 @@ msgstr "Feinstaubplakette gelb"
 msgid "Emission sticker green"
 msgstr "Feinstaubplakette grün"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Platform"
 msgstr "Plattform"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "PHP version"
 msgstr "PHP-Version"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "The plugin needs at least PHP %s."
 msgstr "Das Plugin benötigt mindestens PHP %s."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "This PHP version no longer receives security updates. Please ask your host for PHP %s or later."
 msgstr "Für diese PHP-Version gibt es keine Sicherheitsupdates mehr. Bitte beim Hoster PHP %s oder neuer anfordern."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "WordPress version"
 msgstr "WordPress-Version"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "The plugin needs at least WordPress %s."
 msgstr "Das Plugin benötigt mindestens WordPress %s."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Required to process the API responses."
 msgstr "Wird zum Verarbeiten der API-Antworten benötigt."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Needed for the HTTPS calls to mobile.de."
 msgstr "Wird für die HTTPS-Aufrufe zu mobile.de benötigt."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Without this extension, WordPress uses PHP streams, which is slower."
 msgstr "Ohne diese Erweiterung verwendet WordPress PHP-Streams; das ist langsamer."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Without this extension, umlauts in descriptions may be corrupted when text is shortened."
 msgstr "Ohne diese Erweiterung können Umlaute in Beschreibungen beim Kürzen beschädigt werden."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "PHP extensions"
 msgstr "PHP-Erweiterungen"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "available"
 msgstr "vorhanden"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "missing"
 msgstr "fehlt"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Image processing"
 msgstr "Bildbearbeitung"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Without GD or Imagick, WordPress cannot make the thumbnail sizes for vehicle images."
 msgstr "Ohne GD oder Imagick kann WordPress keine Vorschaugrößen für Fahrzeugbilder erzeugen."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "no limit"
 msgstr "kein Limit"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Low, but the plugin can increase it for the duration of a run."
 msgstr "Niedrig; das Plugin kann den Wert jedoch für die Dauer eines Laufs erhöhen."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "set_time_limit() is disabled on this server. A run is therefore interrupted after a few vehicles and continued in the next one. With %d seconds, a complete batch can be processed in one run."
 msgstr "set_time_limit() ist auf diesem Server deaktiviert. Ein Lauf wird daher nach wenigen Fahrzeugen unterbrochen und beim nächsten fortgesetzt. Ab %d Sekunden lässt sich ein vollständiges Paket in einem Durchgang verarbeiten."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Limits"
 msgstr "Limits"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Execution time"
 msgstr "Ausführungszeit"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Memory limit"
 msgstr "Speicherlimit"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Below %s, there may not be enough memory to resize large vehicle photos."
 msgstr "Unter %s reicht der Arbeitsspeicher beim Verkleinern großer Fahrzeugfotos möglicherweise nicht aus."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "WordPress"
 msgstr "WordPress"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Uploads folder"
 msgstr "Uploads-Verzeichnis"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "writable"
 msgstr "beschreibbar"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "not writable"
 msgstr "nicht beschreibbar"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Vehicle images are stored in the media library, which requires write access."
 msgstr "Fahrzeugbilder werden in der Mediathek gespeichert; dafür sind Schreibrechte erforderlich."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Permalinks"
 msgstr "Permalinks"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "pretty"
 msgstr "sprechend"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "plain"
 msgstr "einfach"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Vehicle pages work without it, but their addresses remain numeric."
 msgstr "Fahrzeugseiten funktionieren auch ohne, ihre Adressen bleiben dann jedoch numerisch."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "URL rewriting"
 msgstr "URL-Umschreibung"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "disabled"
 msgstr "deaktiviert"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "enabled"
 msgstr "aktiviert"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "The recommended setting, as long as a system cron calls wp-cron.php regularly."
 msgstr "Die empfohlene Einstellung – vorausgesetzt, ein System-Cron ruft wp-cron.php regelmäßig auf."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Runs are triggered by page views and are delayed on sites with little traffic."
 msgstr "Läufe werden durch Seitenaufrufe ausgelöst und verzögern sich bei geringem Besucheraufkommen."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "URL rewriting is handled by the server configuration."
 msgstr "Die URL-Umschreibung übernimmt die Serverkonfiguration."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "not detectable"
 msgstr "nicht ermittelbar"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "The server does not report its modules. If vehicle pages open, URL rewriting works."
 msgstr "Der Server meldet keine Module. Lassen sich Fahrzeugseiten öffnen, funktioniert die URL-Umschreibung."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "mod_rewrite active"
 msgstr "mod_rewrite aktiv"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "mod_rewrite missing"
 msgstr "mod_rewrite fehlt"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Without this module, pretty permalinks for vehicle pages do not work."
 msgstr "Ohne dieses Modul funktionieren sprechende Permalinks für Fahrzeugseiten nicht."
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "Outbound requests"
 msgstr "Ausgehende Verbindungen"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "blocked"
 msgstr "blockiert"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "allowed"
 msgstr "erlaubt"
 
-#: includes/class-fahrzeugsync-requirements.php
+#: includes/class-wmds-requirements.php
 msgid "WP_HTTP_BLOCK_EXTERNAL is set and these hosts are not in WP_ACCESSIBLE_HOSTS: %s"
 msgstr "WP_HTTP_BLOCK_EXTERNAL ist gesetzt und diese Hosts stehen nicht in WP_ACCESSIBLE_HOSTS: %s"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Check for updates"
 msgstr "Nach Updates suchen"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Requirements"
 msgstr "Systemvoraussetzungen"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "%d requirement is not met. Reliable synchronisation is not possible until it is resolved."
 msgid_plural "%d requirements are not met. Reliable synchronisation is not possible until they are resolved."
 msgstr[0] "%d Voraussetzung ist nicht erfüllt. Bis dahin ist keine zuverlässige Synchronisation möglich."
 msgstr[1] "%d Voraussetzungen sind nicht erfüllt. Bis dahin ist keine zuverlässige Synchronisation möglich."
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "All requirements are met. %d item should be reviewed."
 msgid_plural "All requirements are met. %d items should be reviewed."
 msgstr[0] "Alle erforderlichen Voraussetzungen sind erfüllt. %d Hinweis sollte geprüft werden."
 msgstr[1] "Alle erforderlichen Voraussetzungen sind erfüllt. %d Hinweise sollten geprüft werden."
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Every check passed."
 msgstr "Alle Prüfungen bestanden."
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "WordPress provides further server information under %s."
 msgstr "Weitere Serverinformationen stellt WordPress unter %s bereit."
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Tools → Site Health → Info"
 msgstr "Werkzeuge → Website-Zustand → Infos"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgctxt "requirement check"
 msgid "Problem"
 msgstr "Problem"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgctxt "requirement check"
 msgid "Note"
 msgstr "Hinweis"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgctxt "requirement check"
 msgid "OK"
 msgstr "OK"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Synchronises a dealer's inventory on mobile.de with this site. The mobile.de Search API is queried on a schedule, and each listing is created as a regular WordPress post, compatible with themes, FacetWP and the block editor."
 msgstr "Synchronisiert den Fahrzeugbestand eines Händlers auf mobile.de mit dieser Website. Die mobile.de Search-API wird nach Zeitplan abgefragt; jedes Inserat wird als regulärer WordPress-Beitrag angelegt und ist damit mit Themes, FacetWP und dem Block-Editor kompatibel."
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Installed version"
 msgstr "Installierte Version"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "- version %s is available"
 msgstr "– Version %s ist verfügbar"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Post type"
 msgstr "Inhaltstyp"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Shortcodes"
 msgstr "Shortcodes"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Author"
 msgstr "Autor"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Licence"
 msgstr "Lizenz"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Help and source"
 msgstr "Hilfe und Quellcode"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Source code on GitHub"
 msgstr "Quellcode auf GitHub"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Report a problem"
 msgstr "Problem melden"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Release notes"
 msgstr "Versionshinweise"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "mobile.de Search API documentation"
 msgstr "Dokumentation der mobile.de Search-API"
 
-#: includes/class-fahrzeugsync-admin.php
+#: includes/class-wmds-admin.php
 msgid "Not affiliated with mobile.de. Access to the Search API is arranged with mobile.de directly."
 msgstr "Kein offizielles Angebot von mobile.de. Der Zugang zur Search-API wird direkt mit mobile.de vereinbart."
 
-#: includes/class-fahrzeugsync-facets.php:39
+#: includes/class-wmds-facets.php:39
 msgid "Search"
 msgstr "Suche"
 
-#: includes/class-fahrzeugsync-facets.php:43
+#: includes/class-wmds-facets.php:43
 msgid "Make"
 msgstr "Marke"
 
-#: includes/class-fahrzeugsync-facets.php:48
+#: includes/class-wmds-facets.php:48
 msgid "Model"
 msgstr "Modell"
 
-#: includes/class-fahrzeugsync-facets.php:87
+#: includes/class-wmds-facets.php:87
 msgid "km"
 msgstr "km"
 
-#: includes/class-fahrzeugsync-facets.php:94
+#: includes/class-wmds-facets.php:94
 msgid "kW"
 msgstr "kW"
 
-#: includes/class-fahrzeugsync-facets.php:120
+#: includes/class-wmds-facets.php:120
 msgid "Newest first"
 msgstr "Neueste zuerst"
 
-#: includes/class-fahrzeugsync-facets.php:126
+#: includes/class-wmds-facets.php:126
 msgid "Price, lowest first"
 msgstr "Preis, aufsteigend"
 
-#: includes/class-fahrzeugsync-facets.php:132
+#: includes/class-wmds-facets.php:132
 msgid "Price, highest first"
 msgstr "Preis, absteigend"
 
-#: includes/class-fahrzeugsync-facets.php:138
+#: includes/class-wmds-facets.php:138
 msgid "Mileage, lowest first"
 msgstr "Kilometerstand, aufsteigend"
 
-#: includes/class-fahrzeugsync-facets.php:144
+#: includes/class-wmds-facets.php:144
 msgid "Mileage, highest first"
 msgstr "Kilometerstand, absteigend"
 
-#: includes/class-fahrzeugsync-facets.php:150
+#: includes/class-wmds-facets.php:150
 msgid "First registration, newest first"
 msgstr "Erstzulassung, neueste zuerst"
 
-#: includes/class-fahrzeugsync-facets.php:156
+#: includes/class-wmds-facets.php:156
 msgid "First registration, oldest first"
 msgstr "Erstzulassung, älteste zuerst"
 
-#: includes/class-fahrzeugsync-facets.php:162
+#: includes/class-wmds-facets.php:162
 msgid "Power, highest first"
 msgstr "Leistung, absteigend"
 
-#: includes/class-fahrzeugsync-facets.php:736
+#: includes/class-wmds-facets.php:736
 msgid "%1$s to %2$s"
 msgstr "%1$s bis %2$s"
 
-#: includes/class-fahrzeugsync-facets.php:740
+#: includes/class-wmds-facets.php:740
 msgid "from %s"
 msgstr "ab %s"
 
-#: includes/class-fahrzeugsync-facets.php:744
+#: includes/class-wmds-facets.php:744
 msgid "up to %s"
 msgstr "bis %s"
 
@@ -1544,13 +1544,13 @@ msgid "Show vehicles"
 msgstr "Fahrzeuge anzeigen"
 
 #. translators: %s: number of vehicles
-#: includes/class-fahrzeugsync-facets.php
+#: includes/class-wmds-facets.php
 msgid "Show %s vehicle"
 msgid_plural "Show %s vehicles"
 msgstr[0] "%s Fahrzeug anzeigen"
 msgstr[1] "%s Fahrzeuge anzeigen"
 
-#: includes/class-fahrzeugsync-facets.php
+#: includes/class-wmds-facets.php
 msgid "No matching vehicles"
 msgstr "Keine passenden Fahrzeuge"
 
@@ -1574,207 +1574,207 @@ msgstr "Filter zurücksetzen"
 msgid "Available now"
 msgstr "Sofort verfügbar"
 
-#: includes/class-fahrzeugsync-admin.php:559 includes/class-fahrzeugsync-leads.php:142
+#: includes/class-wmds-admin.php:559 includes/class-wmds-leads.php:142
 msgid "Enquiries"
 msgstr "Anfragen"
 
-#: includes/class-fahrzeugsync-admin.php:875
+#: includes/class-wmds-admin.php:875
 msgid "The form on a vehicle page"
 msgstr "Das Formular auf der Fahrzeugseite"
 
-#: includes/class-fahrzeugsync-admin.php:877
+#: includes/class-wmds-admin.php:877
 msgid "Visitors can send an enquiry directly from the vehicle page. You receive it by e-mail, including the vehicle concerned; it is also stored under Vehicles → Enquiries so that it is retained if the e-mail is not delivered."
 msgstr "Besucher können direkt von der Fahrzeugseite aus eine Anfrage senden. Sie erhalten die Anfrage per E-Mail mit Angabe des Fahrzeugs; zusätzlich wird sie unter Fahrzeuge → Anfragen gespeichert und bleibt so auch bei einem Zustellproblem erhalten."
 
-#: includes/class-fahrzeugsync-admin.php:882
+#: includes/class-wmds-admin.php:882
 msgid "Enquiry form"
 msgstr "Anfrageformular"
 
-#: includes/class-fahrzeugsync-admin.php:887
+#: includes/class-wmds-admin.php:887
 msgid "Show it on every vehicle page"
 msgstr "Auf jeder Fahrzeugseite anzeigen"
 
-#: includes/class-fahrzeugsync-admin.php:893
+#: includes/class-wmds-admin.php:893
 msgid "When disabled, the form only appears where %s is inserted."
 msgstr "Ist die Option deaktiviert, erscheint das Formular nur dort, wo %s eingefügt ist."
 
-#: includes/class-fahrzeugsync-admin.php:902
+#: includes/class-wmds-admin.php:902
 msgid "Send to"
 msgstr "Senden an"
 
-#: includes/class-fahrzeugsync-admin.php:909
+#: includes/class-wmds-admin.php:909
 msgid "Separate multiple addresses with commas. If empty, the site administrator's e-mail address is used."
 msgstr "Mehrere Adressen durch Kommas trennen. Ohne Angabe wird die Administrator-E-Mail-Adresse der Website verwendet."
 
-#: includes/class-fahrzeugsync-admin.php:914
+#: includes/class-wmds-admin.php:914
 msgid "Also to the seller"
 msgstr "Auch an den Verkäufer"
 
-#: includes/class-fahrzeugsync-admin.php:919
+#: includes/class-wmds-admin.php:919
 msgid "Send a copy to the address stored in the feed for this vehicle"
 msgstr "Kopie an die im Feed hinterlegte Adresse des Fahrzeugs senden"
 
-#: includes/class-fahrzeugsync-admin.php:924
+#: includes/class-wmds-admin.php:924
 msgid "Confirmation"
 msgstr "Eingangsbestätigung"
 
-#: includes/class-fahrzeugsync-admin.php:929
+#: includes/class-wmds-admin.php:929
 msgid "Send the enquirer a copy of their message"
 msgstr "Anfragenden eine Kopie ihrer Nachricht senden"
 
-#: includes/class-fahrzeugsync-admin.php:934
+#: includes/class-wmds-admin.php:934
 msgid "Keep a record"
 msgstr "Aufzeichnung"
 
-#: includes/class-fahrzeugsync-admin.php:939
+#: includes/class-wmds-admin.php:939
 msgid "Store every enquiry in the database"
 msgstr "Jede Anfrage in der Datenbank ablegen"
 
-#: includes/class-fahrzeugsync-admin.php:942
+#: includes/class-wmds-admin.php:942
 msgid "Without this option, an enquiry exists only as an e-mail. If delivery fails, it is no longer available."
 msgstr "Ohne diese Option liegt eine Anfrage nur als E-Mail vor. Schlägt die Zustellung fehl, ist sie nicht mehr verfügbar."
 
-#: includes/class-fahrzeugsync-admin.php:948
+#: includes/class-wmds-admin.php:948
 msgid "Privacy notice"
 msgstr "Datenschutzhinweis"
 
-#: includes/class-fahrzeugsync-admin.php:953
+#: includes/class-wmds-admin.php:953
 msgid "Displayed next to a checkbox that must be ticked. Leave empty if no consent is required. Links are allowed."
 msgstr "Wird neben einer Checkbox angezeigt, die angehakt werden muss. Ohne Text wird keine Einwilligung abgefragt. Links sind zulässig."
 
-#: includes/class-fahrzeugsync-admin.php:964
+#: includes/class-wmds-admin.php:964
 msgid "Received enquiries"
 msgstr "Was eingegangen ist"
 
-#: includes/class-fahrzeugsync-admin.php:967
+#: includes/class-wmds-admin.php:967
 msgid "Open the enquiries"
 msgstr "Anfragen öffnen"
 
-#: includes/class-fahrzeugsync-leads.php:52
+#: includes/class-wmds-leads.php:52
 msgid "Contact"
 msgstr "Kontakt"
 
-#: includes/class-fahrzeugsync-leads.php:54
+#: includes/class-wmds-leads.php:54
 msgid "Received"
 msgstr "Eingegangen"
 
-#: includes/class-fahrzeugsync-leads.php:98
+#: includes/class-wmds-leads.php:98
 msgid "The enquiry"
 msgstr "Die Anfrage"
 
-#: includes/class-fahrzeugsync-leads.php:111 templates/parts/enquiry-form.php:50
+#: includes/class-wmds-leads.php:111 templates/parts/enquiry-form.php:50
 msgid "Name"
 msgstr "Name"
 
-#: includes/class-fahrzeugsync-leads.php:112 templates/parts/enquiry-form.php:62
+#: includes/class-wmds-leads.php:112 templates/parts/enquiry-form.php:62
 msgid "E-mail"
 msgstr "E-Mail"
 
-#: includes/class-fahrzeugsync-leads.php:113 templates/parts/enquiry-form.php:73
+#: includes/class-wmds-leads.php:113 templates/parts/enquiry-form.php:73
 msgid "Phone"
 msgstr "Telefon"
 
-#: includes/class-fahrzeugsync-leads.php:116
+#: includes/class-wmds-leads.php:116
 msgid "Consent"
 msgstr "Einwilligung"
 
-#: includes/class-fahrzeugsync-leads.php:117
+#: includes/class-wmds-leads.php:117
 msgid "From"
 msgstr "Von"
 
-#: includes/class-fahrzeugsync-leads.php:147
+#: includes/class-wmds-leads.php:147
 msgid "Search enquiries"
 msgstr "Anfragen durchsuchen"
 
-#: includes/class-fahrzeugsync-leads.php:148
+#: includes/class-wmds-leads.php:148
 msgid "No enquiries yet"
 msgstr "Noch keine Anfragen"
 
-#: includes/class-fahrzeugsync-leads.php:219
+#: includes/class-wmds-leads.php:219
 msgid "Please tell us your name."
 msgstr "Bitte nennen Sie uns Ihren Namen."
 
-#: includes/class-fahrzeugsync-leads.php:221
+#: includes/class-wmds-leads.php:221
 msgid "That name is too long."
 msgstr "Dieser Name ist zu lang."
 
-#: includes/class-fahrzeugsync-leads.php:226
+#: includes/class-wmds-leads.php:226
 msgid "Please enter an e-mail address so that we can reply."
 msgstr "Bitte geben Sie eine E-Mail-Adresse an, an die wir antworten können."
 
-#: includes/class-fahrzeugsync-leads.php:228
+#: includes/class-wmds-leads.php:228
 msgid "Please enter a valid e-mail address."
 msgstr "Bitte geben Sie eine gültige E-Mail-Adresse ein."
 
-#: includes/class-fahrzeugsync-leads.php:233
+#: includes/class-wmds-leads.php:233
 msgid "Please enter a valid phone number."
 msgstr "Bitte geben Sie eine gültige Telefonnummer ein."
 
-#: includes/class-fahrzeugsync-leads.php:238
+#: includes/class-wmds-leads.php:238
 msgid "Please enter a message."
 msgstr "Bitte geben Sie eine Nachricht ein."
 
-#: includes/class-fahrzeugsync-leads.php:240
+#: includes/class-wmds-leads.php:240
 msgid "Please enter a more detailed message."
 msgstr "Bitte geben Sie eine ausführlichere Nachricht ein."
 
-#: includes/class-fahrzeugsync-leads.php:242
+#: includes/class-wmds-leads.php:242
 msgid "That message is too long."
 msgstr "Diese Nachricht ist zu lang."
 
-#: includes/class-fahrzeugsync-leads.php:246
+#: includes/class-wmds-leads.php:246
 msgid "Please agree to the privacy notice."
 msgstr "Bitte stimmen Sie dem Datenschutzhinweis zu."
 
-#: includes/class-fahrzeugsync-leads.php:292
+#: includes/class-wmds-leads.php:292
 msgid "[%1$s] Enquiry: %2$s"
 msgstr "[%1$s] Anfrage: %2$s"
 
-#: includes/class-fahrzeugsync-leads.php:294
+#: includes/class-wmds-leads.php:294
 msgid "[%s] Enquiry"
 msgstr "[%s] Anfrage"
 
-#: includes/class-fahrzeugsync-leads.php:341
+#: includes/class-wmds-leads.php:341
 msgid "[%s] Confirmation of your enquiry"
 msgstr "[%s] Eingangsbestätigung Ihrer Anfrage"
 
-#: includes/class-fahrzeugsync-leads.php:346
+#: includes/class-wmds-leads.php:346
 msgid "Hello %s,"
 msgstr "Hallo %s,"
 
-#: includes/class-fahrzeugsync-leads.php:351
+#: includes/class-wmds-leads.php:351
 msgid "thank you for your enquiry about the %s. We will get back to you."
 msgstr "vielen Dank für Ihre Anfrage zum %s. Wir melden uns bei Ihnen."
 
-#: includes/class-fahrzeugsync-leads.php:352
+#: includes/class-wmds-leads.php:352
 msgid "thank you for your enquiry. We will get back to you."
 msgstr "vielen Dank für Ihre Anfrage. Wir melden uns bei Ihnen."
 
-#: includes/class-fahrzeugsync-leads.php:360
+#: includes/class-wmds-leads.php:360
 msgid "Your message:"
 msgstr "Ihre Nachricht:"
 
-#: includes/class-fahrzeugsync-leads.php:379
+#: includes/class-wmds-leads.php:379
 msgid "The form has expired. Please send it again."
 msgstr "Das Formular ist abgelaufen. Bitte senden Sie es erneut ab."
 
-#: includes/class-fahrzeugsync-leads.php:383
+#: includes/class-wmds-leads.php:383
 msgid "Enquiries are switched off."
 msgstr "Anfragen sind ausgeschaltet."
 
-#: includes/class-fahrzeugsync-leads.php:387
+#: includes/class-wmds-leads.php:387
 msgid "The form was submitted too quickly. Please try again."
 msgstr "Das Formular wurde zu schnell abgeschickt. Bitte versuchen Sie es erneut."
 
-#: includes/class-fahrzeugsync-leads.php:393
+#: includes/class-wmds-leads.php:393
 msgid "Several enquiries have already been sent. Please try again later."
 msgstr "Es wurden bereits mehrere Anfragen gesendet. Bitte versuchen Sie es später erneut."
 
-#: includes/class-fahrzeugsync-leads.php:413
+#: includes/class-wmds-leads.php:413
 msgid "Unfortunately, the enquiry could not be sent. Please contact us by phone."
 msgstr "Die Anfrage konnte leider nicht gesendet werden. Bitte kontaktieren Sie uns telefonisch."
 
-#: includes/class-fahrzeugsync-leads.php:458
+#: includes/class-wmds-leads.php:458
 msgid "%1$s about %2$s"
 msgstr "%1$s zu %2$s"
 
@@ -1806,75 +1806,75 @@ msgstr "Anfrage senden"
 msgid "Fields marked * are required."
 msgstr "Mit * markierte Felder sind Pflichtfelder."
 
-#: includes/class-fahrzeugsync-admin.php:857
+#: includes/class-wmds-admin.php:857
 msgid "At most once an hour"
 msgstr "Höchstens stündlich"
 
-#: includes/class-fahrzeugsync-admin.php:858
+#: includes/class-wmds-admin.php:858
 msgid "At most every six hours"
 msgstr "Höchstens alle sechs Stunden"
 
-#: includes/class-fahrzeugsync-admin.php:859
+#: includes/class-wmds-admin.php:859
 msgid "At most every twelve hours"
 msgstr "Höchstens alle zwölf Stunden"
 
-#: includes/class-fahrzeugsync-admin.php:860
+#: includes/class-wmds-admin.php:860
 msgid "At most once a day"
 msgstr "Höchstens einmal täglich"
 
-#: includes/class-fahrzeugsync-admin.php:866
+#: includes/class-wmds-admin.php:866
 msgid "Notifications about problems"
 msgstr "Benachrichtigungen bei Problemen"
 
-#: includes/class-fahrzeugsync-admin.php:868
+#: includes/class-wmds-admin.php:868
 msgid "When enabled, an e-mail is sent if a run fails or is overdue — once per problem, not for every run. An e-mail is also sent once the sync is working again."
 msgstr "Bei aktivierter Option wird per E-Mail benachrichtigt, wenn ein Lauf fehlschlägt oder überfällig ist – einmal pro Problem, nicht bei jedem Lauf. Ebenso wird gemeldet, sobald die Synchronisation wieder fehlerfrei läuft."
 
-#: includes/class-fahrzeugsync-admin.php:873
+#: includes/class-wmds-admin.php:873
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
-#: includes/class-fahrzeugsync-admin.php:878
+#: includes/class-wmds-admin.php:878
 msgid "Send an e-mail notification when the sync encounters a problem"
 msgstr "Bei Problemen mit der Synchronisation per E-Mail benachrichtigen"
 
-#: includes/class-fahrzeugsync-admin.php:898
+#: includes/class-wmds-admin.php:898
 msgid "How often at most"
 msgstr "Höchstens wie oft"
 
-#: includes/class-fahrzeugsync-admin.php:911
+#: includes/class-wmds-admin.php:911
 msgid "Applies when the same problem recurs. New problems and the recovery notice are sent immediately."
 msgstr "Gilt für die Wiederholung desselben Problems. Neue Probleme und die Entwarnung werden sofort gemeldet."
 
-#: includes/class-fahrzeugsync-admin.php:916
+#: includes/class-wmds-admin.php:916
 msgid "Weekly summary"
 msgstr "Wochenübersicht"
 
-#: includes/class-fahrzeugsync-admin.php:921
+#: includes/class-wmds-admin.php:921
 msgid "Send a weekly summary, even if there are no problems"
 msgstr "Einmal pro Woche eine Zusammenfassung senden, auch wenn keine Probleme vorliegen"
 
-#: includes/class-fahrzeugsync-alerts.php:153
+#: includes/class-wmds-alerts.php:153
 msgid "[%s] The vehicle sync is working again"
 msgstr "[%s] Der Fahrzeug-Sync läuft wieder"
 
-#: includes/class-fahrzeugsync-alerts.php:157
+#: includes/class-wmds-alerts.php:157
 msgid "[%1$s] Vehicle sync: %2$s"
 msgstr "[%1$s] Fahrzeug-Sync: %2$s"
 
-#: includes/class-fahrzeugsync-alerts.php:173
+#: includes/class-wmds-alerts.php:173
 msgid "Vehicles published: %d"
 msgstr "Veröffentlichte Fahrzeuge: %d"
 
-#: includes/class-fahrzeugsync-alerts.php:183
+#: includes/class-wmds-alerts.php:183
 msgid "Last run at"
 msgstr "Letzter Lauf am"
 
-#: includes/class-fahrzeugsync-alerts.php:188
+#: includes/class-wmds-alerts.php:188
 msgid "From the log:"
 msgstr "Aus dem Protokoll:"
 
-#: includes/class-fahrzeugsync-alerts.php:210
+#: includes/class-wmds-alerts.php:210
 msgid "[%s] Vehicle sync: weekly summary"
 msgstr "[%s] Fahrzeug-Sync: Wochenübersicht"
 

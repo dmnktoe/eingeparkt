@@ -23,37 +23,37 @@ php bin/po2mo.php languages/fahrzeugsync-de_DE.po   # rebuild a catalogue
 
 ## How the code is put together
 
-The plugin file defines the constants and calls `Fahrzeugsync_Plugin::boot()`.
+The plugin file defines the constants and calls `WMDS_Plugin::boot()`.
 Everything else is a class in `includes/`, loaded on first use.
 
 | Class | Does |
 |---|---|
-| `Fahrzeugsync_Plugin` | wires the plugin into WordPress: post type, cron events, activation |
-| `Fahrzeugsync_Settings` | every setting, its type and default, and reading a submitted form |
-| `Fahrzeugsync_Client` | the mobile.de Search API |
-| `Fahrzeugsync_Json_Mapper`, `Fahrzeugsync_Refdata` | an ad into post meta, with labels in the configured language |
-| `Fahrzeugsync_Sync_Plan` | what a listing means: create, update, skip, remove — pure decisions |
-| `Fahrzeugsync_Importer` | a sync pass: listing, plan, vehicles, removal |
-| `Fahrzeugsync_Images` | the pictures of a vehicle, and deleting them once it is gone |
-| `Fahrzeugsync_Log` | the sync log, with a level per entry |
-| `Fahrzeugsync_Status`, `Fahrzeugsync_Alerts` | the health verdict, and the mails about it |
-| `Fahrzeugsync_Vehicle` | a vehicle as templates read it |
-| `Fahrzeugsync_Templates`, `Fahrzeugsync_Blocks` | template lookup, shortcodes and blocks |
-| `Fahrzeugsync_Style` | the Design tab's settings as custom properties and the dark body class |
-| `Fahrzeugsync_Facets` and `Fahrzeugsync_Facet_*` | the filters: definitions, request, query, counts |
-| `Fahrzeugsync_Similar`, `Fahrzeugsync_Removed` | similar vehicles; the address of a removed vehicle |
-| `Fahrzeugsync_Seo` | structured data and social previews |
-| `Fahrzeugsync_Leads`, `Fahrzeugsync_Lead_Form`, `Fahrzeugsync_Lead_Mail` | stored enquiries; the form; the mails it sends |
-| `Fahrzeugsync_Spam`, `Fahrzeugsync_Challenge` | what marks an enquiry as spam; the proof of work of the form |
-| `Fahrzeugsync_Admin*`, `Fahrzeugsync_Tab_*` | the settings screen, one class per tab |
-| `Fahrzeugsync_Updater` | updates from GitHub releases |
+| `WMDS_Plugin` | wires the plugin into WordPress: post type, cron events, activation |
+| `WMDS_Settings` | every setting, its type and default, and reading a submitted form |
+| `WMDS_Client` | the mobile.de Search API |
+| `WMDS_Json_Mapper`, `WMDS_Refdata` | an ad into post meta, with labels in the configured language |
+| `WMDS_Sync_Plan` | what a listing means: create, update, skip, remove — pure decisions |
+| `WMDS_Importer` | a sync pass: listing, plan, vehicles, removal |
+| `WMDS_Images` | the pictures of a vehicle, and deleting them once it is gone |
+| `WMDS_Log` | the sync log, with a level per entry |
+| `WMDS_Status`, `WMDS_Alerts` | the health verdict, and the mails about it |
+| `WMDS_Vehicle` | a vehicle as templates read it |
+| `WMDS_Templates`, `WMDS_Blocks` | template lookup, shortcodes and blocks |
+| `WMDS_Style` | the Design tab's settings as custom properties and the dark body class |
+| `WMDS_Facets` and `WMDS_Facet_*` | the filters: definitions, request, query, counts |
+| `WMDS_Similar`, `WMDS_Removed` | similar vehicles; the address of a removed vehicle |
+| `WMDS_Seo` | structured data and social previews |
+| `WMDS_Leads`, `WMDS_Lead_Form`, `WMDS_Lead_Mail` | stored enquiries; the form; the mails it sends |
+| `WMDS_Spam`, `WMDS_Challenge` | what marks an enquiry as spam; the proof of work of the form |
+| `WMDS_Admin*`, `WMDS_Tab_*` | the settings screen, one class per tab |
+| `WMDS_Updater` | updates from GitHub releases |
 
 ### How a class gets loaded
 
-`Fahrzeugsync_Autoloader` resolves `Fahrzeugsync_Facet_Store` to
-`includes/class-fahrzeugsync-facet-store.php`, `Fahrzeugsync_Tab_Tools` to
-`includes/tabs/class-fahrzeugsync-tab-tools.php` and `Fahrzeugsync_Cf7` to
-`includes/integrations/class-fahrzeugsync-cf7.php`. Adding a class means adding a
+`WMDS_Autoloader` resolves `WMDS_Facet_Store` to
+`includes/class-wmds-facet-store.php`, `WMDS_Tab_Tools` to
+`includes/tabs/class-wmds-tab-tools.php` and `WMDS_Cf7` to
+`includes/integrations/class-wmds-cf7.php`. Adding a class means adding a
 file; there is no map.
 
 `tabs/` holds one admin screen each. `integrations/` is the code that talks to
@@ -64,15 +64,15 @@ The logo and sticker files are required outright, and the WP-CLI file is
 required when WP-CLI runs: **a file that does something when it loads cannot be
 loaded lazily.** Each registers a shortcode or command at file level, and
 nothing on a page that only writes `[vehicle-logo]` would ever mention
-`Fahrzeugsync_Logos`. `tests/test-boot.php` and `tests/test-autoloader.php` fail if
+`WMDS_Logos`. `tests/test-boot.php` and `tests/test-autoloader.php` fail if
 one of those requires disappears.
 
 ### Settings and tabs
 
-Every setting is described once, in `Fahrzeugsync_Settings::fields()`: its type, its
+Every setting is described once, in `WMDS_Settings::fields()`: its type, its
 default and therefore how a posted value is cleaned. A tab with settings is
 one form and names the settings it holds in a `fields()` method;
-`Fahrzeugsync_Admin::forms()` maps tabs to those lists and the save handler reads
+`WMDS_Admin::forms()` maps tabs to those lists and the save handler reads
 exactly them, so saving one tab never touches another's settings. A new
 setting is a line in `fields()` and a field in a tab.
 
@@ -81,7 +81,7 @@ reload never repeats it.
 
 ### Reading numbers
 
-`Fahrzeugsync_Num` deliberately offers no general "parse a number". A person typing
+`WMDS_Num` deliberately offers no general "parse a number". A person typing
 `12.500` into a price filter means twelve and a half thousand; the API sending
 `12.500` means twelve and a half. Reading either with the other's rule is wrong
 by a factor of a thousand, so the two are named for what they read —
@@ -124,13 +124,13 @@ to. CI runs it on every push. These variables change its defaults:
 
 | Variable | Default | |
 |---|---|---|
-| `FAHRZEUGSYNC_IT_WORKDIR` | `/tmp/fahrzeugsync-integration` | scratch directory |
-| `FAHRZEUGSYNC_IT_PORT` | `8089` | port of the mock server |
-| `FAHRZEUGSYNC_IT_WP` | `latest` | WordPress version |
-| `FAHRZEUGSYNC_IT_DB_NAME` | `fahrzeugsync_integration` | database name |
-| `FAHRZEUGSYNC_IT_DB_USER` | `root` | database user |
-| `FAHRZEUGSYNC_IT_DB_PASS` | `wordpress` | database secret |
-| `FAHRZEUGSYNC_IT_DB_HOST` | `127.0.0.1` | database host |
+| `WMDS_IT_WORKDIR` | `/tmp/wmds-integration` | scratch directory |
+| `WMDS_IT_PORT` | `8089` | port of the mock server |
+| `WMDS_IT_WP` | `latest` | WordPress version |
+| `WMDS_IT_DB_NAME` | `wmds_integration` | database name |
+| `WMDS_IT_DB_USER` | `root` | database user |
+| `WMDS_IT_DB_PASS` | `wordpress` | database secret |
+| `WMDS_IT_DB_HOST` | `127.0.0.1` | database host |
 
 `"generate": 40` in the mock's state file adds forty vehicles derived
 from the fixture, enough to see pagination, facet counts and sliders work.

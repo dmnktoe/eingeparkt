@@ -18,13 +18,13 @@ case "$version" in
 esac
 
 sed -i.bak -E "s/^([ \t*]*Version:[[:space:]]*)[^[:space:]]+/\1$version/" fahrzeugsync.php
-sed -i.bak -E "s/(define\( 'FAHRZEUGSYNC_VERSION', ')[^']*(' \);)/\1$version\2/" fahrzeugsync.php
+sed -i.bak -E "s/(define\( 'WMDS_VERSION', ')[^']*(' \);)/\1$version\2/" fahrzeugsync.php
 sed -i.bak -E "s/^(Stable tag:[[:space:]]*).*/\1$version/" readme.txt
 
 rm -f fahrzeugsync.php.bak readme.txt.bak
 
 grep -m1 -E '^[ \t*]*Version:' fahrzeugsync.php
-grep -m1 "FAHRZEUGSYNC_VERSION" fahrzeugsync.php
+grep -m1 "WMDS_VERSION" fahrzeugsync.php
 grep -m1 '^Stable tag:' readme.txt
 
 echo

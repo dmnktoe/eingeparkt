@@ -1,16 +1,16 @@
 <?php
 
-$fahrzeugsync_latest = $releases ? $releases[0] : null;
-$fahrzeugsync_arrow  = '<svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$wmds_latest = $releases ? $releases[0] : null;
+$wmds_arrow  = '<svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ?>
 <div class="wrap wrap--wide">
 
 <header class="hero">
-	<?php if ( $fahrzeugsync_latest ) : ?>
-		<a class="hero__badge" href="changelog.html#v<?php echo $site->e( $fahrzeugsync_latest['version'] ); ?>">
+	<?php if ( $wmds_latest ) : ?>
+		<a class="hero__badge" href="changelog.html#v<?php echo $site->e( $wmds_latest['version'] ); ?>">
 			<span class="hero__badge-tag">New</span>
-			Version <?php echo $site->e( $fahrzeugsync_latest['version'] ); ?><?php echo '' !== $fahrzeugsync_latest['date'] ? ' · ' . $site->e( $site->date( $fahrzeugsync_latest['date'] ) ) : ''; ?>
-			<?php echo $fahrzeugsync_arrow; ?>
+			Version <?php echo $site->e( $wmds_latest['version'] ); ?><?php echo '' !== $wmds_latest['date'] ? ' · ' . $site->e( $site->date( $wmds_latest['date'] ) ) : ''; ?>
+			<?php echo $wmds_arrow; ?>
 		</a>
 	<?php endif; ?>
 
@@ -24,7 +24,7 @@ $fahrzeugsync_arrow  = '<svg class="arrow" viewBox="0 0 16 16" width="16" height
 	<p class="hero__actions">
 		<a class="button" href="<?php echo $site->e( $site->download_url() ); ?>">Download <?php echo $site->e( $meta['version'] ); ?></a>
 		<?php if ( $docs ) : ?>
-			<a class="button button--ghost" href="<?php echo $site->e( $docs[0]['slug'] ); ?>.html">Read the docs <?php echo $fahrzeugsync_arrow; ?></a>
+			<a class="button button--ghost" href="<?php echo $site->e( $docs[0]['slug'] ); ?>.html">Read the docs <?php echo $wmds_arrow; ?></a>
 		<?php endif; ?>
 	</p>
 
@@ -51,25 +51,25 @@ $fahrzeugsync_arrow  = '<svg class="arrow" viewBox="0 0 16 16" width="16" height
 
 		<?php if ( $bento ) : ?>
 			<div class="bento-grid">
-				<?php foreach ( $bento as $fahrzeugsync_tile ) : ?>
+				<?php foreach ( $bento as $wmds_tile ) : ?>
 					<?php
-					$fahrzeugsync_class = 'bt bt--' . $fahrzeugsync_tile['tone'] . ( ! empty( $fahrzeugsync_tile['wide'] ) ? ' bt--wide' : '' ) . ( ! empty( $fahrzeugsync_tile['image'] ) ? ' bt--image' : '' );
-					$fahrzeugsync_rows  = explode( '/', $fahrzeugsync_tile['area'] );
+					$wmds_class = 'bt bt--' . $wmds_tile['tone'] . ( ! empty( $wmds_tile['wide'] ) ? ' bt--wide' : '' ) . ( ! empty( $wmds_tile['image'] ) ? ' bt--image' : '' );
+					$wmds_rows  = explode( '/', $wmds_tile['area'] );
 					?>
-					<div class="<?php echo $site->e( $fahrzeugsync_class ); ?> reveal" style="--area: <?php echo $site->e( $fahrzeugsync_tile['area'] ); ?>; --rows: <?php echo (int) $fahrzeugsync_rows[2] - (int) $fahrzeugsync_rows[0]; ?>">
-						<?php if ( 'hero' === $fahrzeugsync_tile['tone'] ) : ?>
+					<div class="<?php echo $site->e( $wmds_class ); ?> reveal" style="--area: <?php echo $site->e( $wmds_tile['area'] ); ?>; --rows: <?php echo (int) $wmds_rows[2] - (int) $wmds_rows[0]; ?>">
+						<?php if ( 'hero' === $wmds_tile['tone'] ) : ?>
 							<div class="bt__brand">
 								<img src="icon.svg" alt="" width="72" height="72">
 								<p><?php echo $site->e( $meta['name'] ); ?></p>
 								<span>WordPress plugin · mobile.de Search API</span>
 							</div>
 						<?php else : ?>
-							<?php if ( ! empty( $fahrzeugsync_tile['image'] ) ) : ?>
-								<p class="bt__label"><?php echo $site->e( $fahrzeugsync_tile['label'] ); ?></p>
-								<img class="bt__img" src="<?php echo $site->e( $fahrzeugsync_tile['image'][0] ); ?>" alt="" style="object-position: <?php echo $site->e( $fahrzeugsync_tile['image'][1] ); ?>" loading="lazy" decoding="async">
+							<?php if ( ! empty( $wmds_tile['image'] ) ) : ?>
+								<p class="bt__label"><?php echo $site->e( $wmds_tile['label'] ); ?></p>
+								<img class="bt__img" src="<?php echo $site->e( $wmds_tile['image'][0] ); ?>" alt="" style="object-position: <?php echo $site->e( $wmds_tile['image'][1] ); ?>" loading="lazy" decoding="async">
 							<?php else : ?>
-								<div class="bt__visual" aria-hidden="true"><?php echo $fahrzeugsync_tile['visual']; ?></div>
-								<p class="bt__label"><?php echo $site->e( $fahrzeugsync_tile['label'] ); ?></p>
+								<div class="bt__visual" aria-hidden="true"><?php echo $wmds_tile['visual']; ?></div>
+								<p class="bt__label"><?php echo $site->e( $wmds_tile['label'] ); ?></p>
 							<?php endif; ?>
 						<?php endif; ?>
 					</div>
@@ -77,38 +77,38 @@ $fahrzeugsync_arrow  = '<svg class="arrow" viewBox="0 0 16 16" width="16" height
 			</div>
 		<?php endif; ?>
 
-		<?php foreach ( $highlights as $fahrzeugsync_index => $fahrzeugsync_group ) : ?>
-			<div class="chapter<?php echo count( $fahrzeugsync_group['items'] ) >= 6 ? ' chapter--grid' : ( 1 === $fahrzeugsync_index % 2 ? ' chapter--flip' : '' ); ?>" id="<?php echo $site->e( 'highlight-' . ( $fahrzeugsync_index + 1 ) ); ?>">
+		<?php foreach ( $highlights as $wmds_index => $wmds_group ) : ?>
+			<div class="chapter<?php echo count( $wmds_group['items'] ) >= 6 ? ' chapter--grid' : ( 1 === $wmds_index % 2 ? ' chapter--flip' : '' ); ?>" id="<?php echo $site->e( 'highlight-' . ( $wmds_index + 1 ) ); ?>">
 				<div class="chapter__text">
-					<span class="chapter__num" aria-hidden="true"><?php echo $site->e( sprintf( '%02d', $fahrzeugsync_index + 1 ) ); ?></span>
-					<h3><?php echo $site->md( $fahrzeugsync_group['title'] ); ?></h3>
+					<span class="chapter__num" aria-hidden="true"><?php echo $site->e( sprintf( '%02d', $wmds_index + 1 ) ); ?></span>
+					<h3><?php echo $site->md( $wmds_group['title'] ); ?></h3>
 
 					<ul class="feature-list">
-						<?php foreach ( $fahrzeugsync_group['items'] as $fahrzeugsync_item ) : ?>
+						<?php foreach ( $wmds_group['items'] as $wmds_item ) : ?>
 							<li class="feature reveal">
-								<?php if ( '' !== $fahrzeugsync_item['icon'] ) : ?>
-									<span class="feature__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $fahrzeugsync_item['icon']; ?></svg></span>
+								<?php if ( '' !== $wmds_item['icon'] ) : ?>
+									<span class="feature__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $wmds_item['icon']; ?></svg></span>
 								<?php endif; ?>
 								<div>
-									<?php if ( '' !== $fahrzeugsync_item['title'] ) : ?>
-										<h4><?php echo $fahrzeugsync_item['title']; ?></h4>
+									<?php if ( '' !== $wmds_item['title'] ) : ?>
+										<h4><?php echo $wmds_item['title']; ?></h4>
 									<?php endif; ?>
-									<p><?php echo $fahrzeugsync_item['html']; ?></p>
+									<p><?php echo $wmds_item['html']; ?></p>
 								</div>
 							</li>
 						<?php endforeach; ?>
 					</ul>
 
-					<?php if ( '' !== $fahrzeugsync_group['href'] ) : ?>
-						<a class="more" href="<?php echo $site->e( $fahrzeugsync_group['href'] ); ?>">Learn more <?php echo $fahrzeugsync_arrow; ?></a>
+					<?php if ( '' !== $wmds_group['href'] ) : ?>
+						<a class="more" href="<?php echo $site->e( $wmds_group['href'] ); ?>">Learn more <?php echo $wmds_arrow; ?></a>
 					<?php endif; ?>
 				</div>
 
-				<?php if ( $fahrzeugsync_group['images'] ) : ?>
+				<?php if ( $wmds_group['images'] ) : ?>
 					<div class="chapter__media">
-						<?php foreach ( $fahrzeugsync_group['images'] as $fahrzeugsync_image ) : ?>
-							<a class="shot reveal" href="<?php echo $site->e( $fahrzeugsync_image['src'] ); ?>">
-								<img src="<?php echo $site->e( $fahrzeugsync_image['src'] ); ?>" alt="<?php echo $site->e( $fahrzeugsync_image['alt'] ); ?>" width="<?php echo (int) $fahrzeugsync_image['width']; ?>" height="<?php echo (int) $fahrzeugsync_image['height']; ?>" loading="lazy" decoding="async">
+						<?php foreach ( $wmds_group['images'] as $wmds_image ) : ?>
+							<a class="shot reveal" href="<?php echo $site->e( $wmds_image['src'] ); ?>">
+								<img src="<?php echo $site->e( $wmds_image['src'] ); ?>" alt="<?php echo $site->e( $wmds_image['alt'] ); ?>" width="<?php echo (int) $wmds_image['width']; ?>" height="<?php echo (int) $wmds_image['height']; ?>" loading="lazy" decoding="async">
 							</a>
 						<?php endforeach; ?>
 					</div>
@@ -125,48 +125,48 @@ $fahrzeugsync_arrow  = '<svg class="arrow" viewBox="0 0 16 16" width="16" height
 			<h2>Recent releases</h2>
 		</header>
 		<div class="releases">
-			<?php foreach ( $releases as $fahrzeugsync_release ) : ?>
+			<?php foreach ( $releases as $wmds_release ) : ?>
 				<article class="release reveal">
 					<h3>
-						<a href="changelog.html#v<?php echo $site->e( $fahrzeugsync_release['version'] ); ?>"><?php echo $site->e( $fahrzeugsync_release['version'] ); ?></a>
-						<time datetime="<?php echo $site->e( $fahrzeugsync_release['date'] ); ?>"><?php echo $site->e( $site->date( $fahrzeugsync_release['date'] ) ); ?></time>
+						<a href="changelog.html#v<?php echo $site->e( $wmds_release['version'] ); ?>"><?php echo $site->e( $wmds_release['version'] ); ?></a>
+						<time datetime="<?php echo $site->e( $wmds_release['date'] ); ?>"><?php echo $site->e( $site->date( $wmds_release['date'] ) ); ?></time>
 					</h3>
 					<ul>
-						<?php foreach ( $fahrzeugsync_release['items'] as $fahrzeugsync_item ) : ?>
-							<li><?php echo $fahrzeugsync_item; ?></li>
+						<?php foreach ( $wmds_release['items'] as $wmds_item ) : ?>
+							<li><?php echo $wmds_item; ?></li>
 						<?php endforeach; ?>
 					</ul>
-					<?php if ( $fahrzeugsync_release['more'] ) : ?>
-						<a class="more" href="changelog.html#v<?php echo $site->e( $fahrzeugsync_release['version'] ); ?>"><?php echo (int) $fahrzeugsync_release['more']; ?> more <?php echo $fahrzeugsync_arrow; ?></a>
+					<?php if ( $wmds_release['more'] ) : ?>
+						<a class="more" href="changelog.html#v<?php echo $site->e( $wmds_release['version'] ); ?>"><?php echo (int) $wmds_release['more']; ?> more <?php echo $wmds_arrow; ?></a>
 					<?php endif; ?>
 				</article>
 			<?php endforeach; ?>
 		</div>
-		<p class="block-foot"><a class="more" href="changelog.html">Full changelog <?php echo $fahrzeugsync_arrow; ?></a></p>
+		<p class="block-foot"><a class="more" href="changelog.html">Full changelog <?php echo $wmds_arrow; ?></a></p>
 	</section>
 <?php endif; ?>
 
-<?php foreach ( $sections as $fahrzeugsync_section ) : ?>
-	<section class="block block--<?php echo $site->e( $fahrzeugsync_section['kind'] ); ?>" id="<?php echo $site->e( $fahrzeugsync_section['id'] ); ?>">
+<?php foreach ( $sections as $wmds_section ) : ?>
+	<section class="block block--<?php echo $site->e( $wmds_section['kind'] ); ?>" id="<?php echo $site->e( $wmds_section['id'] ); ?>">
 		<header class="block-head">
-			<h2><?php echo $site->e( $fahrzeugsync_section['title'] ); ?></h2>
+			<h2><?php echo $site->e( $wmds_section['title'] ); ?></h2>
 		</header>
-		<?php if ( 'docs' === $fahrzeugsync_section['kind'] ) : ?>
+		<?php if ( 'docs' === $wmds_section['kind'] ) : ?>
 			<div class="doc-cards">
-				<?php foreach ( $docs as $fahrzeugsync_doc ) : ?>
-					<a class="doc-card reveal" href="<?php echo $site->e( $fahrzeugsync_doc['slug'] ); ?>.html">
-						<strong><?php echo $site->e( $fahrzeugsync_doc['title'] ); ?> <?php echo $fahrzeugsync_arrow; ?></strong>
-						<span><?php echo $site->e( ucfirst( $fahrzeugsync_doc['summary'] ) ); ?></span>
+				<?php foreach ( $docs as $wmds_doc ) : ?>
+					<a class="doc-card reveal" href="<?php echo $site->e( $wmds_doc['slug'] ); ?>.html">
+						<strong><?php echo $site->e( $wmds_doc['title'] ); ?> <?php echo $wmds_arrow; ?></strong>
+						<span><?php echo $site->e( ucfirst( $wmds_doc['summary'] ) ); ?></span>
 					</a>
 				<?php endforeach; ?>
 				<a class="doc-card reveal" href="changelog.html">
-					<strong>Changelog <?php echo $fahrzeugsync_arrow; ?></strong>
+					<strong>Changelog <?php echo $wmds_arrow; ?></strong>
 					<span>Every release, newest first</span>
 				</a>
 			</div>
 		<?php else : ?>
 			<div class="block__body prose">
-				<?php echo $fahrzeugsync_section['html']; ?>
+				<?php echo $wmds_section['html']; ?>
 			</div>
 		<?php endif; ?>
 	</section>

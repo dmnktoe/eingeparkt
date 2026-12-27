@@ -4,9 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$fahrzeugsync_atts = isset( $atts ) && is_array( $atts ) ? $atts : array();
+$wmds_atts = isset( $atts ) && is_array( $atts ) ? $atts : array();
 
-$fahrzeugsync_controls = array(
+$wmds_controls = array(
 	'posts_per_page' => 6,
 	'orderby'        => 'date',
 	'order'          => 'DESC',
@@ -18,122 +18,122 @@ $fahrzeugsync_controls = array(
 	'heading'        => 'h3',
 );
 
-$fahrzeugsync_settings = $fahrzeugsync_controls;
-$fahrzeugsync_filters  = array();
+$wmds_settings = $wmds_controls;
+$wmds_filters  = array();
 
-foreach ( $fahrzeugsync_atts as $fahrzeugsync_key => $fahrzeugsync_value ) {
-	if ( array_key_exists( $fahrzeugsync_key, $fahrzeugsync_controls ) ) {
-		$fahrzeugsync_settings[ $fahrzeugsync_key ] = $fahrzeugsync_value;
+foreach ( $wmds_atts as $wmds_key => $wmds_value ) {
+	if ( array_key_exists( $wmds_key, $wmds_controls ) ) {
+		$wmds_settings[ $wmds_key ] = $wmds_value;
 		continue;
 	}
 
-	$fahrzeugsync_value = is_array( $fahrzeugsync_value ) ? array_filter( $fahrzeugsync_value ) : trim( (string) $fahrzeugsync_value );
-	if ( $fahrzeugsync_value ) {
-		$fahrzeugsync_filters[ $fahrzeugsync_key ] = $fahrzeugsync_value;
+	$wmds_value = is_array( $wmds_value ) ? array_filter( $wmds_value ) : trim( (string) $wmds_value );
+	if ( $wmds_value ) {
+		$wmds_filters[ $wmds_key ] = $wmds_value;
 	}
 }
 
-$fahrzeugsync_pinned = array();
-foreach ( Fahrzeugsync_Facets::definitions() as $fahrzeugsync_key => $fahrzeugsync_facet ) {
-	$fahrzeugsync_type = isset( $fahrzeugsync_facet['type'] ) ? $fahrzeugsync_facet['type'] : 'select';
-	if ( 'range' === $fahrzeugsync_type || 'search' === $fahrzeugsync_type ) {
+$wmds_pinned = array();
+foreach ( WMDS_Facets::definitions() as $wmds_key => $wmds_facet ) {
+	$wmds_type = isset( $wmds_facet['type'] ) ? $wmds_facet['type'] : 'select';
+	if ( 'range' === $wmds_type || 'search' === $wmds_type ) {
 		continue;
 	}
 
-	foreach ( array_unique( array( $fahrzeugsync_key, isset( $fahrzeugsync_facet['meta'] ) ? $fahrzeugsync_facet['meta'] : $fahrzeugsync_key ) ) as $fahrzeugsync_name ) {
-		if ( isset( $fahrzeugsync_filters[ $fahrzeugsync_name ] ) ) {
-			$fahrzeugsync_pinned[ Fahrzeugsync_Facets::PREFIX . $fahrzeugsync_key ] = is_array( $fahrzeugsync_filters[ $fahrzeugsync_name ] )
-				? $fahrzeugsync_filters[ $fahrzeugsync_name ]
-				: array_filter( array_map( 'trim', explode( ',', $fahrzeugsync_filters[ $fahrzeugsync_name ] ) ) );
+	foreach ( array_unique( array( $wmds_key, isset( $wmds_facet['meta'] ) ? $wmds_facet['meta'] : $wmds_key ) ) as $wmds_name ) {
+		if ( isset( $wmds_filters[ $wmds_name ] ) ) {
+			$wmds_pinned[ WMDS_Facets::PREFIX . $wmds_key ] = is_array( $wmds_filters[ $wmds_name ] )
+				? $wmds_filters[ $wmds_name ]
+				: array_filter( array_map( 'trim', explode( ',', $wmds_filters[ $wmds_name ] ) ) );
 
-			unset( $fahrzeugsync_filters[ $fahrzeugsync_name ] );
+			unset( $wmds_filters[ $wmds_name ] );
 		}
 	}
 }
 
-$fahrzeugsync_selection = Fahrzeugsync_Facets::selection() + Fahrzeugsync_Facets::parse( $fahrzeugsync_pinned );
-$fahrzeugsync_paginated = ( 'no' !== $fahrzeugsync_settings['pagination'] );
-$fahrzeugsync_layout    = ( 'list' === $fahrzeugsync_settings['layout'] ) ? 'list' : 'grid';
-$fahrzeugsync_heading   = in_array( $fahrzeugsync_settings['heading'], array( 'h2', 'h3', 'h4' ), true ) ? $fahrzeugsync_settings['heading'] : 'h3';
+$wmds_selection = WMDS_Facets::selection() + WMDS_Facets::parse( $wmds_pinned );
+$wmds_paginated = ( 'no' !== $wmds_settings['pagination'] );
+$wmds_layout    = ( 'list' === $wmds_settings['layout'] ) ? 'list' : 'grid';
+$wmds_heading   = in_array( $wmds_settings['heading'], array( 'h2', 'h3', 'h4' ), true ) ? $wmds_settings['heading'] : 'h3';
 
-$fahrzeugsync_paged = 1;
-if ( $fahrzeugsync_paginated ) {
-	$fahrzeugsync_paged = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
+$wmds_paged = 1;
+if ( $wmds_paginated ) {
+	$wmds_paged = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
 }
 
-$fahrzeugsync_query_args = Fahrzeugsync_Facets::query_args(
-	$fahrzeugsync_selection,
+$wmds_query_args = WMDS_Facets::query_args(
+	$wmds_selection,
 	array(
-		'posts_per_page' => (int) $fahrzeugsync_settings['posts_per_page'],
-		'paged'          => $fahrzeugsync_paged,
-		'no_found_rows'  => ! $fahrzeugsync_paginated,
+		'posts_per_page' => (int) $wmds_settings['posts_per_page'],
+		'paged'          => $wmds_paged,
+		'no_found_rows'  => ! $wmds_paginated,
 	)
 );
 
-if ( ! isset( $fahrzeugsync_selection['sort'] ) ) {
-	$fahrzeugsync_query_args['orderby'] = sanitize_key( $fahrzeugsync_settings['orderby'] );
-	$fahrzeugsync_query_args['order']   = ( 'ASC' === strtoupper( $fahrzeugsync_settings['order'] ) ) ? 'ASC' : 'DESC';
+if ( ! isset( $wmds_selection['sort'] ) ) {
+	$wmds_query_args['orderby'] = sanitize_key( $wmds_settings['orderby'] );
+	$wmds_query_args['order']   = ( 'ASC' === strtoupper( $wmds_settings['order'] ) ) ? 'ASC' : 'DESC';
 
-	if ( '' !== $fahrzeugsync_settings['meta_key'] ) {
-		$fahrzeugsync_query_args['meta_key'] = sanitize_key( $fahrzeugsync_settings['meta_key'] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- sorting by a meta field is what the attribute is for.
+	if ( '' !== $wmds_settings['meta_key'] ) {
+		$wmds_query_args['meta_key'] = sanitize_key( $wmds_settings['meta_key'] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- sorting by a meta field is what the attribute is for.
 	}
 }
 
-$fahrzeugsync_meta_query = array();
-foreach ( $fahrzeugsync_filters as $fahrzeugsync_key => $fahrzeugsync_value ) {
-	$fahrzeugsync_meta_query[] = array(
-		'key'     => $fahrzeugsync_key,
-		'value'   => $fahrzeugsync_value,
-		'compare' => is_array( $fahrzeugsync_value ) ? 'IN' : '=',
+$wmds_meta_query = array();
+foreach ( $wmds_filters as $wmds_key => $wmds_value ) {
+	$wmds_meta_query[] = array(
+		'key'     => $wmds_key,
+		'value'   => $wmds_value,
+		'compare' => is_array( $wmds_value ) ? 'IN' : '=',
 	);
 }
 
-if ( $fahrzeugsync_meta_query ) {
-	$fahrzeugsync_meta_query['relation'] = 'AND';
+if ( $wmds_meta_query ) {
+	$wmds_meta_query['relation'] = 'AND';
 
-	$fahrzeugsync_query_args['meta_query'] = isset( $fahrzeugsync_query_args['meta_query'] ) // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- filtering by meta is what the shortcode is for.
+	$wmds_query_args['meta_query'] = isset( $wmds_query_args['meta_query'] ) // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- filtering by meta is what the shortcode is for.
 		? array(
 			'relation' => 'AND',
-			$fahrzeugsync_query_args['meta_query'],
-			$fahrzeugsync_meta_query,
+			$wmds_query_args['meta_query'],
+			$wmds_meta_query,
 		)
-		: $fahrzeugsync_meta_query;
+		: $wmds_meta_query;
 }
 
-$fahrzeugsync_vehicles = new WP_Query( $fahrzeugsync_query_args );
+$wmds_vehicles = new WP_Query( $wmds_query_args );
 
-$fahrzeugsync_classes = array( 'fahrzeugsync-grid', 'fahrzeugsync-grid--shortcode' );
-if ( 'list' === $fahrzeugsync_layout ) {
-	$fahrzeugsync_classes[] = 'fahrzeugsync-grid--list';
-} elseif ( in_array( (string) $fahrzeugsync_settings['columns'], array( '2', '3', '4' ), true ) ) {
-	$fahrzeugsync_classes[] = 'fahrzeugsync-grid--columns-' . (int) $fahrzeugsync_settings['columns'];
+$wmds_classes = array( 'wmds-grid', 'wmds-grid--shortcode' );
+if ( 'list' === $wmds_layout ) {
+	$wmds_classes[] = 'wmds-grid--list';
+} elseif ( in_array( (string) $wmds_settings['columns'], array( '2', '3', '4' ), true ) ) {
+	$wmds_classes[] = 'wmds-grid--columns-' . (int) $wmds_settings['columns'];
 }
 ?>
-<div class="fahrzeugsync-scope fahrzeugsync-list">
+<div class="wmds-scope wmds-list">
 	<?php
-	if ( 'no' !== $fahrzeugsync_settings['filters'] ) {
-		Fahrzeugsync_Facets::enqueue();
-		Fahrzeugsync_Templates::render(
+	if ( 'no' !== $wmds_settings['filters'] ) {
+		WMDS_Facets::enqueue();
+		WMDS_Templates::render(
 			'parts/filter-bar.php',
 			array(
-				'selection' => $fahrzeugsync_selection,
-				'layout'    => ( 'sidebar' === $fahrzeugsync_settings['filters'] ) ? 'sidebar' : 'bar',
+				'selection' => $wmds_selection,
+				'layout'    => ( 'sidebar' === $wmds_settings['filters'] ) ? 'sidebar' : 'bar',
 				'counts'    => true,
 			)
 		);
 	}
 	?>
 
-	<div class="fahrzeugsync-results" data-fahrzeugsync-swap="results">
-	<?php if ( $fahrzeugsync_vehicles->have_posts() ) : ?>
-		<ul class="<?php echo esc_attr( implode( ' ', $fahrzeugsync_classes ) ); ?>">
+	<div class="wmds-results" data-wmds-swap="results">
+	<?php if ( $wmds_vehicles->have_posts() ) : ?>
+		<ul class="<?php echo esc_attr( implode( ' ', $wmds_classes ) ); ?>">
 			<?php
-			while ( $fahrzeugsync_vehicles->have_posts() ) :
-				$fahrzeugsync_vehicles->the_post();
-				Fahrzeugsync_Templates::render(
+			while ( $wmds_vehicles->have_posts() ) :
+				$wmds_vehicles->the_post();
+				WMDS_Templates::render(
 					'parts/vehicle-card.php',
 					array(
-						'heading'  => $fahrzeugsync_heading,
+						'heading'  => $wmds_heading,
 						'warnings' => true,
 					)
 				);
@@ -141,17 +141,17 @@ if ( 'list' === $fahrzeugsync_layout ) {
 			?>
 		</ul>
 
-		<?php if ( $fahrzeugsync_paginated && $fahrzeugsync_vehicles->max_num_pages > 1 ) : ?>
-			<nav class="fahrzeugsync-pagination" aria-label="<?php esc_attr_e( 'Vehicle pages', 'fahrzeugsync' ); ?>">
+		<?php if ( $wmds_paginated && $wmds_vehicles->max_num_pages > 1 ) : ?>
+			<nav class="wmds-pagination" aria-label="<?php esc_attr_e( 'Vehicle pages', 'fahrzeugsync' ); ?>">
 				<?php
 				// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- built by paginate_links() from escaped parts and the fixed icons.
 				echo (string) paginate_links(
 					array(
-						'total'     => (int) $fahrzeugsync_vehicles->max_num_pages,
-						'current'   => $fahrzeugsync_paged,
-						'prev_text' => Fahrzeugsync_Templates::icon( 'chevron-left' ) . '<span class="screen-reader-text">' . esc_html__( 'Previous', 'fahrzeugsync' ) . '</span>',
-						'next_text' => '<span class="screen-reader-text">' . esc_html__( 'Next', 'fahrzeugsync' ) . '</span>' . Fahrzeugsync_Templates::icon( 'chevron-right' ),
-						'add_args'  => Fahrzeugsync_Facets::to_query( $fahrzeugsync_selection ),
+						'total'     => (int) $wmds_vehicles->max_num_pages,
+						'current'   => $wmds_paged,
+						'prev_text' => WMDS_Templates::icon( 'chevron-left' ) . '<span class="screen-reader-text">' . esc_html__( 'Previous', 'fahrzeugsync' ) . '</span>',
+						'next_text' => '<span class="screen-reader-text">' . esc_html__( 'Next', 'fahrzeugsync' ) . '</span>' . WMDS_Templates::icon( 'chevron-right' ),
+						'add_args'  => WMDS_Facets::to_query( $wmds_selection ),
 					)
 				);
 				// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -159,13 +159,13 @@ if ( 'list' === $fahrzeugsync_layout ) {
 			</nav>
 		<?php endif; ?>
 
-	<?php elseif ( Fahrzeugsync_Facets::is_filtered( $fahrzeugsync_selection ) ) : ?>
-		<p class="fahrzeugsync-empty">
+	<?php elseif ( WMDS_Facets::is_filtered( $wmds_selection ) ) : ?>
+		<p class="wmds-empty">
 			<?php esc_html_e( 'No vehicle matches these filters.', 'fahrzeugsync' ); ?>
-			<a href="<?php echo esc_url( Fahrzeugsync_Facets::base_url() ); ?>"><?php esc_html_e( 'Reset the filters', 'fahrzeugsync' ); ?></a>
+			<a href="<?php echo esc_url( WMDS_Facets::base_url() ); ?>"><?php esc_html_e( 'Reset the filters', 'fahrzeugsync' ); ?></a>
 		</p>
 	<?php else : ?>
-		<p class="fahrzeugsync-empty"><?php esc_html_e( 'No vehicles are available at the moment.', 'fahrzeugsync' ); ?></p>
+		<p class="wmds-empty"><?php esc_html_e( 'No vehicles are available at the moment.', 'fahrzeugsync' ); ?></p>
 	<?php endif; ?>
 	</div>
 </div>

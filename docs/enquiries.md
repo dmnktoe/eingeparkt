@@ -87,8 +87,8 @@ many there are, and the list has a view *Not delivered* for them.
 
 | Filter | |
 |---|---|
-| `fahrzeugsync_spam_words` | the words checked, built-in and configured |
-| `fahrzeugsync_enquiry_spam` | the last word: return a reason to treat an enquiry as spam, or `''` to let it through |
+| `wmds_spam_words` | the words checked, built-in and configured |
+| `wmds_enquiry_spam` | the last word: return a reason to treat an enquiry as spam, or `''` to let it through |
 
 ## Settings
 
@@ -106,7 +106,7 @@ many there are, and the list has a view *Not delivered* for them.
 | Spam words | one per line, on top of the built-in ones |
 | Blocked senders | addresses and `@domains`, one per line; *Mark as spam* adds to it |
 
-`fahrzeugsync_enquiry_recipients` has the last word on where an enquiry goes.
+`wmds_enquiry_recipients` has the last word on where an enquiry goes.
 
 ## Contact Form 7
 
@@ -119,21 +119,21 @@ needed: the value is read from the page the form was submitted from.
 
 | Mail tag | Value |
 |---|---|
-| `[_fahrzeugsync_vehicle_title]` | the title |
-| `[_fahrzeugsync_vehicle_url]` | the address of the vehicle page |
-| `[_fahrzeugsync_vehicle_listing]` | the listing number |
-| `[_fahrzeugsync_vehicle_price]` | the price, as it is printed |
-| `[_fahrzeugsync_vehicle_make]`, `[_fahrzeugsync_vehicle_model]` | make and model |
-| `[_fahrzeugsync_vehicle_year]`, `[_fahrzeugsync_vehicle_mileage]` | first registration, mileage |
-| `[_fahrzeugsync_vehicle_fuel]`, `[_fahrzeugsync_vehicle_gearbox]` | fuel, transmission |
-| `[_fahrzeugsync_vehicle_seller]`, `[_fahrzeugsync_vehicle_seller_email]`, `[_fahrzeugsync_vehicle_seller_phone]` | the seller the feed names |
-| `[_fahrzeugsync_vehicle_id]` | the post ID |
+| `[_wmds_vehicle_title]` | the title |
+| `[_wmds_vehicle_url]` | the address of the vehicle page |
+| `[_wmds_vehicle_listing]` | the listing number |
+| `[_wmds_vehicle_price]` | the price, as it is printed |
+| `[_wmds_vehicle_make]`, `[_wmds_vehicle_model]` | make and model |
+| `[_wmds_vehicle_year]`, `[_wmds_vehicle_mileage]` | first registration, mileage |
+| `[_wmds_vehicle_fuel]`, `[_wmds_vehicle_gearbox]` | fuel, transmission |
+| `[_wmds_vehicle_seller]`, `[_wmds_vehicle_seller_email]`, `[_wmds_vehicle_seller_phone]` | the seller the feed names |
+| `[_wmds_vehicle_id]` | the post ID |
 
 The same values are available as a form tag where one should travel with the
 submission:
 
 ```text
-[fahrzeugsync_vehicle vehicle field:price]
+[wmds_vehicle vehicle field:price]
 ```
 
 A submission sent **from a vehicle page** is stored under *Vehicles →

@@ -120,11 +120,11 @@ checks that mail leaves the site at all.
 ## WP-CLI
 
 ```text
-wp fahrzeugsync sync --full --all      full sync until nothing is pending
-wp fahrzeugsync sync                   one pass, changes only
-wp fahrzeugsync status                 schedule, last run, log
-wp fahrzeugsync test                   check the connection without writing
-wp fahrzeugsync flush-cache            re-fetch reference data
+wp wmds sync --full --all      full sync until nothing is pending
+wp wmds sync                   one pass, changes only
+wp wmds status                 schedule, last run, log
+wp wmds test                   check the connection without writing
+wp wmds flush-cache            re-fetch reference data
 ```
 
 The command line has no execution time limit, which makes it the right tool
@@ -145,7 +145,7 @@ within a major version:
   `creationDate` (the day the ad went online, `Y-m-d`); after a reduction
   `price_reference` / `price_reference_raw` (the lowest price of the 30 days
   before it) and `price_reduced` (its day). The prices the site has seen are
-  kept in `_fahrzeugsync_price_history`, apart from the keys a run rewrites; it
+  kept in `_wmds_price_history`, apart from the keys a run rewrites; it
   starts afresh when a vehicle is removed or has no price
 - consumption and emissions under their WLTP names: `emissionFuelConsumption_Combined`
   and its phases `_Inner`, `_Suburban`, `_Rural`, `_Outer`;

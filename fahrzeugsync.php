@@ -18,20 +18,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FAHRZEUGSYNC_VERSION', '3.0.0' );
-define( 'FAHRZEUGSYNC_FILE', __FILE__ );
-define( 'FAHRZEUGSYNC_DIR', plugin_dir_path( __FILE__ ) );
-define( 'FAHRZEUGSYNC_URL', plugin_dir_url( __FILE__ ) );
+define( 'WMDS_VERSION', '3.0.0' );
+define( 'WMDS_FILE', __FILE__ );
+define( 'WMDS_DIR', plugin_dir_path( __FILE__ ) );
+define( 'WMDS_URL', plugin_dir_url( __FILE__ ) );
 
-define( 'FAHRZEUGSYNC_CPT', 'fahrzeuge' );
+define( 'WMDS_CPT', 'fahrzeuge' );
 
-define( 'FAHRZEUGSYNC_CRON_HOOK', 'fahrzeugsync_import_event' );
-define( 'FAHRZEUGSYNC_CRON_FULL_HOOK', 'fahrzeugsync_full_sync_event' );
+define( 'WMDS_CRON_HOOK', 'wmds_import_event' );
+define( 'WMDS_CRON_FULL_HOOK', 'wmds_full_sync_event' );
 
-require_once FAHRZEUGSYNC_DIR . 'includes/class-fahrzeugsync-autoloader.php';
-Fahrzeugsync_Autoloader::register();
+require_once WMDS_DIR . 'includes/class-wmds-autoloader.php';
+WMDS_Autoloader::register();
 
-require_once FAHRZEUGSYNC_DIR . 'includes/class-fahrzeugsync-logos.php';
-require_once FAHRZEUGSYNC_DIR . 'includes/class-fahrzeugsync-stickers.php';
+require_once WMDS_DIR . 'includes/class-wmds-logos.php';
+require_once WMDS_DIR . 'includes/class-wmds-stickers.php';
 
-Fahrzeugsync_Plugin::boot( __FILE__ );
+WMDS_Plugin::boot( __FILE__ );

@@ -1,11 +1,11 @@
 ( function ( $ ) {
 	'use strict';
 
-	var config = window.fahrzeugsyncDesign || {};
-	var form = document.querySelector( '.fahrzeugsync-design__form form' );
-	var page = document.querySelector( '.fahrzeugsync-design__page' );
-	var warning = document.querySelector( '.fahrzeugsync-design__warning' );
-	var scope = page ? page.querySelector( '.fahrzeugsync-scope' ) : null;
+	var config = window.wmdsDesign || {};
+	var form = document.querySelector( '.wmds-design__form form' );
+	var page = document.querySelector( '.wmds-design__page' );
+	var warning = document.querySelector( '.wmds-design__warning' );
+	var scope = page ? page.querySelector( '.wmds-scope' ) : null;
 	var timer = null;
 	var latest = 0;
 
@@ -18,7 +18,7 @@
 		Object.keys( data.properties || {} ).forEach( function ( name ) {
 			scope.style.setProperty( name, data.properties[ name ] );
 		} );
-		page.classList.toggle( 'fahrzeugsync-dark', !! data.dark );
+		page.classList.toggle( 'wmds-dark', !! data.dark );
 		if ( warning ) {
 			warning.hidden = !! data.readable;
 		}
@@ -28,7 +28,7 @@
 		var body = new window.FormData( form );
 		var ticket = ++latest;
 
-		body.set( 'action', 'fahrzeugsync_style_preview' );
+		body.set( 'action', 'wmds_style_preview' );
 		body.set( 'nonce', config.nonce );
 
 		window.fetch( config.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body } )
@@ -48,7 +48,7 @@
 		timer = window.setTimeout( refresh, 150 );
 	}
 
-	$( form ).find( '.fahrzeugsync-colour' ).wpColorPicker( {
+	$( form ).find( '.wmds-colour' ).wpColorPicker( {
 		palettes: config.palette,
 		change: schedule,
 		clear: schedule

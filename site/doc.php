@@ -1,20 +1,20 @@
 <?php
 
-$fahrzeugsync_prev = null;
-$fahrzeugsync_next = null;
+$wmds_prev = null;
+$wmds_next = null;
 
-foreach ( $docs as $fahrzeugsync_index => $fahrzeugsync_entry ) {
-	if ( $fahrzeugsync_entry['slug'] === $doc['slug'] ) {
-		$fahrzeugsync_prev = $fahrzeugsync_index > 0 ? $docs[ $fahrzeugsync_index - 1 ] : null;
-		$fahrzeugsync_next = isset( $docs[ $fahrzeugsync_index + 1 ] ) ? $docs[ $fahrzeugsync_index + 1 ] : null;
+foreach ( $docs as $wmds_index => $wmds_entry ) {
+	if ( $wmds_entry['slug'] === $doc['slug'] ) {
+		$wmds_prev = $wmds_index > 0 ? $docs[ $wmds_index - 1 ] : null;
+		$wmds_next = isset( $docs[ $wmds_index + 1 ] ) ? $docs[ $wmds_index + 1 ] : null;
 	}
 }
 
-$fahrzeugsync_active = $doc['slug'];
+$wmds_active = $doc['slug'];
 require __DIR__ . '/parts/docs-nav.php';
 ?>
 <div class="docs">
-	<?php echo $fahrzeugsync_docs_nav; ?>
+	<?php echo $wmds_docs_nav; ?>
 
 	<article class="doc">
 		<header class="doc__head">
@@ -30,16 +30,16 @@ require __DIR__ . '/parts/docs-nav.php';
 
 		<footer class="doc__foot">
 			<nav class="pager" aria-label="More documentation">
-				<?php if ( $fahrzeugsync_prev ) : ?>
-					<a class="pager__link" href="<?php echo $site->e( $fahrzeugsync_prev['slug'] ); ?>.html" rel="prev">
+				<?php if ( $wmds_prev ) : ?>
+					<a class="pager__link" href="<?php echo $site->e( $wmds_prev['slug'] ); ?>.html" rel="prev">
 						<span>Previous</span>
-						<strong>← <?php echo $site->e( $fahrzeugsync_prev['title'] ); ?></strong>
+						<strong>← <?php echo $site->e( $wmds_prev['title'] ); ?></strong>
 					</a>
 				<?php endif; ?>
-				<?php if ( $fahrzeugsync_next ) : ?>
-					<a class="pager__link pager__link--next" href="<?php echo $site->e( $fahrzeugsync_next['slug'] ); ?>.html" rel="next">
+				<?php if ( $wmds_next ) : ?>
+					<a class="pager__link pager__link--next" href="<?php echo $site->e( $wmds_next['slug'] ); ?>.html" rel="next">
 						<span>Next</span>
-						<strong><?php echo $site->e( $fahrzeugsync_next['title'] ); ?> →</strong>
+						<strong><?php echo $site->e( $wmds_next['title'] ); ?> →</strong>
 					</a>
 				<?php endif; ?>
 			</nav>
@@ -51,8 +51,8 @@ require __DIR__ . '/parts/docs-nav.php';
 		<aside class="toc" aria-labelledby="toc-title">
 			<p class="toc__title" id="toc-title">On this page</p>
 			<ul>
-				<?php foreach ( $toc as $fahrzeugsync_item ) : ?>
-					<li class="toc__l<?php echo (int) $fahrzeugsync_item['level']; ?>"><a href="#<?php echo $site->e( $fahrzeugsync_item['id'] ); ?>"><?php echo $site->e( $fahrzeugsync_item['text'] ); ?></a></li>
+				<?php foreach ( $toc as $wmds_item ) : ?>
+					<li class="toc__l<?php echo (int) $wmds_item['level']; ?>"><a href="#<?php echo $site->e( $wmds_item['id'] ); ?>"><?php echo $site->e( $wmds_item['text'] ); ?></a></li>
 				<?php endforeach; ?>
 			</ul>
 		</aside>

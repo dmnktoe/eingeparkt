@@ -28,7 +28,7 @@ field names — ready to use for your own templates, queries and filters.
 * Manufacturer logos via `[vehicle-logo]`, extendable without a plugin update
 * German emission stickers via `[emission-sticker]`
 * Incremental sync: each run fetches only what changed
-* WP-CLI: `wp fahrzeugsync sync`, `status`, `test`, `flush-cache`
+* WP-CLI: `wp wmds sync`, `status`, `test`, `flush-cache`
 * German translation included
 
 = In the admin =
@@ -65,7 +65,7 @@ reason instead.
    (or, failing that, the dealer name from `home.mobile.de/NAME`).
 4. **Test connection.**
 5. Start the first full import from the command line:
-   `wp fahrzeugsync sync --full --all`
+   `wp wmds sync --full --all`
 6. On a site that runs FacetWP, index it once. From then on each vehicle is
    re-indexed as the sync writes it.
 
@@ -94,7 +94,7 @@ failed, the raw key is used as a fallback. "Re-fetch reference data" fixes it.
 
 = A make has no logo. =
 
-Drop your own file into `wp-content/uploads/fahrzeugsync-logos/`, named after the make,
+Drop your own file into `wp-content/uploads/wmds-logos/`, named after the make,
 e.g. `Tesla.png`. Case and special characters do not matter. Where mobile.de
 and the file disagree on the name — "VW" against "Volkswagen" — either name
 finds the file.
@@ -117,12 +117,13 @@ than a translation of the English source.
 
 = 3.0.0 =
 * Changed: the plugin is now called fahrzeugsync, including its folder, text
-  domain, WP-CLI command, template folder, hooks, options, CSS classes and
-  block names. Nothing reads the old names.
+  domain and theme template folder. Hooks, CSS classes, blocks, shortcodes and
+  mail tags keep their names.
 * Changed: the author is now yl33ly (yl33ly.dev).
-* Upgrading: not offered as an update to 2.11.0 and earlier. Back up, install
-  by hand, enter the settings again and run a full sync. Enquiries and price
-  history are not taken over; blocks have to be inserted again.
+* Upgrading: not offered as an update to 2.11.0 and earlier. Back up, deactivate
+  the old plugin, install this one. Do not delete the old plugin on the Plugins
+  screen, that removes the shared settings: delete its folder over FTP or leave
+  it deactivated. All data is kept.
 
 = 2.11.0 =
 * Added: filters and pages change without reloading the page; the address,

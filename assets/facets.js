@@ -20,12 +20,12 @@
 	}
 
 	function setUpRange( field ) {
-		var low = field.querySelector( '[data-fahrzeugsync-range-slider="min"]' );
-		var high = field.querySelector( '[data-fahrzeugsync-range-slider="max"]' );
-		var lowInput = field.querySelector( '[data-fahrzeugsync-range-input="min"]' );
-		var highInput = field.querySelector( '[data-fahrzeugsync-range-input="max"]' );
-		var readout = field.querySelector( '[data-fahrzeugsync-range-readout]' );
-		var fill = field.querySelector( '[data-fahrzeugsync-range-fill]' );
+		var low = field.querySelector( '[data-wmds-range-slider="min"]' );
+		var high = field.querySelector( '[data-wmds-range-slider="max"]' );
+		var lowInput = field.querySelector( '[data-wmds-range-input="min"]' );
+		var highInput = field.querySelector( '[data-wmds-range-input="max"]' );
+		var readout = field.querySelector( '[data-wmds-range-readout]' );
+		var fill = field.querySelector( '[data-wmds-range-fill]' );
 
 		if ( ! low || ! high || ! lowInput || ! highInput ) {
 			return;
@@ -76,12 +76,12 @@
 		lowInput.addEventListener( 'change', fromInputs );
 		highInput.addEventListener( 'change', fromInputs );
 
-		field.classList.add( 'fahrzeugsync-facet--enhanced' );
+		field.classList.add( 'wmds-facet--enhanced' );
 		paint();
 	}
 
 	function setUpForm( form ) {
-		var ranges = form.querySelectorAll( '[data-fahrzeugsync-range]' );
+		var ranges = form.querySelectorAll( '[data-wmds-range]' );
 		var index;
 
 		for ( index = 0; index < ranges.length; index++ ) {
@@ -141,16 +141,16 @@
 		setUpCounts( form, sort );
 		setUpLive( form, sort );
 
-		form.classList.add( 'fahrzeugsync-facets--enhanced' );
+		form.classList.add( 'wmds-facets--enhanced' );
 	}
 
 	function setUpLogos( form ) {
-		var wraps = form.querySelectorAll( '.fahrzeugsync-select--logo' );
+		var wraps = form.querySelectorAll( '.wmds-select--logo' );
 		var index;
 
 		function watch( wrap ) {
 			var select = wrap.querySelector( 'select' );
-			var logo = wrap.querySelector( '.fahrzeugsync-select__logo' );
+			var logo = wrap.querySelector( '.wmds-select__logo' );
 
 			if ( ! select || ! logo ) {
 				return;
@@ -163,10 +163,10 @@
 				if ( url ) {
 					logo.src = url;
 					logo.hidden = false;
-					wrap.classList.add( 'fahrzeugsync-select--has-logo' );
+					wrap.classList.add( 'wmds-select--has-logo' );
 				} else {
 					logo.hidden = true;
-					wrap.classList.remove( 'fahrzeugsync-select--has-logo' );
+					wrap.classList.remove( 'wmds-select--has-logo' );
 				}
 			}
 
@@ -183,9 +183,9 @@
 	}
 
 	function setUpCounts( form, sort ) {
-		var url = form.getAttribute( 'data-fahrzeugsync-facets-counts' );
-		var button = form.querySelector( '[data-fahrzeugsync-facets-submit]' );
-		var numbers = form.hasAttribute( 'data-fahrzeugsync-counts' );
+		var url = form.getAttribute( 'data-wmds-facets-counts' );
+		var button = form.querySelector( '[data-wmds-facets-submit]' );
+		var numbers = form.hasAttribute( 'data-wmds-counts' );
 		var timer = 0;
 		var ticket = 0;
 
@@ -212,8 +212,8 @@
 			for ( index = 0; index < inputs.length; index++ ) {
 				var input = inputs[ index ];
 				var entry = entries[ input.value ];
-				var pill = input.closest( '.fahrzeugsync-pill' );
-				var count = pill ? pill.querySelector( '.fahrzeugsync-pill__count' ) : null;
+				var pill = input.closest( '.wmds-pill' );
+				var count = pill ? pill.querySelector( '.wmds-pill__count' ) : null;
 				var empty = ! entry || ( 0 === entry.count && ! input.checked );
 
 				if ( '' === input.value ) {
@@ -227,7 +227,7 @@
 				input.disabled = empty;
 
 				if ( pill ) {
-					pill.classList.toggle( 'fahrzeugsync-pill--empty', empty );
+					pill.classList.toggle( 'wmds-pill--empty', empty );
 				}
 			}
 		}
@@ -267,7 +267,7 @@
 					continue;
 				}
 
-				var name = 'fahrzeugsync_' + key;
+				var name = 'wmds_' + key;
 				var list = data.facets[ key ];
 				var entries = {};
 				var index;
@@ -352,7 +352,7 @@
 			return false;
 		}
 
-		if ( ! document.querySelector( '[data-fahrzeugsync-swap="results"]' ) ) {
+		if ( ! document.querySelector( '[data-wmds-swap="results"]' ) ) {
 			return false;
 		}
 
@@ -370,7 +370,7 @@
 	}
 
 	function appliesItself( form ) {
-		return canGoLive( formUrl( form ) ) && ! document.documentElement.classList.contains( 'fahrzeugsync-locked' );
+		return canGoLive( formUrl( form ) ) && ! document.documentElement.classList.contains( 'wmds-locked' );
 	}
 
 	function formUrl( form ) {
@@ -394,14 +394,14 @@
 
 	function remember() {
 		var active = document.activeElement;
-		var form = active && active.closest ? active.closest( '[data-fahrzeugsync-facets]' ) : null;
+		var form = active && active.closest ? active.closest( '[data-wmds-facets]' ) : null;
 
 		if ( ! form || ! active.name ) {
 			return null;
 		}
 
 		return {
-			form: Array.prototype.indexOf.call( document.querySelectorAll( '[data-fahrzeugsync-facets]' ), form ),
+			form: Array.prototype.indexOf.call( document.querySelectorAll( '[data-wmds-facets]' ), form ),
 			name: active.name,
 			value: 'checkbox' === active.type || 'radio' === active.type ? active.value : null,
 		};
@@ -416,7 +416,7 @@
 			return;
 		}
 
-		form = document.querySelectorAll( '[data-fahrzeugsync-facets]' )[ focus.form ];
+		form = document.querySelectorAll( '[data-wmds-facets]' )[ focus.form ];
 		fields = form ? form.querySelectorAll( '[name]' ) : [];
 
 		for ( index = 0; index < fields.length; index++ ) {
@@ -428,13 +428,13 @@
 	}
 
 	function swap( doc ) {
-		var regions = document.querySelectorAll( '[data-fahrzeugsync-swap]' );
-		var forms = document.querySelectorAll( '[data-fahrzeugsync-facets]' );
-		var fresh = doc.querySelectorAll( '[data-fahrzeugsync-facets]' );
+		var regions = document.querySelectorAll( '[data-wmds-swap]' );
+		var forms = document.querySelectorAll( '[data-wmds-facets]' );
+		var fresh = doc.querySelectorAll( '[data-wmds-facets]' );
 		var index;
 
 		for ( index = 0; index < regions.length; index++ ) {
-			var replacement = doc.querySelector( '[data-fahrzeugsync-swap="' + regions[ index ].getAttribute( 'data-fahrzeugsync-swap' ) + '"]' );
+			var replacement = doc.querySelector( '[data-wmds-swap="' + regions[ index ].getAttribute( 'data-wmds-swap' ) + '"]' );
 
 			if ( replacement ) {
 				regions[ index ].parentNode.replaceChild( document.importNode( replacement, true ), regions[ index ] );
@@ -444,13 +444,13 @@
 		for ( index = 0; index < forms.length && index < fresh.length; index++ ) {
 			var form = document.importNode( fresh[ index ], true );
 
-			forms[ index ].dispatchEvent( new window.CustomEvent( 'fahrzeugsync-close' ) );
+			forms[ index ].dispatchEvent( new window.CustomEvent( 'wmds-close' ) );
 
 			forms[ index ].parentNode.replaceChild( form, forms[ index ] );
 			setUpForm( form );
 		}
 
-		document.documentElement.classList.remove( 'fahrzeugsync-locked' );
+		document.documentElement.classList.remove( 'wmds-locked' );
 
 		if ( doc.title ) {
 			document.title = doc.title;
@@ -475,7 +475,7 @@
 
 	function go( url, push, toResults ) {
 		var mine = ++pending;
-		var results = document.querySelector( '[data-fahrzeugsync-swap="results"]' );
+		var results = document.querySelector( '[data-wmds-swap="results"]' );
 
 		if ( results ) {
 			results.setAttribute( 'aria-busy', 'true' );
@@ -499,7 +499,7 @@
 
 				doc = new window.DOMParser().parseFromString( html, 'text/html' );
 
-				if ( ! doc.querySelector( '[data-fahrzeugsync-swap="results"]' ) ) {
+				if ( ! doc.querySelector( '[data-wmds-swap="results"]' ) ) {
 					throw new Error( 'no results' );
 				}
 
@@ -513,7 +513,7 @@
 				shown = window.location.href.split( '#' )[ 0 ];
 
 				if ( toResults ) {
-					reveal( document.querySelector( '[data-fahrzeugsync-swap="results"]' ) );
+					reveal( document.querySelector( '[data-wmds-swap="results"]' ) );
 				} else {
 					restore( focus );
 				}
@@ -571,9 +571,9 @@
 				return;
 			}
 
-			paging = !! link.closest( '[data-fahrzeugsync-swap="results"] .fahrzeugsync-pagination' );
+			paging = !! link.closest( '[data-wmds-swap="results"] .wmds-pagination' );
 
-			if ( ! paging && ! link.closest( '.fahrzeugsync-facets__chips, .fahrzeugsync-facets__buttons, [data-fahrzeugsync-swap="results"] .fahrzeugsync-empty' ) ) {
+			if ( ! paging && ! link.closest( '.wmds-facets__chips, .wmds-facets__buttons, [data-wmds-swap="results"] .wmds-empty' ) ) {
 				return;
 			}
 
@@ -595,9 +595,9 @@
 	}
 
 	function setUpSheet( form ) {
-		var opener = form.querySelector( '[data-fahrzeugsync-facets-open]' );
-		var panel = form.querySelector( '[data-fahrzeugsync-facets-panel]' );
-		var closer = form.querySelector( '[data-fahrzeugsync-facets-close]' );
+		var opener = form.querySelector( '[data-wmds-facets-open]' );
+		var panel = form.querySelector( '[data-wmds-facets-panel]' );
+		var closer = form.querySelector( '[data-wmds-facets-close]' );
 		var narrow = window.matchMedia ? window.matchMedia( '(max-width: 640px)' ) : null;
 
 		if ( ! opener || ! panel ) {
@@ -661,7 +661,7 @@
 
 			inline = form.getAttribute( 'style' );
 			for ( index = 0; index < tokens.length; index++ ) {
-				form.style.setProperty( '--fahrzeugsync-' + tokens[ index ], style.getPropertyValue( '--fahrzeugsync-' + tokens[ index ] ) );
+				form.style.setProperty( '--wmds-' + tokens[ index ], style.getPropertyValue( '--wmds-' + tokens[ index ] ) );
 			}
 
 			spot = document.createElement( 'div' );
@@ -687,7 +687,7 @@
 		}
 
 		function show() {
-			var more = form.querySelectorAll( '[data-fahrzeugsync-facets-more]' );
+			var more = form.querySelectorAll( '[data-wmds-facets-more]' );
 			var index;
 
 			closed = [];
@@ -699,8 +699,8 @@
 			}
 
 			lift();
-			form.classList.add( 'fahrzeugsync-facets--open' );
-			document.documentElement.classList.add( 'fahrzeugsync-locked' );
+			form.classList.add( 'wmds-facets--open' );
+			document.documentElement.classList.add( 'wmds-locked' );
 			opener.setAttribute( 'aria-expanded', 'true' );
 			panel.setAttribute( 'role', 'dialog' );
 			panel.setAttribute( 'aria-modal', 'true' );
@@ -712,7 +712,7 @@
 		function hide( restore ) {
 			var index;
 
-			if ( ! form.classList.contains( 'fahrzeugsync-facets--open' ) ) {
+			if ( ! form.classList.contains( 'wmds-facets--open' ) ) {
 				return;
 			}
 
@@ -721,9 +721,9 @@
 			}
 			closed = [];
 
-			form.classList.remove( 'fahrzeugsync-facets--open' );
+			form.classList.remove( 'wmds-facets--open' );
 			drop();
-			document.documentElement.classList.remove( 'fahrzeugsync-locked' );
+			document.documentElement.classList.remove( 'wmds-locked' );
 			opener.setAttribute( 'aria-expanded', 'false' );
 			panel.removeAttribute( 'role' );
 			panel.removeAttribute( 'aria-modal' );
@@ -736,7 +736,7 @@
 
 		opener.addEventListener( 'click', show );
 
-		form.addEventListener( 'fahrzeugsync-close', function () {
+		form.addEventListener( 'wmds-close', function () {
 			hide( false );
 		} );
 
@@ -747,7 +747,7 @@
 		}
 
 		form.addEventListener( 'submit', function () {
-			document.documentElement.classList.remove( 'fahrzeugsync-locked' );
+			document.documentElement.classList.remove( 'wmds-locked' );
 		} );
 
 		window.addEventListener( 'pageshow', function () {
@@ -770,7 +770,7 @@
 	}
 
 	function init() {
-		var forms = document.querySelectorAll( '[data-fahrzeugsync-facets]' );
+		var forms = document.querySelectorAll( '[data-wmds-facets]' );
 		var index;
 
 		for ( index = 0; index < forms.length; index++ ) {

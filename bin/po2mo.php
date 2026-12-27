@@ -8,7 +8,7 @@ if ( 'cli' !== PHP_SAPI ) {
  * @param string $line
  * @return string
  */
-function fahrzeugsync_po_chunk( $line ) {
+function wmds_po_chunk( $line ) {
 	if ( ! preg_match( '/"((?:[^"\\\\]|\\\\.)*)"\s*$/', $line, $match ) ) {
 		return '';
 	}
@@ -26,7 +26,7 @@ function fahrzeugsync_po_chunk( $line ) {
 }
 
 /** @return array{id:string|null,ctx:string,plural:string|null,str:string[]} */
-function fahrzeugsync_po_blank() {
+function wmds_po_blank() {
 	return array(
 		'id'     => null,
 		'ctx'    => '',
@@ -39,7 +39,7 @@ function fahrzeugsync_po_blank() {
  * @param string $path
  * @return array<string,string>
  */
-function fahrzeugsync_po_parse( $path ) {
+function wmds_po_parse( $path ) {
 	$lines = file( $path, FILE_IGNORE_NEW_LINES );
 	if ( false === $lines ) {
 		fwrite( STDERR, "Cannot read {$path}\n" );
@@ -47,7 +47,7 @@ function fahrzeugsync_po_parse( $path ) {
 	}
 
 	$entries = array();
-	$current = fahrzeugsync_po_blank();
+	$current = wmds_po_blank();
 	$pending = '';
 	$field   = null;
 	$index   = 0;
@@ -68,7 +68,7 @@ function fahrzeugsync_po_parse( $path ) {
 		ksort( $current['str'] );
 		$entries[ $key ] = implode( "\0", $current['str'] );
 
-		$current = fahrzeugsync_po_blank();
+		$current = wmds_po_blank();
 	};
 
 	foreach ( $lines as $line ) {
@@ -80,13 +80,13 @@ function fahrzeugsync_po_parse( $path ) {
 
 		if ( 0 === strpos( $line, 'msgctxt ' ) ) {
 			$flush();
-			$pending = fahrzeugsync_po_chunk( $line );
+			$pending = wmds_po_chunk( $line );
 			$field   = 'ctx';
 			continue;
 		}
 
 		if ( 0 === strpos( $line, 'msgid_plural ' ) ) {
-			$current['plural'] = fahrzeugsync_po_chunk( $line );
+			$current['plural'] = wmds_po_chunk( $line );
 			$field             = 'plural';
 			continue;
 		}
@@ -95,27 +95,27 @@ function fahrzeugsync_po_parse( $path ) {
 			$flush();
 			$current['ctx'] = $pending;
 			$pending        = '';
-			$current['id']  = fahrzeugsync_po_chunk( $line );
+			$current['id']  = wmds_po_chunk( $line );
 			$field          = 'id';
 			continue;
 		}
 
 		if ( preg_match( '/^msgstr\[(\d+)\] /', $line, $match ) ) {
 			$index                    = (int) $match[1];
-			$current['str'][ $index ] = fahrzeugsync_po_chunk( $line );
+			$current['str'][ $index ] = wmds_po_chunk( $line );
 			$field                    = 'str';
 			continue;
 		}
 
 		if ( 0 === strpos( $line, 'msgstr ' ) ) {
 			$index             = 0;
-			$current['str'][0] = fahrzeugsync_po_chunk( $line );
+			$current['str'][0] = wmds_po_chunk( $line );
 			$field             = 'str';
 			continue;
 		}
 
 		if ( '"' === substr( $line, 0, 1 ) && null !== $field ) {
-			$chunk = fahrzeugsync_po_chunk( $line );
+			$chunk = wmds_po_chunk( $line );
 
 			if ( 'id' === $field ) {
 				$current['id'] .= $chunk;
@@ -138,7 +138,7 @@ function fahrzeugsync_po_parse( $path ) {
  * @param array<string,string> $entries
  * @return string
  */
-function fahrzeugsync_mo_build( array $entries ) {
+function wmds_mo_build( array $entries ) {
 	ksort( $entries );
 
 	$count   = count( $entries );
@@ -189,10 +189,10 @@ foreach ( $argv as $po ) {
 		exit( 1 );
 	}
 
-	$entries = fahrzeugsync_po_parse( $po );
+	$entries = wmds_po_parse( $po );
 	$mo      = preg_replace( '/\.po$/', '.mo', $po );
 
-	if ( false === file_put_contents( $mo, fahrzeugsync_mo_build( $entries ) ) ) {
+	if ( false === file_put_contents( $mo, wmds_mo_build( $entries ) ) ) {
 		fwrite( STDERR, "Cannot write: {$mo}\n" );
 		exit( 1 );
 	}

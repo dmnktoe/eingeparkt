@@ -1,7 +1,7 @@
 ( function () {
 	'use strict';
 
-	var config = window.fahrzeugsyncAdmin || {};
+	var config = window.wmdsAdmin || {};
 	var text = config.i18n || {};
 
 	var MAX_STEPS = 200;
@@ -59,21 +59,21 @@
 		}
 
 		box.textContent = message;
-		box.className = 'fahrzeugsync-result' + ( state ? ' fahrzeugsync-result-' + state : '' );
+		box.className = 'wmds-result' + ( state ? ' wmds-result-' + state : '' );
 	}
 
 	function bindConfirmations() {
 		document.addEventListener( 'click', function ( event ) {
-			var button = event.target.closest( '[data-fahrzeugsync-confirm]' );
+			var button = event.target.closest( '[data-wmds-confirm]' );
 
-			if ( button && ! window.confirm( button.getAttribute( 'data-fahrzeugsync-confirm' ) ) ) {
+			if ( button && ! window.confirm( button.getAttribute( 'data-wmds-confirm' ) ) ) {
 				event.preventDefault();
 			}
 		} );
 	}
 
 	function bindPasswordToggle() {
-		var toggle = document.querySelector( '.fahrzeugsync-toggle-password' );
+		var toggle = document.querySelector( '.wmds-toggle-password' );
 
 		if ( ! toggle ) {
 			return;
@@ -99,20 +99,20 @@
 	}
 
 	function bindSellerMode() {
-		var radios = document.querySelectorAll( 'input[name="fahrzeugsync_seller_mode"]' );
+		var radios = document.querySelectorAll( 'input[name="wmds_seller_mode"]' );
 
 		if ( ! radios.length ) {
 			return;
 		}
 
 		function apply() {
-			var selected = document.querySelector( 'input[name="fahrzeugsync_seller_mode"]:checked' );
+			var selected = document.querySelector( 'input[name="wmds_seller_mode"]:checked' );
 			var mode = selected ? selected.value : 'id';
 
 			Array.prototype.forEach.call(
-				document.querySelectorAll( '.fahrzeugsync-mode-body' ),
+				document.querySelectorAll( '.wmds-mode-body' ),
 				function ( body ) {
-					body.hidden = body.getAttribute( 'data-fahrzeugsync-mode' ) !== mode;
+					body.hidden = body.getAttribute( 'data-wmds-mode' ) !== mode;
 				}
 			);
 		}
@@ -125,7 +125,7 @@
 	}
 
 	function bindTest() {
-		var button = document.getElementById( 'fahrzeugsync-test' );
+		var button = document.getElementById( 'wmds-test' );
 
 		if ( ! button ) {
 			return;
@@ -133,15 +133,15 @@
 
 		button.addEventListener( 'click', function () {
 			button.disabled = true;
-			result( 'fahrzeugsync-test-result', text.testing, '' );
+			result( 'wmds-test-result', text.testing, '' );
 
-			post( 'fahrzeugsync_test', {}, function ( ok, payload ) {
+			post( 'wmds_test', {}, function ( ok, payload ) {
 				button.disabled = false;
 
 				var passed = ok && payload.ok;
 
 				result(
-					'fahrzeugsync-test-result',
+					'wmds-test-result',
 					payload.message || text.failed,
 					passed ? 'ok' : 'error'
 				);
@@ -150,15 +150,15 @@
 	}
 
 	function bindSync() {
-		var button = document.getElementById( 'fahrzeugsync-sync' );
+		var button = document.getElementById( 'wmds-sync' );
 
 		if ( ! button ) {
 			return;
 		}
 
-		var wrapper = document.getElementById( 'fahrzeugsync-progress' );
-		var fill = document.getElementById( 'fahrzeugsync-progress-fill' );
-		var label = document.getElementById( 'fahrzeugsync-progress-text' );
+		var wrapper = document.getElementById( 'wmds-progress' );
+		var fill = document.getElementById( 'wmds-progress-fill' );
+		var label = document.getElementById( 'wmds-progress-text' );
 
 		function paint( done, total ) {
 			var share = total > 0 ? Math.min( 100, Math.round( ( done / total ) * 100 ) ) : 100;
@@ -172,7 +172,7 @@
 		}
 
 		function step( index, total, waited ) {
-			post( 'fahrzeugsync_sync', { step: index }, function ( ok, payload ) {
+			post( 'wmds_sync', { step: index }, function ( ok, payload ) {
 				if ( ! ok && payload.busy && ( waited || 0 ) < MAX_WAITS ) {
 					window.setTimeout( function () {
 						step( index, total, ( waited || 0 ) + 1 );
@@ -182,7 +182,7 @@
 
 				if ( ! ok ) {
 					button.disabled = false;
-					result( 'fahrzeugsync-sync-result', payload.message || text.failed, 'error' );
+					result( 'wmds-sync-result', payload.message || text.failed, 'error' );
 					return;
 				}
 
@@ -194,13 +194,13 @@
 
 				if ( payload.done ) {
 					button.disabled = false;
-					result( 'fahrzeugsync-sync-result', text.done + ' ' + payload.summary, payload.failed ? 'error' : 'ok' );
+					result( 'wmds-sync-result', text.done + ' ' + payload.summary, payload.failed ? 'error' : 'ok' );
 					return;
 				}
 
 				if ( index >= MAX_STEPS ) {
 					button.disabled = false;
-					result( 'fahrzeugsync-sync-result', format( text.unfinished, [ payload.pending ] ), 'error' );
+					result( 'wmds-sync-result', format( text.unfinished, [ payload.pending ] ), 'error' );
 					return;
 				}
 
@@ -210,7 +210,7 @@
 
 		button.addEventListener( 'click', function () {
 			button.disabled = true;
-			result( 'fahrzeugsync-sync-result', '', '' );
+			result( 'wmds-sync-result', '', '' );
 
 			if ( wrapper ) {
 				wrapper.hidden = false;
@@ -227,7 +227,7 @@
 	}
 
 	function bindLogFilter() {
-		var checkbox = document.getElementById( 'fahrzeugsync-log-errors-only' );
+		var checkbox = document.getElementById( 'wmds-log-errors-only' );
 
 		if ( ! checkbox ) {
 			return;
@@ -235,16 +235,16 @@
 
 		checkbox.addEventListener( 'change', function () {
 			Array.prototype.forEach.call(
-				document.querySelectorAll( '.fahrzeugsync-log tbody tr' ),
+				document.querySelectorAll( '.wmds-log tbody tr' ),
 				function ( row ) {
-					row.hidden = checkbox.checked && ! row.classList.contains( 'fahrzeugsync-log-problem' );
+					row.hidden = checkbox.checked && ! row.classList.contains( 'wmds-log-problem' );
 				}
 			);
 		} );
 	}
 
 	function bindNoticeDismiss() {
-		var notice = document.querySelector( '.fahrzeugsync-global-notice' );
+		var notice = document.querySelector( '.wmds-global-notice' );
 
 		if ( ! notice ) {
 			return;
@@ -255,7 +255,7 @@
 				return;
 			}
 
-			post( 'fahrzeugsync_dismiss', { level: notice.getAttribute( 'data-fahrzeugsync-level' ) }, function () {} );
+			post( 'wmds_dismiss', { level: notice.getAttribute( 'data-wmds-level' ) }, function () {} );
 		} );
 	}
 

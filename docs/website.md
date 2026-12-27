@@ -26,7 +26,7 @@
 | `/fahrzeuge/<a vehicle that is gone>/` | the overview, filtered by its make, with a note that it is no longer available |
 
 The address is set under *Settings → Website → Address*, or in code with the
-`fahrzeugsync_slug` filter. Old links are not redirected when it changes.
+`wmds_slug` filter. Old links are not redirected when it changes.
 
 **Similar vehicles** at the end of a vehicle page are the same make first,
 then the closest in price within 30 percent. They can be switched off under
@@ -66,7 +66,7 @@ Below the price box sits a row of **share buttons** — WhatsApp, Facebook,
 e-mail, and *Copy link*. They are plain links: nothing is loaded from those
 services until a visitor clicks, so they need no consent banner. On a phone a
 *More* button opens the system's own share sheet. They can be switched off
-under *Settings → Website*, and `fahrzeugsync_share_links` adds, removes or reorders
+under *Settings → Website*, and `wmds_share_links` adds, removes or reorders
 them.
 
 ## Price signals
@@ -78,13 +78,13 @@ Three signals help a visitor spot a good offer. Each can be switched off under
 *good*, *fair*, *increased* or *high*. The rating shows above the price on the
 card and under it on the vehicle page, with a five-step meter, and the filter offers it as
 checkboxes. Only the three favourable ratings are shown; *increased* and *high*
-stay in the data but never on the page (`fahrzeugsync_price_rating_badges` changes
+stay in the data but never on the page (`wmds_price_rating_badges` changes
 that). The label comes in the site's language like every other label, so a
 change takes effect with the next full sync.
 
 **Price reduced.** When a price goes down, the card and the vehicle page show
 the new price in red with the previous one struck through and a *Price
-reduced* badge, for 30 days (`fahrzeugsync_price_reduced_days`). The struck-through
+reduced* badge, for 30 days (`wmds_price_reduced_days`). The struck-through
 price is the lowest price of the 30 days before the reduction, as § 11 of the
 German Price Indication Ordinance (PAngV) requires, and the vehicle page says
 so in words. It is taken from the prices this site has seen, so a reduction is
@@ -95,7 +95,7 @@ site and comes back, or one that had no price for a while, starts a new
 history, because a price nobody could buy at is no reference.
 
 **Just arrived.** A vehicle that went online on mobile.de in the last seven days
-carries a *Just arrived* badge (`fahrzeugsync_new_vehicle_days`).
+carries a *Just arrived* badge (`wmds_new_vehicle_days`).
 
 *Price reduced* and *Just arrived* are decided when a page is built, from
 today's date. So that a page cache does not show them past their end, the
@@ -104,7 +104,7 @@ which is what cache plugins listen for. A cache that does not react to a
 saved post, a CDN with a fixed lifetime for example, needs a lifetime of a
 day or less.
 
-The badges come from `Fahrzeugsync_Vehicle::signals()`, which `fahrzeugsync_vehicle_signals`
+The badges come from `WMDS_Vehicle::signals()`, which `wmds_vehicle_signals`
 can extend; the rating from `price_rating()`, the struck-through price from
 `previous_price()`.
 
@@ -157,7 +157,7 @@ would leave nothing says so rather than promising a result it cannot keep.
 The counts follow the form as it is filled in: ticking a body type or picking
 a make updates every other count and the button (*Show 3 vehicles*, *No
 matching vehicles*) before the form is sent, through
-`admin-ajax.php?action=fahrzeugsync_facet_counts`. Counts and slider bounds are cached for ten minutes and dropped whenever a
+`admin-ajax.php?action=wmds_facet_counts`. Counts and slider bounds are cached for ten minutes and dropped whenever a
 vehicle changes.
 
 Filters and pages change without reloading the page. On a large screen a
@@ -250,15 +250,15 @@ The card is a part of its own, so a theme can restyle the grid item without
 copying the loop around it. It reads `$args['heading']` (`h2` to `h4`) and
 `$args['warnings']`.
 
-A page template opens with `Fahrzeugsync_Templates::header()` and closes with
-`Fahrzeugsync_Templates::footer()` rather than `get_header()` / `get_footer()`: in a
+A page template opens with `WMDS_Templates::header()` and closes with
+`WMDS_Templates::footer()` rather than `get_header()` / `get_footer()`: in a
 classic theme they are the same thing, in a block theme — which has no
 `header.php` — they wrap the page in the theme's header and footer parts.
 Where a classic theme expects its own content container around a page, the
 two open and close it: Salient's is built in, because its revealed footer
-covers anything outside it; any other comes through `fahrzeugsync_theme_wrapper`.
+covers anything outside it; any other comes through `wmds_theme_wrapper`.
 
-A theme that overrides `parts/filter-bar.php` talks to `Fahrzeugsync_Facets` and
+A theme that overrides `parts/filter-bar.php` talks to `WMDS_Facets` and
 nothing else.
 
 ## Styling
@@ -279,7 +279,7 @@ beside the form that changes as you pick:
 
 | Setting | Changes |
 |---|---|
-| **Colour scheme** | light or dark; dark suits a theme with a dark background and light text, and puts `fahrzeugsync-dark` on `<body>` |
+| **Colour scheme** | light or dark; dark suits a theme with a dark background and light text, and puts `wmds-dark` on `<body>` |
 | **Primary colour** | buttons, chosen filters, the price slider and the focus outline |
 | **Text on the primary colour** | left empty, white or black, whichever is easier to read on the primary colour |
 | **Cards and fields** | background of the vehicle cards, the filter bar, the price box and the form fields; filter chips sit a shade off it |
@@ -296,21 +296,21 @@ after the stylesheet; with a page cache, clear it after saving.
 
 Colours and radii are custom properties, and a handful of them restyle the
 lot. Your own CSS for them wins over the Design tab when its selector is more
-specific than `.fahrzeugsync-scope` or it loads later:
+specific than `.wmds-scope` or it loads later:
 
 ```css
-.fahrzeugsync-scope {
-	--fahrzeugsync-accent: #c8102e;     /* buttons, active filters, slider */
-	--fahrzeugsync-on-accent: #fff;     /* text on the accent */
-	--fahrzeugsync-radius: 6px;         /* cards; -md and -sm for controls */
-	--fahrzeugsync-line: #d8d8d8;       /* borders */
-	--fahrzeugsync-surface: #fafafa;    /* cards and controls */
-	--fahrzeugsync-sticky-top: 7rem;    /* where the price box sticks below a fixed header */
+.wmds-scope {
+	--wmds-accent: #c8102e;     /* buttons, active filters, slider */
+	--wmds-on-accent: #fff;     /* text on the accent */
+	--wmds-radius: 6px;         /* cards; -md and -sm for controls */
+	--wmds-line: #d8d8d8;       /* borders */
+	--wmds-surface: #fafafa;    /* cards and controls */
+	--wmds-sticky-top: 7rem;    /* where the price box sticks below a fixed header */
 }
 ```
 
 A dark set of values ships with it and is opt-in: choose the dark scheme on
-the Design tab, or put the class `fahrzeugsync-dark` on any wrapper for a dark section
+the Design tab, or put the class `wmds-dark` on any wrapper for a dark section
 of an otherwise light site. Colours set on the Design tab apply in both sets.
 It deliberately does not follow
 `prefers-color-scheme` — that describes the visitor's system, not the theme.
@@ -320,7 +320,7 @@ It deliberately does not follow
 32 manufacturer logos ship with the plugin, from Abarth to Volvo, output via
 `[vehicle-logo]`, on every card and detail page and beside the chosen make in
 the filter bar. For a missing make, drop a
-file into `wp-content/uploads/fahrzeugsync-logos/` named after the make (`Tesla.png`).
+file into `wp-content/uploads/wmds-logos/` named after the make (`Tesla.png`).
 Case, spaces and special characters do not matter — the lookup normalises both
 sides, and `VW` finds `Volkswagen`.
 
@@ -328,7 +328,7 @@ The three German emission stickers ship as SVG, named after the colour the
 feed reports: `assets/emission-stickers/{red,yellow,green}.svg`. Group 1
 carries no sticker and resolves to nothing. Inside the loop the shortcode reads
 `emissionSticker_key` from the vehicle; pass `sticker="EMISSIONSSTICKER_GREEN"`
-to force one. `Fahrzeugsync_Stickers::url()` and `$vehicle->emission_sticker_url()`
+to force one. `WMDS_Stickers::url()` and `$vehicle->emission_sticker_url()`
 return the file for a template.
 
 The consumption disclaimer on the detail page is prescribed verbatim by the
@@ -382,7 +382,7 @@ Below the address a **checklist** names every vehicle that lacks something:
   with a hint
 
 What Merchant Center rejects beyond that it names under *Products → Needs
-attention*. `fahrzeugsync_merchant_row` changes a vehicle's line before it goes out,
+attention*. `wmds_merchant_row` changes a vehicle's line before it goes out,
 for example to give each branch its own store code.
 
 Vehicle ads in Germany and the rest of Europe are an **open beta**: Google
