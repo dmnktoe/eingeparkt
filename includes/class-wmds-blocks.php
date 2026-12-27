@@ -35,7 +35,7 @@ class WMDS_Blocks {
 
 		$categories[] = array(
 			'slug'  => self::CATEGORY,
-			'title' => 'Fahrzeugsync',
+			'title' => 'fahrzeugsync',
 			'icon'  => 'car',
 		);
 

@@ -45,7 +45,7 @@ class WMDS_Tab_Embed {
 		<div class="wmds-card">
 			<h2><?php esc_html_e( 'Blocks', 'wp-mobile-de-sync' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'Inserter → Fahrzeugsync. Each block renders the matching shortcode.', 'wp-mobile-de-sync' ); ?>
+				<?php esc_html_e( 'Inserter → fahrzeugsync. Each block renders the matching shortcode.', 'wp-mobile-de-sync' ); ?>
 			</p>
 			<table class="widefat striped wmds-table wmds-usage-table">
 				<thead>

@@ -24,7 +24,7 @@ class WMDS_Admin {
 	public static function menu() {
 		add_submenu_page(
 			'edit.php?post_type=' . WMDS_CPT,
-			'Fahrzeugsync',
+			'fahrzeugsync',
 			__( 'Sync Settings', 'wp-mobile-de-sync' ),
 			'manage_options',
 			self::PAGE,
@@ -149,7 +149,7 @@ class WMDS_Admin {
 		$new    = WMDS_Leads::count_new();
 		?>
 		<div class="wrap wmds-wrap">
-			<h1><?php echo esc_html__( 'Fahrzeugsync', 'wp-mobile-de-sync' ); ?></h1>
+			<h1><?php echo esc_html__( 'fahrzeugsync', 'wp-mobile-de-sync' ); ?></h1>
 
 			<?php WMDS_Admin_Notices::render_notices(); ?>
 

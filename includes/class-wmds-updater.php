@@ -149,7 +149,7 @@ class WMDS_Updater {
 		}
 
 		return (object) array(
-			'name'          => 'Fahrzeugsync',
+			'name'          => 'fahrzeugsync',
 			'slug'          => self::$slug,
 			'version'       => $release['version'],
 			'author'        => '<a href="https://yl33ly.dev">yl33ly</a>',

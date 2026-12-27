@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Fahrzeugsync
+ * Plugin Name: fahrzeugsync
  * Plugin URI:  https://github.com/dmnktoe/wp-mobile-de-sync
  * Description: Synchronises a dealer's vehicle inventory from the mobile.de Search API into a "fahrzeuge" custom post type. Brings its own filters, templates, blocks and shortcodes, and works with existing theme templates.
  * Version:     2.12.0

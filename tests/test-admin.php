@@ -170,7 +170,7 @@ wmds_assert_contains( 'embed: the dashboard widget', 'newest vehicles', $embed )
 
 $tools = wmds_render_tab( 'tools' );
 wmds_assert_contains( 'tools: the log', 'id="wmds-log"', $tools );
-wmds_assert_contains( 'tools: the plugin by its name', '<h2>Fahrzeugsync</h2>', $tools );
+wmds_assert_contains( 'tools: the plugin by its name', '<h2>fahrzeugsync</h2>', $tools );
 wmds_assert_contains( 'tools: the author', '>yl33ly</a>', $tools );
 wmds_assert_contains( 'tools: the requirements', 'wmds-requirements', $tools );
 wmds_assert_contains( 'tools: forcing a full sync', 'value="full"', $tools );

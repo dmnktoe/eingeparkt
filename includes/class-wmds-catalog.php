@@ -66,7 +66,7 @@ class WMDS_Catalog {
 		return array(
 			array(
 				'id'          => WMDS_Dashboard::WIDGET,
-				'title'       => __( 'Fahrzeugsync — newest vehicles', 'wp-mobile-de-sync' ),
+				'title'       => __( 'fahrzeugsync — newest vehicles', 'wp-mobile-de-sync' ),
 				'where'       => __( 'WordPress dashboard', 'wp-mobile-de-sync' ),
 				'description' => __( 'Newest synced vehicles and the current sync status.', 'wp-mobile-de-sync' ),
 			),

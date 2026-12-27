@@ -264,7 +264,7 @@ class WMDS_Tab_Tools {
 		$counts = wp_count_posts( WMDS_CPT );
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Fahrzeugsync', 'wp-mobile-de-sync' ); ?></h2>
+			<h2><?php esc_html_e( 'fahrzeugsync', 'wp-mobile-de-sync' ); ?></h2>
 
 			<p>
 				<?php esc_html_e( 'Synchronises a dealer\'s inventory on mobile.de with this site. The mobile.de Search API is queried on a schedule, and each listing is created as a regular WordPress post, compatible with themes, FacetWP and the block editor.', 'wp-mobile-de-sync' ); ?>

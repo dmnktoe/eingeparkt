@@ -2,7 +2,7 @@
 
 <img src="docs/icon.svg" alt="" width="72" height="72">
 
-# Fahrzeugsync
+# fahrzeugsync
 
 **A dealer's mobile.de inventory on a WordPress site — synced, searchable and ready for enquiries.**
 
@@ -19,7 +19,7 @@
 
 <br>
 
-<img src="docs/screenshots/cover.jpg" alt="Fahrzeugsync: a vehicle card on the dealer's own site, in sync with mobile.de" width="860">
+<img src="docs/screenshots/cover.jpg" alt="fahrzeugsync: a vehicle card on the dealer's own site, in sync with mobile.de" width="860">
 
 </div>
 
@@ -122,7 +122,7 @@ the safety guards, error handling and the e-mail alerts.
 The overview at `/fahrzeuge/` and every vehicle page work without anything to
 set up. To place vehicles anywhere else:
 
-| Block (inserter → *Fahrzeugsync*) | Shortcode |
+| Block (inserter → *fahrzeugsync*) | Shortcode |
 |---|---|
 | Vehicles | `[vehicles posts_per_page="6" columns="3"]` |
 | Vehicle filter | `[vehicle-filter layout="sidebar"]` |
