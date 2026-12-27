@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 2.12.0
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ field names — ready to use for your own templates, queries and filters.
 * Manufacturer logos via `[vehicle-logo]`, extendable without a plugin update
 * German emission stickers via `[emission-sticker]`
 * Incremental sync: each run fetches only what changed
-* WP-CLI: `wp wmds sync`, `status`, `test`, `flush-cache`
+* WP-CLI: `wp fahrzeugsync sync`, `status`, `test`, `flush-cache`
 * German translation included
 
 = In the admin =
@@ -65,7 +65,7 @@ reason instead.
    (or, failing that, the dealer name from `home.mobile.de/NAME`).
 4. **Test connection.**
 5. Start the first full import from the command line:
-   `wp wmds sync --full --all`
+   `wp fahrzeugsync sync --full --all`
 6. On a site that runs FacetWP, index it once. From then on each vehicle is
    re-indexed as the sync writes it.
 
@@ -94,7 +94,7 @@ failed, the raw key is used as a fallback. "Re-fetch reference data" fixes it.
 
 = A make has no logo. =
 
-Drop your own file into `wp-content/uploads/wmds-logos/`, named after the make,
+Drop your own file into `wp-content/uploads/fahrzeugsync-logos/`, named after the make,
 e.g. `Tesla.png`. Case and special characters do not matter. Where mobile.de
 and the file disagree on the name — "VW" against "Volkswagen" — either name
 finds the file.
@@ -102,7 +102,7 @@ finds the file.
 = Can I run the plugin in another language? =
 
 German ships with the plugin. Source strings are English and translatable
-through the `wp-mobile-de-sync` text domain; for another language put a further
+through the `fahrzeugsync` text domain; for another language put a further
 `.mo` file into `languages/`. The reference-data labels come from mobile.de in
 the language you configure.
 
@@ -115,11 +115,14 @@ than a translation of the English source.
 
 == Changelog ==
 
-= 2.12.0 =
-* Changed: the plugin is now called fahrzeugsync. Settings, vehicles,
-  addresses, blocks, shortcodes and updates work as before, and the plugin
-  folder is still wp-mobile-de-sync.
+= 3.0.0 =
+* Changed: the plugin is now called fahrzeugsync, including its folder, text
+  domain, WP-CLI command, template folder, hooks, options, CSS classes and
+  block names. Nothing reads the old names.
 * Changed: the author is now yl33ly (yl33ly.dev).
+* Upgrading: not offered as an update to 2.11.0 and earlier. Back up, install
+  by hand, enter the settings again and run a full sync. Enquiries and price
+  history are not taken over; blocks have to be inserted again.
 
 = 2.11.0 =
 * Added: filters and pages change without reloading the page; the address,

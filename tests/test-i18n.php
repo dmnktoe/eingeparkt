@@ -2,14 +2,14 @@
 
 require_once __DIR__ . '/bootstrap.php';
 
-$po = dirname( __DIR__ ) . '/languages/wp-mobile-de-sync-de_DE.po';
-$mo = dirname( __DIR__ ) . '/languages/wp-mobile-de-sync-de_DE.mo';
+$po = dirname( __DIR__ ) . '/languages/fahrzeugsync-de_DE.po';
+$mo = dirname( __DIR__ ) . '/languages/fahrzeugsync-de_DE.mo';
 
 /**
  * @param string $path
  * @return array{ok:bool,reason:string,entries:array<string,string>}
  */
-function wmds_read_mo( $path ) {
+function fahrzeugsync_read_mo( $path ) {
 	$fail = function ( $reason ) {
 		return array(
 			'ok'      => false,
@@ -65,7 +65,7 @@ function wmds_read_mo( $path ) {
  * @param string $path
  * @return array<string,string>
  */
-function wmds_read_po( $path ) {
+function fahrzeugsync_read_po( $path ) {
 	$out     = array();
 	$id      = null;
 	$ctx     = '';
@@ -157,21 +157,21 @@ function wmds_read_po( $path ) {
 	return $out;
 }
 
-wmds_section( 'The compiled catalogue is one WordPress can read' );
+fahrzeugsync_section( 'The compiled catalogue is one WordPress can read' );
 
-$read = wmds_read_mo( $mo );
+$read = fahrzeugsync_read_mo( $mo );
 
-wmds_assert( 'it parses', true, $read['ok'] );
+fahrzeugsync_assert( 'it parses', true, $read['ok'] );
 if ( ! $read['ok'] ) {
 	echo '        reason: ', $read['reason'], "\n";
 }
-wmds_assert( 'and holds entries', true, count( $read['entries'] ) > 100 );
-wmds_assert( 'including the header entry', true, isset( $read['entries'][''] ) );
-wmds_assert_contains( 'which names the language', 'de_DE', $read['entries'][''] );
+fahrzeugsync_assert( 'and holds entries', true, count( $read['entries'] ) > 100 );
+fahrzeugsync_assert( 'including the header entry', true, isset( $read['entries'][''] ) );
+fahrzeugsync_assert_contains( 'which names the language', 'de_DE', $read['entries'][''] );
 
-$source = wmds_read_po( $po );
+$source = fahrzeugsync_read_po( $po );
 
-wmds_section( 'Strings the admin and the templates ask for' );
+fahrzeugsync_section( 'Strings the admin and the templates ask for' );
 
 $wanted = array(
 	'Mileage',
@@ -188,21 +188,21 @@ $wanted = array(
 foreach ( $wanted as $id ) {
 	$compiled = isset( $read['entries'][ $id ] ) ? $read['entries'][ $id ] : '';
 
-	wmds_assert( $id . ': compiled', true, '' !== $compiled );
-	wmds_assert( $id . ': as the source has it', isset( $source[ $id ] ) ? $source[ $id ] : '*** not in the .po ***', $compiled );
-	wmds_assert( $id . ': actually translated', true, $compiled !== $id );
+	fahrzeugsync_assert( $id . ': compiled', true, '' !== $compiled );
+	fahrzeugsync_assert( $id . ': as the source has it', isset( $source[ $id ] ) ? $source[ $id ] : '*** not in the .po ***', $compiled );
+	fahrzeugsync_assert( $id . ': actually translated', true, $compiled !== $id );
 }
 
-wmds_section( 'A string with a context is stored under that context' );
+fahrzeugsync_section( 'A string with a context is stored under that context' );
 
 $key      = "requirement check\4Note";
 $compiled = isset( $read['entries'][ $key ] ) ? $read['entries'][ $key ] : '';
 
-wmds_assert( 'compiled under its context', true, '' !== $compiled );
-wmds_assert( 'matching the source', isset( $source[ $key ] ) ? $source[ $key ] : '*** not in the .po ***', $compiled );
-wmds_assert( 'and not the bare msgid', true, 'Note' !== $compiled );
+fahrzeugsync_assert( 'compiled under its context', true, '' !== $compiled );
+fahrzeugsync_assert( 'matching the source', isset( $source[ $key ] ) ? $source[ $key ] : '*** not in the .po ***', $compiled );
+fahrzeugsync_assert( 'and not the bare msgid', true, 'Note' !== $compiled );
 
-wmds_section( 'Both plural forms survive the compilation' );
+fahrzeugsync_section( 'Both plural forms survive the compilation' );
 
 $plural = '';
 foreach ( $read['entries'] as $id => $translation ) {
@@ -211,10 +211,10 @@ foreach ( $read['entries'] as $id => $translation ) {
 	}
 }
 
-wmds_assert( 'the entry is there', true, '' !== $plural );
-wmds_assert( 'with two forms', 2, count( explode( "\0", $plural ) ) );
+fahrzeugsync_assert( 'the entry is there', true, '' !== $plural );
+fahrzeugsync_assert( 'with two forms', 2, count( explode( "\0", $plural ) ) );
 
-wmds_section( 'The compiled file is in step with its source' );
+fahrzeugsync_section( 'The compiled file is in step with its source' );
 
 $missing = array();
 
@@ -224,7 +224,7 @@ foreach ( $source as $key => $translation ) {
 	}
 }
 
-wmds_assert( 'every translated string was compiled', array(), array_slice( $missing, 0, 5 ) );
-wmds_assert( 'the .mo is newer than the .po', true, filemtime( $mo ) >= filemtime( $po ) );
+fahrzeugsync_assert( 'every translated string was compiled', array(), array_slice( $missing, 0, 5 ) );
+fahrzeugsync_assert( 'the .mo is newer than the .po', true, filemtime( $mo ) >= filemtime( $po ) );
 
-wmds_result();
+fahrzeugsync_result();

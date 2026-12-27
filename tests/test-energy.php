@@ -1,23 +1,23 @@
 <?php
 
 define( 'ABSPATH', __DIR__ . '/wp-stubs/' );
-define( 'WMDS_CPT', 'fahrzeuge' );
-define( 'WMDS_DIR', dirname( __DIR__ ) . '/' );
+define( 'FAHRZEUGSYNC_CPT', 'fahrzeuge' );
+define( 'FAHRZEUGSYNC_DIR', dirname( __DIR__ ) . '/' );
 
 require_once __DIR__ . '/bootstrap.php';
-foreach ( array( 'str', 'num', 'date', 'client', 'creole', 'refdata', 'json-mapper', 'vehicle', 'energy' ) as $wmds_class ) {
-	require_once WMDS_DIR . 'includes/class-wmds-' . $wmds_class . '.php';
+foreach ( array( 'str', 'num', 'date', 'client', 'creole', 'refdata', 'json-mapper', 'vehicle', 'energy' ) as $fahrzeugsync_class ) {
+	require_once FAHRZEUGSYNC_DIR . 'includes/class-fahrzeugsync-' . $fahrzeugsync_class . '.php';
 }
 require_once __DIR__ . '/wp-fake.php';
 
 /**
  * @param array $meta
- * @return WMDS_Energy
+ * @return Fahrzeugsync_Energy
  */
-function wmds_energy_with( array $meta ) {
+function fahrzeugsync_energy_with( array $meta ) {
 	$post_id = wp_insert_post(
 		array(
-			'post_type'  => WMDS_CPT,
+			'post_type'  => FAHRZEUGSYNC_CPT,
 			'post_title' => 'Test vehicle',
 		)
 	);
@@ -26,14 +26,14 @@ function wmds_energy_with( array $meta ) {
 		update_post_meta( $post_id, $key, $value );
 	}
 
-	return new WMDS_Energy( new WMDS_Vehicle( $post_id ) );
+	return new Fahrzeugsync_Energy( new Fahrzeugsync_Vehicle( $post_id ) );
 }
 
 /**
  * @param array $values
  * @return array<string, string>
  */
-function wmds_energy_plain( array $values ) {
+function fahrzeugsync_energy_plain( array $values ) {
 	$out = array();
 	foreach ( $values as $key => $row ) {
 		$out[ $key ] = $row['value'];
@@ -42,10 +42,10 @@ function wmds_energy_plain( array $values ) {
 	return $out;
 }
 
-wmds_section( 'A petrol car: the four WLTP phases, CO₂ and its class' );
+fahrzeugsync_section( 'A petrol car: the four WLTP phases, CO₂ and its class' );
 
-wmds_fake_reset();
-$petrol = wmds_energy_with(
+fahrzeugsync_fake_reset();
+$petrol = fahrzeugsync_energy_with(
 	array(
 		'fuel_key'                         => 'PETROL',
 		'consumption_unit'                 => 'LITER',
@@ -59,8 +59,8 @@ $petrol = wmds_energy_with(
 	)
 );
 
-wmds_assert( 'a fuel car', WMDS_Energy::FUEL, $petrol->kind() );
-wmds_assert(
+fahrzeugsync_assert( 'a fuel car', Fahrzeugsync_Energy::FUEL, $petrol->kind() );
+fahrzeugsync_assert(
 	'every value with its unit, in the statutory order',
 	array(
 		'consumption' => '6.4 l/100 km',
@@ -71,9 +71,9 @@ wmds_assert(
 		'co2'         => '145 g/km',
 		'class'       => 'E',
 	),
-	wmds_energy_plain( $petrol->values() )
+	fahrzeugsync_energy_plain( $petrol->values() )
 );
-wmds_assert(
+fahrzeugsync_assert(
 	'one CO₂ class',
 	array(
 		array(
@@ -83,15 +83,15 @@ wmds_assert(
 	),
 	$petrol->classes()
 );
-wmds_assert(
+fahrzeugsync_assert(
 	'the short form names consumption, CO₂ and class',
 	'Consumption, combined: 6.4 l/100 km · CO₂ emissions, combined: 145 g/km · CO₂ class: E',
 	$petrol->summary_line()
 );
 
-wmds_section( 'Hydrogen and natural gas are counted in kilograms' );
+fahrzeugsync_section( 'Hydrogen and natural gas are counted in kilograms' );
 
-$hydrogen = wmds_energy_with(
+$hydrogen = fahrzeugsync_energy_with(
 	array(
 		'fuel_key'                         => 'HYDROGENIUM',
 		'consumption_unit'                 => 'KILOGRAMM',
@@ -104,13 +104,13 @@ $hydrogen = wmds_energy_with(
 	)
 );
 
-wmds_assert( 'kg per 100 km', '0.84 kg/100 km', $hydrogen->values()['consumption']['value'] );
-wmds_assert( 'zero CO₂ is a value, not a gap', '0 g/km', $hydrogen->values()['co2']['value'] );
-wmds_assert( 'the fuel price per kilogram', array( 'Energy costs assume fuel 13.85 €/kg, the average prices of 2024.' ), $hydrogen->cost_notes() );
+fahrzeugsync_assert( 'kg per 100 km', '0.84 kg/100 km', $hydrogen->values()['consumption']['value'] );
+fahrzeugsync_assert( 'zero CO₂ is a value, not a gap', '0 g/km', $hydrogen->values()['co2']['value'] );
+fahrzeugsync_assert( 'the fuel price per kilogram', array( 'Energy costs assume fuel 13.85 €/kg, the average prices of 2024.' ), $hydrogen->cost_notes() );
 
-wmds_section( 'An electric car: power consumption and range' );
+fahrzeugsync_section( 'An electric car: power consumption and range' );
 
-$electric = wmds_energy_with(
+$electric = fahrzeugsync_energy_with(
 	array(
 		'fuel_key'                    => 'ELECTRICITY',
 		'combinedPowerConsumption'    => '16.9',
@@ -122,8 +122,8 @@ $electric = wmds_energy_with(
 	)
 );
 
-wmds_assert( 'an electric car', WMDS_Energy::ELECTRIC, $electric->kind() );
-wmds_assert(
+fahrzeugsync_assert( 'an electric car', Fahrzeugsync_Energy::ELECTRIC, $electric->kind() );
+fahrzeugsync_assert(
 	'the values an electric car states',
 	array(
 		'power'    => '16.9 kWh/100 km',
@@ -133,13 +133,13 @@ wmds_assert(
 		'class'    => 'A',
 		'range'    => '512 km',
 	),
-	wmds_energy_plain( $electric->values() )
+	fahrzeugsync_energy_plain( $electric->values() )
 );
-wmds_assert( 'no fuel consumption is invented', false, isset( $electric->values()['consumption'] ) );
+fahrzeugsync_assert( 'no fuel consumption is invented', false, isset( $electric->values()['consumption'] ) );
 
-wmds_section( 'A plug-in hybrid: weighted values and the discharged battery' );
+fahrzeugsync_section( 'A plug-in hybrid: weighted values and the discharged battery' );
 
-$hybrid = wmds_energy_with(
+$hybrid = fahrzeugsync_energy_with(
 	array(
 		'fuel_key'                         => 'HYBRID',
 		'plugInHybrid'                     => 'true',
@@ -156,14 +156,14 @@ $hybrid = wmds_energy_with(
 	)
 );
 
-$values = wmds_energy_plain( $hybrid->values() );
+$values = fahrzeugsync_energy_plain( $hybrid->values() );
 
-wmds_assert( 'a plug-in hybrid', WMDS_Energy::PLUG_IN, $hybrid->kind() );
-wmds_assert( 'fuel and power on one line', '1.1 l/100 km + 17.8 kWh/100 km', $values['weighted'] );
-wmds_assert( 'the discharged battery has its own consumption', '6.2 l/100 km', $values['consumption'] );
-wmds_assert( 'and its own CO₂', '141 g/km', $values['co2_discharged'] );
-wmds_assert( 'the range is the EAER', '84 km', $values['range'] );
-wmds_assert(
+fahrzeugsync_assert( 'a plug-in hybrid', Fahrzeugsync_Energy::PLUG_IN, $hybrid->kind() );
+fahrzeugsync_assert( 'fuel and power on one line', '1.1 l/100 km + 17.8 kWh/100 km', $values['weighted'] );
+fahrzeugsync_assert( 'the discharged battery has its own consumption', '6.2 l/100 km', $values['consumption'] );
+fahrzeugsync_assert( 'and its own CO₂', '141 g/km', $values['co2_discharged'] );
+fahrzeugsync_assert( 'the range is the EAER', '84 km', $values['range'] );
+fahrzeugsync_assert(
 	'two CO₂ classes',
 	array(
 		array(
@@ -177,28 +177,28 @@ wmds_assert(
 	),
 	$hybrid->classes()
 );
-wmds_assert( 'the label of the weighted class says so', 'CO₂ class, weighted combined', $hybrid->values()['class']['label'] );
+fahrzeugsync_assert( 'the label of the weighted class says so', 'CO₂ class, weighted combined', $hybrid->values()['class']['label'] );
 
-$only_flag = wmds_energy_with(
+$only_flag = fahrzeugsync_energy_with(
 	array(
 		'fuel_key'                         => 'HYBRID',
 		'plugInHybrid'                     => 'true',
 		'emissionFuelConsumption_Combined' => '1.4',
 	)
 );
-wmds_assert( 'the plug-in flag alone is enough', WMDS_Energy::PLUG_IN, $only_flag->kind() );
+fahrzeugsync_assert( 'the plug-in flag alone is enough', Fahrzeugsync_Energy::PLUG_IN, $only_flag->kind() );
 
-$mild = wmds_energy_with(
+$mild = fahrzeugsync_energy_with(
 	array(
 		'fuel_key'                         => 'HYBRID',
 		'emissionFuelConsumption_Combined' => '4.8',
 	)
 );
-wmds_assert( 'a hybrid without a plug is a fuel car', WMDS_Energy::FUEL, $mild->kind() );
+fahrzeugsync_assert( 'a hybrid without a plug is a fuel car', Fahrzeugsync_Energy::FUEL, $mild->kind() );
 
-wmds_section( 'Costs' );
+fahrzeugsync_section( 'Costs' );
 
-$costs = wmds_energy_with(
+$costs = fahrzeugsync_energy_with(
 	array(
 		'energyCosts'     => '1843.5',
 		'fuelPrice'       => '1.78',
@@ -214,7 +214,7 @@ $costs = wmds_energy_with(
 	)
 );
 
-wmds_assert(
+fahrzeugsync_assert(
 	'energy, CO₂ and tax in whole euros',
 	array(
 		'Energy costs at 15,000 km a year'                => '1,844 €',
@@ -225,7 +225,7 @@ wmds_assert(
 	),
 	$costs->costs()
 );
-wmds_assert(
+fahrzeugsync_assert(
 	'what the costs assume',
 	array(
 		'CO₂ costs over the ten years from 2027 to 2036 at 15,000 km a year.',
@@ -234,23 +234,23 @@ wmds_assert(
 	$costs->cost_notes()
 );
 
-wmds_section( 'Nothing stated, nothing shown' );
+fahrzeugsync_section( 'Nothing stated, nothing shown' );
 
-$none = wmds_energy_with( array( 'fuel_key' => 'DIESEL' ) );
-wmds_assert( 'no values', false, $none->has_values() );
-wmds_assert( 'no class', array(), $none->classes() );
-wmds_assert( 'no costs', array(), $none->costs() );
-wmds_assert( 'an empty short form', '', $none->summary_line() );
+$none = fahrzeugsync_energy_with( array( 'fuel_key' => 'DIESEL' ) );
+fahrzeugsync_assert( 'no values', false, $none->has_values() );
+fahrzeugsync_assert( 'no class', array(), $none->classes() );
+fahrzeugsync_assert( 'no costs', array(), $none->costs() );
+fahrzeugsync_assert( 'an empty short form', '', $none->summary_line() );
 
-$odd = wmds_energy_with( array( 'co2Class' => 'X' ) );
-wmds_assert( 'a class outside A to G is ignored', array(), $odd->classes() );
+$odd = fahrzeugsync_energy_with( array( 'co2Class' => 'X' ) );
+fahrzeugsync_assert( 'a class outside A to G is ignored', array(), $odd->classes() );
 
-wmds_section( 'Numbers keep the decimals the feed states, no more' );
+fahrzeugsync_section( 'Numbers keep the decimals the feed states, no more' );
 
-wmds_assert( 'a trailing zero goes', '6.4', WMDS_Energy::decimal( '6.40' ) );
-wmds_assert( 'a whole number stays whole', '145', WMDS_Energy::decimal( '145' ) );
-wmds_assert( 'at most two decimals', '0.84', WMDS_Energy::decimal( '0.8412' ) );
-wmds_assert( 'a decimal comma is read', '5.2', WMDS_Energy::decimal( '5,2' ) );
-wmds_assert( 'not a number', '', WMDS_Energy::decimal( 'n/a' ) );
+fahrzeugsync_assert( 'a trailing zero goes', '6.4', Fahrzeugsync_Energy::decimal( '6.40' ) );
+fahrzeugsync_assert( 'a whole number stays whole', '145', Fahrzeugsync_Energy::decimal( '145' ) );
+fahrzeugsync_assert( 'at most two decimals', '0.84', Fahrzeugsync_Energy::decimal( '0.8412' ) );
+fahrzeugsync_assert( 'a decimal comma is read', '5.2', Fahrzeugsync_Energy::decimal( '5,2' ) );
+fahrzeugsync_assert( 'not a number', '', Fahrzeugsync_Energy::decimal( 'n/a' ) );
 
-wmds_result();
+fahrzeugsync_result();

@@ -25,7 +25,7 @@ if ( ! function_exists( 'wp_is_writable' ) ) {
 
 if ( ! function_exists( 'get_option' ) ) {
 	function get_option( $key, $default = false ) {
-		return isset( $GLOBALS['wmds_test_options'][ $key ] ) ? $GLOBALS['wmds_test_options'][ $key ] : $default;
+		return isset( $GLOBALS['fahrzeugsync_test_options'][ $key ] ) ? $GLOBALS['fahrzeugsync_test_options'][ $key ] : $default;
 	}
 }
 
@@ -35,30 +35,30 @@ if ( ! function_exists( 'size_format' ) ) {
 	}
 }
 
-$GLOBALS['wmds_test_options'] = array( 'permalink_structure' => '/%postname%/' );
-$GLOBALS['wp_version']        = '6.4';
+$GLOBALS['fahrzeugsync_test_options'] = array( 'permalink_structure' => '/%postname%/' );
+$GLOBALS['wp_version']                = '6.4';
 
-require_once dirname( __DIR__ ) . '/includes/class-wmds-str.php';
-require_once dirname( __DIR__ ) . '/includes/integrations/class-wmds-smtp.php';
-require_once dirname( __DIR__ ) . '/includes/class-wmds-requirements.php';
+require_once dirname( __DIR__ ) . '/includes/class-fahrzeugsync-str.php';
+require_once dirname( __DIR__ ) . '/includes/integrations/class-fahrzeugsync-smtp.php';
+require_once dirname( __DIR__ ) . '/includes/class-fahrzeugsync-requirements.php';
 
-wmds_section( 'php.ini shorthand' );
+fahrzeugsync_section( 'php.ini shorthand' );
 
-wmds_assert( 'megabytes', 268435456, WMDS_Requirements::bytes( '256M' ) );
-wmds_assert( 'gigabytes', 1073741824, WMDS_Requirements::bytes( '1G' ) );
-wmds_assert( 'kilobytes', 524288, WMDS_Requirements::bytes( '512K' ) );
-wmds_assert( 'plain bytes', 1024, WMDS_Requirements::bytes( '1024' ) );
-wmds_assert( 'unlimited', -1, WMDS_Requirements::bytes( '-1' ) );
-wmds_assert( 'nothing at all', 0, WMDS_Requirements::bytes( '' ) );
-wmds_assert( 'lower case is the same', 268435456, WMDS_Requirements::bytes( '256m' ) );
+fahrzeugsync_assert( 'megabytes', 268435456, Fahrzeugsync_Requirements::bytes( '256M' ) );
+fahrzeugsync_assert( 'gigabytes', 1073741824, Fahrzeugsync_Requirements::bytes( '1G' ) );
+fahrzeugsync_assert( 'kilobytes', 524288, Fahrzeugsync_Requirements::bytes( '512K' ) );
+fahrzeugsync_assert( 'plain bytes', 1024, Fahrzeugsync_Requirements::bytes( '1024' ) );
+fahrzeugsync_assert( 'unlimited', -1, Fahrzeugsync_Requirements::bytes( '-1' ) );
+fahrzeugsync_assert( 'nothing at all', 0, Fahrzeugsync_Requirements::bytes( '' ) );
+fahrzeugsync_assert( 'lower case is the same', 268435456, Fahrzeugsync_Requirements::bytes( '256m' ) );
 
-wmds_section( 'Every check reports a shape the tab can render' );
+fahrzeugsync_section( 'Every check reports a shape the tab can render' );
 
-$checks = WMDS_Requirements::all();
+$checks = Fahrzeugsync_Requirements::all();
 
-wmds_assert( 'there are checks', true, count( $checks ) > 5 );
+fahrzeugsync_assert( 'there are checks', true, count( $checks ) > 5 );
 
-$statuses = array( WMDS_Requirements::OK, WMDS_Requirements::WARN, WMDS_Requirements::FAIL );
+$statuses = array( Fahrzeugsync_Requirements::OK, Fahrzeugsync_Requirements::WARN, Fahrzeugsync_Requirements::FAIL );
 $complete = true;
 $known    = true;
 $keys     = array();
@@ -75,23 +75,23 @@ foreach ( $checks as $check ) {
 	$keys[] = $check['key'];
 }
 
-wmds_assert( 'each one is complete', true, $complete );
-wmds_assert( 'each status is one of the three', true, $known );
-wmds_assert( 'no key appears twice', count( $keys ), count( array_unique( $keys ) ) );
+fahrzeugsync_assert( 'each one is complete', true, $complete );
+fahrzeugsync_assert( 'each status is one of the three', true, $known );
+fahrzeugsync_assert( 'no key appears twice', count( $keys ), count( array_unique( $keys ) ) );
 
-wmds_section( 'The checks that matter are covered' );
+fahrzeugsync_section( 'The checks that matter are covered' );
 
 foreach ( array( 'php', 'wp', 'ext-json', 'image-editor', 'execution-time', 'memory', 'uploads', 'permalinks', 'rewrite', 'cron', 'outbound' ) as $key ) {
-	wmds_assert( $key, true, in_array( $key, $keys, true ) );
+	fahrzeugsync_assert( $key, true, in_array( $key, $keys, true ) );
 }
 
-wmds_section( 'The tally adds up' );
+fahrzeugsync_section( 'The tally adds up' );
 
-$tally = WMDS_Requirements::tally();
+$tally = Fahrzeugsync_Requirements::tally();
 
-wmds_assert( 'every check is counted once', count( $checks ), $tally['ok'] + $tally['warn'] + $tally['fail'] );
+fahrzeugsync_assert( 'every check is counted once', count( $checks ), $tally['ok'] + $tally['warn'] + $tally['fail'] );
 
-wmds_section( 'This PHP passes its own requirement' );
+fahrzeugsync_section( 'This PHP passes its own requirement' );
 
 $php = null;
 foreach ( $checks as $check ) {
@@ -100,7 +100,7 @@ foreach ( $checks as $check ) {
 	}
 }
 
-wmds_assert( 'the version is reported', PHP_VERSION, $php['value'] );
-wmds_assert( 'and it is not a hard failure', true, WMDS_Requirements::FAIL !== $php['status'] );
+fahrzeugsync_assert( 'the version is reported', PHP_VERSION, $php['value'] );
+fahrzeugsync_assert( 'and it is not a hard failure', true, Fahrzeugsync_Requirements::FAIL !== $php['status'] );
 
-wmds_result();
+fahrzeugsync_result();

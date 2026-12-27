@@ -2,9 +2,9 @@
 
 require_once __DIR__ . '/bootstrap.php';
 
-define( 'WMDS_CPT', 'fahrzeuge' );
+define( 'FAHRZEUGSYNC_CPT', 'fahrzeuge' );
 
-class WMDS_Status {
+class Fahrzeugsync_Status {
 	const FAILED  = 'failed';
 	const ABORTED = 'aborted';
 	const STALE   = 'stale';
@@ -33,27 +33,27 @@ class WMDS_Status {
 	}
 }
 
-require_once __DIR__ . '/../includes/class-wmds-log.php';
-require_once __DIR__ . '/../includes/class-wmds-alerts.php';
+require_once __DIR__ . '/../includes/class-fahrzeugsync-log.php';
+require_once __DIR__ . '/../includes/class-fahrzeugsync-alerts.php';
 
 $hour = 3600;
 $now  = 1786000000;
 
-wmds_section( 'When an e-mail is due' );
+fahrzeugsync_section( 'When an e-mail is due' );
 
-wmds_assert(
+fahrzeugsync_assert(
 	'a failed run with nothing reported yet',
-	WMDS_Alerts::PROBLEM,
-	WMDS_Alerts::decide( WMDS_Status::FAILED, array(), $now, 6 * $hour )
+	Fahrzeugsync_Alerts::PROBLEM,
+	Fahrzeugsync_Alerts::decide( Fahrzeugsync_Status::FAILED, array(), $now, 6 * $hour )
 );
 
-wmds_assert(
+fahrzeugsync_assert(
 	'the same failure an hour later is not reported again',
 	'',
-	WMDS_Alerts::decide(
-		WMDS_Status::FAILED,
+	Fahrzeugsync_Alerts::decide(
+		Fahrzeugsync_Status::FAILED,
 		array(
-			'level' => WMDS_Status::FAILED,
+			'level' => Fahrzeugsync_Status::FAILED,
 			'time'  => $now - $hour,
 		),
 		$now,
@@ -61,13 +61,13 @@ wmds_assert(
 	)
 );
 
-wmds_assert(
+fahrzeugsync_assert(
 	'once the cooldown has passed, it is',
-	WMDS_Alerts::PROBLEM,
-	WMDS_Alerts::decide(
-		WMDS_Status::FAILED,
+	Fahrzeugsync_Alerts::PROBLEM,
+	Fahrzeugsync_Alerts::decide(
+		Fahrzeugsync_Status::FAILED,
 		array(
-			'level' => WMDS_Status::FAILED,
+			'level' => Fahrzeugsync_Status::FAILED,
 			'time'  => $now - 6 * $hour,
 		),
 		$now,
@@ -75,13 +75,13 @@ wmds_assert(
 	)
 );
 
-wmds_assert(
+fahrzeugsync_assert(
 	'a different problem does not wait for the cooldown',
-	WMDS_Alerts::PROBLEM,
-	WMDS_Alerts::decide(
-		WMDS_Status::STALE,
+	Fahrzeugsync_Alerts::PROBLEM,
+	Fahrzeugsync_Alerts::decide(
+		Fahrzeugsync_Status::STALE,
 		array(
-			'level' => WMDS_Status::FAILED,
+			'level' => Fahrzeugsync_Status::FAILED,
 			'time'  => $now - 60,
 		),
 		$now,
@@ -89,15 +89,15 @@ wmds_assert(
 	)
 );
 
-wmds_section( 'When it is over' );
+fahrzeugsync_section( 'When it is over' );
 
-wmds_assert(
+fahrzeugsync_assert(
 	'a recovery is reported straight away',
-	WMDS_Alerts::RECOVERY,
-	WMDS_Alerts::decide(
-		WMDS_Status::OK,
+	Fahrzeugsync_Alerts::RECOVERY,
+	Fahrzeugsync_Alerts::decide(
+		Fahrzeugsync_Status::OK,
 		array(
-			'level' => WMDS_Status::FAILED,
+			'level' => Fahrzeugsync_Status::FAILED,
 			'time'  => $now - 60,
 		),
 		$now,
@@ -105,13 +105,13 @@ wmds_assert(
 	)
 );
 
-wmds_assert(
+fahrzeugsync_assert(
 	'but only once',
 	'',
-	WMDS_Alerts::decide(
-		WMDS_Status::OK,
+	Fahrzeugsync_Alerts::decide(
+		Fahrzeugsync_Status::OK,
 		array(
-			'level' => WMDS_Status::OK,
+			'level' => Fahrzeugsync_Status::OK,
 			'time'  => $now - 60,
 		),
 		$now,
@@ -119,30 +119,30 @@ wmds_assert(
 	)
 );
 
-wmds_section( 'What is not worth an e-mail' );
+fahrzeugsync_section( 'What is not worth an e-mail' );
 
-wmds_assert(
+fahrzeugsync_assert(
 	'a healthy sync nobody was warned about',
 	'',
-	WMDS_Alerts::decide( WMDS_Status::OK, array(), $now, 6 * $hour )
+	Fahrzeugsync_Alerts::decide( Fahrzeugsync_Status::OK, array(), $now, 6 * $hour )
 );
 
-wmds_assert(
+fahrzeugsync_assert(
 	'a plugin nobody has set up yet',
 	'',
-	WMDS_Alerts::decide( 'unconfigured', array(), $now, 6 * $hour )
+	Fahrzeugsync_Alerts::decide( 'unconfigured', array(), $now, 6 * $hour )
 );
 
-wmds_assert(
+fahrzeugsync_assert(
 	'and a first run that has not happened yet',
 	'',
-	WMDS_Alerts::decide( WMDS_Status::NEVER, array(), $now, 6 * $hour )
+	Fahrzeugsync_Alerts::decide( Fahrzeugsync_Status::NEVER, array(), $now, 6 * $hour )
 );
 
-wmds_section( 'The e-mail itself' );
+fahrzeugsync_section( 'The e-mail itself' );
 
 $status = array(
-	'level'       => WMDS_Status::FAILED,
+	'level'       => Fahrzeugsync_Status::FAILED,
 	'label'       => 'Last run had failures',
 	'explanation' => 'Some vehicles could not be processed in the last run.',
 	'count'       => 42,
@@ -166,25 +166,25 @@ $log = array(
 	),
 );
 
-$mail = WMDS_Alerts::compose(
-	WMDS_Alerts::PROBLEM,
+$mail = Fahrzeugsync_Alerts::compose(
+	Fahrzeugsync_Alerts::PROBLEM,
 	$status,
 	$log,
 	'Autohaus Example',
 	'https://example.invalid/wp-admin/'
 );
 
-wmds_assert( 'the subject says which site and what', '[Autohaus Example] Vehicle sync: Last run had failures', $mail['subject'] );
-wmds_assert_contains( 'the body explains it', 'Some vehicles could not be processed', $mail['body'] );
-wmds_assert_contains( 'and says how large the inventory is', '42', $mail['body'] );
-wmds_assert_contains( 'and summarises the run', '44 seen', $mail['body'] );
-wmds_assert_contains( 'and carries the log', 'Image could not be downloaded.', $mail['body'] );
-wmds_assert_contains( 'and links to the screen that shows it', 'https://example.invalid/wp-admin/', $mail['body'] );
+fahrzeugsync_assert( 'the subject says which site and what', '[Autohaus Example] Vehicle sync: Last run had failures', $mail['subject'] );
+fahrzeugsync_assert_contains( 'the body explains it', 'Some vehicles could not be processed', $mail['body'] );
+fahrzeugsync_assert_contains( 'and says how large the inventory is', '42', $mail['body'] );
+fahrzeugsync_assert_contains( 'and summarises the run', '44 seen', $mail['body'] );
+fahrzeugsync_assert_contains( 'and carries the log', 'Image could not be downloaded.', $mail['body'] );
+fahrzeugsync_assert_contains( 'and links to the screen that shows it', 'https://example.invalid/wp-admin/', $mail['body'] );
 
-$recovery = WMDS_Alerts::compose(
-	WMDS_Alerts::RECOVERY,
+$recovery = Fahrzeugsync_Alerts::compose(
+	Fahrzeugsync_Alerts::RECOVERY,
 	array(
-		'level' => WMDS_Status::OK,
+		'level' => Fahrzeugsync_Status::OK,
 		'label' => 'Up to date',
 		'count' => 42,
 	),
@@ -193,15 +193,15 @@ $recovery = WMDS_Alerts::compose(
 	'https://example.invalid/wp-admin/'
 );
 
-wmds_assert( 'a recovery reads as good news', '[Autohaus Example] The vehicle sync is working again', $recovery['subject'] );
-wmds_assert( 'and carries no log section it does not have', false, strpos( $recovery['body'], 'From the log' ) );
+fahrzeugsync_assert( 'a recovery reads as good news', '[Autohaus Example] The vehicle sync is working again', $recovery['subject'] );
+fahrzeugsync_assert( 'and carries no log section it does not have', false, strpos( $recovery['body'], 'From the log' ) );
 
-wmds_section( 'The weekly summary' );
+fahrzeugsync_section( 'The weekly summary' );
 
-$weekly = WMDS_Alerts::compose_summary( $status, 'Autohaus Example', 'https://example.invalid/wp-admin/' );
+$weekly = Fahrzeugsync_Alerts::compose_summary( $status, 'Autohaus Example', 'https://example.invalid/wp-admin/' );
 
-wmds_assert( 'it says what it is', '[Autohaus Example] Vehicle sync: weekly summary', $weekly['subject'] );
-wmds_assert_contains( 'it states the inventory', '42', $weekly['body'] );
-wmds_assert_contains( 'and when the next run is due', 'Next run', $weekly['body'] );
+fahrzeugsync_assert( 'it says what it is', '[Autohaus Example] Vehicle sync: weekly summary', $weekly['subject'] );
+fahrzeugsync_assert_contains( 'it states the inventory', '42', $weekly['body'] );
+fahrzeugsync_assert_contains( 'and when the next run is due', 'Next run', $weekly['body'] );
 
-wmds_result();
+fahrzeugsync_result();

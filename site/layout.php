@@ -1,14 +1,14 @@
 <?php
 
-$wmds_title = $page['title'];
-$wmds_image = $site->image();
-$wmds_docs  = array();
+$fahrzeugsync_title = $page['title'];
+$fahrzeugsync_image = $site->image();
+$fahrzeugsync_docs  = array();
 
-foreach ( $docs as $wmds_doc ) {
-	$wmds_docs[] = $wmds_doc['slug'];
+foreach ( $docs as $fahrzeugsync_doc ) {
+	$fahrzeugsync_docs[] = $fahrzeugsync_doc['slug'];
 }
 
-$wmds_in_docs = in_array( $page['active'], $wmds_docs, true );
+$fahrzeugsync_in_docs = in_array( $page['active'], $fahrzeugsync_docs, true );
 ?><!doctype html>
 <html lang="en">
 <head>
@@ -17,7 +17,7 @@ $wmds_in_docs = in_array( $page['active'], $wmds_docs, true );
 <?php if ( '404.html' === $page['file'] ) : ?>
 <base href="<?php echo $site->e( $site->site_url() ); ?>">
 <?php endif; ?>
-<title><?php echo $site->e( $wmds_title ); ?></title>
+<title><?php echo $site->e( $fahrzeugsync_title ); ?></title>
 <meta name="description" content="<?php echo $site->e( $page['description'] ); ?>">
 <?php if ( $page['noindex'] ) : ?>
 <meta name="robots" content="noindex">
@@ -30,14 +30,14 @@ $wmds_in_docs = in_array( $page['active'], $wmds_docs, true );
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="<?php echo $site->e( $meta['name'] ); ?>">
-<meta property="og:title" content="<?php echo $site->e( $wmds_title ); ?>">
+<meta property="og:title" content="<?php echo $site->e( $fahrzeugsync_title ); ?>">
 <meta property="og:description" content="<?php echo $site->e( $page['description'] ); ?>">
 <meta property="og:url" content="<?php echo $site->e( $page['url'] ); ?>">
-<?php if ( $wmds_image ) : ?>
-<meta property="og:image" content="<?php echo $site->e( $site->site_url() . $wmds_image['src'] ); ?>">
-<meta property="og:image:width" content="<?php echo (int) $wmds_image['width']; ?>">
-<meta property="og:image:height" content="<?php echo (int) $wmds_image['height']; ?>">
-<meta property="og:image:alt" content="<?php echo $site->e( $wmds_image['alt'] ); ?>">
+<?php if ( $fahrzeugsync_image ) : ?>
+<meta property="og:image" content="<?php echo $site->e( $site->site_url() . $fahrzeugsync_image['src'] ); ?>">
+<meta property="og:image:width" content="<?php echo (int) $fahrzeugsync_image['width']; ?>">
+<meta property="og:image:height" content="<?php echo (int) $fahrzeugsync_image['height']; ?>">
+<meta property="og:image:alt" content="<?php echo $site->e( $fahrzeugsync_image['alt'] ); ?>">
 <?php endif; ?>
 <meta name="twitter:card" content="summary_large_image">
 
@@ -59,7 +59,7 @@ $wmds_in_docs = in_array( $page['active'], $wmds_docs, true );
 		</a>
 
 		<nav class="topnav" aria-label="Main">
-			<a href="<?php echo $site->e( $docs[0]['slug'] ); ?>.html"<?php echo $wmds_in_docs ? ' aria-current="page"' : ''; ?>>Documentation</a>
+			<a href="<?php echo $site->e( $docs[0]['slug'] ); ?>.html"<?php echo $fahrzeugsync_in_docs ? ' aria-current="page"' : ''; ?>>Documentation</a>
 			<a href="changelog.html"<?php echo 'changelog' === $page['active'] ? ' aria-current="page"' : ''; ?>>Changelog</a>
 			<a href="<?php echo $site->e( $site->repo_url() ); ?>">GitHub</a>
 		</nav>

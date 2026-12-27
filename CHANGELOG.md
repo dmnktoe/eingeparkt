@@ -3,17 +3,32 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
-## [2.12.0] – 2026-12-27
+## [3.0.0] – 2026-12-27
 
 ### Changed
-- **The plugin is now called fahrzeugsync.** The new name appears in the plugin
-  list, on the settings screen, under *Tools & system*, in the admin bar, on the
+- **The plugin is now called fahrzeugsync**, everywhere: in the plugin list, on
+  the settings screen, under *Tools & system*, in the admin bar, on the
   dashboard, in the block inserter and on the update screen. mobile.de is still
   where the vehicles come from, and is named wherever the source is meant.
-  There is nothing to set up: settings, vehicles, page addresses, blocks,
-  shortcodes, template overrides and updates work as before, and the plugin
-  folder is still `wp-mobile-de-sync`.
+- **The technical names follow, without a transition.** The plugin folder, text
+  domain, WP-CLI command and theme template folder are `fahrzeugsync` instead of
+  `wp-mobile-de-sync` or `wmds`; hooks, options, constants, CSS classes, custom
+  properties, block names and filter parameters in addresses start with
+  `fahrzeugsync` instead of `wmds`.
 - **The author is now yl33ly**, linked to [yl33ly.dev](https://yl33ly.dev).
+
+### Upgrading
+- **This version is not offered as an update to 2.11.0 and earlier.** Back up
+  the site, deactivate the old plugin, install this one by hand and delete the
+  old one.
+- Settings and credentials have to be entered again. Vehicles keep their address
+  and are read again with the first full sync, pictures included. Enquiries and
+  the price history of the old plugin are not taken over.
+- Blocks have to be inserted again; the shortcodes keep their names. Contact
+  Form 7 mail tags start with `_fahrzeugsync_vehicle_`. Template
+  overrides move to `fahrzeugsync/` in the theme, own logos to
+  `wp-content/uploads/fahrzeugsync-logos/`, and own CSS or code needs the new
+  prefix.
 
 ## [2.11.0] – 2026-12-11
 

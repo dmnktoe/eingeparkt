@@ -1,4 +1,4 @@
-.wmds-bar-dot {
+.fahrzeugsync-bar-dot {
 	display: inline-block;
 	width: 8px;
 	height: 8px;
@@ -7,55 +7,55 @@
 	background: #8c8f94;
 }
 
-.wmds-sev-ok {
+.fahrzeugsync-sev-ok {
 	background: #00a32a;
 }
 
-.wmds-sev-info {
+.fahrzeugsync-sev-info {
 	background: #2271b1;
 }
 
-.wmds-sev-warning {
+.fahrzeugsync-sev-warning {
 	background: #dba617;
 }
 
-.wmds-sev-error {
+.fahrzeugsync-sev-error {
 	background: #d63638;
 }
 
-.wmds-sev-bg-ok {
+.fahrzeugsync-sev-bg-ok {
 	border-left: 4px solid #00a32a;
 }
 
-.wmds-sev-bg-info {
+.fahrzeugsync-sev-bg-info {
 	border-left: 4px solid #2271b1;
 }
 
-.wmds-sev-bg-warning {
+.fahrzeugsync-sev-bg-warning {
 	border-left: 4px solid #dba617;
 }
 
-.wmds-sev-bg-error {
+.fahrzeugsync-sev-bg-error {
 	border-left: 4px solid #d63638;
 }
 
-.wmds-muted {
+.fahrzeugsync-muted {
 	color: #646970;
 }
 
-#wpadminbar #wp-admin-bar-wmds .wmds-bar-dot {
+#wpadminbar #wp-admin-bar-fahrzeugsync .fahrzeugsync-bar-dot {
 	margin-left: 6px;
 }
 
-#wpadminbar #wp-admin-bar-wmds .ab-icon:before {
+#wpadminbar #wp-admin-bar-fahrzeugsync .ab-icon:before {
 	top: 2px;
 }
 
-#wpadminbar #wp-admin-bar-wmds-state .wmds-bar-dot {
+#wpadminbar #wp-admin-bar-fahrzeugsync-state .fahrzeugsync-bar-dot {
 	margin-right: 4px;
 }
 
-.wmds-card {
+.fahrzeugsync-card {
 	background: #fff;
 	border: 1px solid #c3c4c7;
 	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
@@ -64,11 +64,11 @@
 	max-width: 900px;
 }
 
-.wmds-card h2 {
+.fahrzeugsync-card h2 {
 	margin-top: 0;
 }
 
-.wmds-card-head {
+.fahrzeugsync-card-head {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -76,37 +76,37 @@
 	gap: 8px;
 }
 
-.wmds-card-head h2 {
+.fahrzeugsync-card-head h2 {
 	margin-bottom: 8px;
 }
 
-.wmds-card-tools {
+.fahrzeugsync-card-tools {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 	margin-bottom: 8px;
 }
 
-.wmds-status-card {
+.fahrzeugsync-status-card {
 	padding-left: 16px;
 }
 
-.wmds-status-head {
+.fahrzeugsync-status-head {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 }
 
-.wmds-status-head h2 {
+.fahrzeugsync-status-head h2 {
 	margin: 0;
 }
 
-.wmds-status-explanation {
+.fahrzeugsync-status-explanation {
 	margin: 6px 0 14px;
 	color: #50575e;
 }
 
-.wmds-metrics {
+.fahrzeugsync-metrics {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 24px;
@@ -116,18 +116,18 @@
 	list-style: none;
 }
 
-.wmds-metrics li {
+.fahrzeugsync-metrics li {
 	margin: 0;
 }
 
-.wmds-metric-value {
+.fahrzeugsync-metric-value {
 	display: block;
 	font-size: 18px;
 	font-weight: 600;
 	line-height: 1.3;
 }
 
-.wmds-metric-label {
+.fahrzeugsync-metric-label {
 	display: block;
 	font-size: 12px;
 	text-transform: uppercase;
@@ -135,26 +135,26 @@
 	color: #646970;
 }
 
-.wmds-metric-note {
+.fahrzeugsync-metric-note {
 	display: block;
 	margin-top: 2px;
 	font-size: 12px;
 	color: #787c82;
 }
 
-.wmds-metrics time,
-.wmds-log-time time {
+.fahrzeugsync-metrics time,
+.fahrzeugsync-log-time time {
 	border-bottom: 1px dotted #c3c4c7;
 	cursor: help;
 }
 
-.wmds-checklist {
+.fahrzeugsync-checklist {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.wmds-checklist li {
+.fahrzeugsync-checklist li {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -162,128 +162,128 @@
 	border-bottom: 1px solid #f0f0f1;
 }
 
-.wmds-checklist li:last-child {
+.fahrzeugsync-checklist li:last-child {
 	border-bottom: 0;
 }
 
-.wmds-checklist .dashicons-yes-alt {
+.fahrzeugsync-checklist .dashicons-yes-alt {
 	color: #00a32a;
 }
 
-.wmds-checklist .dashicons-marker {
+.fahrzeugsync-checklist .dashicons-marker {
 	color: #dba617;
 }
 
-.wmds-step-done .wmds-step-label {
+.fahrzeugsync-step-done .fahrzeugsync-step-label {
 	color: #646970;
 	text-decoration: line-through;
 }
 
-.wmds-step-label {
+.fahrzeugsync-step-label {
 	flex: 1;
 }
 
-.wmds-tab-body {
+.fahrzeugsync-tab-body {
 	margin-top: 16px;
 }
 
-.wmds-required {
+.fahrzeugsync-required {
 	color: #d63638;
 }
 
-.wmds-password {
+.fahrzeugsync-password {
 	display: inline-flex;
 	gap: 4px;
 	align-items: center;
 }
 
-.wmds-password .button .dashicons {
+.fahrzeugsync-password .button .dashicons {
 	margin-top: 3px;
 }
 
-.wmds-seller-modes {
+.fahrzeugsync-seller-modes {
 	margin-top: 8px;
 }
 
-.wmds-mode {
+.fahrzeugsync-mode {
 	display: block;
 	padding: 8px 0 4px;
 	font-size: 14px;
 }
 
-.wmds-mode em {
+.fahrzeugsync-mode em {
 	color: #646970;
 	font-style: normal;
 	font-size: 12px;
 }
 
-.wmds-mode-body {
+.fahrzeugsync-mode-body {
 	padding: 0 0 12px 24px;
 	border-bottom: 1px solid #f0f0f1;
 }
 
-.wmds-mode-body[hidden] {
+.fahrzeugsync-mode-body[hidden] {
 	display: none;
 }
 
-.wmds-mode-body .description {
+.fahrzeugsync-mode-body .description {
 	margin-top: 4px;
 }
 
-.wmds-danger-card {
+.fahrzeugsync-danger-card {
 	border-left: 4px solid #d63638;
 }
 
-.wmds-inline-form {
+.fahrzeugsync-inline-form {
 	display: inline-block;
 	margin: 0 8px 0 0;
 }
 
-.wmds-tools {
+.fahrzeugsync-tools {
 	width: 100%;
 	border-collapse: collapse;
 }
 
-.wmds-tools td {
+.fahrzeugsync-tools td {
 	padding: 12px 0;
 	border-top: 1px solid #f0f0f1;
 	vertical-align: top;
 }
 
-.wmds-tools tr:first-child td {
+.fahrzeugsync-tools tr:first-child td {
 	border-top: 0;
 }
 
-.wmds-tools td:last-child {
+.fahrzeugsync-tools td:last-child {
 	width: 140px;
 	text-align: right;
 }
 
-.wmds-tools .description {
+.fahrzeugsync-tools .description {
 	margin: 4px 0 0;
 	max-width: 60ch;
 }
 
-.wmds-table,
-.wmds-log {
+.fahrzeugsync-table,
+.fahrzeugsync-log {
 	max-width: 100%;
 }
 
-.wmds-table td:first-child {
+.fahrzeugsync-table td:first-child {
 	width: 200px;
 }
 
-.wmds-log-time {
+.fahrzeugsync-log-time {
 	width: 160px;
 	white-space: nowrap;
 }
 
-.wmds-requirements td:first-child {
+.fahrzeugsync-requirements td:first-child {
 	width: 240px;
 	vertical-align: top;
 }
 
-.wmds-requirement-badge {
+.fahrzeugsync-requirement-badge {
 	border-radius: 3px;
 	display: inline-block;
 	font-size: 11px;
@@ -296,105 +296,105 @@
 	text-transform: uppercase;
 }
 
-.wmds-requirement-ok {
+.fahrzeugsync-requirement-ok {
 	background: #edfaef;
 	color: #00650f;
 }
 
-.wmds-requirement-warn {
+.fahrzeugsync-requirement-warn {
 	background: #fcf9e8;
 	color: #7a5c00;
 }
 
-.wmds-requirement-fail {
+.fahrzeugsync-requirement-fail {
 	background: #fcf0f1;
 	color: #8a2424;
 }
 
-.wmds-requirement-summary {
+.fahrzeugsync-requirement-summary {
 	border-left: 4px solid transparent;
 	margin: 0 0 16px;
 	padding: 8px 12px;
 }
 
-.wmds-requirement-summary.wmds-requirement-ok {
+.fahrzeugsync-requirement-summary.fahrzeugsync-requirement-ok {
 	border-left-color: #00a32a;
 }
 
-.wmds-requirement-summary.wmds-requirement-warn {
+.fahrzeugsync-requirement-summary.fahrzeugsync-requirement-warn {
 	border-left-color: #dba617;
 }
 
-.wmds-requirement-summary.wmds-requirement-fail {
+.fahrzeugsync-requirement-summary.fahrzeugsync-requirement-fail {
 	border-left-color: #d63638;
 }
 
-.wmds-requirement-row-fail td {
+.fahrzeugsync-requirement-row-fail td {
 	background: #fcf0f1;
 }
 
-.wmds-links {
+.fahrzeugsync-links {
 	list-style: disc;
 	margin: 0 0 12px 20px;
 }
 
-.wmds-log-problem td {
+.fahrzeugsync-log-problem td {
 	background: #fcf0f1;
 }
 
-.wmds-log-problem td:last-child {
+.fahrzeugsync-log-problem td:last-child {
 	font-weight: 600;
 }
 
-.wmds-row-warning td {
+.fahrzeugsync-row-warning td {
 	background: #fcf9e8;
 }
 
-.wmds-log-filter {
+.fahrzeugsync-log-filter {
 	white-space: nowrap;
 }
 
-.wmds-code {
+.fahrzeugsync-code {
 	background: #f6f7f7;
 	border: 1px solid #dcdcde;
 	padding: 8px 10px;
 	overflow-x: auto;
 }
 
-.wmds-result:empty {
+.fahrzeugsync-result:empty {
 	display: none;
 }
 
-.wmds-result {
+.fahrzeugsync-result {
 	margin: 12px 0 0;
 	padding: 10px 12px;
 	border-left: 4px solid #2271b1;
 	background: #f6f7f7;
 }
 
-.wmds-result.wmds-result-error {
+.fahrzeugsync-result.fahrzeugsync-result-error {
 	border-left-color: #d63638;
 	background: #fcf0f1;
 }
 
-.wmds-result.wmds-result-ok {
+.fahrzeugsync-result.fahrzeugsync-result-ok {
 	border-left-color: #00a32a;
 	background: #f0f6f1;
 }
 
-.wmds-progress {
+.fahrzeugsync-progress {
 	margin: 12px 0 0;
 	max-width: 480px;
 }
 
-.wmds-progress-bar {
+.fahrzeugsync-progress-bar {
 	height: 8px;
 	background: #dcdcde;
 	border-radius: 4px;
 	overflow: hidden;
 }
 
-.wmds-progress-bar span {
+.fahrzeugsync-progress-bar span {
 	display: block;
 	height: 100%;
 	width: 0;
@@ -402,26 +402,26 @@
 	transition: width 0.3s ease;
 }
 
-.wmds-progress-text {
+.fahrzeugsync-progress-text {
 	margin: 6px 0 0;
 	color: #50575e;
 }
 
-.column-wmds_thumb {
+.column-fahrzeugsync_thumb {
 	width: 60px;
 }
 
-.column-wmds_price,
-.column-wmds_mileage,
-.column-wmds_reg {
+.column-fahrzeugsync_price,
+.column-fahrzeugsync_mileage,
+.column-fahrzeugsync_reg {
 	width: 120px;
 }
 
-.column-wmds_ad {
+.column-fahrzeugsync_ad {
 	width: 120px;
 }
 
-.wmds-col-thumb img {
+.fahrzeugsync-col-thumb img {
 	display: block;
 	width: 50px;
 	height: 38px;
@@ -429,7 +429,7 @@
 	border-radius: 2px;
 }
 
-.wmds-col-thumb-empty {
+.fahrzeugsync-col-thumb-empty {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -440,20 +440,20 @@
 	color: #a7aaad;
 }
 
-.wmds-col-make {
+.fahrzeugsync-col-make {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 }
 
-.wmds-col-logo {
+.fahrzeugsync-col-logo {
 	width: 24px;
 	height: 24px;
 	object-fit: contain;
 	flex: 0 0 24px;
 }
 
-.wmds-badge {
+.fahrzeugsync-badge {
 	display: inline-block;
 	padding: 1px 7px;
 	border-radius: 9px;
@@ -463,21 +463,21 @@
 	color: #50575e;
 }
 
-.wmds-badge-warning {
+.fahrzeugsync-badge-warning {
 	background: #fcf9e8;
 	color: #8a6d0b;
 }
 
-.wmds-edit-notice {
+.fahrzeugsync-edit-notice {
 	margin: 12px 0;
 }
 
-.wmds-meta-table {
+.fahrzeugsync-meta-table {
 	width: 100%;
 	border-collapse: collapse;
 }
 
-.wmds-meta-table th {
+.fahrzeugsync-meta-table th {
 	text-align: left;
 	font-weight: 400;
 	color: #646970;
@@ -485,33 +485,33 @@
 	vertical-align: top;
 }
 
-.wmds-meta-table td {
+.fahrzeugsync-meta-table td {
 	padding: 3px 0;
 	word-break: break-word;
 }
 
-.wmds-widget-status {
+.fahrzeugsync-widget-status {
 	margin: 0 0 12px;
 	padding: 8px 10px;
 	background: #f6f7f7;
 }
 
-.wmds-widget-status .wmds-bar-dot {
+.fahrzeugsync-widget-status .fahrzeugsync-bar-dot {
 	margin-right: 4px;
 }
 
-.wmds-widget-hint {
+.fahrzeugsync-widget-hint {
 	margin: -6px 0 12px;
 	color: #50575e;
 }
 
-.wmds-widget-list {
+.fahrzeugsync-widget-list {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.wmds-widget-item {
+.fahrzeugsync-widget-item {
 	display: flex;
 	gap: 10px;
 	align-items: center;
@@ -519,15 +519,15 @@
 	border-top: 1px solid #f0f0f1;
 }
 
-.wmds-widget-item:first-child {
+.fahrzeugsync-widget-item:first-child {
 	border-top: 0;
 }
 
-.wmds-widget-thumb {
+.fahrzeugsync-widget-thumb {
 	flex: 0 0 60px;
 }
 
-.wmds-widget-thumb img {
+.fahrzeugsync-widget-thumb img {
 	display: block;
 	width: 60px;
 	height: 45px;
@@ -535,7 +535,7 @@
 	border-radius: 2px;
 }
 
-.wmds-widget-thumb-empty {
+.fahrzeugsync-widget-thumb-empty {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -546,85 +546,85 @@
 	color: #a7aaad;
 }
 
-.wmds-widget-body {
+.fahrzeugsync-widget-body {
 	min-width: 0;
 }
 
-.wmds-widget-title {
+.fahrzeugsync-widget-title {
 	display: block;
 	font-weight: 600;
 	text-decoration: none;
 }
 
-.wmds-widget-facts {
+.fahrzeugsync-widget-facts {
 	display: block;
 	color: #646970;
 	font-size: 12px;
 }
 
-.wmds-widget-empty {
+.fahrzeugsync-widget-empty {
 	color: #646970;
 }
 
-.wmds-widget-footer {
+.fahrzeugsync-widget-footer {
 	margin: 12px 0 0;
 	padding-top: 10px;
 	border-top: 1px solid #f0f0f1;
 }
 
-.wmds-widget-guide {
+.fahrzeugsync-widget-guide {
 	margin-top: 12px;
 	padding-top: 12px;
 	border-top: 1px solid #dcdcde;
 }
 
-.wmds-usage-table td,
-.wmds-usage-table th {
+.fahrzeugsync-usage-table td,
+.fahrzeugsync-usage-table th {
 	vertical-align: top;
 }
 
-.wmds-usage-example {
+.fahrzeugsync-usage-example {
 	display: inline-block;
 	max-width: 28rem;
 	white-space: pre-wrap;
 	word-break: break-word;
 }
 
-#dashboard_right_now .wmds-glance:before {
+#dashboard_right_now .fahrzeugsync-glance:before {
 	content: "\f339";
 }
 
 @media screen and (max-width: 782px) {
-	.wmds-metrics {
+	.fahrzeugsync-metrics {
 		gap: 16px;
 	}
 
-	.wmds-tools td:last-child {
+	.fahrzeugsync-tools td:last-child {
 		width: auto;
 		text-align: left;
 	}
 
-	.wmds-card {
+	.fahrzeugsync-card {
 		padding: 12px 14px;
 	}
 }
 
-.wmds-columns {
+.fahrzeugsync-columns {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 	gap: 0 16px;
 	max-width: 942px;
 }
 
-.wmds-columns .wmds-card {
+.fahrzeugsync-columns .fahrzeugsync-card {
 	max-width: none;
 }
 
-.wmds-recent {
+.fahrzeugsync-recent {
 	margin: 0 0 12px;
 }
 
-.wmds-recent li {
+.fahrzeugsync-recent li {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
@@ -634,22 +634,22 @@
 	border-bottom: 1px solid #f0f0f1;
 }
 
-.wmds-recent-meta {
+.fahrzeugsync-recent-meta {
 	color: #646970;
 	font-size: 12px;
 	white-space: nowrap;
 }
 
-.wmds-recent-new a {
+.fahrzeugsync-recent-new a {
 	font-weight: 600;
 }
 
-.wmds-recent-problem span:first-child {
+.fahrzeugsync-recent-problem span:first-child {
 	color: #b32d2e;
 }
 
-.wmds-pill-count,
-.wmds-tab-count {
+.fahrzeugsync-pill-count,
+.fahrzeugsync-tab-count {
 	display: inline-block;
 	min-width: 18px;
 	padding: 0 6px;
@@ -662,12 +662,12 @@
 	text-align: center;
 }
 
-.wmds-tab-count {
+.fahrzeugsync-tab-count {
 	margin-left: 4px;
 	vertical-align: 1px;
 }
 
-.wmds-lead-status {
+.fahrzeugsync-lead-status {
 	display: inline-block;
 	padding: 2px 8px;
 	border-radius: 3px;
@@ -675,32 +675,32 @@
 	font-weight: 600;
 }
 
-.wmds-lead-status-new {
+.fahrzeugsync-lead-status-new {
 	background: #fcf0f1;
 	color: #b32d2e;
 }
 
-.wmds-lead-status-answered {
+.fahrzeugsync-lead-status-answered {
 	background: #edfaef;
 	color: #00731a;
 }
 
-.wmds-lead-status-spam {
+.fahrzeugsync-lead-status-spam {
 	background: #f0f0f1;
 	color: #50575e;
 }
 
-.wmds-lead-undelivered {
+.fahrzeugsync-lead-undelivered {
 	color: #b32d2e;
 	font-weight: 600;
 }
 
-.wmds-button-spam.button {
+.fahrzeugsync-button-spam.button {
 	color: #b32d2e;
 	border-color: #b32d2e;
 }
 
-.wmds-lead-actions {
+.fahrzeugsync-lead-actions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -708,62 +708,62 @@
 	margin-top: 16px;
 }
 
-.wmds-merchant-problems {
+.fahrzeugsync-merchant-problems {
 	margin: 0;
 }
 
-.wmds-merchant-problems li {
+.fahrzeugsync-merchant-problems li {
 	margin: 0 0 2px;
 }
 
-.wmds-merchant-problem--blocking {
+.fahrzeugsync-merchant-problem--blocking {
 	color: #b32d2e;
 }
 
-.wmds-merchant-problem--hint {
+.fahrzeugsync-merchant-problem--hint {
 	color: #646970;
 }
 
-.wmds-design {
+.fahrzeugsync-design {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
 	gap: 20px;
 	align-items: start;
 }
 
-.wmds-design__preview {
+.fahrzeugsync-design__preview {
 	position: sticky;
 	top: 52px;
 }
 
-.wmds-design__page {
+.fahrzeugsync-design__page {
 	padding: 20px;
 	border-radius: 4px;
 	background: #f6f7f7;
 	color: #1d2327;
 }
 
-.wmds-design__page.wmds-dark {
+.fahrzeugsync-design__page.fahrzeugsync-dark {
 	background: #101215;
 	color: #f4f5f7;
 }
 
-.wmds-design__page .wmds-scope.wmds-facets {
+.fahrzeugsync-design__page .fahrzeugsync-scope.fahrzeugsync-facets {
 	margin: 0;
 }
 
-.wmds-design__page .wmds-scope .wmds-field {
+.fahrzeugsync-design__page .fahrzeugsync-scope .fahrzeugsync-field {
 	margin: 18px 0;
 }
 
-.wmds-design__warning {
+.fahrzeugsync-design__warning {
 	margin: 12px 0 0;
 	padding: 8px 12px;
 	border-left: 4px solid #dba617;
 	background: #fcf9e8;
 }
 
-.wmds-design__actions {
+.fahrzeugsync-design__actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
@@ -771,11 +771,11 @@
 }
 
 @media (max-width: 1100px) {
-	.wmds-design {
+	.fahrzeugsync-design {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.wmds-design__preview {
+	.fahrzeugsync-design__preview {
 		position: static;
 	}
 }

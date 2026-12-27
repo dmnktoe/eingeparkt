@@ -1,0 +1,3014 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fahrzeugsync 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/dmnktoe/fahrzeugsync/issues\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: fahrzeugsync\n"
+
+#: fahrzeugsync.php:79 fahrzeugsync.php:81
+msgid "Vehicles"
+msgstr "Fahrzeuge"
+
+#: fahrzeugsync.php:80 includes/class-fahrzeugsync-vehicle.php:158
+msgid "Vehicle"
+msgstr "Fahrzeug"
+
+#: fahrzeugsync.php:82
+msgid "All Vehicles"
+msgstr "Alle Fahrzeuge"
+
+#: fahrzeugsync.php:83
+msgid "Add New"
+msgstr "Erstellen"
+
+#: fahrzeugsync.php:84
+msgid "Add New Vehicle"
+msgstr "Neues Fahrzeug"
+
+#: fahrzeugsync.php:85
+msgid "Edit Vehicle"
+msgstr "Fahrzeug bearbeiten"
+
+#: fahrzeugsync.php:86
+msgid "View Vehicle"
+msgstr "Fahrzeug ansehen"
+
+#: fahrzeugsync.php:87
+msgid "Search Vehicles"
+msgstr "Fahrzeuge durchsuchen"
+
+#: fahrzeugsync.php:88
+msgid "No vehicles found"
+msgstr "Keine Fahrzeuge gefunden"
+
+#. translators: %d: number of minutes between sync runs.
+#: fahrzeugsync.php:181
+msgid "Every %d minutes (fahrzeugsync)"
+msgstr "Alle %d Minuten (fahrzeugsync)"
+
+#: includes/class-fahrzeugsync-admin.php:33
+msgid "Sync Settings"
+msgstr "Sync-Einstellungen"
+
+#: includes/class-fahrzeugsync-admin.php:50
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: includes/class-fahrzeugsync-admin.php:82
+msgid "Testing the connection…"
+msgstr "Verbindung wird getestet …"
+
+#: includes/class-fahrzeugsync-admin.php:83
+msgid "Starting…"
+msgstr "Wird gestartet …"
+
+#. translators: 1: vehicles processed so far, 2: total to process.
+#: includes/class-fahrzeugsync-admin.php:85
+msgid "%1$d of %2$d vehicles processed"
+msgstr "%1$d von %2$d Fahrzeugen verarbeitet"
+
+#. translators: 1: vehicles processed so far, 2: total to process.
+#: includes/class-fahrzeugsync-admin.php:86
+msgid "Sync finished."
+msgstr "Sync abgeschlossen."
+
+#. translators: 1: vehicles processed so far, 2: total to process.
+#: includes/class-fahrzeugsync-admin.php:87
+msgid "The request failed. The browser could not reach WordPress."
+msgstr "Die Anfrage ist fehlgeschlagen. Der Browser konnte WordPress nicht erreichen."
+
+#: includes/class-fahrzeugsync-admin.php:101 includes/class-fahrzeugsync-admin.php:408
+msgid "You do not have permission to do this."
+msgstr "Dafür fehlen die erforderlichen Berechtigungen."
+
+#: includes/class-fahrzeugsync-admin.php:196
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: includes/class-fahrzeugsync-admin.php:209
+msgid "Credentials deleted. No vehicles will be imported until new credentials are saved."
+msgstr "Zugangsdaten gelöscht. Bis neue hinterlegt sind, wird nichts importiert."
+
+#. translators: %s: error message returned by the API.
+#: includes/class-fahrzeugsync-admin.php:241
+msgid "Connection test failed: %s"
+msgstr "Verbindungstest fehlgeschlagen: %s"
+
+#. translators: %d: number of vehicles in the inventory.
+#: includes/class-fahrzeugsync-admin.php:249
+msgid "Connection OK – %d vehicles in the inventory."
+msgstr "Verbindung in Ordnung – %d Fahrzeuge im Bestand."
+
+#. translators: %d: maximum number of ads reachable through pagination.
+#: includes/class-fahrzeugsync-admin.php:256
+msgid "Note: the API returns at most %d vehicles across paginated requests, so a reconciliation would be incomplete."
+msgstr "Hinweis: Die API liefert über paginierte Abfragen höchstens %d Fahrzeuge; ein Abgleich wäre daher unvollständig."
+
+#. translators: %s: error message from the import run.
+#: includes/class-fahrzeugsync-admin.php:275
+msgid "Run failed: %s"
+msgstr "Lauf fehlgeschlagen: %s"
+
+#. translators: %d: number of vehicles still pending.
+#: includes/class-fahrzeugsync-admin.php:287
+msgid "%d vehicles pending. Processing will continue automatically."
+msgstr "Noch %d Fahrzeuge ausstehend. Die Verarbeitung wird automatisch fortgesetzt."
+
+#: includes/class-fahrzeugsync-admin.php:315
+msgid "Change marker reset. The next run reads the entire inventory and removes sold vehicles."
+msgstr "Änderungsstand zurückgesetzt. Der nächste Lauf liest den gesamten Bestand neu ein und entfernt dabei verkaufte Fahrzeuge."
+
+#: includes/class-fahrzeugsync-admin.php:324
+msgid "Reference data reset. It will be retrieved again on the next run."
+msgstr "Referenzdaten zurückgesetzt. Sie werden beim nächsten Lauf neu abgerufen."
+
+#: includes/class-fahrzeugsync-admin.php:330
+msgid "Log cleared."
+msgstr "Protokoll geleert."
+
+#: includes/class-fahrzeugsync-admin.php:342
+msgid "This entry is not a vehicle."
+msgstr "Dieser Eintrag ist kein Fahrzeug."
+
+#: includes/class-fahrzeugsync-admin.php:348
+msgid "This vehicle has no mobile.de ad ID and cannot be reloaded."
+msgstr "Für dieses Fahrzeug ist keine mobile.de-Anzeigen-ID hinterlegt; es kann nicht neu eingelesen werden."
+
+#. translators: %s: error message from the API.
+#: includes/class-fahrzeugsync-admin.php:363
+msgid "Reload failed: %s"
+msgstr "Neu einlesen fehlgeschlagen: %s"
+
+#. translators: %s: the vehicle title.
+#: includes/class-fahrzeugsync-admin.php:376
+msgid "“%s” was read again from mobile.de."
+msgstr "„%s“ wurde erneut von mobile.de eingelesen."
+
+#: includes/class-fahrzeugsync-admin.php:526
+msgid "fahrzeugsync:"
+msgstr "fahrzeugsync:"
+
+#: includes/class-fahrzeugsync-admin.php:529
+msgid "Open settings"
+msgstr "Einstellungen öffnen"
+
+#: includes/class-fahrzeugsync-admin.php:540 includes/class-fahrzeugsync-admin.php:1083
+msgid "Connection"
+msgstr "Verbindung"
+
+#: includes/class-fahrzeugsync-admin.php:559
+msgid "fahrzeugsync"
+msgstr "fahrzeugsync"
+
+#: includes/class-fahrzeugsync-admin.php:565
+msgid "Settings sections"
+msgstr "Bereiche der Einstellungen"
+
+#: includes/class-fahrzeugsync-admin.php:606
+msgid "Vehicles published"
+msgstr "Veröffentlichte Fahrzeuge"
+
+#: includes/class-fahrzeugsync-admin.php:604 includes/class-fahrzeugsync-admin.php:917
+msgid "Last run"
+msgstr "Letzter Lauf"
+
+#: includes/class-fahrzeugsync-admin.php:620 includes/class-fahrzeugsync-admin.php:926
+msgid "not scheduled"
+msgstr "nicht eingeplant"
+
+#: includes/class-fahrzeugsync-admin.php:624
+msgid "Next run"
+msgstr "Nächster Lauf"
+
+#: includes/class-fahrzeugsync-admin.php:632
+msgid "full"
+msgstr "vollständig"
+
+#: includes/class-fahrzeugsync-admin.php:636
+msgid "Next run type"
+msgstr "Art des nächsten Laufs"
+
+#: includes/class-fahrzeugsync-admin.php:657
+msgid "Store the mobile.de credentials"
+msgstr "Zugangsdaten von mobile.de hinterlegen"
+
+#: includes/class-fahrzeugsync-admin.php:659
+msgid "Enter now"
+msgstr "Jetzt eintragen"
+
+#: includes/class-fahrzeugsync-admin.php:663
+msgid "Test the connection"
+msgstr "Verbindung testen"
+
+#: includes/class-fahrzeugsync-admin.php:665
+msgid "Run the test"
+msgstr "Test starten"
+
+#: includes/class-fahrzeugsync-admin.php:669
+msgid "Import the inventory once"
+msgstr "Bestand einmal importieren"
+
+#: includes/class-fahrzeugsync-admin.php:671
+msgid "Start the import"
+msgstr "Import starten"
+
+#: includes/class-fahrzeugsync-admin.php:675
+msgid "Confirm the schedule is running"
+msgstr "Prüfen, ob der Zeitplan läuft"
+
+#: includes/class-fahrzeugsync-admin.php:677
+msgid "Check"
+msgstr "Prüfen"
+
+#: includes/class-fahrzeugsync-admin.php:682
+msgid "Getting started"
+msgstr "Erste Schritte"
+
+#: includes/class-fahrzeugsync-admin.php:715
+msgid "API credentials"
+msgstr "API-Zugangsdaten"
+
+#: includes/class-fahrzeugsync-admin.php:719
+msgid "Username"
+msgstr "Benutzername"
+
+#: includes/class-fahrzeugsync-admin.php:724
+msgid "Your mobile.de API username."
+msgstr "Der API-Benutzername von mobile.de."
+
+#: includes/class-fahrzeugsync-admin.php:729
+msgid "Password"
+msgstr "Passwort"
+
+#: includes/class-fahrzeugsync-admin.php:735
+msgid "········ (stored)"
+msgstr "········ (hinterlegt)"
+
+#: includes/class-fahrzeugsync-admin.php:738
+msgid "Show password"
+msgstr "Passwort anzeigen"
+
+#: includes/class-fahrzeugsync-admin.php:743
+msgid "Stored unencrypted in the WordPress database, as is usual for options. Leave empty to keep the stored password."
+msgstr "Wird unverschlüsselt in der WordPress-Datenbank abgelegt, wie bei Optionen üblich. Leer lassen, um das hinterlegte Passwort zu behalten."
+
+#: includes/class-fahrzeugsync-admin.php:751
+msgid "Which inventory"
+msgstr "Welcher Bestand"
+
+#: includes/class-fahrzeugsync-admin.php:753
+msgid "Use only one of the two options. Saving clears the other."
+msgstr "Bitte nur eine der beiden Angaben verwenden. Beim Speichern wird die jeweils andere geleert."
+
+#: includes/class-fahrzeugsync-admin.php:759
+msgid "Seller ID"
+msgstr "Verkäufer-ID"
+
+#: includes/class-fahrzeugsync-admin.php:760
+msgid "recommended"
+msgstr "empfohlen"
+
+#: includes/class-fahrzeugsync-admin.php:764
+msgid "e.g. 12345678"
+msgstr "z. B. 12345678"
+
+#: includes/class-fahrzeugsync-admin.php:767
+msgid "The dealer's numeric identifier. This is the method mobile.de documents for querying an inventory."
+msgstr "Die numerische Kennung des Händlers. Dies ist die von mobile.de dokumentierte Methode, einen Bestand abzufragen."
+
+#: includes/class-fahrzeugsync-admin.php:773
+msgid "Dealer name (vanity)"
+msgstr "Händlername (Vanity)"
+
+#: includes/class-fahrzeugsync-admin.php:774
+msgid "undocumented"
+msgstr "undokumentiert"
+
+#: includes/class-fahrzeugsync-admin.php:778
+msgid "e.g. EXAMPLEDEALER"
+msgstr "z. B. BEISPIELHAENDLER"
+
+#. translators: %s: the URL pattern home.mobile.de/NAME, already marked up.
+#: includes/class-fahrzeugsync-admin.php:784
+msgid "The name from %s. This parameter is undocumented and may not be supported by mobile.de in the long term."
+msgstr "Der Name aus %s. Dieser Parameter ist nicht dokumentiert und wird von mobile.de möglicherweise nicht dauerhaft unterstützt."
+
+#: includes/class-fahrzeugsync-admin.php:793 includes/class-fahrzeugsync-admin.php:869
+msgid "Save"
+msgstr "Speichern"
+
+#: includes/class-fahrzeugsync-admin.php:798 includes/class-fahrzeugsync-admin.php:805
+msgid "Delete credentials"
+msgstr "Zugangsdaten löschen"
+
+#: includes/class-fahrzeugsync-admin.php:800
+msgid "Removes the username, password and seller ID or dealer name from the database. Vehicles already imported are kept."
+msgstr "Entfernt Benutzername, Passwort sowie Verkäufer-ID bzw. Händlername aus der Datenbank. Bereits importierte Fahrzeuge bleiben erhalten."
+
+#: includes/class-fahrzeugsync-admin.php:807
+msgid "Delete the stored credentials?"
+msgstr "Die hinterlegten Zugangsdaten löschen?"
+
+#: includes/class-fahrzeugsync-admin.php:825
+msgid "Run every"
+msgstr "Lauf alle"
+
+#: includes/class-fahrzeugsync-admin.php:830
+msgid "Every 5 minutes"
+msgstr "Alle 5 Minuten"
+
+#: includes/class-fahrzeugsync-admin.php:831
+msgid "Every 15 minutes (recommended)"
+msgstr "Alle 15 Minuten (empfohlen)"
+
+#: includes/class-fahrzeugsync-admin.php:832
+msgid "Every 30 minutes"
+msgstr "Alle 30 Minuten"
+
+#: includes/class-fahrzeugsync-admin.php:833
+msgid "Hourly"
+msgstr "Stündlich"
+
+#: includes/class-fahrzeugsync-admin.php:812
+msgid "Once a day"
+msgstr "Einmal täglich"
+
+#: includes/class-fahrzeugsync-admin.php:851
+msgid "Label language"
+msgstr "Sprache der Bezeichnungen"
+
+#: includes/class-fahrzeugsync-admin.php:855
+msgid "Site language"
+msgstr "Sprache der Website"
+
+#: includes/class-fahrzeugsync-admin.php:864
+msgid "Language of the reference data labels (transmission, fuel, colours …). Labels are applied during import, so a change takes effect after the next full sync."
+msgstr "Sprache der Bezeichnungen aus den Referenzdaten (Getriebe, Kraftstoff, Farben …). Sie werden beim Import übernommen; eine Änderung wirkt sich daher erst nach dem nächsten vollständigen Sync aus."
+
+#: includes/class-fahrzeugsync-admin.php:874
+msgid "How runs are triggered"
+msgstr "Auslösung der Läufe"
+
+#: includes/class-fahrzeugsync-admin.php:885
+msgid "German"
+msgstr "Deutsch"
+
+#: includes/class-fahrzeugsync-admin.php:886
+msgid "English"
+msgstr "Englisch"
+
+#: includes/class-fahrzeugsync-admin.php:887
+msgid "French"
+msgstr "Französisch"
+
+#: includes/class-fahrzeugsync-admin.php:888
+msgid "Italian"
+msgstr "Italienisch"
+
+#: includes/class-fahrzeugsync-admin.php:889
+msgid "Spanish"
+msgstr "Spanisch"
+
+#: includes/class-fahrzeugsync-admin.php:890
+msgid "Dutch"
+msgstr "Niederländisch"
+
+#: includes/class-fahrzeugsync-admin.php:891
+msgid "Polish"
+msgstr "Polnisch"
+
+#. translators: 1: DISABLE_WP_CRON, 2: wp cron event run --due-now, 3: wp-cron.php - all marked up as code.
+#: includes/class-fahrzeugsync-admin.php:906
+msgid "<strong>WP-Cron is disabled</strong> (%1$s). This is the recommended setting, provided a system cron calls %2$s or %3$s regularly. Otherwise, no synchronisation takes place."
+msgstr "<strong>WP-Cron ist deaktiviert</strong> (%1$s). Das ist die empfohlene Einstellung – vorausgesetzt, ein System-Cron ruft regelmäßig %2$s oder %3$s auf. Andernfalls findet keine Synchronisation statt."
+
+#. translators: %s: the DISABLE_WP_CRON define, already marked up as code.
+#: includes/class-fahrzeugsync-admin.php:916
+msgid "<strong>WP-Cron is triggered by page views, not by a timer.</strong> On sites with little traffic, runs are delayed accordingly. A more reliable option is %s together with a cron job at your host."
+msgstr "<strong>WP-Cron wird durch Seitenaufrufe ausgelöst, nicht zeitgesteuert.</strong> Bei geringem Besucheraufkommen verzögern sich die Läufe entsprechend. Zuverlässiger ist %s in Verbindung mit einem Cronjob beim Hoster."
+
+#: includes/class-fahrzeugsync-admin.php:925
+msgid "Next scheduled run:"
+msgstr "Nächster geplanter Lauf:"
+
+#: includes/class-fahrzeugsync-admin.php:947 includes/class-fahrzeugsync-admin.php:1033
+msgid "Time"
+msgstr "Zeitpunkt"
+
+#. translators: %d: number of vehicles still pending.
+#: includes/class-fahrzeugsync-admin.php:990
+msgid "%d vehicles"
+msgstr "%d Fahrzeuge"
+
+#: includes/class-fahrzeugsync-admin.php:1005
+msgid "Log"
+msgstr "Protokoll"
+
+#: includes/class-fahrzeugsync-admin.php:1010
+msgid "Problems only"
+msgstr "Nur Probleme"
+
+#: includes/class-fahrzeugsync-admin.php:1013
+msgid "Download"
+msgstr "Herunterladen"
+
+#: includes/class-fahrzeugsync-admin.php:1018
+msgid "Clear"
+msgstr "Leeren"
+
+#: includes/class-fahrzeugsync-admin.php:1020
+msgid "Clear the log?"
+msgstr "Das Protokoll leeren?"
+
+#: includes/class-fahrzeugsync-admin.php:1028
+msgid "The log is empty."
+msgstr "Das Protokoll ist leer."
+
+#: includes/class-fahrzeugsync-admin.php:1034
+msgid "Message"
+msgstr "Meldung"
+
+#: includes/class-fahrzeugsync-admin.php:1084
+msgid "Asks mobile.de for a single vehicle. Writes nothing."
+msgstr "Fragt bei mobile.de ein einzelnes Fahrzeug ab. Schreibt nichts."
+
+#: includes/class-fahrzeugsync-admin.php:1087 includes/class-fahrzeugsync-admin.php:1092
+msgid "Test connection"
+msgstr "Verbindung testen"
+
+#: includes/class-fahrzeugsync-admin.php:1099
+msgid "Runs the sync in batches of 20 vehicles until all are processed. Leaving this page interrupts the process; the schedule processes the remaining vehicles automatically."
+msgstr "Führt den Sync in Paketen von 20 Fahrzeugen aus, bis alle verarbeitet sind. Beim Verlassen dieser Seite wird der Vorgang unterbrochen; die verbleibenden Fahrzeuge verarbeitet der Zeitplan automatisch."
+
+#: includes/class-fahrzeugsync-admin.php:1103 includes/class-fahrzeugsync-admin.php:1112 includes/class-fahrzeugsync-adminbar.php:178
+msgid "Sync now"
+msgstr "Jetzt synchronisieren"
+
+#. translators: %s: the WP-CLI command, already marked up.
+#: includes/class-fahrzeugsync-admin.php:1118
+msgid "For the initial import of a large inventory, the command line is recommended because it has no time limit: %s"
+msgstr "Für den ersten Import eines großen Bestands empfiehlt sich die Kommandozeile, da dort kein Zeitlimit gilt: %s"
+
+#: includes/class-fahrzeugsync-admin.php:1126
+msgid "Maintenance"
+msgstr "Wartung"
+
+#: includes/class-fahrzeugsync-admin.php:1131
+msgid "Force a full sync"
+msgstr "Vollständigen Sync erzwingen"
+
+#: includes/class-fahrzeugsync-admin.php:1133
+msgid "Resets the change marker. The next run reads all listings instead of only changed ones and removes sold vehicles."
+msgstr "Setzt den Änderungsstand zurück. Der nächste Lauf liest alle Anzeigen statt nur der geänderten und entfernt dabei verkaufte Fahrzeuge."
+
+#: includes/class-fahrzeugsync-admin.php:1140
+msgid "Force"
+msgstr "Erzwingen"
+
+#: includes/class-fahrzeugsync-admin.php:1142
+msgid "The change marker will be reset and the next run will read the entire inventory. Continue?"
+msgstr "Der Änderungsstand wird zurückgesetzt; der nächste Lauf liest den gesamten Bestand neu ein. Fortfahren?"
+
+#: includes/class-fahrzeugsync-admin.php:1149
+msgid "Re-fetch reference data"
+msgstr "Referenzdaten neu holen"
+
+#: includes/class-fahrzeugsync-admin.php:1151
+msgid "Deletes the cached labels for transmission, fuel and colours, as well as the logo index."
+msgstr "Löscht die zwischengespeicherten Bezeichnungen für Getriebe, Kraftstoff und Farben sowie den Logo-Index."
+
+#: includes/class-fahrzeugsync-admin.php:1155
+msgid "Discard"
+msgstr "Verwerfen"
+
+#. translators: %d: number of vehicles in the inventory.
+#: includes/class-fahrzeugsync-adminbar.php:66 templates/archive-fahrzeuge.php:23
+msgid "%d vehicle"
+msgid_plural "%d vehicles"
+msgstr[0] "%d Fahrzeug"
+msgstr[1] "%d Fahrzeuge"
+
+#: includes/class-fahrzeugsync-adminbar.php:104
+msgid "Enter credentials"
+msgstr "Zugangsdaten eintragen"
+
+#. translators: 1: date and time of the last run, 2: its result.
+#: includes/class-fahrzeugsync-adminbar.php:119
+msgid "Last run: %1$s — %2$s"
+msgstr "Letzter Lauf: %1$s — %2$s"
+
+#. translators: %s: a human-readable duration, e.g. "12 mins".
+#: includes/class-fahrzeugsync-adminbar.php:135
+msgid "Next run in %s"
+msgstr "Nächster Lauf in %s"
+
+#: includes/class-fahrzeugsync-adminbar.php:138
+msgid "No run scheduled"
+msgstr "Kein Lauf eingeplant"
+
+#. translators: %d: number of vehicles still queued.
+#: includes/class-fahrzeugsync-adminbar.php:150
+msgid "%d vehicles still queued"
+msgstr "Noch %d Fahrzeuge in der Warteschlange"
+
+#: includes/class-fahrzeugsync-adminbar.php:168 includes/class-fahrzeugsync-dashboard.php:237
+msgid "All vehicles"
+msgstr "Alle Fahrzeuge"
+
+#: includes/class-fahrzeugsync-adminbar.php:188 includes/class-fahrzeugsync-dashboard.php:244
+msgid "Sync settings"
+msgstr "Sync-Einstellungen"
+
+#: includes/class-fahrzeugsync-adminbar.php:219 includes/class-fahrzeugsync-posts.php:426
+msgid "Reload this vehicle"
+msgstr "Dieses Fahrzeug neu einlesen"
+
+#: includes/class-fahrzeugsync-adminbar.php:230 includes/class-fahrzeugsync-posts.php:418
+msgid "View the ad on mobile.de"
+msgstr "Anzeige auf mobile.de ansehen"
+
+#. translators: %s: number of vehicles, already formatted.
+#: includes/class-fahrzeugsync-dashboard.php:260
+msgid "%s Vehicle"
+msgid_plural "%s Vehicles"
+msgstr[0] "%s Fahrzeug"
+msgstr[1] "%s Fahrzeuge"
+
+#: includes/class-fahrzeugsync-dashboard.php:29
+msgid "fahrzeugsync — newest vehicles"
+msgstr "fahrzeugsync – neueste Fahrzeuge"
+
+#: includes/class-fahrzeugsync-dashboard.php:61
+msgid "Newest import first"
+msgstr "Zuletzt importierte zuerst"
+
+#: includes/class-fahrzeugsync-dashboard.php:62
+msgid "Most recently changed first"
+msgstr "Zuletzt geänderte zuerst"
+
+#: includes/class-fahrzeugsync-dashboard.php:63
+msgid "Most expensive first"
+msgstr "Teuerste zuerst"
+
+#: includes/class-fahrzeugsync-dashboard.php:87
+msgid "Number of vehicles"
+msgstr "Anzahl der Fahrzeuge"
+
+#: includes/class-fahrzeugsync-dashboard.php:95
+msgid "Sort by"
+msgstr "Sortierung"
+
+#: includes/class-fahrzeugsync-dashboard.php:115
+msgid "No vehicles yet."
+msgstr "Noch keine Fahrzeuge."
+
+#. translators: %s: date and time of the last run.
+#: includes/class-fahrzeugsync-dashboard.php:147
+msgid "last run %s"
+msgstr "letzter Lauf %s"
+
+#: includes/class-fahrzeugsync-dashboard.php:160
+msgid "Open sync settings"
+msgstr "Sync-Einstellungen öffnen"
+
+#: includes/class-fahrzeugsync-json-mapper.php:194
+msgid "New inspection on purchase"
+msgstr "HU/AU neu bei Kauf"
+
+#: includes/class-fahrzeugsync-json-mapper.php:226
+msgid "Immediately"
+msgstr "Sofort"
+
+#: includes/class-fahrzeugsync-json-mapper.php:288
+msgid "ABS"
+msgstr "ABS"
+
+#: includes/class-fahrzeugsync-json-mapper.php:289
+msgid "Rain sensor"
+msgstr "Regensensor"
+
+#: includes/class-fahrzeugsync-json-mapper.php:290
+msgid "Auxiliary heating"
+msgstr "Standheizung"
+
+#: includes/class-fahrzeugsync-json-mapper.php:291
+msgid "Central locking"
+msgstr "Zentralverriegelung"
+
+#: includes/class-fahrzeugsync-json-mapper.php:292
+msgid "Electrically adjustable seats"
+msgstr "Elektrisch verstellbare Sitze"
+
+#: includes/class-fahrzeugsync-json-mapper.php:293
+msgid "Electrically adjustable mirrors"
+msgstr "Elektrisch verstellbare Außenspiegel"
+
+#: includes/class-fahrzeugsync-json-mapper.php:294
+msgid "Heated seats"
+msgstr "Sitzheizung"
+
+#: includes/class-fahrzeugsync-json-mapper.php:295
+msgid "Electric windows"
+msgstr "Elektrische Fensterheber"
+
+#: includes/class-fahrzeugsync-json-mapper.php:296
+msgid "ESP"
+msgstr "ESP"
+
+#: includes/class-fahrzeugsync-json-mapper.php:297
+msgid "Front fog lights"
+msgstr "Nebelscheinwerfer"
+
+#: includes/class-fahrzeugsync-json-mapper.php:298
+msgid "Full service history"
+msgstr "Scheckheftgepflegt"
+
+#: includes/class-fahrzeugsync-json-mapper.php:299
+msgid "Head-up display"
+msgstr "Head-up-Display"
+
+#: includes/class-fahrzeugsync-json-mapper.php:300
+msgid "Immobiliser"
+msgstr "Wegfahrsperre"
+
+#: includes/class-fahrzeugsync-json-mapper.php:301
+msgid "Isofix"
+msgstr "Isofix"
+
+#: includes/class-fahrzeugsync-json-mapper.php:302
+msgid "Light sensor"
+msgstr "Lichtsensor"
+
+#: includes/class-fahrzeugsync-json-mapper.php:303
+msgid "Metallic paint"
+msgstr "Metallic-Lackierung"
+
+#: includes/class-fahrzeugsync-json-mapper.php:304
+msgid "Multifunction steering wheel"
+msgstr "Multifunktionslenkrad"
+
+#: includes/class-fahrzeugsync-json-mapper.php:305
+msgid "Navigation system"
+msgstr "Navigationssystem"
+
+#: includes/class-fahrzeugsync-json-mapper.php:306
+msgid "Panoramic glass roof"
+msgstr "Panorama-Glasdach"
+
+#: includes/class-fahrzeugsync-json-mapper.php:307
+msgid "Power steering"
+msgstr "Servolenkung"
+
+#: includes/class-fahrzeugsync-json-mapper.php:308
+msgid "Start/stop system"
+msgstr "Start-Stopp-Automatik"
+
+#: includes/class-fahrzeugsync-json-mapper.php:309
+msgid "Sunroof"
+msgstr "Schiebedach"
+
+#: includes/class-fahrzeugsync-json-mapper.php:310
+msgid "Traction control"
+msgstr "Traktionskontrolle"
+
+#: includes/class-fahrzeugsync-json-mapper.php:311
+msgid "Xenon headlights"
+msgstr "Xenon-Scheinwerfer"
+
+#: includes/class-fahrzeugsync-json-mapper.php:312
+msgid "Cornering lights"
+msgstr "Kurvenlicht"
+
+#: includes/class-fahrzeugsync-json-mapper.php:313
+msgid "Daytime running lights"
+msgstr "Tagfahrlicht"
+
+#: includes/class-fahrzeugsync-json-mapper.php:314
+msgid "Cruise control"
+msgstr "Tempomat"
+
+#: includes/class-fahrzeugsync-json-mapper.php:315
+msgid "Parking sensors"
+msgstr "Einparkhilfe"
+
+#: includes/class-fahrzeugsync-posts.php:57
+msgid "Photo"
+msgstr "Foto"
+
+#: includes/class-fahrzeugsync-posts.php:63
+msgid "Make & model"
+msgstr "Marke & Modell"
+
+#: includes/class-fahrzeugsync-posts.php:64
+msgid "Price"
+msgstr "Preis"
+
+#: includes/class-fahrzeugsync-posts.php:65 includes/class-fahrzeugsync-vehicle.php:144 includes/class-fahrzeugsync-vehicle.php:163
+msgid "Mileage"
+msgstr "Kilometerstand"
+
+#: includes/class-fahrzeugsync-posts.php:66 includes/class-fahrzeugsync-vehicle.php:145 includes/class-fahrzeugsync-vehicle.php:161
+msgid "First registration"
+msgstr "Erstzulassung"
+
+#: includes/class-fahrzeugsync-posts.php:67
+msgid "mobile.de ad"
+msgstr "mobile.de-Anzeige"
+
+#: includes/class-fahrzeugsync-posts.php:131
+msgid "No photo imported"
+msgstr "Kein Foto importiert"
+
+#: includes/class-fahrzeugsync-posts.php:166
+msgid "Created manually, not imported. The sync does not modify this entry."
+msgstr "Manuell angelegt, nicht importiert. Der Sync verändert diesen Eintrag nicht."
+
+#: includes/class-fahrzeugsync-posts.php:167
+msgid "not synced"
+msgstr "nicht synchronisiert"
+
+#: includes/class-fahrzeugsync-posts.php:232
+msgid "Filter by make"
+msgstr "Nach Marke filtern"
+
+#: includes/class-fahrzeugsync-posts.php:234
+msgid "All makes"
+msgstr "Alle Marken"
+
+#: includes/class-fahrzeugsync-posts.php:359
+msgid "Reload from mobile.de"
+msgstr "Von mobile.de neu einlesen"
+
+#: includes/class-fahrzeugsync-posts.php:367
+msgid "View on mobile.de"
+msgstr "Auf mobile.de ansehen"
+
+#: includes/class-fahrzeugsync-posts.php:377
+msgid "mobile.de source"
+msgstr "Quelle bei mobile.de"
+
+#: includes/class-fahrzeugsync-posts.php:392
+msgid "This vehicle was not imported. The sync does not modify it."
+msgstr "Dieses Fahrzeug wurde nicht importiert. Der Sync verändert es nicht."
+
+#: includes/class-fahrzeugsync-posts.php:398
+msgid "Ad ID"
+msgstr "Anzeigen-ID"
+
+#: includes/class-fahrzeugsync-posts.php:399
+msgid "Changed on mobile.de"
+msgstr "Geändert auf mobile.de"
+
+#: includes/class-fahrzeugsync-posts.php:400
+msgid "Photos imported"
+msgstr "Importierte Fotos"
+
+#: includes/class-fahrzeugsync-posts.php:452
+msgid "Managed by the import."
+msgstr "Wird durch den Import verwaltet."
+
+#: includes/class-fahrzeugsync-posts.php:453
+msgid "Title, description, fields and photos are overwritten as soon as the listing changes on mobile.de. Please make changes in the listing on mobile.de."
+msgstr "Titel, Beschreibung, Felder und Fotos werden überschrieben, sobald sich die Anzeige auf mobile.de ändert. Änderungen bitte direkt in der Anzeige auf mobile.de vornehmen."
+
+#: includes/class-fahrzeugsync-status.php:80
+msgid "Not configured"
+msgstr "Nicht konfiguriert"
+
+#: includes/class-fahrzeugsync-status.php:81
+msgid "Sync running"
+msgstr "Sync läuft"
+
+#: includes/class-fahrzeugsync-status.php:82
+msgid "Waiting for the first run"
+msgstr "Wartet auf den ersten Lauf"
+
+#: includes/class-fahrzeugsync-status.php:83
+msgid "Sync overdue"
+msgstr "Sync überfällig"
+
+#: includes/class-fahrzeugsync-status.php:84
+msgid "Last run had failures"
+msgstr "Letzter Lauf mit Fehlern"
+
+#: includes/class-fahrzeugsync-status.php:85
+msgid "Up to date"
+msgstr "Aktuell"
+
+#: includes/class-fahrzeugsync-status.php:99
+msgid "Username, password and seller ID (or dealer name) are missing. No vehicles will be imported until they are saved."
+msgstr "Benutzername, Passwort und die Verkäufer-ID (oder ersatzweise ein Händlername) fehlen. Bis sie hinterlegt sind, wird nichts importiert."
+
+#: includes/class-fahrzeugsync-status.php:100
+msgid "An import is in progress. Large inventories are processed in batches across several runs."
+msgstr "Ein Import läuft gerade. Große Bestände werden in Paketen über mehrere Läufe verarbeitet."
+
+#: includes/class-fahrzeugsync-status.php:101
+msgid "The credentials are saved, but no run has been completed yet. Please start the first import using the tools below."
+msgstr "Die Zugangsdaten sind hinterlegt, es wurde jedoch noch kein Lauf ausgeführt. Bitte den ersten Import unten unter „Werkzeuge“ starten."
+
+#: includes/class-fahrzeugsync-status.php:103
+msgid "Some vehicles could not be processed in the last run. See the log below for details."
+msgstr "Im letzten Lauf konnten einige Fahrzeuge nicht verarbeitet werden. Details enthält das Protokoll unten."
+
+#: includes/class-fahrzeugsync-status.php:104
+msgid "The inventory is in sync."
+msgstr "Der Bestand ist synchron."
+
+#. translators: 1: seen, 2: created, 3: updated, 4: skipped, 5: removed, 6: images.
+#: includes/class-fahrzeugsync-status.php:179
+msgid "%1$d seen · %2$d created · %3$d updated · %4$d skipped · %5$d removed · %6$d images"
+msgstr "%1$d gesehen · %2$d angelegt · %3$d aktualisiert · %4$d übersprungen · %5$d entfernt · %6$d Bilder"
+
+#: includes/class-fahrzeugsync-updater.php:233
+msgid "No notes for this version."
+msgstr "Keine Hinweise zu dieser Version."
+
+#: includes/class-fahrzeugsync-vehicle.php:64
+msgid "VAT not reclaimable"
+msgstr "MwSt. nicht ausweisbar"
+
+#: includes/class-fahrzeugsync-vehicle.php:69
+msgid "incl. VAT"
+msgstr "inkl. MwSt."
+
+#. translators: %s: VAT rate as a number, e.g. 19.
+#: includes/class-fahrzeugsync-vehicle.php:73
+msgid "incl. %s%% VAT"
+msgstr "inkl. %s %% MwSt."
+
+#. translators: %s: mileage, already formatted with separators.
+#: includes/class-fahrzeugsync-vehicle.php:83
+msgid "%s km"
+msgstr "%s km"
+
+#. translators: 1: power in kilowatts, 2: the same power in metric horsepower.
+#: includes/class-fahrzeugsync-vehicle.php:94
+msgid "%1$d kW (%2$d hp)"
+msgstr "%1$d kW (%2$d PS)"
+
+#. translators: %s: expiry month and year, e.g. 11.2027.
+#: includes/class-fahrzeugsync-vehicle.php:110
+msgid "Inspection valid until %s"
+msgstr "HU gültig bis %s"
+
+#: includes/class-fahrzeugsync-vehicle.php:126
+msgid "Available immediately"
+msgstr "Sofort verfügbar"
+
+#. translators: %s: a date, e.g. 01.09.2026.
+#: includes/class-fahrzeugsync-vehicle.php:135
+msgid "Available from %s"
+msgstr "Verfügbar ab %s"
+
+#: includes/class-fahrzeugsync-vehicle.php:146 includes/class-fahrzeugsync-vehicle.php:168
+msgid "Power"
+msgstr "Leistung"
+
+#: includes/class-fahrzeugsync-vehicle.php:147 includes/class-fahrzeugsync-vehicle.php:169
+msgid "Transmission"
+msgstr "Getriebe"
+
+#: includes/class-fahrzeugsync-vehicle.php:148 includes/class-fahrzeugsync-vehicle.php:170
+msgid "Fuel"
+msgstr "Kraftstoff"
+
+#: includes/class-fahrzeugsync-vehicle.php:159
+msgid "Body type"
+msgstr "Fahrzeugtyp"
+
+#: includes/class-fahrzeugsync-vehicle.php:160
+msgid "Condition"
+msgstr "Zustand"
+
+#: includes/class-fahrzeugsync-vehicle.php:162
+msgid "Model year"
+msgstr "Baujahr"
+
+#: includes/class-fahrzeugsync-vehicle.php:164
+msgid "Previous owners"
+msgstr "Fahrzeughalter"
+
+#: includes/class-fahrzeugsync-vehicle.php:165
+msgid "Inspection"
+msgstr "HU"
+
+#: includes/class-fahrzeugsync-vehicle.php:167
+msgid "Engine & transmission"
+msgstr "Motor & Getriebe"
+
+#: includes/class-fahrzeugsync-vehicle.php:171
+msgid "Displacement"
+msgstr "Hubraum"
+
+#: includes/class-fahrzeugsync-vehicle.php:171
+msgid "cm³"
+msgstr "cm³"
+
+#: includes/class-fahrzeugsync-vehicle.php:173
+msgid "Exterior & interior"
+msgstr "Außen & Innen"
+
+#: includes/class-fahrzeugsync-vehicle.php:174
+msgid "Exterior colour"
+msgstr "Außenfarbe"
+
+#: includes/class-fahrzeugsync-vehicle.php:175
+msgid "Paint name"
+msgstr "Farbbezeichnung"
+
+#: includes/class-fahrzeugsync-vehicle.php:176
+msgid "Interior"
+msgstr "Innenausstattung"
+
+#: includes/class-fahrzeugsync-vehicle.php:177
+msgid "Doors"
+msgstr "Türen"
+
+#: includes/class-fahrzeugsync-vehicle.php:178
+msgid "Seats"
+msgstr "Sitzplätze"
+
+#: includes/class-fahrzeugsync-vehicle.php:180
+msgid "Energy & environment"
+msgstr "Energie & Umwelt"
+
+#: includes/class-fahrzeugsync-vehicle.php:181
+msgid "Emission class"
+msgstr "Schadstoffklasse"
+
+#: includes/class-fahrzeugsync-vehicle.php:182
+msgid "Emissions sticker"
+msgstr "Umweltplakette"
+
+#: includes/class-fahrzeugsync-vehicle.php:183
+msgid "Consumption, combined"
+msgstr "Verbrauch, kombiniert"
+
+#: includes/class-fahrzeugsync-vehicle.php:183 includes/class-fahrzeugsync-vehicle.php:184 includes/class-fahrzeugsync-vehicle.php:185
+msgid "l/100 km"
+msgstr "l/100 km"
+
+#: includes/class-fahrzeugsync-vehicle.php:184
+msgid "Consumption, urban"
+msgstr "Verbrauch, innerorts"
+
+#: includes/class-fahrzeugsync-vehicle.php:185
+msgid "Consumption, extra-urban"
+msgstr "Verbrauch, außerorts"
+
+#: includes/class-fahrzeugsync-vehicle.php:186
+msgid "CO₂ emissions, combined"
+msgstr "CO₂-Emissionen, kombiniert"
+
+#: includes/class-fahrzeugsync-vehicle.php:186
+msgid "g/km"
+msgstr "g/km"
+
+#: includes/class-fahrzeugsync-vehicle.php:187
+msgid "Power consumption, combined"
+msgstr "Stromverbrauch, kombiniert"
+
+#: includes/class-fahrzeugsync-vehicle.php:187
+msgid "kWh/100 km"
+msgstr "kWh/100 km"
+
+#: includes/class-fahrzeugsync-vehicle.php:189
+msgid "Other"
+msgstr "Sonstiges"
+
+#: includes/class-fahrzeugsync-vehicle.php:190
+msgid "Listing number"
+msgstr "Anzeigennummer"
+
+#: includes/class-fahrzeugsync-vehicle.php:191
+msgid "Schwacke code"
+msgstr "Schwacke-Code"
+
+#: includes/class-fahrzeugsync-vehicle.php:232
+msgid "Damaged, unrepaired"
+msgstr "Beschädigt, nicht repariert"
+
+#: includes/class-fahrzeugsync-vehicle.php:235
+msgid "Not roadworthy"
+msgstr "Nicht fahrtauglich"
+
+#: templates/archive-fahrzeuge.php:100 templates/mob_vehicle-list.php:118
+msgid "No vehicles are available at the moment."
+msgstr "Zurzeit sind keine Fahrzeuge verfügbar."
+
+#: templates/single-fahrzeuge.php:92
+msgid "Enquiry"
+msgstr "Anfrage"
+
+#. translators: %s: the vehicle title.
+#: templates/single-fahrzeuge.php:109
+msgid "Enquiry about %s"
+msgstr "Anfrage zu %s"
+
+#: templates/single-fahrzeuge.php:112
+msgid "Send an e-mail"
+msgstr "E-Mail senden"
+
+#: templates/single-fahrzeuge.php:123
+msgid "Description"
+msgstr "Beschreibung"
+
+#: templates/single-fahrzeuge.php:131
+msgid "Specifications"
+msgstr "Technische Daten"
+
+#: templates/single-fahrzeuge.php:151
+msgid "Features"
+msgstr "Ausstattung"
+
+#. translators: %s: link to the guide, already marked up as an anchor.
+#: templates/single-fahrzeuge.php:166
+msgid "Further information on the official fuel consumption and the official specific CO₂ emissions of new passenger cars can be found in the guide on fuel consumption, CO₂ emissions and electricity consumption of new passenger cars, available free of charge at all points of sale and at %s."
+msgstr "Weitere Informationen zum offiziellen Kraftstoffverbrauch und zu den offiziellen spezifischen CO₂-Emissionen neuer Personenkraftwagen können dem „Leitfaden über den Kraftstoffverbrauch, die CO₂-Emissionen und den Stromverbrauch neuer Personenkraftwagen“ entnommen werden, der an allen Verkaufsstellen und bei der Deutschen Automobil Treuhand GmbH unter %s unentgeltlich erhältlich ist."
+
+#: includes/class-fahrzeugsync-status.php:160
+msgid "%1$s at %2$s"
+msgstr "%1$s um %2$s"
+
+#: includes/class-fahrzeugsync-status.php:181
+msgid "in %s"
+msgstr "in %s"
+
+#: includes/class-fahrzeugsync-status.php:188
+msgid "%s ago"
+msgstr "vor %s"
+
+msgid "Car"
+msgstr "PKW"
+
+msgid "Motorbike"
+msgstr "Motorrad"
+
+msgid "Motorhome"
+msgstr "Wohnmobil"
+
+msgid "Van up to 7.5 t"
+msgstr "Transporter bis 7,5 t"
+
+msgid "Truck over 7.5 t"
+msgstr "LKW über 7,5 t"
+
+msgid "Trailer"
+msgstr "Anhänger"
+
+msgid "Semi-trailer"
+msgstr "Auflieger"
+
+msgid "Semi-trailer truck"
+msgstr "Sattelzugmaschine"
+
+msgid "Bus"
+msgstr "Bus"
+
+msgid "Agricultural vehicle"
+msgstr "Landwirtschaftliches Fahrzeug"
+
+msgid "Construction machine"
+msgstr "Baumaschine"
+
+msgid "Forklift truck"
+msgstr "Gabelstapler"
+
+msgid "Air suspension"
+msgstr "Luftfederung"
+
+msgid "Alloy wheels"
+msgstr "Leichtmetallfelgen"
+
+msgid "Suitable for biodiesel"
+msgstr "Biodiesel geeignet"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "CD multichanger"
+msgstr "CD-Wechsler"
+
+msgid "CD player"
+msgstr "CD-Player"
+
+msgid "Disabled accessible"
+msgstr "Behindertengerecht"
+
+msgid "E10 compatible"
+msgstr "E10 geeignet"
+
+msgid "Export vehicle"
+msgstr "Exportfahrzeug"
+
+msgid "Hands-free system"
+msgstr "Freisprecheinrichtung"
+
+msgid "Plug-in hybrid"
+msgstr "Plug-in-Hybrid"
+
+msgid "MP3 interface"
+msgstr "MP3-Schnittstelle"
+
+msgid "Non-smoker vehicle"
+msgstr "Nichtraucherfahrzeug"
+
+msgid "On-board computer"
+msgstr "Bordcomputer"
+
+msgid "Diesel particulate filter"
+msgstr "Partikelfilter Diesel"
+
+msgid "Sport suspension"
+msgstr "Sportfahrwerk"
+
+msgid "Roof rails"
+msgstr "Dachreling"
+
+msgid "Ski bag"
+msgstr "Skisack"
+
+msgid "Sport package"
+msgstr "Sportpaket"
+
+msgid "Sport seats"
+msgstr "Sportsitze"
+
+msgid "Taxi or rental car"
+msgstr "Taxi oder Mietwagen"
+
+msgid "Trailer coupling"
+msgstr "Anhängerkupplung"
+
+msgid "Radio"
+msgstr "Radio"
+
+msgid "Suitable for vegetable oil"
+msgstr "Pflanzenöl geeignet"
+
+msgid "Warranty"
+msgstr "Garantie"
+
+msgid "The import lock has been released. You can start a new run."
+msgstr "Die Import-Sperre wurde aufgehoben. Ein neuer Lauf kann starten."
+
+msgid "Release the lock"
+msgstr "Sperre aufheben"
+
+msgid "The import lock has been set since %s. It remains in place if a run was interrupted by a PHP time limit. Once it is released, the next run can start."
+msgstr "Die Import-Sperre ist seit %s gesetzt. Sie bleibt bestehen, wenn ein Lauf durch ein PHP-Zeitlimit abgebrochen wurde. Nach dem Aufheben kann der nächste Lauf starten."
+
+msgid "Emission sticker red"
+msgstr "Feinstaubplakette rot"
+
+msgid "Emission sticker yellow"
+msgstr "Feinstaubplakette gelb"
+
+msgid "Emission sticker green"
+msgstr "Feinstaubplakette grün"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Platform"
+msgstr "Plattform"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "PHP version"
+msgstr "PHP-Version"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "The plugin needs at least PHP %s."
+msgstr "Das Plugin benötigt mindestens PHP %s."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "This PHP version no longer receives security updates. Please ask your host for PHP %s or later."
+msgstr "Für diese PHP-Version gibt es keine Sicherheitsupdates mehr. Bitte beim Hoster PHP %s oder neuer anfordern."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "WordPress version"
+msgstr "WordPress-Version"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "The plugin needs at least WordPress %s."
+msgstr "Das Plugin benötigt mindestens WordPress %s."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Required to process the API responses."
+msgstr "Wird zum Verarbeiten der API-Antworten benötigt."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Needed for the HTTPS calls to mobile.de."
+msgstr "Wird für die HTTPS-Aufrufe zu mobile.de benötigt."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Without this extension, WordPress uses PHP streams, which is slower."
+msgstr "Ohne diese Erweiterung verwendet WordPress PHP-Streams; das ist langsamer."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Without this extension, umlauts in descriptions may be corrupted when text is shortened."
+msgstr "Ohne diese Erweiterung können Umlaute in Beschreibungen beim Kürzen beschädigt werden."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "PHP extensions"
+msgstr "PHP-Erweiterungen"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "available"
+msgstr "vorhanden"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "missing"
+msgstr "fehlt"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Image processing"
+msgstr "Bildbearbeitung"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Without GD or Imagick, WordPress cannot make the thumbnail sizes for vehicle images."
+msgstr "Ohne GD oder Imagick kann WordPress keine Vorschaugrößen für Fahrzeugbilder erzeugen."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "no limit"
+msgstr "kein Limit"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Low, but the plugin can increase it for the duration of a run."
+msgstr "Niedrig; das Plugin kann den Wert jedoch für die Dauer eines Laufs erhöhen."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "set_time_limit() is disabled on this server. A run is therefore interrupted after a few vehicles and continued in the next one. With %d seconds, a complete batch can be processed in one run."
+msgstr "set_time_limit() ist auf diesem Server deaktiviert. Ein Lauf wird daher nach wenigen Fahrzeugen unterbrochen und beim nächsten fortgesetzt. Ab %d Sekunden lässt sich ein vollständiges Paket in einem Durchgang verarbeiten."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Limits"
+msgstr "Limits"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Execution time"
+msgstr "Ausführungszeit"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Memory limit"
+msgstr "Speicherlimit"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Below %s, there may not be enough memory to resize large vehicle photos."
+msgstr "Unter %s reicht der Arbeitsspeicher beim Verkleinern großer Fahrzeugfotos möglicherweise nicht aus."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "WordPress"
+msgstr "WordPress"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Uploads folder"
+msgstr "Uploads-Verzeichnis"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "writable"
+msgstr "beschreibbar"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "not writable"
+msgstr "nicht beschreibbar"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Vehicle images are stored in the media library, which requires write access."
+msgstr "Fahrzeugbilder werden in der Mediathek gespeichert; dafür sind Schreibrechte erforderlich."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Permalinks"
+msgstr "Permalinks"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "pretty"
+msgstr "sprechend"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "plain"
+msgstr "einfach"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Vehicle pages work without it, but their addresses remain numeric."
+msgstr "Fahrzeugseiten funktionieren auch ohne, ihre Adressen bleiben dann jedoch numerisch."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "URL rewriting"
+msgstr "URL-Umschreibung"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "WP-Cron"
+msgstr "WP-Cron"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "disabled"
+msgstr "deaktiviert"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "enabled"
+msgstr "aktiviert"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "The recommended setting, as long as a system cron calls wp-cron.php regularly."
+msgstr "Die empfohlene Einstellung – vorausgesetzt, ein System-Cron ruft wp-cron.php regelmäßig auf."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Runs are triggered by page views and are delayed on sites with little traffic."
+msgstr "Läufe werden durch Seitenaufrufe ausgelöst und verzögern sich bei geringem Besucheraufkommen."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "URL rewriting is handled by the server configuration."
+msgstr "Die URL-Umschreibung übernimmt die Serverkonfiguration."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "not detectable"
+msgstr "nicht ermittelbar"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "The server does not report its modules. If vehicle pages open, URL rewriting works."
+msgstr "Der Server meldet keine Module. Lassen sich Fahrzeugseiten öffnen, funktioniert die URL-Umschreibung."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "mod_rewrite active"
+msgstr "mod_rewrite aktiv"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "mod_rewrite missing"
+msgstr "mod_rewrite fehlt"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Without this module, pretty permalinks for vehicle pages do not work."
+msgstr "Ohne dieses Modul funktionieren sprechende Permalinks für Fahrzeugseiten nicht."
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "Outbound requests"
+msgstr "Ausgehende Verbindungen"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "blocked"
+msgstr "blockiert"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "allowed"
+msgstr "erlaubt"
+
+#: includes/class-fahrzeugsync-requirements.php
+msgid "WP_HTTP_BLOCK_EXTERNAL is set and these hosts are not in WP_ACCESSIBLE_HOSTS: %s"
+msgstr "WP_HTTP_BLOCK_EXTERNAL ist gesetzt und diese Hosts stehen nicht in WP_ACCESSIBLE_HOSTS: %s"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Check for updates"
+msgstr "Nach Updates suchen"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Requirements"
+msgstr "Systemvoraussetzungen"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "%d requirement is not met. Reliable synchronisation is not possible until it is resolved."
+msgid_plural "%d requirements are not met. Reliable synchronisation is not possible until they are resolved."
+msgstr[0] "%d Voraussetzung ist nicht erfüllt. Bis dahin ist keine zuverlässige Synchronisation möglich."
+msgstr[1] "%d Voraussetzungen sind nicht erfüllt. Bis dahin ist keine zuverlässige Synchronisation möglich."
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "All requirements are met. %d item should be reviewed."
+msgid_plural "All requirements are met. %d items should be reviewed."
+msgstr[0] "Alle erforderlichen Voraussetzungen sind erfüllt. %d Hinweis sollte geprüft werden."
+msgstr[1] "Alle erforderlichen Voraussetzungen sind erfüllt. %d Hinweise sollten geprüft werden."
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Every check passed."
+msgstr "Alle Prüfungen bestanden."
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "WordPress provides further server information under %s."
+msgstr "Weitere Serverinformationen stellt WordPress unter %s bereit."
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Tools → Site Health → Info"
+msgstr "Werkzeuge → Website-Zustand → Infos"
+
+#: includes/class-fahrzeugsync-admin.php
+msgctxt "requirement check"
+msgid "Problem"
+msgstr "Problem"
+
+#: includes/class-fahrzeugsync-admin.php
+msgctxt "requirement check"
+msgid "Note"
+msgstr "Hinweis"
+
+#: includes/class-fahrzeugsync-admin.php
+msgctxt "requirement check"
+msgid "OK"
+msgstr "OK"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Synchronises a dealer's inventory on mobile.de with this site. The mobile.de Search API is queried on a schedule, and each listing is created as a regular WordPress post, compatible with themes, FacetWP and the block editor."
+msgstr "Synchronisiert den Fahrzeugbestand eines Händlers auf mobile.de mit dieser Website. Die mobile.de Search-API wird nach Zeitplan abgefragt; jedes Inserat wird als regulärer WordPress-Beitrag angelegt und ist damit mit Themes, FacetWP und dem Block-Editor kompatibel."
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Installed version"
+msgstr "Installierte Version"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "- version %s is available"
+msgstr "– Version %s ist verfügbar"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Post type"
+msgstr "Inhaltstyp"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Shortcodes"
+msgstr "Shortcodes"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Author"
+msgstr "Autor"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Licence"
+msgstr "Lizenz"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Help and source"
+msgstr "Hilfe und Quellcode"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Source code on GitHub"
+msgstr "Quellcode auf GitHub"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Report a problem"
+msgstr "Problem melden"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Release notes"
+msgstr "Versionshinweise"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "mobile.de Search API documentation"
+msgstr "Dokumentation der mobile.de Search-API"
+
+#: includes/class-fahrzeugsync-admin.php
+msgid "Not affiliated with mobile.de. Access to the Search API is arranged with mobile.de directly."
+msgstr "Kein offizielles Angebot von mobile.de. Der Zugang zur Search-API wird direkt mit mobile.de vereinbart."
+
+#: includes/class-fahrzeugsync-facets.php:39
+msgid "Search"
+msgstr "Suche"
+
+#: includes/class-fahrzeugsync-facets.php:43
+msgid "Make"
+msgstr "Marke"
+
+#: includes/class-fahrzeugsync-facets.php:48
+msgid "Model"
+msgstr "Modell"
+
+#: includes/class-fahrzeugsync-facets.php:87
+msgid "km"
+msgstr "km"
+
+#: includes/class-fahrzeugsync-facets.php:94
+msgid "kW"
+msgstr "kW"
+
+#: includes/class-fahrzeugsync-facets.php:120
+msgid "Newest first"
+msgstr "Neueste zuerst"
+
+#: includes/class-fahrzeugsync-facets.php:126
+msgid "Price, lowest first"
+msgstr "Preis, aufsteigend"
+
+#: includes/class-fahrzeugsync-facets.php:132
+msgid "Price, highest first"
+msgstr "Preis, absteigend"
+
+#: includes/class-fahrzeugsync-facets.php:138
+msgid "Mileage, lowest first"
+msgstr "Kilometerstand, aufsteigend"
+
+#: includes/class-fahrzeugsync-facets.php:144
+msgid "Mileage, highest first"
+msgstr "Kilometerstand, absteigend"
+
+#: includes/class-fahrzeugsync-facets.php:150
+msgid "First registration, newest first"
+msgstr "Erstzulassung, neueste zuerst"
+
+#: includes/class-fahrzeugsync-facets.php:156
+msgid "First registration, oldest first"
+msgstr "Erstzulassung, älteste zuerst"
+
+#: includes/class-fahrzeugsync-facets.php:162
+msgid "Power, highest first"
+msgstr "Leistung, absteigend"
+
+#: includes/class-fahrzeugsync-facets.php:736
+msgid "%1$s to %2$s"
+msgstr "%1$s bis %2$s"
+
+#: includes/class-fahrzeugsync-facets.php:740
+msgid "from %s"
+msgstr "ab %s"
+
+#: includes/class-fahrzeugsync-facets.php:744
+msgid "up to %s"
+msgstr "bis %s"
+
+#: templates/parts/filter-bar.php:44
+msgid "Make, model, keyword"
+msgstr "Marke, Modell, Stichwort"
+
+#: templates/parts/filter-bar.php:98
+msgid "from"
+msgstr "von"
+
+#: templates/parts/filter-bar.php:109
+msgid "up to"
+msgstr "bis"
+
+#: templates/parts/filter-bar.php:137 templates/parts/filter-bar.php:165
+msgid "Any"
+msgstr "Alle"
+
+#: templates/parts/filter-bar.php:205
+msgid "Show vehicles"
+msgstr "Fahrzeuge anzeigen"
+
+#. translators: %s: number of vehicles
+#: includes/class-fahrzeugsync-facets.php
+msgid "Show %s vehicle"
+msgid_plural "Show %s vehicles"
+msgstr[0] "%s Fahrzeug anzeigen"
+msgstr[1] "%s Fahrzeuge anzeigen"
+
+#: includes/class-fahrzeugsync-facets.php
+msgid "No matching vehicles"
+msgstr "Keine passenden Fahrzeuge"
+
+#: templates/parts/filter-bar.php:210
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: templates/parts/filter-bar.php:223
+msgid "Remove this filter"
+msgstr "Diesen Filter entfernen"
+
+#: templates/archive-fahrzeuge.php:78 templates/mob_vehicle-list.php:157
+msgid "No vehicle matches these filters."
+msgstr "Kein Fahrzeug passt zu diesen Filtern."
+
+#: templates/archive-fahrzeuge.php:79 templates/mob_vehicle-list.php:158
+msgid "Reset the filters"
+msgstr "Filter zurücksetzen"
+
+#: templates/parts/vehicle-card.php:27
+msgid "Available now"
+msgstr "Sofort verfügbar"
+
+#: includes/class-fahrzeugsync-admin.php:559 includes/class-fahrzeugsync-leads.php:142
+msgid "Enquiries"
+msgstr "Anfragen"
+
+#: includes/class-fahrzeugsync-admin.php:875
+msgid "The form on a vehicle page"
+msgstr "Das Formular auf der Fahrzeugseite"
+
+#: includes/class-fahrzeugsync-admin.php:877
+msgid "Visitors can send an enquiry directly from the vehicle page. You receive it by e-mail, including the vehicle concerned; it is also stored under Vehicles → Enquiries so that it is retained if the e-mail is not delivered."
+msgstr "Besucher können direkt von der Fahrzeugseite aus eine Anfrage senden. Sie erhalten die Anfrage per E-Mail mit Angabe des Fahrzeugs; zusätzlich wird sie unter Fahrzeuge → Anfragen gespeichert und bleibt so auch bei einem Zustellproblem erhalten."
+
+#: includes/class-fahrzeugsync-admin.php:882
+msgid "Enquiry form"
+msgstr "Anfrageformular"
+
+#: includes/class-fahrzeugsync-admin.php:887
+msgid "Show it on every vehicle page"
+msgstr "Auf jeder Fahrzeugseite anzeigen"
+
+#: includes/class-fahrzeugsync-admin.php:893
+msgid "When disabled, the form only appears where %s is inserted."
+msgstr "Ist die Option deaktiviert, erscheint das Formular nur dort, wo %s eingefügt ist."
+
+#: includes/class-fahrzeugsync-admin.php:902
+msgid "Send to"
+msgstr "Senden an"
+
+#: includes/class-fahrzeugsync-admin.php:909
+msgid "Separate multiple addresses with commas. If empty, the site administrator's e-mail address is used."
+msgstr "Mehrere Adressen durch Kommas trennen. Ohne Angabe wird die Administrator-E-Mail-Adresse der Website verwendet."
+
+#: includes/class-fahrzeugsync-admin.php:914
+msgid "Also to the seller"
+msgstr "Auch an den Verkäufer"
+
+#: includes/class-fahrzeugsync-admin.php:919
+msgid "Send a copy to the address stored in the feed for this vehicle"
+msgstr "Kopie an die im Feed hinterlegte Adresse des Fahrzeugs senden"
+
+#: includes/class-fahrzeugsync-admin.php:924
+msgid "Confirmation"
+msgstr "Eingangsbestätigung"
+
+#: includes/class-fahrzeugsync-admin.php:929
+msgid "Send the enquirer a copy of their message"
+msgstr "Anfragenden eine Kopie ihrer Nachricht senden"
+
+#: includes/class-fahrzeugsync-admin.php:934
+msgid "Keep a record"
+msgstr "Aufzeichnung"
+
+#: includes/class-fahrzeugsync-admin.php:939
+msgid "Store every enquiry in the database"
+msgstr "Jede Anfrage in der Datenbank ablegen"
+
+#: includes/class-fahrzeugsync-admin.php:942
+msgid "Without this option, an enquiry exists only as an e-mail. If delivery fails, it is no longer available."
+msgstr "Ohne diese Option liegt eine Anfrage nur als E-Mail vor. Schlägt die Zustellung fehl, ist sie nicht mehr verfügbar."
+
+#: includes/class-fahrzeugsync-admin.php:948
+msgid "Privacy notice"
+msgstr "Datenschutzhinweis"
+
+#: includes/class-fahrzeugsync-admin.php:953
+msgid "Displayed next to a checkbox that must be ticked. Leave empty if no consent is required. Links are allowed."
+msgstr "Wird neben einer Checkbox angezeigt, die angehakt werden muss. Ohne Text wird keine Einwilligung abgefragt. Links sind zulässig."
+
+#: includes/class-fahrzeugsync-admin.php:964
+msgid "Received enquiries"
+msgstr "Was eingegangen ist"
+
+#: includes/class-fahrzeugsync-admin.php:967
+msgid "Open the enquiries"
+msgstr "Anfragen öffnen"
+
+#: includes/class-fahrzeugsync-leads.php:52
+msgid "Contact"
+msgstr "Kontakt"
+
+#: includes/class-fahrzeugsync-leads.php:54
+msgid "Received"
+msgstr "Eingegangen"
+
+#: includes/class-fahrzeugsync-leads.php:98
+msgid "The enquiry"
+msgstr "Die Anfrage"
+
+#: includes/class-fahrzeugsync-leads.php:111 templates/parts/enquiry-form.php:50
+msgid "Name"
+msgstr "Name"
+
+#: includes/class-fahrzeugsync-leads.php:112 templates/parts/enquiry-form.php:62
+msgid "E-mail"
+msgstr "E-Mail"
+
+#: includes/class-fahrzeugsync-leads.php:113 templates/parts/enquiry-form.php:73
+msgid "Phone"
+msgstr "Telefon"
+
+#: includes/class-fahrzeugsync-leads.php:116
+msgid "Consent"
+msgstr "Einwilligung"
+
+#: includes/class-fahrzeugsync-leads.php:117
+msgid "From"
+msgstr "Von"
+
+#: includes/class-fahrzeugsync-leads.php:147
+msgid "Search enquiries"
+msgstr "Anfragen durchsuchen"
+
+#: includes/class-fahrzeugsync-leads.php:148
+msgid "No enquiries yet"
+msgstr "Noch keine Anfragen"
+
+#: includes/class-fahrzeugsync-leads.php:219
+msgid "Please tell us your name."
+msgstr "Bitte nennen Sie uns Ihren Namen."
+
+#: includes/class-fahrzeugsync-leads.php:221
+msgid "That name is too long."
+msgstr "Dieser Name ist zu lang."
+
+#: includes/class-fahrzeugsync-leads.php:226
+msgid "Please enter an e-mail address so that we can reply."
+msgstr "Bitte geben Sie eine E-Mail-Adresse an, an die wir antworten können."
+
+#: includes/class-fahrzeugsync-leads.php:228
+msgid "Please enter a valid e-mail address."
+msgstr "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+
+#: includes/class-fahrzeugsync-leads.php:233
+msgid "Please enter a valid phone number."
+msgstr "Bitte geben Sie eine gültige Telefonnummer ein."
+
+#: includes/class-fahrzeugsync-leads.php:238
+msgid "Please enter a message."
+msgstr "Bitte geben Sie eine Nachricht ein."
+
+#: includes/class-fahrzeugsync-leads.php:240
+msgid "Please enter a more detailed message."
+msgstr "Bitte geben Sie eine ausführlichere Nachricht ein."
+
+#: includes/class-fahrzeugsync-leads.php:242
+msgid "That message is too long."
+msgstr "Diese Nachricht ist zu lang."
+
+#: includes/class-fahrzeugsync-leads.php:246
+msgid "Please agree to the privacy notice."
+msgstr "Bitte stimmen Sie dem Datenschutzhinweis zu."
+
+#: includes/class-fahrzeugsync-leads.php:292
+msgid "[%1$s] Enquiry: %2$s"
+msgstr "[%1$s] Anfrage: %2$s"
+
+#: includes/class-fahrzeugsync-leads.php:294
+msgid "[%s] Enquiry"
+msgstr "[%s] Anfrage"
+
+#: includes/class-fahrzeugsync-leads.php:341
+msgid "[%s] Confirmation of your enquiry"
+msgstr "[%s] Eingangsbestätigung Ihrer Anfrage"
+
+#: includes/class-fahrzeugsync-leads.php:346
+msgid "Hello %s,"
+msgstr "Hallo %s,"
+
+#: includes/class-fahrzeugsync-leads.php:351
+msgid "thank you for your enquiry about the %s. We will get back to you."
+msgstr "vielen Dank für Ihre Anfrage zum %s. Wir melden uns bei Ihnen."
+
+#: includes/class-fahrzeugsync-leads.php:352
+msgid "thank you for your enquiry. We will get back to you."
+msgstr "vielen Dank für Ihre Anfrage. Wir melden uns bei Ihnen."
+
+#: includes/class-fahrzeugsync-leads.php:360
+msgid "Your message:"
+msgstr "Ihre Nachricht:"
+
+#: includes/class-fahrzeugsync-leads.php:379
+msgid "The form has expired. Please send it again."
+msgstr "Das Formular ist abgelaufen. Bitte senden Sie es erneut ab."
+
+#: includes/class-fahrzeugsync-leads.php:383
+msgid "Enquiries are switched off."
+msgstr "Anfragen sind ausgeschaltet."
+
+#: includes/class-fahrzeugsync-leads.php:387
+msgid "The form was submitted too quickly. Please try again."
+msgstr "Das Formular wurde zu schnell abgeschickt. Bitte versuchen Sie es erneut."
+
+#: includes/class-fahrzeugsync-leads.php:393
+msgid "Several enquiries have already been sent. Please try again later."
+msgstr "Es wurden bereits mehrere Anfragen gesendet. Bitte versuchen Sie es später erneut."
+
+#: includes/class-fahrzeugsync-leads.php:413
+msgid "Unfortunately, the enquiry could not be sent. Please contact us by phone."
+msgstr "Die Anfrage konnte leider nicht gesendet werden. Bitte kontaktieren Sie uns telefonisch."
+
+#: includes/class-fahrzeugsync-leads.php:458
+msgid "%1$s about %2$s"
+msgstr "%1$s zu %2$s"
+
+#: templates/parts/enquiry-form.php:12
+msgid "Enquire about this vehicle"
+msgstr "Zu diesem Fahrzeug anfragen"
+
+#: templates/parts/enquiry-form.php:28
+msgid "Thank you for your enquiry. We will get back to you shortly."
+msgstr "Vielen Dank für Ihre Anfrage. Wir melden uns in Kürze bei Ihnen."
+
+#: templates/parts/enquiry-form.php:43
+msgid "Leave this field empty"
+msgstr "Dieses Feld leer lassen"
+
+#: templates/parts/enquiry-form.php:85
+msgid "Your message"
+msgstr "Ihre Nachricht"
+
+#: templates/parts/enquiry-form.php:88
+msgid "When could I come and see it?"
+msgstr "Wann könnte ich es mir ansehen?"
+
+#: templates/parts/enquiry-form.php:110
+msgid "Send the enquiry"
+msgstr "Anfrage senden"
+
+#: templates/parts/enquiry-form.php:112
+msgid "Fields marked * are required."
+msgstr "Mit * markierte Felder sind Pflichtfelder."
+
+#: includes/class-fahrzeugsync-admin.php:857
+msgid "At most once an hour"
+msgstr "Höchstens stündlich"
+
+#: includes/class-fahrzeugsync-admin.php:858
+msgid "At most every six hours"
+msgstr "Höchstens alle sechs Stunden"
+
+#: includes/class-fahrzeugsync-admin.php:859
+msgid "At most every twelve hours"
+msgstr "Höchstens alle zwölf Stunden"
+
+#: includes/class-fahrzeugsync-admin.php:860
+msgid "At most once a day"
+msgstr "Höchstens einmal täglich"
+
+#: includes/class-fahrzeugsync-admin.php:866
+msgid "Notifications about problems"
+msgstr "Benachrichtigungen bei Problemen"
+
+#: includes/class-fahrzeugsync-admin.php:868
+msgid "When enabled, an e-mail is sent if a run fails or is overdue — once per problem, not for every run. An e-mail is also sent once the sync is working again."
+msgstr "Bei aktivierter Option wird per E-Mail benachrichtigt, wenn ein Lauf fehlschlägt oder überfällig ist – einmal pro Problem, nicht bei jedem Lauf. Ebenso wird gemeldet, sobald die Synchronisation wieder fehlerfrei läuft."
+
+#: includes/class-fahrzeugsync-admin.php:873
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+#: includes/class-fahrzeugsync-admin.php:878
+msgid "Send an e-mail notification when the sync encounters a problem"
+msgstr "Bei Problemen mit der Synchronisation per E-Mail benachrichtigen"
+
+#: includes/class-fahrzeugsync-admin.php:898
+msgid "How often at most"
+msgstr "Höchstens wie oft"
+
+#: includes/class-fahrzeugsync-admin.php:911
+msgid "Applies when the same problem recurs. New problems and the recovery notice are sent immediately."
+msgstr "Gilt für die Wiederholung desselben Problems. Neue Probleme und die Entwarnung werden sofort gemeldet."
+
+#: includes/class-fahrzeugsync-admin.php:916
+msgid "Weekly summary"
+msgstr "Wochenübersicht"
+
+#: includes/class-fahrzeugsync-admin.php:921
+msgid "Send a weekly summary, even if there are no problems"
+msgstr "Einmal pro Woche eine Zusammenfassung senden, auch wenn keine Probleme vorliegen"
+
+#: includes/class-fahrzeugsync-alerts.php:153
+msgid "[%s] The vehicle sync is working again"
+msgstr "[%s] Der Fahrzeug-Sync läuft wieder"
+
+#: includes/class-fahrzeugsync-alerts.php:157
+msgid "[%1$s] Vehicle sync: %2$s"
+msgstr "[%1$s] Fahrzeug-Sync: %2$s"
+
+#: includes/class-fahrzeugsync-alerts.php:173
+msgid "Vehicles published: %d"
+msgstr "Veröffentlichte Fahrzeuge: %d"
+
+#: includes/class-fahrzeugsync-alerts.php:183
+msgid "Last run at"
+msgstr "Letzter Lauf am"
+
+#: includes/class-fahrzeugsync-alerts.php:188
+msgid "From the log:"
+msgstr "Aus dem Protokoll:"
+
+#: includes/class-fahrzeugsync-alerts.php:210
+msgid "[%s] Vehicle sync: weekly summary"
+msgstr "[%s] Fahrzeug-Sync: Wochenübersicht"
+
+msgid "Synchronises a dealer's vehicle inventory from the mobile.de Search API into a \"fahrzeuge\" custom post type. Brings its own filters, templates, blocks and shortcodes, and works with existing theme templates."
+msgstr "Synchronisiert den Fahrzeugbestand eines Händlers aus der mobile.de Search-API in den Inhaltstyp „fahrzeuge“. Bringt eigene Filter, Templates, Blöcke und Shortcodes mit und arbeitet mit vorhandenen Theme-Templates zusammen."
+
+msgid "This action must be submitted from its form."
+msgstr "Diese Aktion muss über das zugehörige Formular ausgelöst werden."
+
+msgid "Nothing was saved: the form did not specify which settings it contains."
+msgstr "Nichts gespeichert: Das Formular enthielt keine Angabe zum Einstellungsbereich."
+
+msgid "WordPress returned an unexpected response (HTTP %1$d). Your session may have expired; please reload the page and try again."
+msgstr "WordPress hat unerwartet geantwortet (HTTP %1$d). Möglicherweise ist die Sitzung abgelaufen – Seite neu laden und erneut versuchen."
+
+msgid "%1$d vehicles are still pending. The scheduled runs will continue processing."
+msgstr "%1$d Fahrzeuge stehen noch aus. Die geplanten Läufe setzen die Verarbeitung fort."
+
+msgid "Run overdue by %s"
+msgstr "Lauf seit %s überfällig"
+
+msgid "A list of vehicles from the synced inventory."
+msgstr "Eine Liste von Fahrzeugen aus dem synchronisierten Bestand."
+
+msgid "Vehicle filter"
+msgstr "Fahrzeugfilter"
+
+msgid "Filter controls for the vehicle inventory."
+msgstr "Filter für den Fahrzeugbestand."
+
+msgid "Vehicle count"
+msgstr "Fahrzeuganzahl"
+
+msgid "Number of vehicles remaining with the current filters."
+msgstr "Wie viele Fahrzeuge die aktuellen Filter übrig lassen."
+
+msgid "Vehicle enquiry"
+msgstr "Fahrzeuganfrage"
+
+msgid "An enquiry form for a vehicle."
+msgstr "Ein Formular für die Anfrage zu einem Fahrzeug."
+
+msgid "Vehicle list"
+msgstr "Fahrzeugliste"
+
+msgid "A list or grid from the synced inventory."
+msgstr "Eine Liste oder ein Raster aus dem synchronisierten Bestand."
+
+msgid "Filter controls for the inventory."
+msgstr "Filter für den Bestand."
+
+msgid "Number of vehicles matching the current filters."
+msgstr "Wie viele Fahrzeuge zu den aktuellen Filtern passen."
+
+msgid "Enquiry form for the current vehicle."
+msgstr "Anfrageformular für das aktuelle Fahrzeug."
+
+msgid "Manufacturer logo"
+msgstr "Herstellerlogo"
+
+msgid "Logo for a make, or for the vehicle in the loop."
+msgstr "Logo einer Marke oder des Fahrzeugs in der Schleife."
+
+msgid "Emission sticker"
+msgstr "Umweltplakette"
+
+msgid "German emission sticker for the current vehicle."
+msgstr "Deutsche Umweltplakette des aktuellen Fahrzeugs."
+
+msgid "WordPress dashboard"
+msgstr "WordPress-Dashboard"
+
+msgid "Newest synced vehicles and the current sync status."
+msgstr "Die neuesten synchronisierten Fahrzeuge und der aktuelle Sync-Status."
+
+msgid "On the site: blocks under fahrzeugsync, or shortcodes such as [vehicles] and [vehicle-filter]."
+msgstr "Auf der Website: Blöcke unter fahrzeugsync oder Shortcodes wie [vehicles] und [vehicle-filter]."
+
+msgid "Usage guide"
+msgstr "Anleitung zur Verwendung"
+
+msgid "Blocks & shortcodes"
+msgstr "Blöcke & Shortcodes"
+
+msgid "No credentials stored."
+msgstr "Keine Zugangsdaten hinterlegt."
+
+msgid "Neither seller ID nor dealer name stored."
+msgstr "Weder Verkäufer-ID noch Händlername hinterlegt."
+
+msgid "An import is already running."
+msgstr "Es läuft bereits ein Import."
+
+msgid "No ad ID given."
+msgstr "Keine Anzeigennummer angegeben."
+
+msgid "The vehicle could not be saved."
+msgstr "Das Fahrzeug konnte nicht gespeichert werden."
+
+msgid "Received through"
+msgstr "Eingegangen über"
+
+msgid "Vehicle enquiries"
+msgstr "Fahrzeuganfragen"
+
+msgid "Last run was aborted"
+msgstr "Letzter Lauf abgebrochen"
+
+msgid "The last run is significantly overdue. The schedule is probably not being triggered; please check the cron setup."
+msgstr "Der letzte Lauf ist deutlich überfällig. Vermutlich wird der Zeitplan nicht ausgelöst; bitte die Cron-Einrichtung prüfen."
+
+msgid "mobile.de could not be reached or rejected the request; nothing was imported. The log below shows the cause — incorrect credentials are the most common one."
+msgstr "mobile.de war nicht erreichbar oder hat die Anfrage abgelehnt; es wurde nichts importiert. Die Ursache steht im Protokoll unten – häufig sind es fehlerhafte Zugangsdaten."
+
+msgid "GitHub could not be reached: %s"
+msgstr "GitHub war nicht erreichbar: %s"
+
+msgid "GitHub rejected the request. The API rate limit for this server has probably been reached; it resets within an hour."
+msgstr "GitHub hat die Anfrage abgelehnt. Vermutlich ist das API-Limit für diesen Server erreicht; es wird innerhalb einer Stunde zurückgesetzt."
+
+msgid "GitHub answered with HTTP %d."
+msgstr "GitHub hat mit HTTP %d geantwortet."
+
+msgid "GitHub did not return a release."
+msgstr "GitHub hat keine Version geliefert."
+
+msgid "The latest release on GitHub is a draft or pre-release and is skipped."
+msgstr "Die neueste Version auf GitHub ist ein Entwurf oder eine Vorabversion und wird übersprungen."
+
+msgid "The latest release on GitHub does not contain an installable ZIP file."
+msgstr "Die neueste Version auf GitHub enthält kein installierbares ZIP-Archiv."
+
+msgid "The update check against GitHub failed, so no new version can be offered here: %s"
+msgstr "Die Update-Prüfung bei GitHub ist fehlgeschlagen, deshalb kann hier keine neue Version angeboten werden: %s"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Address of the vehicle page"
+msgstr "Adresse der Fahrzeugseite"
+
+msgid "Post ID"
+msgstr "Beitrags-ID"
+
+msgid "Seller"
+msgstr "Verkäufer"
+
+msgid "Seller e-mail"
+msgstr "E-Mail des Verkäufers"
+
+msgid "Seller phone"
+msgstr "Telefon des Verkäufers"
+
+msgid "Make (key)"
+msgstr "Marke (Schlüssel)"
+
+msgid "PHP mail()"
+msgstr "PHP mail()"
+
+msgid "%s, still set to PHP mail()"
+msgstr "%s, weiterhin auf PHP mail() eingestellt"
+
+msgid "%1$s, sending through %2$s"
+msgstr "%1$s, Versand über %2$s"
+
+msgid "Mail delivery"
+msgstr "E-Mail-Zustellung"
+
+msgid "PHP mail() is unauthenticated, so many e-mail providers classify enquiries and alerts as spam or reject them without notice. An SMTP plugin that sends through the site's mailbox is recommended."
+msgstr "PHP mail() ist nicht authentifiziert. Anfragen und Benachrichtigungen werden daher von vielen E-Mail-Anbietern als Spam eingestuft oder ohne Rückmeldung abgewiesen. Empfohlen wird ein SMTP-Plugin, das über das Postfach der Website versendet."
+
+msgid "Last mail error"
+msgstr "Letzter E-Mail-Fehler"
+
+msgid "Reported by WordPress when an e-mail could not be handed over. The notice is removed automatically once the plugin has sent an e-mail successfully."
+msgstr "Wird von WordPress gemeldet, wenn eine E-Mail nicht übergeben werden konnte. Der Hinweis wird automatisch entfernt, sobald wieder eine E-Mail erfolgreich versendet wurde."
+
+msgid "Placing vehicles"
+msgstr "Fahrzeuge einbinden"
+
+msgid "Blocks, shortcodes and widgets"
+msgstr "Blöcke, Shortcodes und Widgets"
+
+msgid "Not installed"
+msgstr "Nicht installiert"
+
+msgid "%s is not active on this site. The following settings therefore have no effect."
+msgstr "%s ist auf dieser Website nicht aktiv. Die folgenden Einstellungen sind daher ohne Wirkung."
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "A custom form can refer to the vehicle currently being viewed. Mail tags in the form's mail template are filled in automatically when the form is submitted from a vehicle page; no additional form field is required."
+msgstr "Ein eigenes Formular kann sich auf das gerade angezeigte Fahrzeug beziehen. Mail-Tags in der E-Mail-Vorlage des Formulars werden beim Absenden von einer Fahrzeugseite automatisch ausgefüllt; ein zusätzliches Formularfeld ist nicht erforderlich."
+
+msgid "Mail tag"
+msgstr "Mail-Tag"
+
+msgid "Value"
+msgstr "Wert"
+
+msgid "The same values are available as a form tag if they should be submitted with the form: %1$s, where %2$s accepts any of the names above."
+msgstr "Dieselben Werte stehen auch als Formular-Tag zur Verfügung, wenn sie mit der Einsendung übertragen werden sollen: %1$s; %2$s akzeptiert jeden der oben genannten Namen."
+
+msgid "Store submissions from vehicle pages under Enquiries"
+msgstr "Einsendungen von einer Fahrzeugseite unter Anfragen ablegen"
+
+msgid "Name, e-mail address, phone number and message are taken from the form's field names. Submissions from other pages are not recorded."
+msgstr "Name, E-Mail-Adresse, Telefonnummer und Nachricht werden anhand der Feldnamen des Formulars übernommen. Einsendungen von anderen Seiten werden nicht erfasst."
+
+msgid "Add the address stored in the feed for this vehicle as a recipient"
+msgstr "Die im Feed hinterlegte Adresse des Fahrzeugs als Empfänger hinzufügen"
+
+msgid "Applies only to the e-mail sent to you, not to the confirmation sent to the visitor."
+msgstr "Gilt nur für die E-Mail an Sie, nicht für die Bestätigung an den Besucher."
+
+msgid "The plugin's built-in form can be disabled under %s so that only one form appears on a vehicle page."
+msgstr "Das im Plugin enthaltene Formular lässt sich unter %s deaktivieren, damit auf einer Fahrzeugseite nur ein Formular erscheint."
+
+msgid "Enquiries and alerts are sent with wp_mail(). Without an SMTP plugin this means PHP mail(): no authentication, a sender address chosen by the server, and no confirmation that a message was delivered. Enquiries may therefore end up in spam folders unnoticed."
+msgstr "Anfragen und Benachrichtigungen werden über wp_mail() versendet. Ohne SMTP-Plugin erfolgt der Versand über PHP mail(): ohne Authentifizierung, mit einer vom Server festgelegten Absenderadresse und ohne Rückmeldung, ob die E-Mail zugestellt wurde. Anfragen können dadurch unbemerkt im Spam-Ordner landen."
+
+msgid "Recorded for all e-mails sent by this site, not only those of the plugin. The notice is removed automatically once an e-mail has been sent successfully."
+msgstr "Wird für alle E-Mails dieser Website erfasst, nicht nur für die des Plugins. Der Hinweis wird automatisch entfernt, sobald eine E-Mail erfolgreich versendet wurde."
+
+msgid "Send a test mail"
+msgstr "Test-E-Mail senden"
+
+msgid "The plugin includes its own filters and does not require FacetWP. Existing FacetWP setups continue to work: the meta keys are unchanged, appear in the facet source list under \"mobile.de\" with readable labels, and the filter bar's sort orders are also available to FacetWP templates."
+msgstr "Das Plugin enthält eigene Filter und benötigt FacetWP nicht. Bestehende FacetWP-Einrichtungen funktionieren weiterhin: Die Meta-Schlüssel sind unverändert, erscheinen in der Liste der Facetten-Quellen unter „mobile.de“ mit lesbaren Bezeichnungen, und die Sortierungen der Filterleiste stehen auch FacetWP-Templates zur Verfügung."
+
+msgid "Re-index"
+msgstr "Neu indexieren"
+
+msgid "Re-index a vehicle once the sync has finished saving it"
+msgstr "Fahrzeug neu indexieren, sobald der Sync es vollständig gespeichert hat"
+
+msgid "FacetWP indexes when a post is saved. The import saves the post first and the meta data afterwards, so FacetWP's automatic index reflects the state before the update, which leads to outdated counts. Keep this enabled unless the index is maintained elsewhere."
+msgstr "FacetWP indexiert beim Speichern eines Beitrags. Der Import speichert zuerst den Beitrag und danach die Metadaten; der automatische FacetWP-Index entspricht daher dem Stand vor der Aktualisierung, was zu veralteten Zählern führt. Diese Option aktiviert lassen, sofern der Index nicht anderweitig gepflegt wird."
+
+msgid "Only release the lock if you are certain that no import is running. Two simultaneous runs can interfere with each other. Continue?"
+msgstr "Die Sperre nur aufheben, wenn sicher kein Import mehr läuft. Zwei gleichzeitige Läufe können sich gegenseitig stören. Fortfahren?"
+
+msgid "How to place vehicles on the site"
+msgstr "So kommen Fahrzeuge auf die Website"
+
+#. translators: 1: post type name, 2: archive URL.
+msgid "Blocks in the editor, shortcodes in content or templates, and a dashboard widget in wp-admin. The post type is %1$s; the archive is %2$s."
+msgstr "Blöcke im Editor, Shortcodes in Inhalten oder Templates und ein Dashboard-Widget im Adminbereich. Der Inhaltstyp heißt %1$s; das Archiv liegt unter %2$s."
+
+msgid "Address"
+msgstr "Adresse"
+
+#. translators: %s: the default slug.
+msgid "The archive and all vehicle pages are available under this address. If empty, %s is used. After a change, links to the previous address no longer work."
+msgstr "Unter dieser Adresse sind das Archiv und alle Fahrzeugseiten erreichbar. Ohne Angabe wird %s verwendet. Nach einer Änderung sind Links auf die bisherige Adresse nicht mehr gültig."
+
+msgid "Blocks"
+msgstr "Blöcke"
+
+msgid "Inserter → fahrzeugsync. Each block renders the matching shortcode."
+msgstr "Block-Inserter → fahrzeugsync. Jeder Block gibt den passenden Shortcode aus."
+
+msgid "Block"
+msgstr "Block"
+
+msgid "What it does"
+msgstr "Was es tut"
+
+msgid "Same attributes as the block sidebar controls."
+msgstr "Dieselben Attribute wie die Einstellungen in der Block-Seitenleiste."
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Example"
+msgstr "Beispiel"
+
+msgid "Vehicle list attributes"
+msgstr "Attribute der Fahrzeugliste"
+
+msgid "Attribute"
+msgstr "Attribut"
+
+msgid "Values"
+msgstr "Werte"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Theme default"
+msgstr "Vorgabe des Themes"
+
+msgid "WordPress orderby; ASC or DESC"
+msgstr "WordPress-orderby; ASC oder DESC"
+
+msgid "Any vehicle meta key filters the list"
+msgstr "Jeder Meta-Schlüssel eines Fahrzeugs filtert die Liste"
+
+msgid "Widgets"
+msgstr "Widgets"
+
+msgid "Admin only. For the front end use a block or shortcode."
+msgstr "Nur im Adminbereich. Für die Website einen Block oder Shortcode verwenden."
+
+msgid "Widget"
+msgstr "Widget"
+
+msgid "Where"
+msgstr "Wo"
+
+msgid "Vehicle pages"
+msgstr "Fahrzeugseiten"
+
+msgid "Display"
+msgstr "Darstellung"
+
+msgid "Vehicles per page"
+msgstr "Fahrzeuge pro Seite"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Grid"
+msgstr "Raster"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Columns"
+msgstr "Spalten"
+
+msgid "Title level"
+msgstr "Überschriftenebene"
+
+msgid "Show filters"
+msgstr "Filter anzeigen"
+
+msgid "Pagination"
+msgstr "Seitennavigation"
+
+msgid "Order"
+msgstr "Reihenfolge"
+
+msgid "Order by"
+msgstr "Sortieren nach"
+
+msgid "Direction"
+msgstr "Richtung"
+
+msgid "Descending"
+msgstr "Absteigend"
+
+msgid "Ascending"
+msgstr "Aufsteigend"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Bar"
+msgstr "Leiste"
+
+msgid "Sidebar"
+msgstr "Seitenleiste"
+
+msgid "Facets"
+msgstr "Facetten"
+
+msgid "Comma-separated, e.g. make,price,fuel. Empty = all."
+msgstr "Kommagetrennt, z. B. make,price,fuel. Leer = alle."
+
+msgid "Heading"
+msgstr "Überschrift"
+
+msgid "Show counts"
+msgstr "Zähler anzeigen"
+
+msgid "Count"
+msgstr "Anzahl"
+
+msgid "Respect current filters"
+msgstr "Aktuelle Filter berücksichtigen"
+
+msgid "Vehicle ID"
+msgstr "Fahrzeug-ID"
+
+msgid "Empty = current vehicle."
+msgstr "Leer = aktuelles Fahrzeug."
+
+msgid "overdue"
+msgstr "überfällig"
+
+msgid "View vehicle"
+msgstr "Fahrzeug ansehen"
+
+#. translators: %d: number of vehicles the current filters leave.
+msgid "%d vehicle in stock"
+msgid_plural "%d vehicles in stock"
+msgstr[0] "%d Fahrzeug im Bestand"
+msgstr[1] "%d Fahrzeuge im Bestand"
+
+msgid "More filters"
+msgstr "Weitere Filter"
+
+msgid "Filters"
+msgstr "Filter"
+
+msgid "Close filters"
+msgstr "Filter schließen"
+
+msgid "Vehicle category"
+msgstr "Fahrzeugkategorie"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Enquire now"
+msgstr "Jetzt anfragen"
+
+msgid "Previous image"
+msgstr "Vorheriges Bild"
+
+msgid "Next image"
+msgstr "Nächstes Bild"
+
+msgid "Sync in progress"
+msgstr "Abgleich läuft noch"
+
+#. translators: %d: number of vehicles still to be processed.
+msgid "%d vehicle is still to be processed. The next pass starts automatically; vehicles sold in the meantime are removed once the entire inventory has been read."
+msgid_plural "%d vehicles are still to be processed. The next pass starts automatically; vehicles sold in the meantime are removed once the entire inventory has been read."
+msgstr[0] "%d Fahrzeug ist noch zu verarbeiten. Der nächste Durchgang startet automatisch; inzwischen verkaufte Fahrzeuge werden entfernt, sobald der gesamte Bestand gelesen wurde."
+msgstr[1] "%d Fahrzeuge sind noch zu verarbeiten. Der nächste Durchgang startet automatisch; inzwischen verkaufte Fahrzeuge werden entfernt, sobald der gesamte Bestand gelesen wurde."
+
+msgctxt "what the enquirer wrote"
+msgid "Message"
+msgstr "Nachricht"
+
+msgid "Delivery"
+msgstr "Zustellung"
+
+#. translators: %s: the addresses the enquiry was sent to.
+msgid "Handed over to the mailer for %s"
+msgstr "An den Mailversand übergeben für %s"
+
+#. translators: %s: the error WordPress reported.
+msgid "Not sent: %s"
+msgstr "Nicht versendet: %s"
+
+msgid "Not sent"
+msgstr "Nicht versendet"
+
+#. translators: %s: site name.
+msgid "[%s] Test mail"
+msgstr "[%s] Test-E-Mail"
+
+#. translators: %s: the addresses the test mail was meant for.
+msgid "WordPress could not send the test mail to %s."
+msgstr "WordPress konnte die Test-E-Mail an %s nicht versenden."
+
+msgid "This is a test mail from the fahrzeugsync plugin. It was sent the same way as enquiries and sync alerts."
+msgstr "Dies ist eine Test-E-Mail des Plugins fahrzeugsync. Sie wurde auf demselben Weg versendet wie Anfragen und Sync-Benachrichtigungen."
+
+#. translators: %s: the addresses the test mail was sent to.
+msgid "The test mail to %s has been handed over for delivery. If it does not arrive within a few minutes, please check the spam folder and the mail settings of the site."
+msgstr "Die Test-E-Mail an %s wurde zum Versand übergeben. Sollte sie nicht innerhalb weniger Minuten eingehen, prüfen Sie bitte den Spam-Ordner und die E-Mail-Einstellungen der Website."
+
+#. translators: %s: the addresses enquiries are sent to.
+msgid "Enquiries: %s"
+msgstr "Anfragen: %s"
+
+#. translators: %s: the addresses sync alerts are sent to.
+msgid "Sync alerts: %s"
+msgstr "Sync-Benachrichtigungen: %s"
+
+msgid "Aborted on page %1$d: %2$s"
+msgstr "Abgebrochen auf Seite %1$d: %2$s"
+
+msgid "Listing stopped after %1$d of %2$d pages because of the execution time limit. This pass only processes what it has read and removes nothing."
+msgstr "Abruf nach %1$d von %2$d Seiten wegen des Zeitlimits beendet. Dieser Durchgang verarbeitet nur das Gelesene und entfernt nichts."
+
+msgid "Warning: the inventory exceeds the %d vehicles the API returns across paginated requests. This reconciliation is incomplete."
+msgstr "Warnung: Der Bestand übersteigt die %d Fahrzeuge, die die API über paginierte Abfragen liefert. Dieser Abgleich ist unvollständig."
+
+msgid "Pass stopped after %1$d vehicles because of the execution time limit; %2$d remaining."
+msgstr "Durchgang nach %1$d Fahrzeugen wegen des Zeitlimits beendet; %2$d verbleibend."
+
+msgid "%1$d seen, %2$d created, %3$d updated, %4$d skipped, %5$d removed, %6$d images"
+msgstr "%1$d gesehen, %2$d angelegt, %3$d aktualisiert, %4$d übersprungen, %5$d entfernt, %6$d Bilder"
+
+msgid ", %d still to process"
+msgstr ", %d noch ausstehend"
+
+msgid "%1$s: %2$s."
+msgstr "%1$s: %2$s."
+
+msgid "Full sync"
+msgstr "Vollständiger Abgleich"
+
+msgid "Changes sync"
+msgstr "Abgleich der Änderungen"
+
+msgid "Reload failed for %1$s: %2$s"
+msgstr "Neu einlesen von %1$s fehlgeschlagen: %2$s"
+
+msgid "Reloaded %1$s on request: %2$s, %3$d images."
+msgstr "%1$s auf Anforderung neu eingelesen: %2$s, %3$d Bilder."
+
+msgid "Detail call failed for %1$s: %2$s"
+msgstr "Detailabruf für %1$s fehlgeschlagen: %2$s"
+
+msgid "Could not save the vehicle %1$s: %2$s"
+msgstr "Das Fahrzeug %1$s konnte nicht gespeichert werden: %2$s"
+
+msgid "Could not save the vehicle %s."
+msgstr "Das Fahrzeug %s konnte nicht gespeichert werden."
+
+msgid "Image could not be downloaded: %1$s (%2$s)"
+msgstr "Bild konnte nicht heruntergeladen werden: %1$s (%2$s)"
+
+msgid "Image could not be stored: %1$s (%2$s)"
+msgstr "Bild konnte nicht gespeichert werden: %1$s (%2$s)"
+
+msgid "created"
+msgstr "angelegt"
+
+msgid "updated"
+msgstr "aktualisiert"
+
+msgid "Partial listing - removal happens only once a full one has been read."
+msgstr "Teilabruf – verkaufte Fahrzeuge werden erst entfernt, wenn der vollständige Bestand gelesen wurde."
+
+msgid "The run did not see a single vehicle, so nothing was removed."
+msgstr "Der Lauf hat kein einziges Fahrzeug erhalten; es wurde nichts entfernt."
+
+msgid "Safety guard: %1$d of %2$d vehicles would be removed (limit %3$d). Nothing was deleted; please check the inventory on mobile.de and start the run again."
+msgstr "Sicherheitssperre: %1$d von %2$d Fahrzeugen würden entfernt (Grenze %3$d). Es wurde nichts gelöscht; bitte den Bestand auf mobile.de prüfen und den Lauf erneut starten."
+
+msgid "changes only"
+msgstr "nur Änderungen"
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Embedding"
+msgstr "Einbinden"
+
+msgid "Tools & system"
+msgstr "Werkzeuge & System"
+
+msgid ", %d failed"
+msgstr ", %d fehlgeschlagen"
+
+msgid "mobile.de lists %1$d vehicles, the site would hold %2$d. This pass reads the full inventory."
+msgstr "mobile.de listet %1$d Fahrzeuge, die Website hätte %2$d. Dieser Durchgang liest den gesamten Bestand."
+
+msgid "New"
+msgstr "Neu"
+
+msgid "Answered"
+msgstr "Beantwortet"
+
+msgid "Your enquiry about %s"
+msgstr "Ihre Anfrage zum %s"
+
+msgid "Your enquiry"
+msgstr "Ihre Anfrage"
+
+msgid "Hello,"
+msgstr "Guten Tag,"
+
+msgid "Reply"
+msgstr "Antworten"
+
+msgid "Mark as answered"
+msgstr "Als beantwortet markieren"
+
+msgid "Mark as new"
+msgstr "Als neu markieren"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Reply by e-mail"
+msgstr "Per E-Mail antworten"
+
+msgid "All enquiries have been answered."
+msgstr "Alle Anfragen sind beantwortet."
+
+msgid "Recent enquiries"
+msgstr "Neueste Anfragen"
+
+msgid "All enquiries"
+msgstr "Alle Anfragen"
+
+msgid "Recent log entries"
+msgstr "Neueste Protokolleinträge"
+
+msgid "Full log"
+msgstr "Vollständiges Protokoll"
+
+msgid "Synchronisation"
+msgstr "Synchronisation"
+
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+msgid "Each run retrieves the listings changed since the last one and checks whether mobile.de still lists as many vehicles as the site shows. If not, the run reads the whole inventory and removes the vehicles that are gone. A full sync also runs once a day."
+msgstr "Jeder Lauf ruft die seit dem letzten Lauf geänderten Anzeigen ab und prüft, ob mobile.de noch so viele Fahrzeuge listet, wie die Website zeigt. Falls nicht, liest der Lauf den gesamten Bestand und entfernt nicht mehr vorhandene Fahrzeuge. Zusätzlich findet einmal täglich ein vollständiger Abgleich statt."
+
+msgid "Website"
+msgstr "Website"
+
+msgid "Show similar vehicles at the end of a vehicle page"
+msgstr "Ähnliche Fahrzeuge am Ende einer Fahrzeugseite anzeigen"
+
+msgid "Vehicles of the same make first, then those closest in price."
+msgstr "Zuerst Fahrzeuge derselben Marke, dann die preislich nächsten."
+
+msgid "Delete unused vehicle images"
+msgstr "Ungenutzte Fahrzeugbilder löschen"
+
+msgid "The media library holds no pictures of vehicles that are no longer on the site."
+msgstr "Die Mediathek enthält keine Bilder von Fahrzeugen, die nicht mehr auf der Website sind."
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete these pictures from the media library?"
+msgstr "Diese Bilder aus der Mediathek löschen?"
+
+msgid "The vehicle you were looking for is no longer available. Here is our current inventory."
+msgstr "Das gesuchte Fahrzeug ist nicht mehr verfügbar. Hier finden Sie unseren aktuellen Bestand."
+
+msgid "Similar vehicles"
+msgstr "Ähnliche Fahrzeuge"
+
+msgid "%d unused vehicle picture deleted."
+msgid_plural "%d unused vehicle pictures deleted."
+msgstr[0] "%d ungenutztes Fahrzeugbild gelöscht."
+msgstr[1] "%d ungenutzte Fahrzeugbilder gelöscht."
+
+msgid "%d enquiry has not been answered yet."
+msgid_plural "%d enquiries have not been answered yet."
+msgstr[0] "%d Anfrage ist noch nicht beantwortet."
+msgstr[1] "%d Anfragen sind noch nicht beantwortet."
+
+msgid "%d new"
+msgid_plural "%d new"
+msgstr[0] "%d neu"
+msgstr[1] "%d neu"
+
+msgid "%d picture of a vehicle that is no longer on the site is still in the media library. Pictures uploaded by hand are never touched."
+msgid_plural "%d pictures of vehicles that are no longer on the site are still in the media library. Pictures uploaded by hand are never touched."
+msgstr[0] "%d Bild eines Fahrzeugs, das nicht mehr auf der Website ist, liegt noch in der Mediathek. Von Hand hochgeladene Bilder werden nie angetastet."
+msgstr[1] "%d Bilder von Fahrzeugen, die nicht mehr auf der Website sind, liegen noch in der Mediathek. Von Hand hochgeladene Bilder werden nie angetastet."
+
+msgid "Sender is on the blocklist (%s)"
+msgstr "Absender steht auf der Sperrliste (%s)"
+
+msgid "Contains \"%s\""
+msgstr "Enthält „%s“"
+
+msgid "Contains %d link"
+msgid_plural "Contains %d links"
+msgstr[0] "Enthält %d Link"
+msgstr[1] "Enthält %d Links"
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "Not spam"
+msgstr "Kein Spam"
+
+msgid "Mark as spam"
+msgstr "Als Spam markieren"
+
+msgid "Not delivered"
+msgstr "Nicht zugestellt"
+
+msgid "Enquiries:"
+msgstr "Anfragen:"
+
+msgid "%d enquiry could not be sent by e-mail and is only stored here."
+msgid_plural "%d enquiries could not be sent by e-mail and are only stored here."
+msgstr[0] "%d Anfrage konnte nicht per E-Mail versendet werden und liegt nur hier vor."
+msgstr[1] "%d Anfragen konnten nicht per E-Mail versendet werden und liegen nur hier vor."
+
+msgid "Show them"
+msgstr "Anzeigen"
+
+msgid "Not delivered by e-mail"
+msgstr "Nicht per E-Mail zugestellt"
+
+msgid "No e-mail was sent for this enquiry. \"Not spam\" moves it back to the enquiries and takes the sender off the blocklist; it is not sent afterwards."
+msgstr "Für diese Anfrage wurde keine E-Mail versendet. „Kein Spam“ verschiebt sie zurück zu den Anfragen und nimmt den Absender von der Sperrliste; nachträglich versendet wird sie nicht."
+
+msgid "\"Mark as spam\" also puts the sender on the blocklist: their next enquiries are sorted out straight away."
+msgstr "„Als Spam markieren“ setzt den Absender zusätzlich auf die Sperrliste: Seine nächsten Anfragen werden sofort aussortiert."
+
+msgid "Not sent: recognised as spam"
+msgstr "Nicht versendet: als Spam erkannt"
+
+msgid "The security check did not succeed. Please send the enquiry again; JavaScript has to be enabled for it. Alternatively, call us."
+msgstr "Die Sicherheitsprüfung ist fehlgeschlagen. Bitte senden Sie die Anfrage erneut, dafür muss JavaScript aktiviert sein. Oder rufen Sie uns einfach an."
+
+msgid "Spam protection"
+msgstr "Spamschutz"
+
+msgid "Every form has a hidden field that only robots fill in and refuses messages sent within seconds of opening the page. What a person types in passes those checks; the lists below catch it. An enquiry recognised as spam is not mailed to anyone, is stored under Vehicles → Enquiries → Spam and deleted after 30 days."
+msgstr "Jedes Formular hat ein verstecktes Feld, das nur Bots ausfüllen, und lehnt Nachrichten ab, die Sekunden nach dem Öffnen der Seite abgeschickt werden. Was ein Mensch eintippt, kommt daran vorbei; dafür sind die Listen unten da. Eine als Spam erkannte Anfrage wird an niemanden gemailt, unter Fahrzeuge → Anfragen → Spam abgelegt und nach 30 Tagen gelöscht."
+
+msgid "Proof of work"
+msgstr "Proof of Work"
+
+msgid "The visitor's browser solves a small computing task before the form is sent"
+msgstr "Der Browser des Besuchers löst vor dem Absenden eine kleine Rechenaufgabe"
+
+msgid "Works like ALTCHA, without a puzzle to click and without an external service: nothing leaves the site, no cookie is set. Visitors notice nothing, but the form can then only be sent with JavaScript enabled. Scripts that post the form directly no longer get through."
+msgstr "Funktioniert wie ALTCHA, ohne Rätsel zum Anklicken und ohne externen Dienst: Nichts verlässt die Website, es wird kein Cookie gesetzt. Besucher merken davon nichts, das Formular lässt sich dann aber nur mit aktiviertem JavaScript absenden. Skripte, die das Formular direkt abschicken, kommen nicht mehr durch."
+
+msgid "Spam words"
+msgstr "Spam-Wörter"
+
+msgid "One word or phrase per line; an enquiry whose name or message contains one is spam. Always checked: %s. A message with three or more links is spam too."
+msgstr "Ein Wort oder eine Wendung pro Zeile; eine Anfrage, deren Name oder Nachricht eines davon enthält, gilt als Spam. Immer geprüft: %s. Eine Nachricht mit drei oder mehr Links gilt ebenfalls als Spam."
+
+msgid "Blocked senders"
+msgstr "Gesperrte Absender"
+
+msgid "One e-mail address or domain (@example.com) per line. \"Mark as spam\" adds the sender here: the whole domain for a company address, only the address for providers such as gmail.com or web.de. \"Not spam\" removes it again."
+msgstr "Eine E-Mail-Adresse oder Domain (@example.com) pro Zeile. „Als Spam markieren“ trägt den Absender hier ein: bei Firmenadressen die ganze Domain, bei Anbietern wie gmail.com oder web.de nur die Adresse. „Kein Spam“ entfernt den Eintrag wieder."
+
+msgid "Not sent by e-mail: %d"
+msgstr "Nicht per E-Mail versendet: %d"
+
+msgid "%d enquiry is kept as spam."
+msgid_plural "%d enquiries are kept as spam."
+msgstr[0] "%d Anfrage liegt im Spam."
+msgstr[1] "%d Anfragen liegen im Spam."
+
+msgid "The form needs JavaScript to be sent. Alternatively, please call us."
+msgstr "Zum Absenden des Formulars wird JavaScript benötigt. Alternativ rufen Sie uns bitte an."
+
+msgid "The feed has a new address. Enter it in Merchant Center; the old one no longer works."
+msgstr "Der Feed hat eine neue Adresse. Tragen Sie sie im Merchant Center ein; die alte funktioniert nicht mehr."
+
+msgid "kg/100 km"
+msgstr "kg/100 km"
+
+msgid "m³/100 km"
+msgstr "m³/100 km"
+
+msgid "€/kg"
+msgstr "€/kg"
+
+msgid "€/l"
+msgstr "€/l"
+
+msgid "weighted combined"
+msgstr "gewichtet, kombiniert"
+
+msgid "with discharged battery"
+msgstr "bei entladener Batterie"
+
+msgid "Energy costs at 15,000 km a year"
+msgstr "Energiekosten bei 15.000 km Jahresfahrleistung"
+
+msgid "CO₂ costs at a low average CO₂ price of %s"
+msgstr "CO₂-Kosten bei einem niedrigen durchschnittlichen CO₂-Preis von %s"
+
+msgid "CO₂ costs at a low CO₂ price"
+msgstr "CO₂-Kosten bei einem niedrigen CO₂-Preis"
+
+msgid "CO₂ costs at a medium average CO₂ price of %s"
+msgstr "CO₂-Kosten bei einem mittleren durchschnittlichen CO₂-Preis von %s"
+
+msgid "CO₂ costs at a medium CO₂ price"
+msgstr "CO₂-Kosten bei einem mittleren CO₂-Preis"
+
+msgid "CO₂ costs at a high average CO₂ price of %s"
+msgstr "CO₂-Kosten bei einem hohen durchschnittlichen CO₂-Preis von %s"
+
+msgid "CO₂ costs at a high CO₂ price"
+msgstr "CO₂-Kosten bei einem hohen CO₂-Preis"
+
+msgid "Vehicle tax a year"
+msgstr "Kraftfahrzeugsteuer für ein Jahr"
+
+msgid "CO₂ costs over the ten years from %1$s to %2$s at 15,000 km a year."
+msgstr "Mögliche CO₂-Kosten über die nächsten zehn Jahre von %1$s bis %2$s bei 15.000 km Jahresfahrleistung."
+
+msgid "fuel %1$s %2$s"
+msgstr "Kraftstoffpreis %1$s %2$s"
+
+msgid "electricity %s €/kWh"
+msgstr "Strompreis %s €/kWh"
+
+msgid "Energy costs assume %1$s, the average prices of %2$s."
+msgstr "Den Energiekosten liegen %1$s zugrunde, die durchschnittlichen Preise des Jahres %2$s."
+
+msgid "Energy costs assume %s."
+msgstr "Den Energiekosten liegen %s zugrunde."
+
+msgid "Consumption, city centre"
+msgstr "Verbrauch, Innenstadt"
+
+msgid "Consumption, suburban"
+msgstr "Verbrauch, Stadtrand"
+
+msgid "Consumption, country road"
+msgstr "Verbrauch, Landstraße"
+
+msgid "Consumption, motorway"
+msgstr "Verbrauch, Autobahn"
+
+msgid "CO₂ class"
+msgstr "CO₂-Klasse"
+
+msgid "Power consumption, city centre"
+msgstr "Stromverbrauch, Innenstadt"
+
+msgid "Power consumption, suburban"
+msgstr "Stromverbrauch, Stadtrand"
+
+msgid "Power consumption, country road"
+msgstr "Stromverbrauch, Landstraße"
+
+msgid "Power consumption, motorway"
+msgstr "Stromverbrauch, Autobahn"
+
+msgid "Electric range"
+msgstr "Elektrische Reichweite"
+
+msgid "Energy consumption, weighted combined"
+msgstr "Energieverbrauch, gewichtet kombiniert"
+
+msgid "CO₂ emissions, weighted combined"
+msgstr "CO₂-Emissionen, gewichtet kombiniert"
+
+msgid "CO₂ class, weighted combined"
+msgstr "CO₂-Klasse, gewichtet kombiniert"
+
+msgid "Consumption with discharged battery, combined"
+msgstr "Verbrauch bei entladener Batterie, kombiniert"
+
+msgid "Consumption with discharged battery, city centre"
+msgstr "Verbrauch bei entladener Batterie, Innenstadt"
+
+msgid "Consumption with discharged battery, suburban"
+msgstr "Verbrauch bei entladener Batterie, Stadtrand"
+
+msgid "Consumption with discharged battery, country road"
+msgstr "Verbrauch bei entladener Batterie, Landstraße"
+
+msgid "Consumption with discharged battery, motorway"
+msgstr "Verbrauch bei entladener Batterie, Autobahn"
+
+msgid "CO₂ emissions with discharged battery"
+msgstr "CO₂-Emissionen bei entladener Batterie"
+
+msgid "CO₂ class with discharged battery"
+msgstr "CO₂-Klasse bei entladener Batterie"
+
+msgid "Power consumption in electric mode, combined"
+msgstr "Stromverbrauch im rein elektrischen Betrieb, kombiniert"
+
+msgid "Electric range (EAER)"
+msgstr "Elektrische Reichweite (EAER)"
+
+msgid "The plugin now reads more fields from mobile.de. This run reads every vehicle again."
+msgstr "Das Plugin liest jetzt mehr Felder von mobile.de. Dieser Lauf liest jedes Fahrzeug erneut ein."
+
+msgid "Not a passenger car: Google only takes cars in vehicle ads."
+msgstr "Kein Pkw: Google nimmt in Fahrzeuganzeigen nur Pkw auf."
+
+msgid "No mobile.de ad number"
+msgstr "Keine mobile.de-Anzeigennummer"
+
+msgid "No address on the site"
+msgstr "Keine Adresse auf der Website"
+
+msgid "No picture"
+msgstr "Kein Bild"
+
+msgid "No price"
+msgstr "Kein Preis"
+
+msgid "No make"
+msgstr "Keine Marke"
+
+msgid "No model"
+msgstr "Kein Modell"
+
+msgid "No year: neither first registration nor year of manufacture"
+msgstr "Kein Jahr: weder Erstzulassung noch Baujahr"
+
+msgid "No mileage"
+msgstr "Kein Kilometerstand"
+
+msgid "No colour"
+msgstr "Keine Farbe"
+
+msgid "No VIN: Google asks for it in most countries."
+msgstr "Keine FIN: Google verlangt sie in den meisten Ländern."
+
+msgid "No CO₂ class: required in Germany for new and nearly new cars."
+msgstr "Keine CO₂-Klasse: in Deutschland für Neu- und neuwertige Fahrzeuge vorgeschrieben."
+
+msgid "Battery capacity"
+msgstr "Batteriekapazität"
+
+msgid "kWh"
+msgstr "kWh"
+
+msgid "Google vehicle ads"
+msgstr "Google-Fahrzeuganzeigen"
+
+msgid "A feed of the inventory for Google Merchant Center, the basis for vehicle ads with picture, price and location in Google Search. The feed lists passenger cars only and refreshes itself whenever the sync changes a vehicle."
+msgstr "Ein Feed des Bestands für das Google Merchant Center, die Grundlage für Fahrzeuganzeigen mit Bild, Preis und Standort in der Google-Suche. Der Feed enthält nur Pkw und aktualisiert sich, sobald die Synchronisierung ein Fahrzeug ändert."
+
+msgid "In Germany and the rest of Europe, vehicle ads are in an open beta: Google enables them for a Merchant Center account on request. The dealership needs a Google Business Profile, whose store code goes below."
+msgstr "In Deutschland und dem übrigen Europa sind Fahrzeuganzeigen in einer offenen Beta: Google schaltet sie für ein Merchant-Center-Konto auf Anfrage frei. Das Autohaus braucht ein Google-Unternehmensprofil, dessen Geschäftscode unten eingetragen wird."
+
+msgid "Feed"
+msgstr "Feed"
+
+msgid "Provide the vehicle ads feed"
+msgstr "Feed für Fahrzeuganzeigen bereitstellen"
+
+msgid "Store code"
+msgstr "Geschäftscode"
+
+msgid "The store code of the dealership in its Google Business Profile, exactly as written there (letters are case-sensitive)."
+msgstr "Der Geschäftscode des Autohauses in seinem Google-Unternehmensprofil, genau wie dort geschrieben (Groß- und Kleinschreibung zählt)."
+
+msgid "Vehicle ads feed"
+msgstr "Feed für Fahrzeuganzeigen"
+
+msgid "Feed address for Merchant Center"
+msgstr "Feed-Adresse für das Merchant Center"
+
+msgid "Add a primary data source for vehicle ads in Merchant Center and let it fetch this address daily. The address carries a key because the feed lists vehicle identification numbers; keep it to Merchant Center."
+msgstr "Legen Sie im Merchant Center eine primäre Datenquelle für Fahrzeuganzeigen an und lassen Sie sie diese Adresse täglich abrufen. Die Adresse enthält einen Schlüssel, weil der Feed Fahrzeug-Identifizierungsnummern enthält; geben Sie sie nur im Merchant Center an."
+
+msgid "No store code yet: Google refuses vehicles that do not name the dealership they stand at."
+msgstr "Noch kein Geschäftscode: Google lehnt Fahrzeuge ab, die nicht das Autohaus nennen, in dem sie stehen."
+
+msgid "%1$d vehicles in the feed, %2$d left out."
+msgstr "%1$d Fahrzeuge im Feed, %2$d ausgelassen."
+
+msgid "Checklist"
+msgstr "Checkliste"
+
+msgid "In the feed"
+msgstr "Im Feed"
+
+msgid "What is missing"
+msgstr "Was fehlt"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "A vehicle without picture, price, make, model, year, mileage or colour is left out of the feed. The rest is listed and Merchant Center decides; what it rejects it names under Products → Needs attention."
+msgstr "Ein Fahrzeug ohne Bild, Preis, Marke, Modell, Jahr, Kilometerstand oder Farbe wird im Feed ausgelassen. Der Rest wird aufgeführt und das Merchant Center entscheidet; was es ablehnt, nennt es unter Produkte → Handlungsbedarf."
+
+msgid "Every vehicle has what the feed needs."
+msgstr "Jedes Fahrzeug hat, was der Feed braucht."
+
+msgid "New feed address"
+msgstr "Neue Feed-Adresse"
+
+msgid "The current address stops working and Merchant Center needs the new one. Continue?"
+msgstr "Die bisherige Adresse funktioniert dann nicht mehr und das Merchant Center braucht die neue. Fortfahren?"
+
+msgid "Sharing"
+msgstr "Teilen"
+
+msgid "Offer sharing by WhatsApp, Facebook and e-mail on a vehicle page"
+msgstr "Auf der Fahrzeugseite Teilen per WhatsApp, Facebook und E-Mail anbieten"
+
+msgid "Plain links: nothing is loaded from those services and nothing is sent to them until a visitor clicks. Copying the link is offered as well, and on phones the system's own share menu."
+msgstr "Einfache Links: Von diesen Diensten wird nichts geladen und an sie nichts gesendet, bis ein Besucher klickt. Außerdem wird das Kopieren des Links angeboten, auf Smartphones auch das Teilen-Menü des Systems."
+
+msgid "Share this vehicle"
+msgstr "Fahrzeug teilen"
+
+msgid "Link copied."
+msgstr "Link kopiert."
+
+msgid "The link could not be copied."
+msgstr "Der Link konnte nicht kopiert werden."
+
+msgid "Copy link"
+msgstr "Link kopieren"
+
+msgid "More"
+msgstr "Mehr"
+
+msgid "Consumption and emissions"
+msgstr "Verbrauch und Emissionen"
+
+msgid "Costs"
+msgstr "Kosten"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Pictures of the vehicle"
+msgstr "Bilder des Fahrzeugs"
+
+msgid "Show the picture in full size"
+msgstr "Bild in voller Größe anzeigen"
+
+msgid "Price rating"
+msgstr "Preisbewertung"
+
+msgid "Just arrived"
+msgstr "Neu eingetroffen"
+
+msgid "Price reduced"
+msgstr "Preis gesenkt"
+
+msgid "Previous price:"
+msgstr "Bisheriger Preis:"
+
+#. translators: %s: the lowest price of the 30 days before the reduction, with currency.
+msgid "Lowest price in the 30 days before the reduction: %s"
+msgstr "Niedrigster Preis der letzten 30 Tage vor der Senkung: %s"
+
+msgid "Price signals"
+msgstr "Preis-Signale"
+
+msgid "Show the mobile.de price rating and offer it as a filter"
+msgstr "Preisbewertung von mobile.de anzeigen und als Filter anbieten"
+
+msgid "Mark a price reduction with the previous price struck through"
+msgstr "Preissenkungen mit durchgestrichenem bisherigem Preis kennzeichnen"
+
+msgid "Mark vehicles listed in the last seven days as just arrived"
+msgstr "Fahrzeuge der letzten sieben Tage als neu eingetroffen kennzeichnen"
+
+msgid "The struck-through price is the lowest price of the 30 days before the reduction, as the German Price Indication Ordinance (PAngV) requires. It is taken from the prices this site has seen, so a reduction is shown only once the site has watched the vehicle for 30 days before it."
+msgstr "Der durchgestrichene Preis ist der niedrigste Preis der 30 Tage vor der Senkung, wie es § 11 der Preisangabenverordnung (PAngV) verlangt. Er stammt aus den Preisen, die diese Website gesehen hat; eine Senkung wird deshalb erst gezeigt, wenn die Website das Fahrzeug die 30 Tage davor beobachtet hat."
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Save design"
+msgstr "Design speichern"
+
+msgid "Colours"
+msgstr "Farben"
+
+msgid "An empty field keeps the plugin's own colour. Text colour and font always come from your theme."
+msgstr "Ein leeres Feld behält die eigene Farbe des Plugins. Textfarbe und Schrift kommen immer aus Ihrem Theme."
+
+msgid "The colours of your theme are offered below each colour picker."
+msgstr "Die Farben Ihres Themes werden unter jeder Farbauswahl angeboten."
+
+msgid "Colour scheme"
+msgstr "Farbschema"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Dark suits a theme with a dark background and light text."
+msgstr "Dunkel passt zu einem Theme mit dunklem Hintergrund und heller Schrift."
+
+msgid "Primary colour"
+msgstr "Hauptfarbe"
+
+msgid "Buttons, chosen filters, the price slider and the focus outline."
+msgstr "Buttons, gewählte Filter, der Preisregler und die Fokus-Umrandung."
+
+msgid "Text on the primary colour"
+msgstr "Text auf der Hauptfarbe"
+
+msgid "If empty, white or black, whichever is easier to read."
+msgstr "Wenn leer: Weiß oder Schwarz, je nachdem, was besser lesbar ist."
+
+msgid "Cards and fields"
+msgstr "Karten und Felder"
+
+msgid "Background of the vehicle cards, the filter bar, the price box and the form fields."
+msgstr "Hintergrund der Fahrzeugkarten, der Filterleiste, der Preisbox und der Formularfelder."
+
+msgid "Borders"
+msgstr "Rahmen"
+
+msgid "Outlines of cards and fields; field borders are drawn a little stronger."
+msgstr "Umrandungen von Karten und Feldern; Feldrahmen werden etwas kräftiger gezeichnet."
+
+msgid "Shape"
+msgstr "Form"
+
+msgid "Corners"
+msgstr "Ecken"
+
+msgid "Square"
+msgstr "Eckig"
+
+msgid "Slightly rounded"
+msgstr "Leicht abgerundet"
+
+msgid "Rounded (default)"
+msgstr "Abgerundet (Standard)"
+
+msgid "Strongly rounded"
+msgstr "Stark abgerundet"
+
+msgid "Cards, buttons, fields and pictures. Filter chips stay round."
+msgstr "Karten, Buttons, Felder und Bilder. Filter-Chips bleiben rund."
+
+msgid "Preview"
+msgstr "Vorschau"
+
+msgid "Estate car"
+msgstr "Kombi"
+
+msgid "Saloon"
+msgstr "Limousine"
+
+msgid "Text is hard to read on these cards in this colour scheme. Choose a light card colour for the light scheme and a dark one for the dark scheme."
+msgstr "Text ist auf diesen Karten in diesem Farbschema schwer lesbar. Wählen Sie für das helle Schema eine helle Kartenfarbe und für das dunkle eine dunkle."
+
+msgid "Changes show here at once; the site follows when you save. With a page cache, clear it after saving."
+msgstr "Änderungen erscheinen hier sofort, auf der Website nach dem Speichern. Leeren Sie einen Seiten-Cache nach dem Speichern."

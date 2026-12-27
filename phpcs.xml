@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="wp-mobile-de-sync">
+<ruleset name="fahrzeugsync">
 	<description>
 		Coding standards and PHP compatibility.
 
@@ -13,7 +13,7 @@
 		a real defect is annotated inline instead, at the line it applies to.
 	</description>
 
-	<file>wp-mobile-de-sync.php</file>
+	<file>fahrzeugsync.php</file>
 	<file>includes</file>
 	<file>templates</file>
 	<file>tests</file>
@@ -87,7 +87,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="wp-mobile-de-sync"/>
+				<element value="fahrzeugsync"/>
 			</property>
 		</properties>
 		<!-- Tests run without WordPress and have no translatable strings. -->
@@ -100,18 +100,18 @@
 		well above the 15-minute threshold this sniff guards.
 	-->
 	<rule ref="WordPress.WP.CronInterval">
-		<exclude-pattern>includes/class-wmds-plugin.php</exclude-pattern>
+		<exclude-pattern>includes/class-fahrzeugsync-plugin.php</exclude-pattern>
 	</rule>
 
 	<!--
-		class-wmds-logos.php and class-wmds-stickers.php each hold a lookup and
+		class-fahrzeugsync-logos.php and class-fahrzeugsync-stickers.php each hold a lookup and
 		the one shortcode that renders it. Splitting a five-line shortcode into
 		its own file to satisfy the sniff would scatter the feature, not
 		clarify it.
 	-->
 	<rule ref="Universal.Files.SeparateFunctionsFromOO">
-		<exclude-pattern>includes/class-wmds-logos.php</exclude-pattern>
-		<exclude-pattern>includes/class-wmds-stickers.php</exclude-pattern>
+		<exclude-pattern>includes/class-fahrzeugsync-logos.php</exclude-pattern>
+		<exclude-pattern>includes/class-fahrzeugsync-stickers.php</exclude-pattern>
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
 
@@ -123,10 +123,10 @@
 			enquiries and the search for vehicle pictures nothing shows any
 			more. uninstall.php deletes transients by prefix, which has no API.
 		-->
-		<exclude-pattern>includes/class-wmds-importer.php</exclude-pattern>
-		<exclude-pattern>includes/class-wmds-leads.php</exclude-pattern>
-		<exclude-pattern>includes/class-wmds-images.php</exclude-pattern>
-		<exclude-pattern>includes/class-wmds-refdata.php</exclude-pattern>
+		<exclude-pattern>includes/class-fahrzeugsync-importer.php</exclude-pattern>
+		<exclude-pattern>includes/class-fahrzeugsync-leads.php</exclude-pattern>
+		<exclude-pattern>includes/class-fahrzeugsync-images.php</exclude-pattern>
+		<exclude-pattern>includes/class-fahrzeugsync-refdata.php</exclude-pattern>
 		<exclude-pattern>uninstall.php</exclude-pattern>
 	</rule>
 

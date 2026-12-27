@@ -51,7 +51,7 @@ jobs:
         image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: wordpress
-          MYSQL_DATABASE: wmds_integration
+          MYSQL_DATABASE: fahrzeugsync_integration
         ports:
           - 3306:3306
         options: >-
@@ -77,19 +77,19 @@ jobs:
 
       - name: Install WordPress, sync, assert
         env:
-          WMDS_IT_WORKDIR: ${{ runner.temp }}/wmds-integration
-          WMDS_IT_DB_HOST: 127.0.0.1
-          WMDS_IT_DB_PASS: wordpress
+          FAHRZEUGSYNC_IT_WORKDIR: ${{ runner.temp }}/fahrzeugsync-integration
+          FAHRZEUGSYNC_IT_DB_HOST: 127.0.0.1
+          FAHRZEUGSYNC_IT_DB_PASS: wordpress
         run: sh tests/integration/run.sh
 
       - name: Logs
         if: failure()
         env:
-          WMDS_IT_WORKDIR: ${{ runner.temp }}/wmds-integration
+          FAHRZEUGSYNC_IT_WORKDIR: ${{ runner.temp }}/fahrzeugsync-integration
         run: |
-          for log in "$WMDS_IT_WORKDIR/mock.log" \
-                     "$WMDS_IT_WORKDIR/state/requests.log" \
-                     "$WMDS_IT_WORKDIR/wordpress/wp-content/debug.log"; do
+          for log in "$FAHRZEUGSYNC_IT_WORKDIR/mock.log" \
+                     "$FAHRZEUGSYNC_IT_WORKDIR/state/requests.log" \
+                     "$FAHRZEUGSYNC_IT_WORKDIR/wordpress/wp-content/debug.log"; do
             echo "----- $log"
             tail -n 100 "$log" 2>/dev/null || echo "(missing)"
           done

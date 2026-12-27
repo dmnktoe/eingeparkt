@@ -1,14 +1,14 @@
 <?php
 
 /** @return string */
-function wmds_mock_dir() {
-	$dir = (string) getenv( 'WMDS_MOCK_STATE' );
+function fahrzeugsync_mock_dir() {
+	$dir = (string) getenv( 'FAHRZEUGSYNC_MOCK_STATE' );
 	return '' !== $dir ? rtrim( $dir, '/' ) : sys_get_temp_dir();
 }
 
 /** @return array */
-function wmds_mock_state() {
-	$file = wmds_mock_dir() . '/state.json';
+function fahrzeugsync_mock_state() {
+	$file = fahrzeugsync_mock_dir() . '/state.json';
 	if ( ! is_readable( $file ) ) {
 		return array();
 	}
@@ -24,7 +24,7 @@ function wmds_mock_state() {
  * @param mixed  $fallback
  * @return mixed
  */
-function wmds_mock_setting( array $state, $key, $fallback ) {
+function fahrzeugsync_mock_setting( array $state, $key, $fallback ) {
 	return isset( $state[ $key ] ) ? $state[ $key ] : $fallback;
 }
 
@@ -32,7 +32,7 @@ function wmds_mock_setting( array $state, $key, $fallback ) {
  * @param array $state
  * @return array
  */
-function wmds_mock_catalog( array $state ) {
+function fahrzeugsync_mock_catalog( array $state ) {
 	$fixtures = dirname( __DIR__ ) . '/fixtures';
 
 	$search = json_decode( (string) file_get_contents( $fixtures . '/search-2-ads.json' ), true );
@@ -46,9 +46,9 @@ function wmds_mock_catalog( array $state ) {
 		}
 	}
 
-	$live     = wmds_mock_setting( $state, 'ads', null );
-	$modified = wmds_mock_setting( $state, 'modified', array() );
-	$model    = wmds_mock_setting( $state, 'model', array() );
+	$live     = fahrzeugsync_mock_setting( $state, 'ads', null );
+	$modified = fahrzeugsync_mock_setting( $state, 'modified', array() );
+	$model    = fahrzeugsync_mock_setting( $state, 'model', array() );
 
 	$catalog = array();
 	foreach ( $ads as $ad ) {
@@ -80,9 +80,9 @@ function wmds_mock_catalog( array $state ) {
 		);
 	}
 
-	$generate = (int) wmds_mock_setting( $state, 'generate', 0 );
+	$generate = (int) fahrzeugsync_mock_setting( $state, 'generate', 0 );
 	if ( $generate > 0 && $catalog ) {
-		$catalog += wmds_mock_generate( reset( $catalog ), $generate );
+		$catalog += fahrzeugsync_mock_generate( reset( $catalog ), $generate );
 	}
 
 	return $catalog;
@@ -93,7 +93,7 @@ function wmds_mock_catalog( array $state ) {
  * @param int   $count
  * @return array
  */
-function wmds_mock_generate( array $template, $count ) {
+function fahrzeugsync_mock_generate( array $template, $count ) {
 	$models  = array(
 		array( 'VOLKSWAGEN', 'Golf', 'Limousine', 'PETROL', 'MANUAL_GEAR' ),
 		array( 'VOLKSWAGEN', 'Passat', 'EstateCar', 'DIESEL', 'AUTOMATIC_GEAR' ),
@@ -172,7 +172,7 @@ function wmds_mock_generate( array $template, $count ) {
  * @param string $query_string
  * @return array
  */
-function wmds_mock_query( $query_string ) {
+function fahrzeugsync_mock_query( $query_string ) {
 	$out = array();
 
 	foreach ( explode( '&', (string) $query_string ) as $pair ) {
@@ -188,9 +188,9 @@ function wmds_mock_query( $query_string ) {
 }
 
 /** @return bool */
-function wmds_mock_authorised() {
+function fahrzeugsync_mock_authorised() {
 	// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- HTTP Basic auth is defined in terms of base64.
-	$expected = 'Basic ' . base64_encode( getenv( 'WMDS_MOCK_USER' ) . ':' . getenv( 'WMDS_MOCK_PASS' ) );
+	$expected = 'Basic ' . base64_encode( getenv( 'FAHRZEUGSYNC_MOCK_USER' ) . ':' . getenv( 'FAHRZEUGSYNC_MOCK_PASS' ) );
 
 	$sent = '';
 	if ( isset( $_SERVER['HTTP_AUTHORIZATION'] ) ) {
@@ -208,7 +208,7 @@ function wmds_mock_authorised() {
  * @param int   $status
  * @param array $data
  */
-function wmds_mock_send( $status, array $data ) {
+function fahrzeugsync_mock_send( $status, array $data ) {
 	http_response_code( (int) $status );
 	header( 'Content-Type: application/vnd.de.mobile.api+json; charset=utf-8' );
 	echo json_encode( $data );
@@ -219,8 +219,8 @@ function wmds_mock_send( $status, array $data ) {
  * @param string $title
  * @param string $detail
  */
-function wmds_mock_fail( $status, $title, $detail ) {
-	wmds_mock_send(
+function fahrzeugsync_mock_fail( $status, $title, $detail ) {
+	fahrzeugsync_mock_send(
 		$status,
 		array(
 			'title'  => $title,
@@ -236,7 +236,7 @@ function wmds_mock_fail( $status, $title, $detail ) {
 }
 
 /** @return array */
-function wmds_mock_refdata() {
+function fahrzeugsync_mock_refdata() {
 	return array(
 		'gearboxes'              => array(
 			'MANUAL_GEAR'    => 'Manual',
@@ -302,7 +302,7 @@ function wmds_mock_refdata() {
  * @param string $value
  * @return int
  */
-function wmds_mock_iso8601( $value ) {
+function fahrzeugsync_mock_iso8601( $value ) {
 	$value = (string) $value;
 
 	foreach ( array( 'Y-m-d\TH:i:sP', 'Y-m-d\TH:i:s\Z' ) as $format ) {
@@ -325,17 +325,17 @@ function wmds_mock_iso8601( $value ) {
  * @param array $state
  * @param array $query
  */
-function wmds_mock_route_search( array $state, array $query ) {
-	$status = (int) wmds_mock_setting( $state, 'search_status', 200 );
+function fahrzeugsync_mock_route_search( array $state, array $query ) {
+	$status = (int) fahrzeugsync_mock_setting( $state, 'search_status', 200 );
 	if ( 200 !== $status ) {
-		wmds_mock_fail( $status, 'Search unavailable', 'The mock was asked to answer with ' . $status . '.' );
+		fahrzeugsync_mock_fail( $status, 'Search unavailable', 'The mock was asked to answer with ' . $status . '.' );
 		return;
 	}
 
-	$seller = (string) getenv( 'WMDS_MOCK_SELLER' );
+	$seller = (string) getenv( 'FAHRZEUGSYNC_MOCK_SELLER' );
 	$sent   = isset( $query['customerId'] ) ? (string) $query['customerId'] : '';
 	if ( '' !== $seller && $sent !== $seller ) {
-		wmds_mock_send(
+		fahrzeugsync_mock_send(
 			200,
 			array(
 				'total'       => 0,
@@ -349,15 +349,15 @@ function wmds_mock_route_search( array $state, array $query ) {
 	}
 
 	$ads = array();
-	foreach ( wmds_mock_catalog( $state ) as $entry ) {
+	foreach ( fahrzeugsync_mock_catalog( $state ) as $entry ) {
 		$ads[] = $entry['search'];
 	}
 
 	if ( isset( $query['modificationTime.min'] ) && '' !== $query['modificationTime.min'] ) {
 		$sent  = (string) $query['modificationTime.min'];
-		$since = wmds_mock_iso8601( $sent );
+		$since = fahrzeugsync_mock_iso8601( $sent );
 		if ( ! $since ) {
-			wmds_mock_fail(
+			fahrzeugsync_mock_fail(
 				400,
 				'invalid-search-parameter',
 				'field=modificationTime.min, code=typeMismatch, rejected-value=' . $sent
@@ -375,15 +375,15 @@ function wmds_mock_route_search( array $state, array $query ) {
 		$ads = $matched;
 	}
 
-	usort( $ads, 'wmds_mock_compare_modified' );
+	usort( $ads, 'fahrzeugsync_mock_compare_modified' );
 
 	$total     = count( $ads );
 	$requested = isset( $query['page.size'] ) ? (int) $query['page.size'] : 100;
-	$size      = max( 1, min( $requested, (int) wmds_mock_setting( $state, 'page_size', 100 ) ) );
+	$size      = max( 1, min( $requested, (int) fahrzeugsync_mock_setting( $state, 'page_size', 100 ) ) );
 	$page      = isset( $query['page.number'] ) ? max( 1, (int) $query['page.number'] ) : 1;
 	$slice     = array_slice( $ads, ( $page - 1 ) * $size, $size );
 
-	wmds_mock_send(
+	fahrzeugsync_mock_send(
 		200,
 		array(
 			'total'       => $total,
@@ -400,7 +400,7 @@ function wmds_mock_route_search( array $state, array $query ) {
  * @param array $right
  * @return int
  */
-function wmds_mock_compare_modified( array $left, array $right ) {
+function fahrzeugsync_mock_compare_modified( array $left, array $right ) {
 	$a = isset( $left['modificationDate'] ) ? strtotime( (string) $left['modificationDate'] ) : 0;
 	$b = isset( $right['modificationDate'] ) ? strtotime( (string) $right['modificationDate'] ) : 0;
 
@@ -415,10 +415,10 @@ function wmds_mock_compare_modified( array $left, array $right ) {
  * @param array  $state
  * @param string $ad_id
  */
-function wmds_mock_route_ad( array $state, $ad_id ) {
-	$overrides = wmds_mock_setting( $state, 'detail_status', array() );
+function fahrzeugsync_mock_route_ad( array $state, $ad_id ) {
+	$overrides = fahrzeugsync_mock_setting( $state, 'detail_status', array() );
 	if ( isset( $overrides[ $ad_id ] ) && 200 !== (int) $overrides[ $ad_id ] ) {
-		wmds_mock_fail(
+		fahrzeugsync_mock_fail(
 			(int) $overrides[ $ad_id ],
 			'Ad unavailable',
 			'The mock was asked to answer with ' . (int) $overrides[ $ad_id ] . ' for ad ' . $ad_id . '.'
@@ -426,20 +426,20 @@ function wmds_mock_route_ad( array $state, $ad_id ) {
 		return;
 	}
 
-	$catalog = wmds_mock_catalog( $state );
+	$catalog = fahrzeugsync_mock_catalog( $state );
 	if ( ! isset( $catalog[ $ad_id ] ) ) {
-		wmds_mock_fail( 404, 'Not found', 'No ad with ID ' . $ad_id . '.' );
+		fahrzeugsync_mock_fail( 404, 'Not found', 'No ad with ID ' . $ad_id . '.' );
 		return;
 	}
 
-	wmds_mock_send( 200, $catalog[ $ad_id ]['detail'] );
+	fahrzeugsync_mock_send( 200, $catalog[ $ad_id ]['detail'] );
 }
 
 /** @param string $path */
-function wmds_mock_route_refdata( $path ) {
-	$tables = wmds_mock_refdata();
+function fahrzeugsync_mock_route_refdata( $path ) {
+	$tables = fahrzeugsync_mock_refdata();
 	if ( ! isset( $tables[ $path ] ) ) {
-		wmds_mock_fail( 404, 'Not found', 'No reference table at ' . $path . '.' );
+		fahrzeugsync_mock_fail( 404, 'Not found', 'No reference table at ' . $path . '.' );
 		return;
 	}
 
@@ -451,10 +451,10 @@ function wmds_mock_route_refdata( $path ) {
 		);
 	}
 
-	wmds_mock_send( 200, array( 'values' => $values ) );
+	fahrzeugsync_mock_send( 200, array( 'values' => $values ) );
 }
 
-function wmds_mock_route_image() {
+function fahrzeugsync_mock_route_image() {
 	$file = __DIR__ . '/vehicle.jpg';
 
 	http_response_code( 200 );
@@ -463,28 +463,28 @@ function wmds_mock_route_image() {
 	echo file_get_contents( $file );
 }
 
-$wmds_mock_uri   = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '/';
-$wmds_mock_path  = (string) parse_url( $wmds_mock_uri, PHP_URL_PATH );
-$wmds_mock_query = wmds_mock_query( (string) parse_url( $wmds_mock_uri, PHP_URL_QUERY ) );
-$wmds_mock_state = wmds_mock_state();
+$fahrzeugsync_mock_uri   = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '/';
+$fahrzeugsync_mock_path  = (string) parse_url( $fahrzeugsync_mock_uri, PHP_URL_PATH );
+$fahrzeugsync_mock_query = fahrzeugsync_mock_query( (string) parse_url( $fahrzeugsync_mock_uri, PHP_URL_QUERY ) );
+$fahrzeugsync_mock_state = fahrzeugsync_mock_state();
 
-file_put_contents( wmds_mock_dir() . '/requests.log', $wmds_mock_uri . "\n", FILE_APPEND );
+file_put_contents( fahrzeugsync_mock_dir() . '/requests.log', $fahrzeugsync_mock_uri . "\n", FILE_APPEND );
 
-if ( '/__ping' === $wmds_mock_path ) {
+if ( '/__ping' === $fahrzeugsync_mock_path ) {
 	http_response_code( 200 );
 	header( 'Content-Type: text/plain' );
 	echo "ok\n";
-} elseif ( '.jpg' === substr( $wmds_mock_path, -4 ) ) {
-	wmds_mock_route_image();
-} elseif ( 0 === strpos( $wmds_mock_path, '/refdata/' ) ) {
-	wmds_mock_route_refdata( substr( $wmds_mock_path, strlen( '/refdata/' ) ) );
-} elseif ( ! wmds_mock_authorised() ) {
+} elseif ( '.jpg' === substr( $fahrzeugsync_mock_path, -4 ) ) {
+	fahrzeugsync_mock_route_image();
+} elseif ( 0 === strpos( $fahrzeugsync_mock_path, '/refdata/' ) ) {
+	fahrzeugsync_mock_route_refdata( substr( $fahrzeugsync_mock_path, strlen( '/refdata/' ) ) );
+} elseif ( ! fahrzeugsync_mock_authorised() ) {
 	header( 'WWW-Authenticate: Basic realm="mock"' );
-	wmds_mock_fail( 401, 'Unauthorized', 'Wrong or missing credentials.' );
-} elseif ( '/search-api/search' === $wmds_mock_path ) {
-	wmds_mock_route_search( $wmds_mock_state, $wmds_mock_query );
-} elseif ( 0 === strpos( $wmds_mock_path, '/search-api/ad/' ) ) {
-	wmds_mock_route_ad( $wmds_mock_state, rawurldecode( substr( $wmds_mock_path, strlen( '/search-api/ad/' ) ) ) );
+	fahrzeugsync_mock_fail( 401, 'Unauthorized', 'Wrong or missing credentials.' );
+} elseif ( '/search-api/search' === $fahrzeugsync_mock_path ) {
+	fahrzeugsync_mock_route_search( $fahrzeugsync_mock_state, $fahrzeugsync_mock_query );
+} elseif ( 0 === strpos( $fahrzeugsync_mock_path, '/search-api/ad/' ) ) {
+	fahrzeugsync_mock_route_ad( $fahrzeugsync_mock_state, rawurldecode( substr( $fahrzeugsync_mock_path, strlen( '/search-api/ad/' ) ) ) );
 } else {
-	wmds_mock_fail( 404, 'Not found', 'No route for ' . $wmds_mock_path . '.' );
+	fahrzeugsync_mock_fail( 404, 'Not found', 'No route for ' . $fahrzeugsync_mock_path . '.' );
 }

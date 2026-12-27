@@ -1,6 +1,6 @@
 <?php
 
-class WMDS_Test_Redirect extends Exception {
+class Fahrzeugsync_Test_Redirect extends Exception {
 	/** @var string */
 	public $url;
 
@@ -10,41 +10,41 @@ class WMDS_Test_Redirect extends Exception {
 	}
 }
 
-class WMDS_Test_Died extends Exception {
+class Fahrzeugsync_Test_Died extends Exception {
 }
 
-$GLOBALS['wmds_admin_options']  = array();
-$GLOBALS['wmds_admin_schedule'] = array();
-$GLOBALS['wmds_admin_can']      = true;
-$GLOBALS['wmds_admin_counts']   = 0;
+$GLOBALS['fahrzeugsync_admin_options']  = array();
+$GLOBALS['fahrzeugsync_admin_schedule'] = array();
+$GLOBALS['fahrzeugsync_admin_can']      = true;
+$GLOBALS['fahrzeugsync_admin_counts']   = 0;
 
-function wmds_admin_fake_reset() {
-	$GLOBALS['wmds_admin_options']   = array(
+function fahrzeugsync_admin_fake_reset() {
+	$GLOBALS['fahrzeugsync_admin_options']   = array(
 		'admin_email' => 'admin@example.invalid',
 		'blogname'    => 'Autohaus Example',
 		'date_format' => 'Y-m-d',
 		'time_format' => 'H:i',
 	);
-	$GLOBALS['wmds_admin_schedule']  = array();
-	$GLOBALS['wmds_admin_can']       = true;
-	$GLOBALS['wmds_admin_counts']    = 0;
-	$GLOBALS['wmds_test_transients'] = array();
-	$_GET                            = array();
-	$_POST                           = array();
-	$_REQUEST                        = array();
+	$GLOBALS['fahrzeugsync_admin_schedule']  = array();
+	$GLOBALS['fahrzeugsync_admin_can']       = true;
+	$GLOBALS['fahrzeugsync_admin_counts']    = 0;
+	$GLOBALS['fahrzeugsync_test_transients'] = array();
+	$_GET                                    = array();
+	$_POST                                   = array();
+	$_REQUEST                                = array();
 }
 
 if ( ! function_exists( 'get_option' ) ) {
 	function get_option( $key, $default = false ) {
-		return array_key_exists( $key, $GLOBALS['wmds_admin_options'] )
-			? $GLOBALS['wmds_admin_options'][ $key ]
+		return array_key_exists( $key, $GLOBALS['fahrzeugsync_admin_options'] )
+			? $GLOBALS['fahrzeugsync_admin_options'][ $key ]
 			: $default;
 	}
 }
 
 if ( ! function_exists( 'update_option' ) ) {
 	function update_option( $key, $value, $autoload = null ) {
-		$GLOBALS['wmds_admin_options'][ $key ] = $value;
+		$GLOBALS['fahrzeugsync_admin_options'][ $key ] = $value;
 
 		return true;
 	}
@@ -52,7 +52,7 @@ if ( ! function_exists( 'update_option' ) ) {
 
 if ( ! function_exists( 'delete_option' ) ) {
 	function delete_option( $key ) {
-		unset( $GLOBALS['wmds_admin_options'][ $key ] );
+		unset( $GLOBALS['fahrzeugsync_admin_options'][ $key ] );
 
 		return true;
 	}
@@ -60,7 +60,7 @@ if ( ! function_exists( 'delete_option' ) ) {
 
 if ( ! function_exists( 'delete_transient' ) ) {
 	function delete_transient( $key ) {
-		unset( $GLOBALS['wmds_test_transients'][ $key ] );
+		unset( $GLOBALS['fahrzeugsync_test_transients'][ $key ] );
 
 		return true;
 	}
@@ -86,7 +86,7 @@ if ( ! function_exists( 'is_admin' ) ) {
 
 if ( ! function_exists( 'current_user_can' ) ) {
 	function current_user_can( $capability ) {
-		return (bool) $GLOBALS['wmds_admin_can'];
+		return (bool) $GLOBALS['fahrzeugsync_admin_can'];
 	}
 }
 
@@ -98,13 +98,13 @@ if ( ! function_exists( 'check_admin_referer' ) ) {
 
 if ( ! function_exists( 'wp_die' ) ) {
 	function wp_die( $message = '', $title = '', $args = array() ) {
-		throw new WMDS_Test_Died( (string) $message );
+		throw new Fahrzeugsync_Test_Died( (string) $message );
 	}
 }
 
 if ( ! function_exists( 'wp_safe_redirect' ) ) {
 	function wp_safe_redirect( $url, $status = 302 ) {
-		throw new WMDS_Test_Redirect( $url );
+		throw new Fahrzeugsync_Test_Redirect( $url );
 	}
 }
 
@@ -212,21 +212,21 @@ if ( ! function_exists( 'esc_attr_e' ) ) {
 
 if ( ! function_exists( 'wp_count_posts' ) ) {
 	function wp_count_posts( $type = 'post' ) {
-		return (object) array( 'publish' => (int) $GLOBALS['wmds_admin_counts'] );
+		return (object) array( 'publish' => (int) $GLOBALS['fahrzeugsync_admin_counts'] );
 	}
 }
 
 if ( ! function_exists( 'wp_next_scheduled' ) ) {
 	function wp_next_scheduled( $hook, $args = array() ) {
-		return isset( $GLOBALS['wmds_admin_schedule'][ $hook ] )
-			? $GLOBALS['wmds_admin_schedule'][ $hook ]
+		return isset( $GLOBALS['fahrzeugsync_admin_schedule'][ $hook ] )
+			? $GLOBALS['fahrzeugsync_admin_schedule'][ $hook ]
 			: false;
 	}
 }
 
 if ( ! function_exists( 'wp_schedule_event' ) ) {
 	function wp_schedule_event( $timestamp, $recurrence, $hook, $args = array() ) {
-		$GLOBALS['wmds_admin_schedule'][ $hook ] = $timestamp;
+		$GLOBALS['fahrzeugsync_admin_schedule'][ $hook ] = $timestamp;
 
 		return true;
 	}
@@ -234,13 +234,13 @@ if ( ! function_exists( 'wp_schedule_event' ) ) {
 
 if ( ! function_exists( 'wp_clear_scheduled_hook' ) ) {
 	function wp_clear_scheduled_hook( $hook, $args = array() ) {
-		unset( $GLOBALS['wmds_admin_schedule'][ $hook ] );
+		unset( $GLOBALS['fahrzeugsync_admin_schedule'][ $hook ] );
 	}
 }
 
 if ( ! function_exists( 'wp_get_schedule' ) ) {
 	function wp_get_schedule( $hook, $args = array() ) {
-		return isset( $GLOBALS['wmds_admin_schedule'][ $hook ] ) ? 'wmds_15min' : false;
+		return isset( $GLOBALS['fahrzeugsync_admin_schedule'][ $hook ] ) ? 'fahrzeugsync_15min' : false;
 	}
 }
 
@@ -264,7 +264,7 @@ if ( ! function_exists( 'wp_localize_script' ) ) {
 
 if ( ! function_exists( 'plugin_basename' ) ) {
 	function plugin_basename( $file ) {
-		return 'wp-mobile-de-sync/wp-mobile-de-sync.php';
+		return 'fahrzeugsync/fahrzeugsync.php';
 	}
 }
 
@@ -397,7 +397,7 @@ if ( ! function_exists( 'is_email' ) ) {
 
 if ( ! function_exists( 'wp_mail' ) ) {
 	function wp_mail( $to, $subject, $body, $headers = array() ) {
-		$GLOBALS['wmds_admin_mail'][] = compact( 'to', 'subject', 'body', 'headers' );
+		$GLOBALS['fahrzeugsync_admin_mail'][] = compact( 'to', 'subject', 'body', 'headers' );
 
 		return true;
 	}
@@ -441,7 +441,7 @@ if ( ! function_exists( 'get_current_user_id' ) ) {
 
 if ( ! function_exists( 'get_user_meta' ) ) {
 	function get_user_meta( $user_id, $key = '', $single = false ) {
-		$store = isset( $GLOBALS['wmds_admin_user_meta'][ $key ] ) ? $GLOBALS['wmds_admin_user_meta'][ $key ] : '';
+		$store = isset( $GLOBALS['fahrzeugsync_admin_user_meta'][ $key ] ) ? $GLOBALS['fahrzeugsync_admin_user_meta'][ $key ] : '';
 
 		return $single ? $store : array( $store );
 	}
@@ -449,7 +449,7 @@ if ( ! function_exists( 'get_user_meta' ) ) {
 
 if ( ! function_exists( 'update_user_meta' ) ) {
 	function update_user_meta( $user_id, $key, $value ) {
-		$GLOBALS['wmds_admin_user_meta'][ $key ] = $value;
+		$GLOBALS['fahrzeugsync_admin_user_meta'][ $key ] = $value;
 
 		return true;
 	}
@@ -457,7 +457,7 @@ if ( ! function_exists( 'update_user_meta' ) ) {
 
 if ( ! function_exists( 'delete_user_meta' ) ) {
 	function delete_user_meta( $user_id, $key ) {
-		unset( $GLOBALS['wmds_admin_user_meta'][ $key ] );
+		unset( $GLOBALS['fahrzeugsync_admin_user_meta'][ $key ] );
 
 		return true;
 	}
@@ -495,7 +495,7 @@ if ( ! function_exists( 'get_post_type_archive_link' ) ) {
 
 if ( ! function_exists( 'wp_remote_get' ) ) {
 	function wp_remote_get( $url, $args = array() ) {
-		return new WP_Error( 'wmds_test_no_http', 'No HTTP in the test harness.' );
+		return new WP_Error( 'fahrzeugsync_test_no_http', 'No HTTP in the test harness.' );
 	}
 }
 
@@ -519,7 +519,7 @@ if ( ! function_exists( 'size_format' ) ) {
 
 if ( ! function_exists( 'get_plugin_data' ) ) {
 	function get_plugin_data( $file, $markup = true, $translate = true ) {
-		return array( 'Version' => WMDS_VERSION );
+		return array( 'Version' => FAHRZEUGSYNC_VERSION );
 	}
 }
 
@@ -544,15 +544,15 @@ if ( ! function_exists( 'set_site_transient' ) ) {
 if ( ! function_exists( 'wp_get_schedules' ) ) {
 	function wp_get_schedules() {
 		return array(
-			'hourly'     => array( 'interval' => 3600 ),
-			'daily'      => array( 'interval' => 86400 ),
-			'wmds_15min' => array( 'interval' => 900 ),
+			'hourly'             => array( 'interval' => 3600 ),
+			'daily'              => array( 'interval' => 86400 ),
+			'fahrzeugsync_15min' => array( 'interval' => 900 ),
 		);
 	}
 }
 
 if ( ! isset( $GLOBALS['wpdb'] ) ) {
-	class WMDS_Admin_Fake_WPDB {
+	class Fahrzeugsync_Admin_Fake_WPDB {
 		public $posts    = 'wp_posts';
 		public $postmeta = 'wp_postmeta';
 		public $options  = 'wp_options';
@@ -562,11 +562,11 @@ if ( ! isset( $GLOBALS['wpdb'] ) ) {
 		}
 
 		public function get_var( $query ) {
-			return isset( $GLOBALS['wmds_admin_db']['var'] ) ? $GLOBALS['wmds_admin_db']['var'] : 0;
+			return isset( $GLOBALS['fahrzeugsync_admin_db']['var'] ) ? $GLOBALS['fahrzeugsync_admin_db']['var'] : 0;
 		}
 
 		public function get_col( $query ) {
-			return isset( $GLOBALS['wmds_admin_db']['col'] ) ? $GLOBALS['wmds_admin_db']['col'] : array();
+			return isset( $GLOBALS['fahrzeugsync_admin_db']['col'] ) ? $GLOBALS['fahrzeugsync_admin_db']['col'] : array();
 		}
 
 		public function esc_like( $text ) {
@@ -578,12 +578,12 @@ if ( ! isset( $GLOBALS['wpdb'] ) ) {
 		}
 	}
 
-	$GLOBALS['wpdb'] = new WMDS_Admin_Fake_WPDB();
+	$GLOBALS['wpdb'] = new Fahrzeugsync_Admin_Fake_WPDB();
 }
 
 if ( ! function_exists( 'get_posts' ) ) {
 	function get_posts( $args = array() ) {
-		return isset( $GLOBALS['wmds_admin_db']['posts'] ) ? $GLOBALS['wmds_admin_db']['posts'] : array();
+		return isset( $GLOBALS['fahrzeugsync_admin_db']['posts'] ) ? $GLOBALS['fahrzeugsync_admin_db']['posts'] : array();
 	}
 }
 

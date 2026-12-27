@@ -1,10 +1,10 @@
 <?php
 
-$wmds_check = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 8.5 6.8 11 12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$fahrzeugsync_check = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 8.5 6.8 11 12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-$wmds_logos = '';
-foreach ( array( 'Volkswagen', 'BMW', 'Audi', 'Mercedes-Benz', 'Porsche', 'Volvo' ) as $wmds_make ) {
-	$wmds_logos .= '<img src="media/' . strtolower( $wmds_make ) . '.png" alt="" width="40" height="40" loading="lazy">';
+$fahrzeugsync_logos = '';
+foreach ( array( 'Volkswagen', 'BMW', 'Audi', 'Mercedes-Benz', 'Porsche', 'Volvo' ) as $fahrzeugsync_make ) {
+	$fahrzeugsync_logos .= '<img src="media/' . strtolower( $fahrzeugsync_make ) . '.png" alt="" width="40" height="40" loading="lazy">';
 }
 
 return array(
@@ -36,14 +36,14 @@ return array(
 			'label'  => 'Every 5 minutes',
 			'tone'   => 'dark',
 			'area'   => '1 / 8 / 3 / 10',
-			'visual' => '<div class="bm-select"><span class="is-on">' . $wmds_check . 'Every 5 min</span><span>Hourly</span><span>Daily</span></div>'
+			'visual' => '<div class="bm-select"><span class="is-on">' . $fahrzeugsync_check . 'Every 5 min</span><span>Hourly</span><span>Daily</span></div>'
 				. '<div class="bm-note"><i class="bm-dot"></i>Next run in 4 min</div>',
 		),
 		array(
 			'label'  => 'No captcha',
 			'tone'   => 'light',
 			'area'   => '1 / 10 / 2 / 13',
-			'visual' => '<div class="bm-pill bm-pill--ok">' . $wmds_check . 'Checked while you typed</div>',
+			'visual' => '<div class="bm-pill bm-pill--ok">' . $fahrzeugsync_check . 'Checked while you typed</div>',
 		),
 		array(
 			'label'  => 'Share buttons',
@@ -61,7 +61,7 @@ return array(
 			'tone'   => 'light',
 			'area'   => '3 / 1 / 4 / 6',
 			'wide'   => true,
-			'visual' => '<div class="bm-logos">' . $wmds_logos . '</div>',
+			'visual' => '<div class="bm-logos">' . $fahrzeugsync_logos . '</div>',
 		),
 		array(
 			'label'  => 'CO₂ class and emission sticker',
@@ -82,9 +82,9 @@ return array(
 			'tone'   => 'dark',
 			'area'   => '3 / 10 / 5 / 13',
 			'visual' => '<div class="bm-stack">'
-				. '<div class="bm-pill">' . $wmds_check . 'Listing complete</div>'
-				. '<div class="bm-pill">' . $wmds_check . 'Listing not empty</div>'
-				. '<div class="bm-pill">' . $wmds_check . '1 of 42 would go</div>'
+				. '<div class="bm-pill">' . $fahrzeugsync_check . 'Listing complete</div>'
+				. '<div class="bm-pill">' . $fahrzeugsync_check . 'Listing not empty</div>'
+				. '<div class="bm-pill">' . $fahrzeugsync_check . '1 of 42 would go</div>'
 				. '</div>',
 		),
 		array(
@@ -109,7 +109,7 @@ return array(
 			'label'  => 'WP-CLI',
 			'tone'   => 'dark',
 			'area'   => '5 / 8 / 7 / 10',
-			'visual' => '<pre class="bm-code bm-code--term"><span class="p">$</span> wp wmds sync' . "\n" . '<span class="c">Batch 7 of 7</span>' . "\n" . '<span class="s">Success:</span> 42' . "\n" . 'vehicles in sync</pre>',
+			'visual' => '<pre class="bm-code bm-code--term"><span class="p">$</span> wp fahrzeugsync sync' . "\n" . '<span class="c">Batch 7 of 7</span>' . "\n" . '<span class="s">Success:</span> 42' . "\n" . 'vehicles in sync</pre>',
 		),
 		array(
 			'label'  => 'One health verdict',

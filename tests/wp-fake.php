@@ -4,12 +4,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/wp-stubs/' );
 }
 
-function wmds_fake_reset() {
-	$GLOBALS['wp_fake']              = array(
+function fahrzeugsync_fake_reset() {
+	$GLOBALS['wp_fake']                      = array(
 		'posts'       => array(),
 		'meta'        => array(),
 		'options'     => array(
-			'wmds_mapping_version' => class_exists( 'WMDS_Json_Mapper', false ) ? WMDS_Json_Mapper::VERSION : 0,
+			'fahrzeugsync_mapping_version' => class_exists( 'Fahrzeugsync_Json_Mapper', false ) ? Fahrzeugsync_Json_Mapper::VERSION : 0,
 		),
 		'attachments' => array(),
 		'thumbs'      => array(),
@@ -20,12 +20,12 @@ function wmds_fake_reset() {
 		'unloadable'  => array(),
 		'next_id'     => 100,
 	);
-	$GLOBALS['wmds_test_transients'] = array();
+	$GLOBALS['fahrzeugsync_test_transients'] = array();
 }
 
-wmds_fake_reset();
+fahrzeugsync_fake_reset();
 
-function wmds_fake( $bucket = null ) {
+function fahrzeugsync_fake( $bucket = null ) {
 	return null === $bucket ? $GLOBALS['wp_fake'] : $GLOBALS['wp_fake'][ $bucket ];
 }
 
@@ -34,16 +34,16 @@ function wmds_fake( $bucket = null ) {
  * @param string $modified
  * @return int
  */
-function wmds_fake_seed_vehicle( $ad_id, $modified = '2026-01-01T00:00:00.000Z' ) {
+function fahrzeugsync_fake_seed_vehicle( $ad_id, $modified = '2026-01-01T00:00:00.000Z' ) {
 	$post_id = wp_insert_post(
 		array(
-			'post_type'   => WMDS_CPT,
+			'post_type'   => FAHRZEUGSYNC_CPT,
 			'post_status' => 'publish',
 			'post_title'  => 'Existing vehicle ' . $ad_id,
 		)
 	);
-	update_post_meta( $post_id, WMDS_Importer::META_AD_ID, (string) $ad_id );
-	update_post_meta( $post_id, WMDS_Importer::META_MODIFIED, $modified );
+	update_post_meta( $post_id, Fahrzeugsync_Importer::META_AD_ID, (string) $ad_id );
+	update_post_meta( $post_id, Fahrzeugsync_Importer::META_MODIFIED, $modified );
 
 	return $post_id;
 }
@@ -189,7 +189,7 @@ if ( ! function_exists( 'delete_option' ) ) {
 
 if ( ! function_exists( 'delete_transient' ) ) {
 	function delete_transient( $key ) {
-		unset( $GLOBALS['wmds_test_transients'][ $key ] );
+		unset( $GLOBALS['fahrzeugsync_test_transients'][ $key ] );
 
 		return true;
 	}
@@ -273,7 +273,7 @@ if ( ! function_exists( 'download_url' ) ) {
 			return new WP_Error( 'http_404', 'Not found.' );
 		}
 
-		return '/tmp/wmds-fake-' . md5( $url ) . '.jpg';
+		return '/tmp/fahrzeugsync-fake-' . md5( $url ) . '.jpg';
 	}
 }
 
@@ -383,7 +383,7 @@ if ( ! function_exists( 'esc_attr' ) ) {
 	}
 }
 
-class WMDS_Fake_WPDB {
+class Fahrzeugsync_Fake_WPDB {
 	public $posts    = 'wp_posts';
 	public $postmeta = 'wp_postmeta';
 
@@ -399,21 +399,21 @@ class WMDS_Fake_WPDB {
 
 		$rows = array();
 		foreach ( $GLOBALS['wp_fake']['posts'] as $id => $post ) {
-			if ( WMDS_CPT !== $post['post_type'] || 'auto-draft' === $post['post_status'] ) {
+			if ( FAHRZEUGSYNC_CPT !== $post['post_type'] || 'auto-draft' === $post['post_status'] ) {
 				continue;
 			}
 
 			$meta = isset( $GLOBALS['wp_fake']['meta'][ $id ] ) ? $GLOBALS['wp_fake']['meta'][ $id ] : array();
-			if ( empty( $meta[ WMDS_Importer::META_AD_ID ] ) ) {
+			if ( empty( $meta[ Fahrzeugsync_Importer::META_AD_ID ] ) ) {
 				continue;
 			}
 
 			$rows[] = (object) array(
 				'ID'          => $id,
 				'post_status' => $post['post_status'],
-				'ad_id'       => (string) $meta[ WMDS_Importer::META_AD_ID ],
-				'modified'    => isset( $meta[ WMDS_Importer::META_MODIFIED ] )
-					? (string) $meta[ WMDS_Importer::META_MODIFIED ]
+				'ad_id'       => (string) $meta[ Fahrzeugsync_Importer::META_AD_ID ],
+				'modified'    => isset( $meta[ Fahrzeugsync_Importer::META_MODIFIED ] )
+					? (string) $meta[ Fahrzeugsync_Importer::META_MODIFIED ]
 					: '',
 			);
 		}
@@ -422,9 +422,9 @@ class WMDS_Fake_WPDB {
 	}
 }
 
-$GLOBALS['wpdb'] = new WMDS_Fake_WPDB();
+$GLOBALS['wpdb'] = new Fahrzeugsync_Fake_WPDB();
 
-class WMDS_Fake_Client {
+class Fahrzeugsync_Fake_Client {
 	/** @var array */
 	public $pages = array();
 
@@ -485,11 +485,11 @@ class WMDS_Fake_Client {
 
 		return isset( $this->details[ (string) $ad_id ] )
 			? $this->details[ (string) $ad_id ]
-			: new WP_Error( 'wmds_not_found', 'No detail response registered.' );
+			: new WP_Error( 'fahrzeugsync_not_found', 'No detail response registered.' );
 	}
 }
 
-class WMDS_Fake_Refdata extends WMDS_Refdata {
+class Fahrzeugsync_Fake_Refdata extends Fahrzeugsync_Refdata {
 	public function __construct( $lang = 'de' ) {
 	}
 

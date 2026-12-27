@@ -13,9 +13,9 @@ if ( 'cli' !== PHP_SAPI ) {
 	exit( 1 );
 }
 
-class WMDS_Site_Builder {
+class Fahrzeugsync_Site_Builder {
 
-	const ZIP = 'wp-mobile-de-sync.zip';
+	const ZIP = 'fahrzeugsync.zip';
 
 	/** @var string */
 	private $root;
@@ -77,10 +77,10 @@ class WMDS_Site_Builder {
 		$this->out  = rtrim( $out, '/' );
 
 		$url            = getenv( 'SITE_URL' );
-		$this->site_url = rtrim( $url ? $url : 'https://dmnktoe.github.io/wp-mobile-de-sync', '/' ) . '/';
+		$this->site_url = rtrim( $url ? $url : 'https://dmnktoe.github.io/fahrzeugsync', '/' ) . '/';
 
 		$repo       = getenv( 'GITHUB_REPOSITORY' );
-		$this->repo = $repo ? $repo : 'dmnktoe/wp-mobile-de-sync';
+		$this->repo = $repo ? $repo : 'dmnktoe/fahrzeugsync';
 
 		$environment = new Environment(
 			array(
@@ -145,7 +145,7 @@ class WMDS_Site_Builder {
 
 	/** @return array<string,string> */
 	private function read_meta() {
-		$plugin = $this->read( 'wp-mobile-de-sync.php' );
+		$plugin = $this->read( 'fahrzeugsync.php' );
 		$readme = $this->read( 'readme.txt' );
 
 		$header = function ( $text, $name ) {
@@ -947,18 +947,18 @@ class WMDS_Site_Builder {
 	}
 }
 
-$wmds_root     = dirname( __DIR__ );
-$wmds_autoload = $wmds_root . '/vendor/autoload.php';
+$fahrzeugsync_root     = dirname( __DIR__ );
+$fahrzeugsync_autoload = $fahrzeugsync_root . '/vendor/autoload.php';
 
-if ( ! is_file( $wmds_autoload ) ) {
+if ( ! is_file( $fahrzeugsync_autoload ) ) {
 	fwrite( STDERR, "The site build needs the development tooling: run composer install first.\n" );
 	exit( 1 );
 }
 
-require $wmds_autoload;
+require $fahrzeugsync_autoload;
 
-$wmds_out = isset( $argv[1] ) ? $argv[1] : $wmds_root . '/build/site';
-$wmds_out = ( '/' === substr( $wmds_out, 0, 1 ) ) ? $wmds_out : getcwd() . '/' . $wmds_out;
+$fahrzeugsync_out = isset( $argv[1] ) ? $argv[1] : $fahrzeugsync_root . '/build/site';
+$fahrzeugsync_out = ( '/' === substr( $fahrzeugsync_out, 0, 1 ) ) ? $fahrzeugsync_out : getcwd() . '/' . $fahrzeugsync_out;
 
-$wmds_site = new WMDS_Site_Builder( $wmds_root, $wmds_out );
-exit( $wmds_site->run() );
+$fahrzeugsync_site = new Fahrzeugsync_Site_Builder( $fahrzeugsync_root, $fahrzeugsync_out );
+exit( $fahrzeugsync_site->run() );

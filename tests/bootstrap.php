@@ -86,25 +86,25 @@ if ( ! function_exists( 'add_shortcode' ) ) {
 if ( ! function_exists( 'wp_upload_dir' ) ) {
 	function wp_upload_dir() {
 		return array(
-			'basedir' => sys_get_temp_dir() . '/wmds-test-uploads',
+			'basedir' => sys_get_temp_dir() . '/fahrzeugsync-test-uploads',
 			'baseurl' => 'https://example.invalid/uploads',
 		);
 	}
 }
 
-$GLOBALS['wmds_test_transients'] = array();
+$GLOBALS['fahrzeugsync_test_transients'] = array();
 
 if ( ! function_exists( 'get_transient' ) ) {
 	function get_transient( $key ) {
-		return isset( $GLOBALS['wmds_test_transients'][ $key ] )
-			? $GLOBALS['wmds_test_transients'][ $key ]
+		return isset( $GLOBALS['fahrzeugsync_test_transients'][ $key ] )
+			? $GLOBALS['fahrzeugsync_test_transients'][ $key ]
 			: false;
 	}
 }
 
 if ( ! function_exists( 'set_transient' ) ) {
 	function set_transient( $key, $value, $ttl = 0 ) {
-		$GLOBALS['wmds_test_transients'][ $key ] = $value;
+		$GLOBALS['fahrzeugsync_test_transients'][ $key ] = $value;
 		return true;
 	}
 }
@@ -139,23 +139,23 @@ if ( ! function_exists( '__' ) ) {
 	}
 }
 
-$GLOBALS['wmds_checks']   = 0;
-$GLOBALS['wmds_failures'] = 0;
+$GLOBALS['fahrzeugsync_checks']   = 0;
+$GLOBALS['fahrzeugsync_failures'] = 0;
 
-if ( ! function_exists( 'wmds_section' ) ) {
-	function wmds_section( $title ) {
+if ( ! function_exists( 'fahrzeugsync_section' ) ) {
+	function fahrzeugsync_section( $title ) {
 		printf( "\n%s\n", $title );
 	}
 }
 
-if ( ! function_exists( 'wmds_assert' ) ) {
-	function wmds_assert( $label, $expected, $actual ) {
-		++$GLOBALS['wmds_checks'];
+if ( ! function_exists( 'fahrzeugsync_assert' ) ) {
+	function fahrzeugsync_assert( $label, $expected, $actual ) {
+		++$GLOBALS['fahrzeugsync_checks'];
 		if ( $expected === $actual ) {
 			printf( "  ok    %s\n", $label );
 			return;
 		}
-		++$GLOBALS['wmds_failures'];
+		++$GLOBALS['fahrzeugsync_failures'];
 		printf(
 			"  FAIL  %s\n        expected: %s\n        actual:   %s\n",
 			$label,
@@ -165,14 +165,14 @@ if ( ! function_exists( 'wmds_assert' ) ) {
 	}
 }
 
-if ( ! function_exists( 'wmds_assert_contains' ) ) {
-	function wmds_assert_contains( $label, $needle, $haystack ) {
-		++$GLOBALS['wmds_checks'];
+if ( ! function_exists( 'fahrzeugsync_assert_contains' ) ) {
+	function fahrzeugsync_assert_contains( $label, $needle, $haystack ) {
+		++$GLOBALS['fahrzeugsync_checks'];
 		if ( is_string( $haystack ) && false !== strpos( $haystack, $needle ) ) {
 			printf( "  ok    %s\n", $label );
 			return;
 		}
-		++$GLOBALS['wmds_failures'];
+		++$GLOBALS['fahrzeugsync_failures'];
 		printf(
 			"  FAIL  %s\n        expected to contain: %s\n        actual:              %s\n",
 			$label,
@@ -182,14 +182,14 @@ if ( ! function_exists( 'wmds_assert_contains' ) ) {
 	}
 }
 
-if ( ! function_exists( 'wmds_result' ) ) {
-	function wmds_result() {
+if ( ! function_exists( 'fahrzeugsync_result' ) ) {
+	function fahrzeugsync_result() {
 		printf(
 			"\n%s  %d checks, %d failures\n",
-			$GLOBALS['wmds_failures'] ? 'FAILED' : 'PASSED',
-			$GLOBALS['wmds_checks'],
-			$GLOBALS['wmds_failures']
+			$GLOBALS['fahrzeugsync_failures'] ? 'FAILED' : 'PASSED',
+			$GLOBALS['fahrzeugsync_checks'],
+			$GLOBALS['fahrzeugsync_failures']
 		);
-		exit( $GLOBALS['wmds_failures'] ? 1 : 0 );
+		exit( $GLOBALS['fahrzeugsync_failures'] ? 1 : 0 );
 	}
 }
