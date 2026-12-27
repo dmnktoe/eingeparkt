@@ -286,14 +286,14 @@ class WMDS_Vehicle {
 	 */
 	public function specifications( $with_energy = true ) {
 		$groups = array(
-			__( 'Vehicle', 'fahrzeugsync' ) => array(
-				__( 'Body type', 'fahrzeugsync' )  => $this->get( 'category' ),
-				__( 'Condition', 'fahrzeugsync' )  => $this->get( 'condition' ),
+			__( 'Vehicle', 'fahrzeugsync' )               => array(
+				__( 'Body type', 'fahrzeugsync' )          => $this->get( 'category' ),
+				__( 'Condition', 'fahrzeugsync' )          => $this->get( 'condition' ),
 				__( 'First registration', 'fahrzeugsync' ) => $this->first_registration(),
-				__( 'Model year', 'fahrzeugsync' ) => $this->get( 'construction-year' ),
-				__( 'Mileage', 'fahrzeugsync' )    => $this->mileage(),
-				__( 'Previous owners', 'fahrzeugsync' ) => $this->get( 'owners' ),
-				__( 'Inspection', 'fahrzeugsync' ) => $this->inspection(),
+				__( 'Model year', 'fahrzeugsync' )         => $this->get( 'construction-year' ),
+				__( 'Mileage', 'fahrzeugsync' )            => $this->mileage(),
+				__( 'Previous owners', 'fahrzeugsync' )    => $this->get( 'owners' ),
+				__( 'Inspection', 'fahrzeugsync' )         => $this->inspection(),
 			),
 			__( 'Engine & transmission', 'fahrzeugsync' ) => array(
 				__( 'Power', 'fahrzeugsync' )        => $this->power(),
@@ -301,24 +301,24 @@ class WMDS_Vehicle {
 				__( 'Fuel', 'fahrzeugsync' )         => $this->get( 'fuel' ),
 				__( 'Displacement', 'fahrzeugsync' ) => $this->unit( 'cubic_capacity', __( 'cm³', 'fahrzeugsync' ) ),
 			),
-			__( 'Exterior & interior', 'fahrzeugsync' ) => array(
+			__( 'Exterior & interior', 'fahrzeugsync' )   => array(
 				__( 'Exterior colour', 'fahrzeugsync' ) => $this->get( 'exteriorColor' ),
-				__( 'Paint name', 'fahrzeugsync' ) => $this->get( 'manufacturer_color_name' ),
-				__( 'Interior', 'fahrzeugsync' )   => trim( $this->get( 'interior_type' ) . ' ' . $this->get( 'interior_color' ) ),
-				__( 'Doors', 'fahrzeugsync' )      => $this->get( 'door_count' ),
-				__( 'Seats', 'fahrzeugsync' )      => $this->get( 'num_seats' ),
+				__( 'Paint name', 'fahrzeugsync' )      => $this->get( 'manufacturer_color_name' ),
+				__( 'Interior', 'fahrzeugsync' )        => trim( $this->get( 'interior_type' ) . ' ' . $this->get( 'interior_color' ) ),
+				__( 'Doors', 'fahrzeugsync' )           => $this->get( 'door_count' ),
+				__( 'Seats', 'fahrzeugsync' )           => $this->get( 'num_seats' ),
 			),
-			__( 'Energy & environment', 'fahrzeugsync' ) => array_merge(
+			__( 'Energy & environment', 'fahrzeugsync' )  => array_merge(
 				$with_energy ? $this->energy()->rows() : array(),
 				array(
-					__( 'Emission class', 'fahrzeugsync' )    => $this->get( 'emissionClass' ),
+					__( 'Emission class', 'fahrzeugsync' ) => $this->get( 'emissionClass' ),
 					__( 'Emissions sticker', 'fahrzeugsync' ) => $this->get( 'emissionSticker' ),
-					__( 'Battery capacity', 'fahrzeugsync' )  => $this->unit( 'batteryCapacity', __( 'kWh', 'fahrzeugsync' ) ),
+					__( 'Battery capacity', 'fahrzeugsync' ) => $this->unit( 'batteryCapacity', __( 'kWh', 'fahrzeugsync' ) ),
 				)
 			),
-			__( 'Other', 'fahrzeugsync' )   => array(
+			__( 'Other', 'fahrzeugsync' )                 => array(
 				__( 'Listing number', 'fahrzeugsync' ) => $this->get( 'vehicleListingID' ),
-				__( 'Schwacke code', 'fahrzeugsync' ) => $this->get( 'schwacke-code' ),
+				__( 'Schwacke code', 'fahrzeugsync' )  => $this->get( 'schwacke-code' ),
 			),
 		);
 

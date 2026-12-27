@@ -357,9 +357,9 @@ class WMDS_Posts {
 
 		$images = get_post_meta( $post->ID, WMDS_Images::META_LIST, true );
 		$rows   = array(
-			__( 'Ad ID', 'fahrzeugsync' )           => $ad_id,
+			__( 'Ad ID', 'fahrzeugsync' )                => $ad_id,
 			__( 'Changed on mobile.de', 'fahrzeugsync' ) => (string) get_post_meta( $post->ID, WMDS_Importer::META_MODIFIED, true ),
-			__( 'Photos imported', 'fahrzeugsync' ) => (string) ( is_array( $images ) ? count( $images ) : 0 ),
+			__( 'Photos imported', 'fahrzeugsync' )      => (string) ( is_array( $images ) ? count( $images ) : 0 ),
 		);
 
 		echo '<table class="wmds-meta-table"><tbody>';
