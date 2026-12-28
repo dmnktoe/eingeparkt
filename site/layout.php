@@ -41,6 +41,7 @@ $wmds_in_docs = in_array( $page['active'], $wmds_docs, true );
 <?php endif; ?>
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?php echo $site->e( $site->asset( 'style.css' ) ); ?>">
 <script src="<?php echo $site->e( $site->asset( 'site.js' ) ); ?>" defer></script>
 <?php if ( $page['jsonld'] ) : ?>
@@ -52,13 +53,14 @@ $wmds_in_docs = in_array( $page['active'], $wmds_docs, true );
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
-	<div class="wrap grid">
+	<div class="wrap topbar__row">
 		<a class="brand" href="./">
+			<img src="icon.svg" alt="" width="40" height="40">
 			<?php echo $site->e( $meta['name'] ); ?>
 		</a>
 
 		<nav class="topnav" aria-label="Main">
-			<a href="<?php echo $site->e( $docs[0]['slug'] ); ?>.html"<?php echo $wmds_in_docs ? ' aria-current="page"' : ''; ?>>Documentation</a>
+			<a href="<?php echo $site->e( $docs[0]['slug'] ); ?>.html"<?php echo $wmds_in_docs ? ' aria-current="page"' : ''; ?>>Docs</a>
 			<a href="changelog.html"<?php echo 'changelog' === $page['active'] ? ' aria-current="page"' : ''; ?>>Changelog</a>
 			<a href="<?php echo $site->e( $site->repo_url() ); ?>">GitHub</a>
 		</nav>
