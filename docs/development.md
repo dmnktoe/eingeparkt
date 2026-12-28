@@ -198,6 +198,11 @@ rules, no shadows, and one blue taken from the parking sign.
 `site/wordmark.svg` is the name with the sign in it, `docs/icon.svg` and
 `assets/icon.svg` are the sign alone and stay identical.
 
+An illustration comes in four files: `overview.jpg`, `overview-dark.jpg`,
+`overview-phone.jpg` and `overview-phone-dark.jpg`. The Markdown names all four
+in a `<picture>`; on the home page the build finds them by their names. The cars
+in them are generated and show no real make.
+
 `.github/workflows/pages.yml` deploys it to GitHub Pages after every successful
 run of the release workflow on `main`, so the version it names is already
 published. It needs *Settings → Pages → Source: GitHub Actions*.

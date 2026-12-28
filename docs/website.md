@@ -2,7 +2,12 @@
 
 [← README](../README.md)
 
-<img src="screenshots/overview.jpg" alt="The vehicle overview: categories with icons, filters and vehicle cards (illustration)" width="860">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="screenshots/overview-phone-dark.jpg">
+<source media="(max-width: 600px)" srcset="screenshots/overview-phone.jpg">
+<source media="(prefers-color-scheme: dark)" srcset="screenshots/overview-dark.jpg">
+<img src="screenshots/overview.jpg" alt="The vehicle overview as a parking lot: three cars in their bays, the fourth bay free again (illustration)" width="860">
+</picture>
 
 - [Pages that work out of the box](#pages-that-work-out-of-the-box)
 - [Consumption and emissions](#consumption-and-emissions)

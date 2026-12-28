@@ -2,7 +2,12 @@
 
 [← README](../README.md)
 
-<img src="screenshots/sync.jpg" alt="A listing gone from mobile.de passes three guards before the vehicle leaves the site (illustration)" width="860">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="screenshots/sync-phone-dark.jpg">
+<source media="(max-width: 600px)" srcset="screenshots/sync-phone.jpg">
+<source media="(prefers-color-scheme: dark)" srcset="screenshots/sync-dark.jpg">
+<img src="screenshots/sync.jpg" alt="A car sold on mobile.de passes three guards, then its bay on the site is free again (illustration)" width="860">
+</picture>
 
 - [What a run does](#what-a-run-does)
 - [Scheduling](#scheduling)

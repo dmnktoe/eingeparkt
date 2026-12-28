@@ -17,7 +17,12 @@
 
 <br>
 
-<img src="docs/screenshots/cover.jpg" alt="The eingeparkt wordmark with a parking sign for the p, above three vehicle cards" width="860">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/cover-phone-dark.jpg">
+<source media="(max-width: 600px)" srcset="docs/screenshots/cover-phone.jpg">
+<source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/cover-dark.jpg">
+<img src="docs/screenshots/cover.jpg" alt="The eingeparkt wordmark with a parking sign for the p, above three cars in parking bays" width="860">
+</picture>
 
 </div>
 
@@ -37,7 +42,12 @@ shortcodes, and works with any theme, including block themes.
 - **Any size of inventory.** Large inventories run in batches across several runs; nothing times out.
 - **Guarded.** Three guards against mass deletion, a lock, a log and an e-mail when the sync stops.
 
-<p align="center"><img src="docs/screenshots/sync.jpg" alt="A listing gone from mobile.de passes three guards before the vehicle leaves the site (illustration)" width="860"></p>
+<p align="center"><picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/sync-phone-dark.jpg">
+<source media="(max-width: 600px)" srcset="docs/screenshots/sync-phone.jpg">
+<source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/sync-dark.jpg">
+<img src="docs/screenshots/sync.jpg" alt="A car sold on mobile.de passes three guards, then its bay on the site is free again (illustration)" width="860">
+</picture></p>
 
 **[A website that is ready](docs/website.md)**
 - **Vehicle overview with filters.** Category tiles, search, dropdowns and range sliders with live counts at `/fahrzeuge/`; filters and pages change without a reload — no FacetWP needed.
@@ -50,7 +60,12 @@ shortcodes, and works with any theme, including block themes.
 - **Google vehicle ads.** A Merchant Center feed with a checklist of what each vehicle is missing.
 - **Your theme, your look.** Colours, corners and a dark scheme on a Design tab; every template can be overridden.
 
-<p align="center"><img src="docs/screenshots/vehicle.jpg" alt="A vehicle page: photo, price, key facts, CO₂ class and enquiry button (illustration)" width="860"></p>
+<p align="center"><picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/vehicle-phone-dark.jpg">
+<source media="(max-width: 600px)" srcset="docs/screenshots/vehicle-phone.jpg">
+<source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/vehicle-dark.jpg">
+<img src="docs/screenshots/vehicle.jpg" alt="A vehicle page: photo, price, key facts, CO₂ class and enquiry button (illustration)" width="860">
+</picture></p>
 
 **[Enquiries that do not get lost](docs/enquiries.md)**
 - **A form on every vehicle page.** The mail names the vehicle; replies go to the enquirer.
@@ -58,14 +73,24 @@ shortcodes, and works with any theme, including block themes.
 - **Spam protection without captcha.** Honeypot, proof of work and a blocklist that learns — spam is mailed to nobody.
 - **Contact Form 7 and mail checks.** Works with Contact Form 7; a test mail checks that mail is delivered.
 
-<p align="center"><img src="docs/screenshots/enquiries.jpg" alt="The enquiry form with its unnoticed spam check, and the stored enquiries (illustration)" width="860"></p>
+<p align="center"><picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/enquiries-phone-dark.jpg">
+<source media="(max-width: 600px)" srcset="docs/screenshots/enquiries-phone.jpg">
+<source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/enquiries-dark.jpg">
+<img src="docs/screenshots/enquiries.jpg" alt="The enquiry form with its unnoticed spam check, and the stored enquiries (illustration)" width="860">
+</picture></p>
 
 **[An admin that tells you what is going on](docs/admin.md)**
 - **One health verdict everywhere.** Admin bar, dashboard widget, notice and overview tab tell the same story.
 - **Six tabs.** Overview · Settings · Design · Enquiries · Embedding · Tools & system.
 - **WP-CLI.** For the initial import and for scripts.
 
-<p align="center"><img src="docs/screenshots/admin.jpg" alt="One health verdict for the overview, the admin bar and the alert mail (illustration)" width="860"></p>
+<p align="center"><picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/admin-phone-dark.jpg">
+<source media="(max-width: 600px)" srcset="docs/screenshots/admin-phone.jpg">
+<source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/admin-dark.jpg">
+<img src="docs/screenshots/admin.jpg" alt="One health verdict for the overview, the admin bar and the alert mail (illustration)" width="860">
+</picture></p>
 
 ## Requirements
 

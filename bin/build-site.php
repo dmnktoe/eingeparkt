@@ -367,6 +367,41 @@ class WMDS_Site_Builder {
 	}
 
 	/**
+	 * @param string $src
+	 * @param string $alt
+	 * @param string $attributes
+	 * @return string
+	 */
+	public function picture( $src, $alt, $attributes = '' ) {
+		$html = '';
+
+		foreach ( array(
+			'-phone-dark' => '(max-width: 600px) and (prefers-color-scheme: dark)',
+			'-phone'      => '(max-width: 600px)',
+			'-dark'       => '(prefers-color-scheme: dark)',
+			''            => '',
+		) as $suffix => $media ) {
+			$variant = preg_replace( '/(\.\w+)$/', $suffix . '$1', $src );
+			$file    = $this->root . '/docs/' . $variant;
+
+			if ( '' !== $suffix && ! is_file( $file ) ) {
+				continue;
+			}
+
+			$size = getimagesize( $file );
+
+			if ( '' !== $suffix ) {
+				$html .= sprintf( '<source media="%s" srcset="%s" width="%d" height="%d">', $media, $this->e( $variant ), $size[0], $size[1] );
+				continue;
+			}
+
+			$html .= sprintf( '<img src="%s" alt="%s" width="%d" height="%d"%s>', $this->e( $variant ), $this->e( $alt ), $size[0], $size[1], '' === $attributes ? '' : ' ' . $attributes );
+		}
+
+		return '<picture>' . $html . '</picture>';
+	}
+
+	/**
 	 * @param int $count
 	 * @return array<int,array{version:string,date:string,items:array<int,string>,more:int}>
 	 */
@@ -549,7 +584,7 @@ class WMDS_Site_Builder {
 		);
 
 		$html = preg_replace_callback(
-			'/\s(href|src)="([^"]*)"/',
+			'/\s(href|src|srcset)="([^"]*)"/',
 			function ( $match ) use ( $source, $page ) {
 				$url = $this->link( html_entity_decode( $match[2], ENT_QUOTES ), $source, $page );
 				return ' ' . $match[1] . '="' . htmlspecialchars( $url, ENT_QUOTES ) . '"';

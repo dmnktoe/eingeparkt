@@ -97,13 +97,8 @@ code, pre { font-family: var(--mono); font-size: .875em; }
 .button { padding: .7em 1.1em; background: var(--text); color: var(--bg); font-weight: 700; text-decoration: none; }
 .button:hover { background: var(--sign); }
 
-.shot { margin-top: clamp(2.5rem, 5vw, 5rem); background: var(--tile); }
+.shot { margin-top: clamp(2.5rem, 5vw, 5rem); }
 .shot img { display: block; width: 100%; }
-
-@media (prefers-color-scheme: dark) {
-	.shot img,
-	.prose img { filter: brightness(.88); }
-}
 
 .chapter,
 .block { margin-top: var(--section); }

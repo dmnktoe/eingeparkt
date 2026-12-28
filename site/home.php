@@ -29,7 +29,7 @@ $wmds_latest = $releases ? $releases[0] : null;
 </header>
 
 <figure class="shot">
-	<img src="screenshots/overview.jpg" alt="The vehicle overview with filters and vehicle cards (illustration)" width="1600" height="1067">
+	<?php echo $site->picture( 'screenshots/overview.jpg', 'The vehicle overview as a parking lot: three cars in their bays, the fourth bay free again (illustration)' ); ?>
 </figure>
 
 <?php if ( $highlights ) : ?>
@@ -54,7 +54,7 @@ $wmds_latest = $releases ? $releases[0] : null;
 
 				<?php foreach ( $wmds_group['images'] as $wmds_image ) : ?>
 					<figure class="shot">
-						<img src="<?php echo $site->e( $wmds_image['src'] ); ?>" alt="<?php echo $site->e( $wmds_image['alt'] ); ?>" width="<?php echo (int) $wmds_image['width']; ?>" height="<?php echo (int) $wmds_image['height']; ?>" loading="lazy" decoding="async">
+						<?php echo $site->picture( $wmds_image['src'], html_entity_decode( $wmds_image['alt'], ENT_QUOTES ), 'loading="lazy" decoding="async"' ); ?>
 					</figure>
 				<?php endforeach; ?>
 			</section>
