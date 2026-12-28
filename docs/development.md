@@ -158,7 +158,7 @@ translation of the English source.
 the version out of the plugin header, stops if that tag already exists, runs
 the tests, builds the ZIP and publishes the tag and the release, with the
 changelog entry as its notes (`bin/release-notes.sh`). The licence server, a
-repository of its own (`dmnktoe/license-server`), hands it to the sites,
+repository of its own (`yl33ly/license-server`), hands it to the sites,
 which pick it up through the built-in updater.
 
 `tests/test-version.php` holds the three places that state the version to the
