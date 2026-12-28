@@ -192,14 +192,16 @@ illustrations:
 
 The bold start of an item is its headline; keep the rest to one short sentence.
 
-The look follows [yl33ly.dev](https://yl33ly.dev): black on white, Arial, thin
-rules, no shadows, and one blue taken from the parking sign.
+The site looks like a parking lot: a black header and hero, thin lines as
+parking bays, headings in Anton and the blue of the parking sign. The font is in
+`site/fonts/` with its license, the cars of the hero are in `site/cars/`. The
+*Installation* steps come right after the introduction, numbered like bays.
 `site/wordmark.svg` is the name with the sign in it, `docs/icon.svg` and
 `assets/icon.svg` are the sign alone and stay identical.
 
 An illustration comes in four files: `overview.jpg`, `overview-dark.jpg`,
 `overview-phone.jpg` and `overview-phone-dark.jpg`. The Markdown names all four
-in a `<picture>`; on the home page the build finds them by their names. The cars
+in a `<picture>`; the home page uses the phone versions beside the text. The cars
 in them are generated and show no real make.
 
 `.github/workflows/pages.yml` deploys it to GitHub Pages after every successful

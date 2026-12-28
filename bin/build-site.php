@@ -440,7 +440,7 @@ class WMDS_Site_Builder {
 
 		$markdown = preg_replace( '/^# .+\n+/m', '', $markdown, 1 );
 		$markdown = preg_replace( '/^\[←[^\]]*\]\([^)]*\)\s*\n+/m', '', $markdown, 1 );
-		$markdown = preg_replace( '/^(- \[[^\]]+\]\(#[^)]+\)\n)+\n*/', '', ltrim( $markdown ), 1 );
+		$markdown = preg_replace( '/^(- \[[^\]]+\]\(#[^)]+\)\n)+\n*/m', '', ltrim( $markdown ), 1 );
 
 		$html    = $this->markdown( $markdown, $doc['source'], $file );
 		$toc     = $this->toc;
@@ -780,6 +780,14 @@ class WMDS_Site_Builder {
 			'site/site.js'   => 'assets/site.js',
 			'docs/icon.svg'  => 'icon.svg',
 		);
+
+		foreach ( array( 'fonts', 'cars' ) as $folder ) {
+			$this->mkdir( $this->out . '/assets/' . $folder );
+
+			foreach ( glob( $this->root . '/site/' . $folder . '/*' ) as $file ) {
+				$copies[ 'site/' . $folder . '/' . basename( $file ) ] = 'assets/' . $folder . '/' . basename( $file );
+			}
+		}
 
 		foreach ( glob( $this->root . '/docs/screenshots/*' ) as $image ) {
 			$copies[ 'docs/screenshots/' . basename( $image ) ] = 'screenshots/' . basename( $image );
