@@ -17,7 +17,7 @@ sh tests/integration/run.sh     # end to end: real WordPress, real database, moc
 composer install                # tooling: coding standards, site build (PHP 8.2+)
 composer lint                   # phpcs (WordPress standards + PHP compatibility)
 php bin/build-site.php          # the project site into build/site, failing on dead links
-sh bin/bump.sh 2.5.1            # set the version everywhere it is stated
+sh bin/bump.sh 1.0.1            # set the version everywhere it is stated
 php bin/po2mo.php languages/eingeparkt-de_DE.po   # rebuild a catalogue
 ```
 
@@ -155,8 +155,9 @@ translation of the English source.
 `sh bin/bump.sh <version>`, write the entry in `CHANGELOG.md` and
 `readme.txt`, merge to `main`. That is the whole release: the workflow reads
 the version out of the plugin header, stops if that tag already exists, runs
-the tests, builds the ZIP and publishes the tag and the release. Sites pick it
-up through the built-in updater.
+the tests, builds the ZIP and publishes the tag and the release, with the
+changelog entry as its notes (`bin/release-notes.sh`). Sites pick it up through
+the built-in updater.
 
 `tests/test-version.php` holds the three places that state the version to the
 same answer and insists on a changelog entry for it, so a half-finished bump

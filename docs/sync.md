@@ -66,7 +66,7 @@ So that no vehicle is removed by mistake, nothing is removed when
 - more than 30 percent of the vehicles would go. Up to three vehicles can
   always be removed.
 
-Pictures left over from versions before 2.5.0 can be deleted under *Tools &
+Pictures left over from fahrzeugsync or wp-mobile-de-sync can be deleted under *Tools &
 system → Maintenance*.
 
 ## When something goes wrong

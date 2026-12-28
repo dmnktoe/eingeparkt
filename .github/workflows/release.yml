@@ -83,17 +83,28 @@ jobs:
           cd build && zip -rq $SLUG.zip $SLUG
           unzip -l $SLUG.zip | head -20
 
+      - name: Release notes
+        if: steps.version.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TESTED: ${{ steps.version.outputs.tested }}
+        run: |
+          mkdir -p build
+          {
+            echo 'Install via **Plugins → Add New → Upload Plugin**, or as an update from the plugins list once an earlier version is installed.'
+            echo
+            echo 'Requires at least: 5.8'
+            echo 'Requires PHP: 7.0'
+            echo "Tested up to: $TESTED"
+            echo
+            sh bin/release-notes.sh "$VERSION"
+          } > build/notes.md
+          cat build/notes.md
+
       - name: Create release
         if: steps.version.outputs.publish == 'true'
         uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: v${{ steps.version.outputs.version }}
           files: build/eingeparkt.zip
-          generate_release_notes: true
-          body: |
-            Install via **Plugins → Add New → Upload Plugin**, or as an update
-            from the plugins list once an earlier version is installed.
-
-            Requires at least: 5.8
-            Requires PHP: 7.0
-            Tested up to: ${{ steps.version.outputs.tested }}
+          body_path: build/notes.md
