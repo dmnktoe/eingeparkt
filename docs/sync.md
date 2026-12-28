@@ -6,45 +6,38 @@
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="screenshots/sync-phone-dark.jpg">
 <source media="(max-width: 600px)" srcset="screenshots/sync-phone.jpg">
 <source media="(prefers-color-scheme: dark)" srcset="screenshots/sync-dark.jpg">
-<img src="screenshots/sync.jpg" alt="A car sold on mobile.de passes three guards, then its bay on the site is free again (illustration)" width="860">
+<img src="screenshots/sync.jpg" alt="One car, half on mobile.de and half on your site, with the same price on both sides (illustration)" width="860">
 </picture>
 
-- [What a run does](#what-a-run-does)
+- [How it works](#how-it-works)
 - [Scheduling](#scheduling)
-- [Removal and its guards](#removal-and-its-guards)
-- [Error handling](#error-handling)
-- [When it stops](#when-it-stops)
+- [Sold vehicles](#sold-vehicles)
+- [When something goes wrong](#when-something-goes-wrong)
+- [E-mail alerts](#e-mail-alerts)
 - [WP-CLI](#wp-cli)
 - [Data contract](#data-contract)
 - [Known limits](#known-limits)
 
-## What a run does
+## How it works
 
-**A regular run fetches only what changed** since the last one — mobile.de
-sorts the listing by modification time, and the run asks for everything newer
-than the last ad it saw (the *change marker*).
+Each run asks mobile.de for the vehicles that changed since the last run and
+updates them in WordPress. It then compares the number of vehicles. If the
+numbers differ, it reads the full list and removes what is gone. Once a day it
+reads the full list anyway.
 
-Then it asks mobile.de, in one small request, how many vehicles the whole
-inventory holds. When the site would not hold the same number after the pass,
-the pass reads the whole listing instead and removes what is gone, so a vehicle
-taken off mobile.de leaves the site with the next scheduled run. Once a day a
-full reconciliation runs in addition.
-
-Each changed listing is fetched in full (the listing carries only part of an
-ad), mapped onto post meta and written. Pictures are downloaded once and kept
-by the hash mobile.de gives them, so an ad that gained one photo costs one
-download, not fifteen. At most 15 pictures are kept per vehicle.
-
-Large inventories are processed in **batches of 20 vehicles**. A pass that
-leaves vehicles behind books a follow-up a minute later, until nothing is
-pending. Labels are written in the site's language, whatever language the
-admin who pressed the button uses.
+- Vehicles are saved in batches of 20. If some are left, the next batch follows
+  a minute later.
+- Pictures are downloaded once, up to 15 per vehicle.
+- Edit vehicles at mobile.de, not in WordPress. The next change there overwrites
+  what you typed here.
 
 ## Scheduling
 
-WP-Cron is triggered by page views, not by a clock. On a low-traffic site
-"every 15 minutes" effectively means "eventually". A real cron job is
-recommended:
+Choose the interval under *Settings → Synchronisation*: every 5, 15 (the
+default), 30 or 60 minutes, or once a day.
+
+WordPress starts scheduled tasks only when somebody visits the site. If your
+site has few visitors, set up a real cron job:
 
 ```php
 // wp-config.php
@@ -55,95 +48,69 @@ define( 'DISABLE_WP_CRON', true );
 */15 * * * * cd /path/to/site && wp cron event run --due-now
 ```
 
-The interval is set under *Settings → Synchronisation*: every 5, 15 (the
-default), 30 or 60 minutes, or once a day. A run is overdue when it is older
-than two intervals, and never sooner than six hours.
+A run counts as overdue when it is older than two intervals, but never before
+six hours have passed.
 
-Events the plugin relies on are checked in wp-admin and in every cron request,
-and put back when WordPress has dropped them — which it does with a recurring
-event that comes due in a request that does not know its interval, during a
-plugin update for instance.
+## Sold vehicles
 
-## Removal and its guards
+A vehicle that is no longer on mobile.de goes to the WordPress trash and its
+pictures are deleted. Its old address leads to the overview, filtered by the
+same make if there are any left, with a note that the vehicle is gone. If the
+vehicle comes back, it gets its old address again.
 
-Removal happens as soon as a full listing has been read, before the first
-batch is written. Three independent guards apply:
+So that no vehicle is removed by mistake, nothing is removed when
 
-1. Nothing is removed unless the whole listing was read: not by a
-   changes-only run, and not by a full one whose listing was cut short by the
-   execution time limit or the pagination cap.
-2. A run that saw no vehicle at all removes nothing — this happens with a
-   wrong seller ID, where the API answers with an empty result rather than an
-   error.
-3. If more than 30 percent of the inventory would disappear, the run aborts
-   with a reason. Below that sits an absolute floor of three vehicles, so
-   small inventories are not permanently blocked.
+- the list from mobile.de was not read completely,
+- mobile.de returned no vehicles at all, for example because of a wrong seller
+  ID, or
+- more than 30 percent of the vehicles would go. Up to three vehicles can
+  always be removed.
 
-Removed vehicles go to the **trash**, not into the void; their pictures are
-deleted from the media library at the same time. A vehicle that comes back
-into the feed is restored under its old address and downloads its pictures
-again. Pictures left behind by vehicles removed before 2.5.0 can be deleted
-under *Tools & system → Maintenance*.
+Pictures left over from versions before 2.5.0 can be deleted under *Tools &
+system → Maintenance*.
 
-The address of a removed vehicle does not end in "page not found": it leads to
-the vehicle overview, filtered by the make that was asked for while there is
-still one in stock, with a note that the vehicle is no longer available.
+## When something goes wrong
 
-## Error handling
+- **mobile.de is down or reports an error:** the run stops and writes the reason
+  to the log. Your vehicles stay as they are.
+- **A vehicle could not be loaded:** the next run tries it again.
+- **A picture could not be loaded:** it is tried in three runs, then skipped.
+- **A run was killed by the server:** if the next one does not start, release the
+  lock under *Tools & system*.
 
-Every API response is validated before it is used. An outage, a rate limit or
-an error message leads to a clean abort with a log entry, never to a fatal
-error. An error response is never parsed as if it were a result list — that
-case is covered by a test.
+The log is under *Tools & system*.
 
-A run holds a lock, so two runs never write the same vehicles at once. A run
-cut short by a PHP fatal error releases it and books a follow-up; a lock left
-behind by a run that was killed outright can be released under *Tools &
-system*.
+## E-mail alerts
 
-A vehicle whose detail call or pictures fail keeps the change marker where it
-was, so the next run lists it again. A picture that will not download is
-retried for three passes and then let go, so one dead link does not keep a
-vehicle in the queue forever.
+Switch them on under *Settings → Notifications about problems*. You get an
+e-mail when a run fails or is overdue, and another when it works again. The
+same problem is not reported again until one, six, twelve or 24 hours have
+passed, as you choose.
 
-## When it stops
-
-A sync that stops is invisible until somebody opens the settings screen.
-*Settings → Notifications about problems* turns that around: a failed or
-overdue run arrives by e-mail.
-
-It is deliberately quiet. The same problem is reported once and then not again
-until a cooldown has passed — an hour, six hours, twelve, or a day — because a
-sync failing every fifteen minutes should produce one mail, not ninety-six.
-A *different* problem is sent straight away, and so is the recovery. "Not
-configured" is never mailed about.
-
-The optional weekly summary goes out even when nothing is wrong, which makes
-silence evidence rather than an assumption. *Enquiries → Send a test mail*
-checks that mail leaves the site at all.
+You can also get a weekly summary. To check that your site can send mail, use
+*Enquiries → Send a test mail*.
 
 ## WP-CLI
 
 ```text
-wp wmds sync --full --all      full sync until nothing is pending
-wp wmds sync                   one pass, changes only
+wp wmds sync --full --all      full sync until nothing is left
+wp wmds sync                   one run, changes only
 wp wmds status                 schedule, last run, log
 wp wmds test                   check the connection without writing
-wp wmds flush-cache            re-fetch reference data
+wp wmds flush-cache            load the mobile.de labels again
 ```
 
-The command line has no execution time limit, which makes it the right tool
-for the first import of a large inventory.
+For several hundred vehicles, the first import is best run here: the command
+line has no time limit.
 
 ## Data contract
 
-Vehicle data lands in post meta under stable field names. That is the
-interface for templates, facets and custom queries, and it does not change
+For developers: vehicle data is stored as post meta. These names stay the same
 within a major version:
 
 - post type `fahrzeuge`; archive and vehicles under `/fahrzeuge/` (changeable)
-- one meta key per vehicle property — `make`, `model`, `price_raw`, `mileage`,
-  `firstRegistration` … — plus every equipment feature the feed sets
+- one meta key per vehicle property: `make`, `model`, `price_raw`, `mileage`,
+  `firstRegistration` … and one for every equipment feature the feed sets
 - `mobileAdId` links a post to its ad
 - the price signals: `priceRating` (label), `priceRating_key` (`GOOD_PRICE` …)
   and `priceRating_badge` (the label, only for a rating worth showing);
@@ -165,21 +132,15 @@ within a major version:
 - the same keys are FacetWP sources (`cf/make`, `cf/price_raw`, …) for a site
   that already uses it
 
-Labels are resolved **at import time** and stored in post meta. Changing the
-label language therefore takes effect after the next full sync.
-
-When an update teaches the plugin to read more fields, the first run after it
-reads every vehicle once more, so existing vehicles get the new keys too. The
-log says so.
+Labels such as fuel or colour are saved with the vehicle. If you change the
+label language, the change shows after the next full sync. After an update that
+adds fields, all vehicles are read once more.
 
 ## Known limits
 
-- Across paginated pages the API hands out at most 2000 vehicles. Larger
-  inventories need the fetch split up; the run logs when the ceiling is hit
-  and removes nothing.
-- The seller ID is the only route mobile.de documents for addressing an
-  inventory. The dealer name from `home.mobile.de/NAME` works too, but that
-  parameter is undocumented and may disappear.
-- `generalInspection` is optional, and dealers who sell with a fresh
-  inspection do not maintain it — they set `newHuAu` instead. Both are mapped,
-  with `newHuAu` as the fallback.
+- mobile.de returns at most 2000 vehicles. With more, the log says so and
+  nothing is removed.
+- Use the seller ID. The dealer name from `home.mobile.de/NAME` works too, but
+  mobile.de does not document it and may drop it.
+- If a dealer enters no date for the general inspection, the entry for a new
+  inspection (`newHuAu`) is shown instead.

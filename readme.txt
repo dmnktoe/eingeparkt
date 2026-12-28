@@ -8,66 +8,39 @@ Stable tag: 4.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Synchronises a dealer's vehicle inventory from mobile.de into the "fahrzeuge" custom post type.
+Shows a car dealer's mobile.de vehicles on their own WordPress site.
 
 == Description ==
 
-Fetches a dealer's vehicle inventory through the mobile.de Search API and
-stores it as WordPress posts. The vehicle data lives in post meta under stable
-field names — ready to use for your own templates, queries and filters.
+eingeparkt copies a dealer's vehicles from mobile.de into WordPress and keeps
+them up to date: new vehicles appear, changes are taken over, sold ones
+disappear. It works with any theme.
 
-* CPT `vehicles`, shortcodes `[vehicles]`, `[vehicle-filter]`, `[vehicle-count]`
-* Blocks for the same: Vehicles, Vehicle filter, Vehicle count, Vehicle enquiry
-* Usage tab in Sync Settings: blocks, shortcodes and the dashboard widget
-* Filtering of its own: dropdowns, checkboxes, radio buttons, range sliders,
-  search and sorting — no second plugin needed
-* One meta key per property, listed as FacetWP facet sources under "mobile.de"
-* Contact Form 7: mail tags for the vehicle a visitor is looking at, and the
-  submission filed under Enquiries
-* Names the mailer plugin that sends the mail, and keeps the last failure
-* Manufacturer logos via `[vehicle-logo]`, extendable without a plugin update
-* German emission stickers via `[emission-sticker]`
-* Incremental sync: each run fetches only what changed
-* WP-CLI: `wp wmds sync`, `status`, `test`, `flush-cache`
-* German translation included
+* Automatic sync, every 5 minutes to once a day
+* Vehicle overview with filters at `/fahrzeuge/`
+* Vehicle pages with photos, key facts, equipment, consumption and CO₂ class
+* Badges for the mobile.de price rating, reduced prices and new arrivals
+* Enquiry form with spam protection; enquiries are also saved in WordPress
+* Colours, corners and a light or dark scheme in the settings
+* Blocks and shortcodes, e.g. `[vehicles]` and `[vehicle-filter]`
+* Structured data and a feed for Google vehicle ads
+* Works with Contact Form 7 and FacetWP
+* English and German
 
-= In the admin =
-
-The sync state — not configured, running, overdue, up to date — appears in the
-admin bar, in a dashboard widget and on every admin screen that needs to warn
-you, all reading the same verdict.
-
-The vehicle list shows photo, make and model, price, mileage, first
-registration and the ad ID, sorts by price, mileage and first registration, and
-filters by make. Each row can be reloaded from mobile.de or opened there.
-
-The settings screen is split into Connection, Schedule, Enquiries,
-Integrations, Status & log and Tools.
-"Test connection" and "Sync now" run without a page reload, the sync showing
-real progress as it works through the inventory in batches.
-
-= Error handling =
-
-Every API response is validated before it is used. An outage, a rate limit or
-an error message leads to a clean abort with a log entry, never to a fatal
-error.
-
-An aborted run deletes nothing. Sold vehicles are removed only after a
-complete reconciliation, they go to the trash rather than being deleted, and a
-run that would remove more than 30 percent of the inventory aborts with a
-reason instead.
+You need access to the mobile.de Search API, which mobile.de sets up for the
+dealer. The plugin is not affiliated with mobile.de.
 
 == Installation ==
 
-1. Upload the folder to `wp-content/plugins/` and activate it.
-2. Deactivate other mobile.de plugins that populate the same post type.
-3. Under **Vehicles → Sync Settings** enter username, password and seller ID
-   (or, failing that, the dealer name from `home.mobile.de/NAME`).
-4. **Test connection.**
-5. Start the first full import from the command line:
-   `wp wmds sync --full --all`
-6. On a site that runs FacetWP, index it once. From then on each vehicle is
-   re-indexed as the sync writes it.
+1. If another mobile.de plugin is active, deactivate it.
+2. Upload `eingeparkt.zip` under **Plugins → Add New → Upload Plugin** and
+   activate it.
+3. Under **Vehicles → Sync Settings → Settings** enter the API username,
+   password and seller ID from mobile.de.
+4. Open the **Overview** tab and click **Sync now**.
+
+The vehicles are at `/fahrzeuge/`. With several hundred vehicles, the first
+import is best run on the command line: `wp wmds sync --full --all`
 
 = Scheduling =
 

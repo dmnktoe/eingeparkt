@@ -250,7 +250,7 @@ class WMDS_Site_Builder {
 				continue;
 			}
 
-			if ( 'Highlights' === $title ) {
+			if ( 'Features' === $title ) {
 				$highlights = $this->split_highlights( $body );
 				continue;
 			}

@@ -2,7 +2,7 @@
 
 # eingeparkt
 
-**A dealer's mobile.de inventory on their own WordPress site: synced, searchable and ready for enquiries.**
+**Shows a car dealer's mobile.de vehicles on their own WordPress site.**
 
 [![Release](https://img.shields.io/github/v/release/dmnktoe/eingeparkt?label=release&style=flat-square&color=000)](https://github.com/dmnktoe/eingeparkt/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/dmnktoe/eingeparkt/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/dmnktoe/eingeparkt/actions/workflows/ci.yml)
@@ -28,37 +28,49 @@
 
 <br>
 
-The plugin reads a dealer's inventory from the **mobile.de Search API** on a
-schedule and keeps it in WordPress as ordinary posts: every listing becomes a
-vehicle page, every sold vehicle disappears again. It brings its own vehicle
-overview with filters, a detail page with gallery and enquiry form, blocks and
-shortcodes, and works with any theme, including block themes.
+eingeparkt is a WordPress plugin. It copies a dealer's vehicles from mobile.de
+into WordPress and keeps them up to date: new vehicles appear, changes are
+taken over, sold ones disappear. It works with any theme.
 
-## Highlights
+## Installation
 
-**[Sync that looks after itself](docs/sync.md)**
-- **Changes only, on a schedule.** Every 5 minutes to once a day, plus a full reconciliation daily.
-- **Sold means gone.** A vehicle taken off mobile.de leaves the site with the next run.
-- **Any size of inventory.** Large inventories run in batches across several runs; nothing times out.
-- **Guarded.** Three guards against mass deletion, a lock, a log and an e-mail when the sync stops.
+1. Download `eingeparkt.zip` from the [latest release](https://github.com/dmnktoe/eingeparkt/releases/latest).
+2. In WordPress, go to *Plugins → Add New → Upload Plugin*, choose the file and activate it.
+3. Go to *Vehicles → Sync Settings → Settings* and enter the API username, password and seller ID from mobile.de.
+4. Open the *Overview* tab and click *Sync now*.
+
+That's it. The vehicles are at `/fahrzeuge/` on your site. Updates arrive in
+WordPress like those of any other plugin.
+
+If another mobile.de plugin is active, deactivate it first.
+
+## Requirements
+
+- WordPress 5.8 or newer, PHP 7.0 or newer
+- Access to the mobile.de Search API, which mobile.de sets up for the dealer
+
+The *Tools & system* tab checks the server and tests the connection.
+
+## Features
+
+**[Always up to date](docs/sync.md)**
+- **Automatic sync.** Every 5 minutes to once a day, as you choose.
+- **Sold vehicles disappear.** Their old address leads to the overview instead of an error page.
+- **Safe.** If mobile.de is down or sends nothing, your vehicles stay. If the sync stops, you can get an e-mail.
 
 <p align="center"><picture>
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/sync-phone-dark.jpg">
 <source media="(max-width: 600px)" srcset="docs/screenshots/sync-phone.jpg">
 <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/sync-dark.jpg">
-<img src="docs/screenshots/sync.jpg" alt="A car sold on mobile.de passes three guards, then its bay on the site is free again (illustration)" width="860">
+<img src="docs/screenshots/sync.jpg" alt="One car, half on mobile.de and half on your site, with the same price on both sides (illustration)" width="860">
 </picture></p>
 
-**[A website that is ready](docs/website.md)**
-- **Vehicle overview with filters.** Category tiles, search, dropdowns and range sliders with live counts at `/fahrzeuge/`; filters and pages change without a reload — no FacetWP needed.
-- **A vehicle page with everything on it.** Full-screen gallery, key facts, equipment, emission sticker and similar vehicles.
-- **Pkw-EnVKV included.** Consumption, CO₂ class and costs as required since 2024, electric cars and plug-in hybrids included.
-- **Price signals.** The mobile.de price rating as a badge and a filter, reductions with the previous price struck through, new arrivals marked.
-- **Share buttons.** WhatsApp, Facebook, e-mail and copy link — plain links, no tracking.
-- **No dead ends.** The address of a removed vehicle leads to the overview, not to "page not found".
-- **Structured data.** `Car` / `Offer` in JSON-LD, Open Graph and Twitter cards.
-- **Google vehicle ads.** A Merchant Center feed with a checklist of what each vehicle is missing.
-- **Your theme, your look.** Colours, corners and a dark scheme on a Design tab; every template can be overridden.
+**[Vehicle overview and vehicle pages](docs/website.md)**
+- **Filters.** Make, model, price, mileage, fuel and more, each with the number of matching vehicles.
+- **Vehicle page.** Photos, key facts, equipment, consumption and CO₂ class, similar vehicles and share buttons.
+- **Price badges.** mobile.de price rating, reduced prices and new arrivals.
+- **Your look.** Choose colours, corners and a light or dark scheme in the settings.
+- **Found on Google.** Structured data for search engines and a feed for Google vehicle ads.
 
 <p align="center"><picture>
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/vehicle-phone-dark.jpg">
@@ -67,11 +79,10 @@ shortcodes, and works with any theme, including block themes.
 <img src="docs/screenshots/vehicle.jpg" alt="A vehicle page: photo, price, key facts, CO₂ class and enquiry button (illustration)" width="860">
 </picture></p>
 
-**[Enquiries that do not get lost](docs/enquiries.md)**
-- **A form on every vehicle page.** The mail names the vehicle; replies go to the enquirer.
-- **Stored, not just mailed.** Every enquiry is kept in WordPress, marked new until answered.
-- **Spam protection without captcha.** Honeypot, proof of work and a blocklist that learns — spam is mailed to nobody.
-- **Contact Form 7 and mail checks.** Works with Contact Form 7; a test mail checks that mail is delivered.
+**[Enquiries](docs/enquiries.md)**
+- **A form on every vehicle page.** Enquiries arrive by e-mail and are also saved in WordPress.
+- **Spam protection without a captcha.** Visitors have no puzzle to solve.
+- **Contact Form 7.** Works with your existing form too.
 
 <p align="center"><picture>
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/enquiries-phone-dark.jpg">
@@ -80,117 +91,46 @@ shortcodes, and works with any theme, including block themes.
 <img src="docs/screenshots/enquiries.jpg" alt="The enquiry form with its unnoticed spam check, and the stored enquiries (illustration)" width="860">
 </picture></p>
 
-**[An admin that tells you what is going on](docs/admin.md)**
-- **One health verdict everywhere.** Admin bar, dashboard widget, notice and overview tab tell the same story.
-- **Six tabs.** Overview · Settings · Design · Enquiries · Embedding · Tools & system.
-- **WP-CLI.** For the initial import and for scripts.
+**[Everything at a glance](docs/admin.md)**
+- **Status in the admin bar.** You see right away whether the sync is running.
+- **German included.** The plugin comes in English and German.
 
 <p align="center"><picture>
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/admin-phone-dark.jpg">
 <source media="(max-width: 600px)" srcset="docs/screenshots/admin-phone.jpg">
 <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/admin-dark.jpg">
-<img src="docs/screenshots/admin.jpg" alt="One health verdict for the overview, the admin bar and the alert mail (illustration)" width="860">
+<img src="docs/screenshots/admin.jpg" alt="The WordPress admin bar says the vehicles are up to date, above a car on the site (illustration)" width="860">
 </picture></p>
 
-## Requirements
+## Blocks and shortcodes
 
-| | |
+To show vehicles on other pages, add a block from the *eingeparkt* group or use
+a shortcode:
+
+| Shortcode | Shows |
 |---|---|
-| WordPress | 5.8 or newer — classic and block themes |
-| PHP | 7.0 or newer (CI runs 7.0, 7.4 and 8.3) |
-| PHP extensions | `json`, `curl` or `allow_url_fopen`, `gd` or `imagick` |
-| mobile.de | Search API access (username, password) and the dealer's seller ID |
-| Network | outbound HTTPS to `services.mobile.de` |
+| `[vehicles]` | a list of vehicles |
+| `[vehicle-filter]` | the filters |
+| `[vehicle-count]` | the number of vehicles |
+| `[vehicle-enquiry]` | the enquiry form |
 
-## Getting started
-
-1. **Install.** Download `eingeparkt.zip` from the [latest release](https://github.com/dmnktoe/eingeparkt/releases/latest) and upload it under *Plugins → Add New → Upload Plugin*. Updates then arrive like any other plugin update.
-2. **Connect.** Under *Vehicles → Sync Settings → Settings*: API username, password and seller ID.
-3. **Test.** *Tools & system → Test connection* should answer *Connection OK – N vehicles in the inventory*.
-4. **Import.** *Overview → Sync now*, or for a large inventory on the command line:
-   ```sh
-   wp wmds sync --full --all
-   ```
-5. **Done.** The vehicles are at `/fahrzeuge/`, and the schedule keeps them current.
-
-The overview carries a checklist through these steps until the first import
-has run. Deactivate any other mobile.de importer first: two importers on the
-same post type overwrite each other.
-
-## How the sync works
-
-```mermaid
-flowchart LR
-    A[Scheduled run] --> B[Listings changed<br>since the last run]
-    B --> C{Same number of vehicles<br>as on mobile.de?}
-    C -- yes --> D[Write the changes]
-    C -- no --> E[Read the full listing]
-    E --> F[Remove what is gone<br>and write the changes]
-    D --> G[(Vehicles in WordPress)]
-    F --> G
-```
-
-A run fetches only what changed since the last one, then asks mobile.de for
-the size of the whole inventory in one small request. If the site would not
-hold the same number afterwards, the run reads the full listing and removes
-the vehicles that are gone — so a sold vehicle leaves the site with the next
-scheduled run. Once a day a full reconciliation runs in any case. Removed
-vehicles go to the trash and their pictures are deleted.
-
-More in **[docs/sync.md](docs/sync.md)**: scheduling with a real cron job,
-the safety guards, error handling and the e-mail alerts.
-
-## On your site
-
-The overview at `/fahrzeuge/` and every vehicle page work without anything to
-set up. To place vehicles anywhere else:
-
-| Block (inserter → *eingeparkt*) | Shortcode |
-|---|---|
-| Vehicles | `[vehicles posts_per_page="6" columns="3"]` |
-| Vehicle filter | `[vehicle-filter layout="sidebar"]` |
-| Vehicle count | `[vehicle-count]` |
-| Vehicle enquiry | `[vehicle-enquiry]` |
-
-```text
-[vehicles filters="yes" pagination="yes" posts_per_page="12"]
-[vehicles make="Audi" fuel="Diesel"]
-[vehicle-logo make="BMW" width="40"]
-```
-
-Templates, styling, filters and structured data: **[docs/website.md](docs/website.md)**.
+For example, six Audis: `[vehicles make="Audi" posts_per_page="6"]`.
+All options are in the [website docs](docs/website.md#shortcodes).
 
 ## Documentation
 
 | | |
 |---|---|
-| [Sync](docs/sync.md) | schedule, cron, removal guards, error handling, alerts, WP-CLI, limits |
-| [Website](docs/website.md) | templates, styling, filters, shortcodes, blocks, logos, structured data |
-| [Enquiries](docs/enquiries.md) | the enquiry form, status and replies, Contact Form 7, mail delivery |
-| [Admin](docs/admin.md) | the settings tabs, admin bar, dashboard widget, vehicle list |
-| [Hooks](docs/hooks.md) | every filter and action the plugin offers |
-| [Development](docs/development.md) | architecture, tests, translations, releasing |
-
-## Language
-
-The plugin is written in English and ships with a **German translation**.
-Vehicle labels (fuel, transmission, colours …) come from mobile.de in the
-language set under *Settings*, by default the site language.
-
-## Development
-
-```sh
-sh tests/run.sh               # all tests — no WordPress, PHPUnit or Composer needed
-sh tests/integration/run.sh   # end to end against a real WordPress and a mock API
-composer install && composer lint
-```
-
-See **[docs/development.md](docs/development.md)** for how the code is put together,
-and **[AGENTS.md](AGENTS.md)** for the rules every change follows.
+| [Sync](docs/sync.md) | how vehicles are updated, cron job, e-mail alerts, WP-CLI |
+| [Website](docs/website.md) | pages, filters, shortcodes, blocks, design, templates |
+| [Enquiries](docs/enquiries.md) | the form, spam, Contact Form 7, mail delivery |
+| [Admin](docs/admin.md) | the settings and where to find what |
+| [Hooks](docs/hooks.md) | filters and actions for developers |
+| [Development](docs/development.md) | code, tests, translations, releases |
 
 ## License
 
 [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html) ·
 made by [yl33ly](https://yl33ly.dev)
 
-<sub>Not affiliated with mobile.de. Access to the Search API is arranged with mobile.de directly.</sub>
+<sub>Not affiliated with mobile.de.</sub>
