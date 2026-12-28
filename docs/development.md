@@ -165,8 +165,7 @@ fails before it reaches `main`.
 ## Project site
 
 The [project site](https://dmnktoe.github.io/eingeparkt/) is built
-from the files this repository keeps current anyway, so it cannot fall behind
-them:
+from these files:
 
 | Source | Becomes |
 |---|---|
@@ -180,18 +179,18 @@ under `site/`. Links between documents become links between pages, headings get
 the anchors GitHub gives them, and a link to a file, page or section that does
 not exist fails the build. CI builds the site on every push.
 
-The README's *Highlights* become the feature sections of the home page. Each
+The README's *Features* become the feature sections of the home page. Each
 group is a bold line, linked to the document it is about, then a list and its
 illustrations:
 
 ```markdown
-**[Sync that looks after itself](docs/sync.md)**
-- **Changes only, on a schedule.** Every 5 minutes to once a day, …
+**[Always up to date](docs/sync.md)**
+- **Automatic sync.** Every 5 minutes to once a day, as you choose.
 
 <p align="center"><img src="docs/screenshots/sync.jpg" alt="…" width="860"></p>
 ```
 
-The bold start of an item is its headline; keep the rest to about two lines.
+The bold start of an item is its headline; keep the rest to one short sentence.
 
 The look follows [yl33ly.dev](https://yl33ly.dev): black on white, Arial, thin
 rules, no shadows, and one blue taken from the parking sign.
