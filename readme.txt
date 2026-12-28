@@ -90,7 +90,3 @@ than a translation of the English source.
 
 = 1.0.0 =
 * First release of eingeparkt.
-* Coming from fahrzeugsync or wp-mobile-de-sync: not offered as an update. Back
-  up, deactivate the old plugin, then install this one. Do not delete the old
-  plugin on the Plugins screen, that removes the shared settings; delete its
-  folder over FTP. Settings, vehicles and enquiries are kept.
