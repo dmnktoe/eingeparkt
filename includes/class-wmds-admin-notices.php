@@ -79,10 +79,10 @@ class WMDS_Admin_Notices {
 			'<div class="notice notice-%s is-dismissible wmds-global-notice" data-wmds-level="%s"><p><strong>%s</strong> %s <a href="%s">%s</a></p></div>',
 			esc_attr( 'error' === $status['severity'] ? 'error' : 'warning' ),
 			esc_attr( $status['level'] ),
-			esc_html__( 'fahrzeugsync:', 'fahrzeugsync' ),
+			esc_html__( 'eingeparkt:', 'eingeparkt' ),
 			esc_html( $status['explanation'] ),
 			esc_url( WMDS_Status::settings_url( WMDS_Status::UNCONFIGURED === $status['level'] ? 'connection' : 'status' ) ),
-			esc_html__( 'Open settings', 'fahrzeugsync' )
+			esc_html__( 'Open settings', 'eingeparkt' )
 		);
 	}
 }

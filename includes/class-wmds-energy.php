@@ -52,19 +52,19 @@ class WMDS_Energy {
 	public function fuel_unit() {
 		switch ( $this->vehicle->get( 'consumption_unit' ) ) {
 			case 'KILOGRAMM':
-				return __( 'kg/100 km', 'fahrzeugsync' );
+				return __( 'kg/100 km', 'eingeparkt' );
 			case 'CUBIC_METER':
-				return __( 'm³/100 km', 'fahrzeugsync' );
+				return __( 'm³/100 km', 'eingeparkt' );
 			default:
-				return __( 'l/100 km', 'fahrzeugsync' );
+				return __( 'l/100 km', 'eingeparkt' );
 		}
 	}
 
 	/** @return string */
 	public function fuel_price_unit() {
 		return 'KILOGRAMM' === $this->vehicle->get( 'consumption_unit' )
-			? __( '€/kg', 'fahrzeugsync' )
-			: __( '€/l', 'fahrzeugsync' );
+			? __( '€/kg', 'eingeparkt' )
+			: __( '€/l', 'eingeparkt' );
 	}
 
 	/** @return array<string, array{label:string,value:string}> */
@@ -137,8 +137,8 @@ class WMDS_Energy {
 
 		if ( self::PLUG_IN === $this->kind() ) {
 			$pairs = array(
-				'co2Class'            => __( 'weighted combined', 'fahrzeugsync' ),
-				'co2Class_discharged' => __( 'with discharged battery', 'fahrzeugsync' ),
+				'co2Class'            => __( 'weighted combined', 'eingeparkt' ),
+				'co2Class_discharged' => __( 'with discharged battery', 'eingeparkt' ),
 			);
 		} else {
 			$pairs = array( 'co2Class' => '' );
@@ -160,24 +160,24 @@ class WMDS_Energy {
 	/** @return array<string, string> */
 	public function costs() {
 		$rows = array(
-			__( 'Energy costs at 15,000 km a year', 'fahrzeugsync' ) => self::money( $this->vehicle->get( 'energyCosts' ) ),
+			__( 'Energy costs at 15,000 km a year', 'eingeparkt' ) => self::money( $this->vehicle->get( 'energyCosts' ) ),
 		);
 
 		$levels = array(
 			'low'    => array(
 				/* translators: %s: assumed CO₂ price, e.g. 100 €/t. */
-				__( 'CO₂ costs at a low average CO₂ price of %s', 'fahrzeugsync' ),
-				__( 'CO₂ costs at a low CO₂ price', 'fahrzeugsync' ),
+				__( 'CO₂ costs at a low average CO₂ price of %s', 'eingeparkt' ),
+				__( 'CO₂ costs at a low CO₂ price', 'eingeparkt' ),
 			),
 			'middle' => array(
 				/* translators: %s: assumed CO₂ price, e.g. 100 €/t. */
-				__( 'CO₂ costs at a medium average CO₂ price of %s', 'fahrzeugsync' ),
-				__( 'CO₂ costs at a medium CO₂ price', 'fahrzeugsync' ),
+				__( 'CO₂ costs at a medium average CO₂ price of %s', 'eingeparkt' ),
+				__( 'CO₂ costs at a medium CO₂ price', 'eingeparkt' ),
 			),
 			'high'   => array(
 				/* translators: %s: assumed CO₂ price, e.g. 100 €/t. */
-				__( 'CO₂ costs at a high average CO₂ price of %s', 'fahrzeugsync' ),
-				__( 'CO₂ costs at a high CO₂ price', 'fahrzeugsync' ),
+				__( 'CO₂ costs at a high average CO₂ price of %s', 'eingeparkt' ),
+				__( 'CO₂ costs at a high CO₂ price', 'eingeparkt' ),
 			),
 		);
 
@@ -188,7 +188,7 @@ class WMDS_Energy {
 			$rows[ $label ] = self::money( $this->vehicle->get( 'co2Costs_' . $level ) );
 		}
 
-		$rows[ __( 'Vehicle tax a year', 'fahrzeugsync' ) ] = self::money( $this->vehicle->get( 'vehicleTax' ) );
+		$rows[ __( 'Vehicle tax a year', 'eingeparkt' ) ] = self::money( $this->vehicle->get( 'vehicleTax' ) );
 
 		return array_filter( $rows, 'strlen' );
 	}
@@ -201,7 +201,7 @@ class WMDS_Energy {
 
 		if ( '' !== $from && '' !== $till ) {
 			/* translators: 1: first year, 2: last year. */
-			$notes[] = sprintf( __( 'CO₂ costs over the ten years from %1$s to %2$s at 15,000 km a year.', 'fahrzeugsync' ), $from, $till );
+			$notes[] = sprintf( __( 'CO₂ costs over the ten years from %1$s to %2$s at 15,000 km a year.', 'eingeparkt' ), $from, $till );
 		}
 
 		$prices = array();
@@ -210,11 +210,11 @@ class WMDS_Energy {
 
 		if ( '' !== $fuel ) {
 			/* translators: 1: fuel price, 2: its unit, e.g. €/l. */
-			$prices[] = sprintf( __( 'fuel %1$s %2$s', 'fahrzeugsync' ), $fuel, $this->fuel_price_unit() );
+			$prices[] = sprintf( __( 'fuel %1$s %2$s', 'eingeparkt' ), $fuel, $this->fuel_price_unit() );
 		}
 		if ( '' !== $power ) {
 			/* translators: %s: electricity price. */
-			$prices[] = sprintf( __( 'electricity %s €/kWh', 'fahrzeugsync' ), $power );
+			$prices[] = sprintf( __( 'electricity %s €/kWh', 'eingeparkt' ), $power );
 		}
 
 		if ( $prices ) {
@@ -222,9 +222,9 @@ class WMDS_Energy {
 
 			$notes[] = '' !== $year
 				/* translators: 1: the assumed prices, 2: the year they are the average of. */
-				? sprintf( __( 'Energy costs assume %1$s, the average prices of %2$s.', 'fahrzeugsync' ), implode( ', ', $prices ), $year )
+				? sprintf( __( 'Energy costs assume %1$s, the average prices of %2$s.', 'eingeparkt' ), implode( ', ', $prices ), $year )
 				/* translators: %s: the assumed prices. */
-				: sprintf( __( 'Energy costs assume %s.', 'fahrzeugsync' ), implode( ', ', $prices ) );
+				: sprintf( __( 'Energy costs assume %s.', 'eingeparkt' ), implode( ', ', $prices ) );
 		}
 
 		return $notes;
@@ -245,37 +245,37 @@ class WMDS_Energy {
 		$unit = $this->fuel_unit();
 
 		return array(
-			'consumption' => array( __( 'Consumption, combined', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_Combined', $unit ) ),
-			'city'        => array( __( 'Consumption, city centre', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_Inner', $unit ) ),
-			'suburban'    => array( __( 'Consumption, suburban', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_Suburban', $unit ) ),
-			'rural'       => array( __( 'Consumption, country road', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_Rural', $unit ) ),
-			'motorway'    => array( __( 'Consumption, motorway', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_Outer', $unit ) ),
-			'power'       => array( __( 'Power consumption, combined', 'fahrzeugsync' ), $this->measure( 'combinedPowerConsumption', __( 'kWh/100 km', 'fahrzeugsync' ) ) ),
-			'co2'         => array( __( 'CO₂ emissions, combined', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_CO2', __( 'g/km', 'fahrzeugsync' ) ) ),
-			'class'       => array( __( 'CO₂ class', 'fahrzeugsync' ), $this->co2_class( 'co2Class' ) ),
+			'consumption' => array( __( 'Consumption, combined', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_Combined', $unit ) ),
+			'city'        => array( __( 'Consumption, city centre', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_Inner', $unit ) ),
+			'suburban'    => array( __( 'Consumption, suburban', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_Suburban', $unit ) ),
+			'rural'       => array( __( 'Consumption, country road', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_Rural', $unit ) ),
+			'motorway'    => array( __( 'Consumption, motorway', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_Outer', $unit ) ),
+			'power'       => array( __( 'Power consumption, combined', 'eingeparkt' ), $this->measure( 'combinedPowerConsumption', __( 'kWh/100 km', 'eingeparkt' ) ) ),
+			'co2'         => array( __( 'CO₂ emissions, combined', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_CO2', __( 'g/km', 'eingeparkt' ) ) ),
+			'class'       => array( __( 'CO₂ class', 'eingeparkt' ), $this->co2_class( 'co2Class' ) ),
 		);
 	}
 
 	/** @return array<string, array{0:string,1:string}> */
 	private function electric_rows() {
-		$unit = __( 'kWh/100 km', 'fahrzeugsync' );
+		$unit = __( 'kWh/100 km', 'eingeparkt' );
 
 		return array(
-			'power'    => array( __( 'Power consumption, combined', 'fahrzeugsync' ), $this->measure( 'combinedPowerConsumption', $unit ) ),
-			'city'     => array( __( 'Power consumption, city centre', 'fahrzeugsync' ), $this->measure( 'powerConsumption_City', $unit ) ),
-			'suburban' => array( __( 'Power consumption, suburban', 'fahrzeugsync' ), $this->measure( 'powerConsumption_Suburban', $unit ) ),
-			'rural'    => array( __( 'Power consumption, country road', 'fahrzeugsync' ), $this->measure( 'powerConsumption_Rural', $unit ) ),
-			'motorway' => array( __( 'Power consumption, motorway', 'fahrzeugsync' ), $this->measure( 'powerConsumption_Highway', $unit ) ),
-			'co2'      => array( __( 'CO₂ emissions, combined', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_CO2', __( 'g/km', 'fahrzeugsync' ) ) ),
-			'class'    => array( __( 'CO₂ class', 'fahrzeugsync' ), $this->co2_class( 'co2Class' ) ),
-			'range'    => array( __( 'Electric range', 'fahrzeugsync' ), $this->measure( 'electricRange', __( 'km', 'fahrzeugsync' ) ) ),
+			'power'    => array( __( 'Power consumption, combined', 'eingeparkt' ), $this->measure( 'combinedPowerConsumption', $unit ) ),
+			'city'     => array( __( 'Power consumption, city centre', 'eingeparkt' ), $this->measure( 'powerConsumption_City', $unit ) ),
+			'suburban' => array( __( 'Power consumption, suburban', 'eingeparkt' ), $this->measure( 'powerConsumption_Suburban', $unit ) ),
+			'rural'    => array( __( 'Power consumption, country road', 'eingeparkt' ), $this->measure( 'powerConsumption_Rural', $unit ) ),
+			'motorway' => array( __( 'Power consumption, motorway', 'eingeparkt' ), $this->measure( 'powerConsumption_Highway', $unit ) ),
+			'co2'      => array( __( 'CO₂ emissions, combined', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_CO2', __( 'g/km', 'eingeparkt' ) ) ),
+			'class'    => array( __( 'CO₂ class', 'eingeparkt' ), $this->co2_class( 'co2Class' ) ),
+			'range'    => array( __( 'Electric range', 'eingeparkt' ), $this->measure( 'electricRange', __( 'km', 'eingeparkt' ) ) ),
 		);
 	}
 
 	/** @return array<string, array{0:string,1:string}> */
 	private function plug_in_rows() {
 		$unit  = $this->fuel_unit();
-		$power = __( 'kWh/100 km', 'fahrzeugsync' );
+		$power = __( 'kWh/100 km', 'eingeparkt' );
 		$parts = array_filter(
 			array(
 				$this->measure( 'weightedFuelConsumption', $unit ),
@@ -285,18 +285,18 @@ class WMDS_Energy {
 		$range = $this->vehicle->has( 'electricRangeEaer' ) ? 'electricRangeEaer' : 'electricRange';
 
 		return array(
-			'weighted'         => array( __( 'Energy consumption, weighted combined', 'fahrzeugsync' ), implode( ' + ', $parts ) ),
-			'co2'              => array( __( 'CO₂ emissions, weighted combined', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_CO2', __( 'g/km', 'fahrzeugsync' ) ) ),
-			'class'            => array( __( 'CO₂ class, weighted combined', 'fahrzeugsync' ), $this->co2_class( 'co2Class' ) ),
-			'consumption'      => array( __( 'Consumption with discharged battery, combined', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_Combined', $unit ) ),
-			'city'             => array( __( 'Consumption with discharged battery, city centre', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_Inner', $unit ) ),
-			'suburban'         => array( __( 'Consumption with discharged battery, suburban', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_Suburban', $unit ) ),
-			'rural'            => array( __( 'Consumption with discharged battery, country road', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_Rural', $unit ) ),
-			'motorway'         => array( __( 'Consumption with discharged battery, motorway', 'fahrzeugsync' ), $this->measure( 'emissionFuelConsumption_Outer', $unit ) ),
-			'co2_discharged'   => array( __( 'CO₂ emissions with discharged battery', 'fahrzeugsync' ), $this->measure( 'emissionDischarged_CO2', __( 'g/km', 'fahrzeugsync' ) ) ),
-			'class_discharged' => array( __( 'CO₂ class with discharged battery', 'fahrzeugsync' ), $this->co2_class( 'co2Class_discharged' ) ),
-			'power'            => array( __( 'Power consumption in electric mode, combined', 'fahrzeugsync' ), $this->measure( 'combinedPowerConsumption', $power ) ),
-			'range'            => array( __( 'Electric range (EAER)', 'fahrzeugsync' ), $this->measure( $range, __( 'km', 'fahrzeugsync' ) ) ),
+			'weighted'         => array( __( 'Energy consumption, weighted combined', 'eingeparkt' ), implode( ' + ', $parts ) ),
+			'co2'              => array( __( 'CO₂ emissions, weighted combined', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_CO2', __( 'g/km', 'eingeparkt' ) ) ),
+			'class'            => array( __( 'CO₂ class, weighted combined', 'eingeparkt' ), $this->co2_class( 'co2Class' ) ),
+			'consumption'      => array( __( 'Consumption with discharged battery, combined', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_Combined', $unit ) ),
+			'city'             => array( __( 'Consumption with discharged battery, city centre', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_Inner', $unit ) ),
+			'suburban'         => array( __( 'Consumption with discharged battery, suburban', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_Suburban', $unit ) ),
+			'rural'            => array( __( 'Consumption with discharged battery, country road', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_Rural', $unit ) ),
+			'motorway'         => array( __( 'Consumption with discharged battery, motorway', 'eingeparkt' ), $this->measure( 'emissionFuelConsumption_Outer', $unit ) ),
+			'co2_discharged'   => array( __( 'CO₂ emissions with discharged battery', 'eingeparkt' ), $this->measure( 'emissionDischarged_CO2', __( 'g/km', 'eingeparkt' ) ) ),
+			'class_discharged' => array( __( 'CO₂ class with discharged battery', 'eingeparkt' ), $this->co2_class( 'co2Class_discharged' ) ),
+			'power'            => array( __( 'Power consumption in electric mode, combined', 'eingeparkt' ), $this->measure( 'combinedPowerConsumption', $power ) ),
+			'range'            => array( __( 'Electric range (EAER)', 'eingeparkt' ), $this->measure( $range, __( 'km', 'eingeparkt' ) ) ),
 		);
 	}
 

@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class WMDS_Updater {
-	const REPO  = 'dmnktoe/fahrzeugsync';
+	const REPO  = 'dmnktoe/eingeparkt';
 	const HOST  = 'github.com';
 	const API   = 'https://api.github.com/repos/';
 	const CACHE = 'wmds_release';
@@ -149,7 +149,7 @@ class WMDS_Updater {
 		}
 
 		return (object) array(
-			'name'          => 'fahrzeugsync',
+			'name'          => 'eingeparkt',
 			'slug'          => self::$slug,
 			'version'       => $release['version'],
 			'author'        => '<a href="https://yl33ly.dev">yl33ly</a>',
@@ -161,7 +161,7 @@ class WMDS_Updater {
 			'download_link' => $release['package'],
 			'icons'         => self::icons(),
 			'sections'      => array(
-				'description' => wpautop( esc_html__( 'Synchronises a dealer\'s vehicle inventory from the mobile.de Search API into a "fahrzeuge" custom post type. Brings its own filters, templates, blocks and shortcodes, and works with existing theme templates.', 'fahrzeugsync' ) ),
+				'description' => wpautop( esc_html__( 'Synchronises a dealer\'s vehicle inventory from the mobile.de Search API into a "fahrzeuge" custom post type. Brings its own filters, templates, blocks and shortcodes, and works with existing theme templates.', 'eingeparkt' ) ),
 				'changelog'   => $release['changelog'],
 			),
 		);
@@ -260,7 +260,7 @@ class WMDS_Updater {
 				'timeout' => 15,
 				'headers' => array(
 					'Accept'     => 'application/vnd.github+json',
-					'User-Agent' => 'fahrzeugsync/' . WMDS_VERSION,
+					'User-Agent' => 'eingeparkt/' . WMDS_VERSION,
 				),
 			)
 		);
@@ -294,29 +294,29 @@ class WMDS_Updater {
 	public static function reason( $code, $body, $transport = '' ) {
 		if ( '' !== $transport ) {
 			/* translators: %s: error message of the failed HTTP request. */
-			return sprintf( __( 'GitHub could not be reached: %s', 'fahrzeugsync' ), $transport );
+			return sprintf( __( 'GitHub could not be reached: %s', 'eingeparkt' ), $transport );
 		}
 
 		if ( 403 === (int) $code || 429 === (int) $code ) {
-			return __( 'GitHub rejected the request. The API rate limit for this server has probably been reached; it resets within an hour.', 'fahrzeugsync' );
+			return __( 'GitHub rejected the request. The API rate limit for this server has probably been reached; it resets within an hour.', 'eingeparkt' );
 		}
 
 		if ( 200 !== (int) $code ) {
 			/* translators: %d: HTTP status code GitHub answered with. */
-			return sprintf( __( 'GitHub answered with HTTP %d.', 'fahrzeugsync' ), (int) $code );
+			return sprintf( __( 'GitHub answered with HTTP %d.', 'eingeparkt' ), (int) $code );
 		}
 
 		$data = json_decode( (string) $body, true );
 
 		if ( ! is_array( $data ) || empty( $data['tag_name'] ) ) {
-			return __( 'GitHub did not return a release.', 'fahrzeugsync' );
+			return __( 'GitHub did not return a release.', 'eingeparkt' );
 		}
 
 		if ( ! empty( $data['draft'] ) || ! empty( $data['prerelease'] ) ) {
-			return __( 'The latest release on GitHub is a draft or pre-release and is skipped.', 'fahrzeugsync' );
+			return __( 'The latest release on GitHub is a draft or pre-release and is skipped.', 'eingeparkt' );
 		}
 
-		return __( 'The latest release on GitHub does not contain an installable ZIP file.', 'fahrzeugsync' );
+		return __( 'The latest release on GitHub does not contain an installable ZIP file.', 'eingeparkt' );
 	}
 
 	/** @param string $plugin_file */
@@ -340,7 +340,7 @@ class WMDS_Updater {
 			absint( $columns ),
 			sprintf(
 				/* translators: %s: reason the update check failed. */
-				esc_html__( 'The update check against GitHub failed, so no new version can be offered here: %s', 'fahrzeugsync' ),
+				esc_html__( 'The update check against GitHub failed, so no new version can be offered here: %s', 'eingeparkt' ),
 				esc_html( $state['error'] )
 			)
 		);
@@ -401,7 +401,7 @@ class WMDS_Updater {
 			if ( ! is_array( $asset ) || empty( $asset['name'] ) || empty( $asset['browser_download_url'] ) ) {
 				continue;
 			}
-			if ( preg_match( '/^fahrzeugsync.*\.zip$/i', (string) $asset['name'] ) ) {
+			if ( preg_match( '/^eingeparkt.*\.zip$/i', (string) $asset['name'] ) ) {
 				return (string) $asset['browser_download_url'];
 			}
 		}
@@ -429,7 +429,7 @@ class WMDS_Updater {
 	public static function changelog( $notes ) {
 		$notes = trim( (string) $notes );
 		if ( '' === $notes ) {
-			return '<p>' . esc_html__( 'No notes for this version.', 'fahrzeugsync' ) . '</p>';
+			return '<p>' . esc_html__( 'No notes for this version.', 'eingeparkt' ) . '</p>';
 		}
 
 		$notes = wp_kses_post( $notes );

@@ -27,7 +27,7 @@ foreach ( $vehicle->signals() as $wmds_signal ) {
 }
 if ( 'true' === $vehicle->get( 'available_now' ) ) {
 	$wmds_badges[] = array(
-		'label' => __( 'Available now', 'fahrzeugsync' ),
+		'label' => __( 'Available now', 'eingeparkt' ),
 		'type'  => 'positive',
 	);
 }
@@ -111,14 +111,14 @@ $wmds_meta = trim( $vehicle->get( 'category' ) . ' · ' . $vehicle->first_regist
 						<span class="wmds-card__amounts">
 							<span class="wmds-card__amount<?php echo $vehicle->previous_price() ? ' wmds-price--reduced' : ''; ?>"><?php echo esc_html( $vehicle->price() ); ?></span>
 							<?php if ( $vehicle->previous_price() ) : ?>
-								<s class="wmds-price__was"><span class="screen-reader-text"><?php esc_html_e( 'Previous price:', 'fahrzeugsync' ); ?></span> <?php echo esc_html( $vehicle->previous_price() ); ?></s>
+								<s class="wmds-price__was"><span class="screen-reader-text"><?php esc_html_e( 'Previous price:', 'eingeparkt' ); ?></span> <?php echo esc_html( $vehicle->previous_price() ); ?></s>
 							<?php endif; ?>
 						</span>
 						<small><?php echo esc_html( $vehicle->vat_note() ); ?></small>
 					</p>
 				<?php endif; ?>
 				<span class="wmds-card__more">
-					<span class="screen-reader-text"><?php esc_html_e( 'View vehicle', 'fahrzeugsync' ); ?></span>
+					<span class="screen-reader-text"><?php esc_html_e( 'View vehicle', 'eingeparkt' ); ?></span>
 					<?php WMDS_Templates::the_icon( 'arrow-right' ); ?>
 				</span>
 			</div>

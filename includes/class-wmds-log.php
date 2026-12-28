@@ -30,7 +30,7 @@ class WMDS_Log {
 		update_option( self::OPTION, array_slice( $log, 0, self::MAX ), false );
 
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( '[fahrzeugsync] ' . $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- only with WP_DEBUG.
+			error_log( '[eingeparkt] ' . $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- only with WP_DEBUG.
 		}
 	}
 

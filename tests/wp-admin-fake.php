@@ -264,7 +264,7 @@ if ( ! function_exists( 'wp_localize_script' ) ) {
 
 if ( ! function_exists( 'plugin_basename' ) ) {
 	function plugin_basename( $file ) {
-		return 'fahrzeugsync/fahrzeugsync.php';
+		return 'eingeparkt/eingeparkt.php';
 	}
 }
 

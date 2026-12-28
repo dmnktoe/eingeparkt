@@ -25,25 +25,25 @@ class WMDS_Tab_Enquiries {
 		WMDS_Admin_Ui::form_open( 'enquiries' );
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'The form on a vehicle page', 'fahrzeugsync' ); ?></h2>
+			<h2><?php esc_html_e( 'The form on a vehicle page', 'eingeparkt' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'Visitors can send an enquiry directly from the vehicle page. You receive it by e-mail, including the vehicle concerned; it is also stored under Vehicles → Enquiries so that it is retained if the e-mail is not delivered.', 'fahrzeugsync' ); ?>
+				<?php esc_html_e( 'Visitors can send an enquiry directly from the vehicle page. You receive it by e-mail, including the vehicle concerned; it is also stored under Vehicles → Enquiries so that it is retained if the e-mail is not delivered.', 'eingeparkt' ); ?>
 			</p>
 
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Enquiry form', 'fahrzeugsync' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Enquiry form', 'eingeparkt' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="wmds_enquiry_enabled" value="yes"
 								<?php checked( WMDS_Settings::flag( 'enquiry_enabled' ) ); ?>>
-							<?php esc_html_e( 'Show it on every vehicle page', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Show it on every vehicle page', 'eingeparkt' ); ?>
 						</label>
 						<p class="description">
 							<?php
 							printf(
 								/* translators: %s: the shortcode, already marked up. */
-								esc_html__( 'When disabled, the form only appears where %s is inserted.', 'fahrzeugsync' ),
+								esc_html__( 'When disabled, the form only appears where %s is inserted.', 'eingeparkt' ),
 								'<code>[vehicle-enquiry]</code>'
 							);
 							?>
@@ -52,58 +52,58 @@ class WMDS_Tab_Enquiries {
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="wmds_enquiry_recipient"><?php esc_html_e( 'Send to', 'fahrzeugsync' ); ?></label>
+						<label for="wmds_enquiry_recipient"><?php esc_html_e( 'Send to', 'eingeparkt' ); ?></label>
 					</th>
 					<td>
 						<input name="wmds_enquiry_recipient" id="wmds_enquiry_recipient" type="text" class="regular-text"
 							placeholder="<?php echo esc_attr( (string) get_option( 'admin_email' ) ); ?>"
 							value="<?php echo esc_attr( (string) WMDS_Settings::get( 'enquiry_recipient' ) ); ?>">
 						<p class="description">
-							<?php esc_html_e( 'Separate multiple addresses with commas. If empty, the site administrator\'s e-mail address is used.', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Separate multiple addresses with commas. If empty, the site administrator\'s e-mail address is used.', 'eingeparkt' ); ?>
 						</p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Also to the seller', 'fahrzeugsync' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Also to the seller', 'eingeparkt' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="wmds_enquiry_copy_seller" value="yes"
 								<?php checked( WMDS_Settings::flag( 'enquiry_copy_seller' ) ); ?>>
-							<?php esc_html_e( 'Send a copy to the address stored in the feed for this vehicle', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Send a copy to the address stored in the feed for this vehicle', 'eingeparkt' ); ?>
 						</label>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Confirmation', 'fahrzeugsync' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Confirmation', 'eingeparkt' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="wmds_enquiry_autoreply" value="yes"
 								<?php checked( WMDS_Settings::flag( 'enquiry_autoreply' ) ); ?>>
-							<?php esc_html_e( 'Send the enquirer a copy of their message', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Send the enquirer a copy of their message', 'eingeparkt' ); ?>
 						</label>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Keep a record', 'fahrzeugsync' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Keep a record', 'eingeparkt' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="wmds_enquiry_store" value="yes"
 								<?php checked( WMDS_Settings::flag( 'enquiry_store' ) ); ?>>
-							<?php esc_html_e( 'Store every enquiry in the database', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Store every enquiry in the database', 'eingeparkt' ); ?>
 						</label>
 						<p class="description">
-							<?php esc_html_e( 'Without this option, an enquiry exists only as an e-mail. If delivery fails, it is no longer available.', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Without this option, an enquiry exists only as an e-mail. If delivery fails, it is no longer available.', 'eingeparkt' ); ?>
 						</p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="wmds_enquiry_consent"><?php esc_html_e( 'Privacy notice', 'fahrzeugsync' ); ?></label>
+						<label for="wmds_enquiry_consent"><?php esc_html_e( 'Privacy notice', 'eingeparkt' ); ?></label>
 					</th>
 					<td>
 						<textarea name="wmds_enquiry_consent" id="wmds_enquiry_consent" rows="3" class="large-text"><?php echo esc_textarea( (string) WMDS_Settings::get( 'enquiry_consent' ) ); ?></textarea>
 						<p class="description">
-							<?php esc_html_e( 'Displayed next to a checkbox that must be ticked. Leave empty if no consent is required. Links are allowed.', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Displayed next to a checkbox that must be ticked. Leave empty if no consent is required. Links are allowed.', 'eingeparkt' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -112,7 +112,7 @@ class WMDS_Tab_Enquiries {
 
 		<?php self::spam(); ?>
 
-		<?php submit_button( __( 'Save', 'fahrzeugsync' ) ); ?>
+		<?php submit_button( __( 'Save', 'eingeparkt' ) ); ?>
 		</form>
 
 		<?php
@@ -122,28 +122,28 @@ class WMDS_Tab_Enquiries {
 	private static function spam() {
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Spam protection', 'fahrzeugsync' ); ?></h2>
+			<h2><?php esc_html_e( 'Spam protection', 'eingeparkt' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'Every form has a hidden field that only robots fill in and refuses messages sent within seconds of opening the page. What a person types in passes those checks; the lists below catch it. An enquiry recognised as spam is not mailed to anyone, is stored under Vehicles → Enquiries → Spam and deleted after 30 days.', 'fahrzeugsync' ); ?>
+				<?php esc_html_e( 'Every form has a hidden field that only robots fill in and refuses messages sent within seconds of opening the page. What a person types in passes those checks; the lists below catch it. An enquiry recognised as spam is not mailed to anyone, is stored under Vehicles → Enquiries → Spam and deleted after 30 days.', 'eingeparkt' ); ?>
 			</p>
 
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Proof of work', 'fahrzeugsync' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Proof of work', 'eingeparkt' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="wmds_enquiry_challenge" value="yes"
 								<?php checked( WMDS_Settings::flag( 'enquiry_challenge' ) ); ?>>
-							<?php esc_html_e( 'The visitor\'s browser solves a small computing task before the form is sent', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'The visitor\'s browser solves a small computing task before the form is sent', 'eingeparkt' ); ?>
 						</label>
 						<p class="description">
-							<?php esc_html_e( 'Works like ALTCHA, without a puzzle to click and without an external service: nothing leaves the site, no cookie is set. Visitors notice nothing, but the form can then only be sent with JavaScript enabled. Scripts that post the form directly no longer get through.', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Works like ALTCHA, without a puzzle to click and without an external service: nothing leaves the site, no cookie is set. Visitors notice nothing, but the form can then only be sent with JavaScript enabled. Scripts that post the form directly no longer get through.', 'eingeparkt' ); ?>
 						</p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="wmds_enquiry_spam_words"><?php esc_html_e( 'Spam words', 'fahrzeugsync' ); ?></label>
+						<label for="wmds_enquiry_spam_words"><?php esc_html_e( 'Spam words', 'eingeparkt' ); ?></label>
 					</th>
 					<td>
 						<textarea name="wmds_enquiry_spam_words" id="wmds_enquiry_spam_words" rows="4" class="large-text code"><?php echo esc_textarea( (string) WMDS_Settings::get( 'enquiry_spam_words' ) ); ?></textarea>
@@ -151,7 +151,7 @@ class WMDS_Tab_Enquiries {
 							<?php
 							printf(
 								/* translators: %s: the words that are always checked. */
-								esc_html__( 'One word or phrase per line; an enquiry whose name or message contains one is spam. Always checked: %s. A message with three or more links is spam too.', 'fahrzeugsync' ),
+								esc_html__( 'One word or phrase per line; an enquiry whose name or message contains one is spam. Always checked: %s. A message with three or more links is spam too.', 'eingeparkt' ),
 								'<code>' . esc_html( implode( ', ', WMDS_Spam::builtin_words() ) ) . '</code>'
 							);
 							?>
@@ -160,12 +160,12 @@ class WMDS_Tab_Enquiries {
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="wmds_enquiry_blocklist"><?php esc_html_e( 'Blocked senders', 'fahrzeugsync' ); ?></label>
+						<label for="wmds_enquiry_blocklist"><?php esc_html_e( 'Blocked senders', 'eingeparkt' ); ?></label>
 					</th>
 					<td>
 						<textarea name="wmds_enquiry_blocklist" id="wmds_enquiry_blocklist" rows="4" class="large-text code" placeholder="@example.com"><?php echo esc_textarea( (string) WMDS_Settings::get( 'enquiry_blocklist' ) ); ?></textarea>
 						<p class="description">
-							<?php esc_html_e( 'One e-mail address or domain (@example.com) per line. "Mark as spam" adds the sender here: the whole domain for a company address, only the address for providers such as gmail.com or web.de. "Not spam" removes it again.', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'One e-mail address or domain (@example.com) per line. "Mark as spam" adds the sender here: the whole domain for a company address, only the address for providers such as gmail.com or web.de. "Not spam" removes it again.', 'eingeparkt' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -180,14 +180,14 @@ class WMDS_Tab_Enquiries {
 		$undelivered = WMDS_Leads::count_undelivered();
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Received enquiries', 'fahrzeugsync' ); ?></h2>
+			<h2><?php esc_html_e( 'Received enquiries', 'eingeparkt' ); ?></h2>
 			<p>
 				<?php
 				echo esc_html(
 					$new
 						/* translators: %d: number of enquiries not yet answered. */
-						? sprintf( _n( '%d enquiry has not been answered yet.', '%d enquiries have not been answered yet.', $new, 'fahrzeugsync' ), $new )
-						: __( 'All enquiries have been answered.', 'fahrzeugsync' )
+						? sprintf( _n( '%d enquiry has not been answered yet.', '%d enquiries have not been answered yet.', $new, 'eingeparkt' ), $new )
+						: __( 'All enquiries have been answered.', 'eingeparkt' )
 				);
 				?>
 			</p>
@@ -195,7 +195,7 @@ class WMDS_Tab_Enquiries {
 				<p class="wmds-lead-undelivered">
 					<?php
 					/* translators: %d: number of unanswered enquiries whose e-mail did not go out. */
-					echo esc_html( sprintf( __( 'Not sent by e-mail: %d', 'fahrzeugsync' ), $undelivered ) );
+					echo esc_html( sprintf( __( 'Not sent by e-mail: %d', 'eingeparkt' ), $undelivered ) );
 					?>
 				</p>
 			<?php endif; ?>
@@ -203,22 +203,22 @@ class WMDS_Tab_Enquiries {
 				<p class="description">
 					<?php
 					/* translators: %d: number of enquiries kept as spam. */
-					echo esc_html( sprintf( _n( '%d enquiry is kept as spam.', '%d enquiries are kept as spam.', $spam, 'fahrzeugsync' ), $spam ) );
+					echo esc_html( sprintf( _n( '%d enquiry is kept as spam.', '%d enquiries are kept as spam.', $spam, 'eingeparkt' ), $spam ) );
 					?>
 				</p>
 			<?php endif; ?>
 			<p>
 				<a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=' . WMDS_Leads::CPT ) ); ?>">
-					<?php esc_html_e( 'Open the enquiries', 'fahrzeugsync' ); ?>
+					<?php esc_html_e( 'Open the enquiries', 'eingeparkt' ); ?>
 				</a>
 				<?php if ( $undelivered ) : ?>
 					<a class="button" href="<?php echo esc_url( WMDS_Leads::view_url( WMDS_Leads::VIEW_UNDELIVERED ) ); ?>">
-						<?php esc_html_e( 'Not delivered', 'fahrzeugsync' ); ?>
+						<?php esc_html_e( 'Not delivered', 'eingeparkt' ); ?>
 					</a>
 				<?php endif; ?>
 				<?php if ( $spam ) : ?>
 					<a class="button" href="<?php echo esc_url( WMDS_Leads::view_url( WMDS_Leads::VIEW_SPAM ) ); ?>">
-						<?php esc_html_e( 'Spam', 'fahrzeugsync' ); ?>
+						<?php esc_html_e( 'Spam', 'eingeparkt' ); ?>
 					</a>
 				<?php endif; ?>
 			</p>
@@ -233,7 +233,7 @@ class WMDS_Tab_Enquiries {
 		$failure   = WMDS_Smtp::failure();
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Mail delivery', 'fahrzeugsync' ); ?></h2>
+			<h2><?php esc_html_e( 'Mail delivery', 'eingeparkt' ); ?></h2>
 
 			<p class="wmds-requirement-summary <?php echo $sound ? 'wmds-requirement-ok' : 'wmds-requirement-warn'; ?>">
 				<span class="wmds-requirement-badge <?php echo $sound ? 'wmds-requirement-ok' : 'wmds-requirement-warn'; ?>">
@@ -243,14 +243,14 @@ class WMDS_Tab_Enquiries {
 			</p>
 
 			<p class="description">
-				<?php esc_html_e( 'Enquiries and alerts are sent with wp_mail(). Without an SMTP plugin this means PHP mail(): no authentication, a sender address chosen by the server, and no confirmation that a message was delivered. Enquiries may therefore end up in spam folders unnoticed.', 'fahrzeugsync' ); ?>
+				<?php esc_html_e( 'Enquiries and alerts are sent with wp_mail(). Without an SMTP plugin this means PHP mail(): no authentication, a sender address chosen by the server, and no confirmation that a message was delivered. Enquiries may therefore end up in spam folders unnoticed.', 'eingeparkt' ); ?>
 			</p>
 
 			<?php if ( $failure ) : ?>
 				<table class="widefat striped wmds-table">
 					<tbody>
 						<tr>
-							<td><?php esc_html_e( 'Last mail error', 'fahrzeugsync' ); ?></td>
+							<td><?php esc_html_e( 'Last mail error', 'eingeparkt' ); ?></td>
 							<td>
 								<?php echo esc_html( $failure['message'] ); ?>
 								<p class="description">
@@ -261,25 +261,25 @@ class WMDS_Tab_Enquiries {
 					</tbody>
 				</table>
 				<p class="description">
-					<?php esc_html_e( 'Recorded for all e-mails sent by this site, not only those of the plugin. The notice is removed automatically once an e-mail has been sent successfully.', 'fahrzeugsync' ); ?>
+					<?php esc_html_e( 'Recorded for all e-mails sent by this site, not only those of the plugin. The notice is removed automatically once an e-mail has been sent successfully.', 'eingeparkt' ); ?>
 				</p>
 			<?php endif; ?>
 
 			<p>
-				<?php WMDS_Admin_Ui::action_button( 'test-mail', __( 'Send a test mail', 'fahrzeugsync' ), 'secondary', '', 'enquiries' ); ?>
+				<?php WMDS_Admin_Ui::action_button( 'test-mail', __( 'Send a test mail', 'eingeparkt' ), 'secondary', '', 'enquiries' ); ?>
 			</p>
 			<p class="description">
 				<?php
 				printf(
 					/* translators: %s: the addresses enquiries are sent to. */
-					esc_html__( 'Enquiries: %s', 'fahrzeugsync' ),
+					esc_html__( 'Enquiries: %s', 'eingeparkt' ),
 					'<strong>' . esc_html( implode( ', ', WMDS_Lead_Mail::recipients() ) ) . '</strong>'
 				);
 				if ( WMDS_Alerts::enabled() ) {
 					echo '<br>';
 					printf(
 						/* translators: %s: the addresses sync alerts are sent to. */
-						esc_html__( 'Sync alerts: %s', 'fahrzeugsync' ),
+						esc_html__( 'Sync alerts: %s', 'eingeparkt' ),
 						'<strong>' . esc_html( implode( ', ', WMDS_Alerts::recipients() ) ) . '</strong>'
 					);
 				}

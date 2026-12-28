@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WMDS_Templates {
 	const HANDLE = 'wmds';
 
-	const SUBDIR = 'fahrzeugsync';
+	const SUBDIR = 'eingeparkt';
 
 	/** @var string[] */
 	private static $tags = array( 'vehicles' );

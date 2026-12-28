@@ -35,7 +35,7 @@ class WMDS_Blocks {
 
 		$categories[] = array(
 			'slug'  => self::CATEGORY,
-			'title' => 'fahrzeugsync',
+			'title' => 'eingeparkt',
 			'icon'  => 'car',
 		);
 
@@ -65,7 +65,7 @@ class WMDS_Blocks {
 		);
 
 		if ( function_exists( 'wp_set_script_translations' ) ) {
-			wp_set_script_translations( self::HANDLE, 'fahrzeugsync', WMDS_DIR . 'languages' );
+			wp_set_script_translations( self::HANDLE, 'eingeparkt', WMDS_DIR . 'languages' );
 		}
 
 		foreach ( self::definitions() as $name => $definition ) {
@@ -94,8 +94,8 @@ class WMDS_Blocks {
 	public static function definitions() {
 		return array(
 			'wmds/vehicles'        => array(
-				'title'       => __( 'Vehicles', 'fahrzeugsync' ),
-				'description' => __( 'A list of vehicles from the synced inventory.', 'fahrzeugsync' ),
+				'title'       => __( 'Vehicles', 'eingeparkt' ),
+				'description' => __( 'A list of vehicles from the synced inventory.', 'eingeparkt' ),
 				'icon'        => 'car',
 				'keywords'    => array( 'vehicle', 'inventory', 'mobile.de', 'cars' ),
 				'attributes'  => array(
@@ -135,8 +135,8 @@ class WMDS_Blocks {
 				'render'      => array( __CLASS__, 'render_vehicles' ),
 			),
 			'wmds/vehicle-filter'  => array(
-				'title'       => __( 'Vehicle filter', 'fahrzeugsync' ),
-				'description' => __( 'Filter controls for the vehicle inventory.', 'fahrzeugsync' ),
+				'title'       => __( 'Vehicle filter', 'eingeparkt' ),
+				'description' => __( 'Filter controls for the vehicle inventory.', 'eingeparkt' ),
 				'icon'        => 'filter',
 				'keywords'    => array( 'filter', 'facets', 'search' ),
 				'attributes'  => array(
@@ -160,8 +160,8 @@ class WMDS_Blocks {
 				'render'      => array( __CLASS__, 'render_filter' ),
 			),
 			'wmds/vehicle-count'   => array(
-				'title'       => __( 'Vehicle count', 'fahrzeugsync' ),
-				'description' => __( 'Number of vehicles remaining with the current filters.', 'fahrzeugsync' ),
+				'title'       => __( 'Vehicle count', 'eingeparkt' ),
+				'description' => __( 'Number of vehicles remaining with the current filters.', 'eingeparkt' ),
 				'icon'        => 'editor-ol',
 				'keywords'    => array( 'count', 'number' ),
 				'attributes'  => array(
@@ -173,8 +173,8 @@ class WMDS_Blocks {
 				'render'      => array( __CLASS__, 'render_count' ),
 			),
 			'wmds/vehicle-enquiry' => array(
-				'title'       => __( 'Vehicle enquiry', 'fahrzeugsync' ),
-				'description' => __( 'An enquiry form for a vehicle.', 'fahrzeugsync' ),
+				'title'       => __( 'Vehicle enquiry', 'eingeparkt' ),
+				'description' => __( 'An enquiry form for a vehicle.', 'eingeparkt' ),
 				'icon'        => 'email',
 				'keywords'    => array( 'enquiry', 'form', 'contact' ),
 				'attributes'  => array(

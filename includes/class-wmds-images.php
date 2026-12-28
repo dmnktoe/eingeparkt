@@ -178,7 +178,7 @@ class WMDS_Images {
 		$tmp = download_url( $image['url'], 30 );
 		if ( is_wp_error( $tmp ) ) {
 			/* translators: 1: image address, 2: the error message. */
-			WMDS_Log::problem( sprintf( __( 'Image could not be downloaded: %1$s (%2$s)', 'fahrzeugsync' ), $image['url'], $tmp->get_error_message() ) );
+			WMDS_Log::problem( sprintf( __( 'Image could not be downloaded: %1$s (%2$s)', 'eingeparkt' ), $image['url'], $tmp->get_error_message() ) );
 
 			return 0;
 		}
@@ -195,7 +195,7 @@ class WMDS_Images {
 			}
 
 			/* translators: 1: image address, 2: the error message. */
-			WMDS_Log::problem( sprintf( __( 'Image could not be stored: %1$s (%2$s)', 'fahrzeugsync' ), $image['url'], $attachment->get_error_message() ) );
+			WMDS_Log::problem( sprintf( __( 'Image could not be stored: %1$s (%2$s)', 'eingeparkt' ), $image['url'], $attachment->get_error_message() ) );
 
 			return 0;
 		}

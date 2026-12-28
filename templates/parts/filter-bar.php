@@ -50,7 +50,7 @@ foreach ( array_keys( $wmds_secondary ) as $wmds_key ) {
 $wmds_chips = WMDS_Facets::chips( $wmds_selection );
 
 $wmds_panel = wp_unique_id( 'wmds-facets-' );
-$wmds_title = ( '' !== $wmds_heading ) ? $wmds_heading : __( 'Filters', 'fahrzeugsync' );
+$wmds_title = ( '' !== $wmds_heading ) ? $wmds_heading : __( 'Filters', 'eingeparkt' );
 
 /**
  * @param string $key
@@ -73,7 +73,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 				<?php WMDS_Templates::the_icon( 'search' ); ?>
 				<input type="search" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>"
 					value="<?php echo esc_attr( is_string( $value ) ? $value : '' ); ?>"
-					placeholder="<?php esc_attr_e( 'Make, model, keyword', 'fahrzeugsync' ); ?>">
+					placeholder="<?php esc_attr_e( 'Make, model, keyword', 'eingeparkt' ); ?>">
 			</span>
 		</div>
 		<?php
@@ -132,7 +132,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 
 			<div class="wmds-range__inputs">
 				<label>
-					<span class="screen-reader-text"><?php esc_html_e( 'from', 'fahrzeugsync' ); ?></span>
+					<span class="screen-reader-text"><?php esc_html_e( 'from', 'eingeparkt' ); ?></span>
 					<input type="number" inputmode="numeric" data-wmds-range-input="min"
 						name="<?php echo esc_attr( $name . '_min' ); ?>"
 						step="any"
@@ -141,7 +141,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 				</label>
 				<span class="wmds-range__dash" aria-hidden="true">–</span>
 				<label>
-					<span class="screen-reader-text"><?php esc_html_e( 'up to', 'fahrzeugsync' ); ?></span>
+					<span class="screen-reader-text"><?php esc_html_e( 'up to', 'eingeparkt' ); ?></span>
 					<input type="number" inputmode="numeric" data-wmds-range-input="max"
 						name="<?php echo esc_attr( $name . '_max' ); ?>"
 						step="any"
@@ -184,7 +184,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 					<img class="wmds-select__logo" src="<?php echo esc_url( $current ); ?>" alt="" width="24" height="24" decoding="async"<?php echo $current ? '' : ' hidden'; ?>>
 				<?php endif; ?>
 				<select id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>">
-					<option value=""><?php esc_html_e( 'Any', 'fahrzeugsync' ); ?></option>
+					<option value=""><?php esc_html_e( 'Any', 'eingeparkt' ); ?></option>
 					<?php foreach ( $choices as $choice => $total ) : ?>
 						<option value="<?php echo esc_attr( $choice ); ?>"<?php echo isset( $logos[ (string) $choice ] ) ? ' data-logo="' . esc_url( $logos[ (string) $choice ] ) . '"' : ''; ?> <?php selected( in_array( (string) $choice, $chosen, true ) ); ?>>
 							<?php echo esc_html( $counts ? sprintf( '%s (%s)', $choice, number_format_i18n( $total ) ) : $choice ); ?>
@@ -206,7 +206,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 			<?php if ( $radio ) : ?>
 				<label class="wmds-pill">
 					<input type="radio" name="<?php echo esc_attr( $name ); ?>" value="" <?php checked( null === $value ); ?>>
-					<span class="wmds-pill__text"><?php esc_html_e( 'Any', 'fahrzeugsync' ); ?></span>
+					<span class="wmds-pill__text"><?php esc_html_e( 'Any', 'eingeparkt' ); ?></span>
 				</label>
 			<?php endif; ?>
 
@@ -270,7 +270,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 			<h2 class="wmds-facets__sheet-title" id="<?php echo esc_attr( $wmds_panel . '-title' ); ?>"><?php echo esc_html( $wmds_title ); ?></h2>
 			<button type="button" class="wmds-facets__close" data-wmds-facets-close>
 				<?php WMDS_Templates::the_icon( 'close' ); ?>
-				<span class="screen-reader-text"><?php esc_html_e( 'Close filters', 'fahrzeugsync' ); ?></span>
+				<span class="screen-reader-text"><?php esc_html_e( 'Close filters', 'eingeparkt' ); ?></span>
 			</button>
 		</div>
 
@@ -303,7 +303,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 				<details class="wmds-facets__more" data-wmds-facets-more <?php echo ( $wmds_open || 'sidebar' === $wmds_layout || ! $wmds_primary ) ? 'open' : ''; ?>>
 					<summary class="wmds-facets__toggle">
 						<?php WMDS_Templates::the_icon( 'sliders' ); ?>
-						<span><?php esc_html_e( 'More filters', 'fahrzeugsync' ); ?></span>
+						<span><?php esc_html_e( 'More filters', 'eingeparkt' ); ?></span>
 						<?php if ( $wmds_open ) : ?>
 							<span class="wmds-facets__badge"><?php echo esc_html( number_format_i18n( $wmds_open ) ); ?></span>
 						<?php endif; ?>
@@ -321,7 +321,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 
 			<div class="wmds-facets__actions">
 				<div class="wmds-facet wmds-facet--sort">
-					<label class="wmds-facet__label" for="<?php echo esc_attr( $wmds_panel . '-sort' ); ?>"><?php esc_html_e( 'Sort by', 'fahrzeugsync' ); ?></label>
+					<label class="wmds-facet__label" for="<?php echo esc_attr( $wmds_panel . '-sort' ); ?>"><?php esc_html_e( 'Sort by', 'eingeparkt' ); ?></label>
 					<span class="wmds-select">
 						<select id="<?php echo esc_attr( $wmds_panel . '-sort' ); ?>" name="<?php echo esc_attr( WMDS_Facets::PREFIX . 'sort' ); ?>">
 							<?php foreach ( WMDS_Facets::sorts() as $wmds_sort_key => $wmds_sort ) : ?>
@@ -337,12 +337,12 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 				<div class="wmds-facets__buttons">
 					<?php if ( $wmds_chips ) : ?>
 						<a class="wmds-button wmds-button--quiet" href="<?php echo esc_url( WMDS_Facets::base_url() ); ?>">
-							<?php esc_html_e( 'Reset', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Reset', 'eingeparkt' ); ?>
 						</a>
 					<?php endif; ?>
 
 					<button type="submit" class="wmds-button wmds-button--primary" data-wmds-facets-submit>
-						<?php esc_html_e( 'Show vehicles', 'fahrzeugsync' ); ?>
+						<?php esc_html_e( 'Show vehicles', 'eingeparkt' ); ?>
 					</button>
 				</div>
 			</div>
@@ -358,7 +358,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 						<span class="wmds-chip__label"><?php echo esc_html( $wmds_chip['label'] ); ?>:</span>
 						<span class="wmds-chip__value"><?php echo esc_html( $wmds_chip['value'] ); ?></span>
 						<span class="wmds-chip__remove" aria-hidden="true">×</span>
-						<span class="screen-reader-text"><?php esc_html_e( 'Remove this filter', 'fahrzeugsync' ); ?></span>
+						<span class="screen-reader-text"><?php esc_html_e( 'Remove this filter', 'eingeparkt' ); ?></span>
 					</a>
 				</li>
 			<?php endforeach; ?>

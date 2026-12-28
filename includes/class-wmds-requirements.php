@@ -51,20 +51,20 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'php',
-			__( 'Platform', 'fahrzeugsync' ),
-			__( 'PHP version', 'fahrzeugsync' ),
+			__( 'Platform', 'eingeparkt' ),
+			__( 'PHP version', 'eingeparkt' ),
 			$php,
 			$too_old ? self::FAIL : ( $unpatched ? self::WARN : self::OK ),
 			$too_old
 				? sprintf(
 					/* translators: %s: minimum PHP version. */
-					__( 'The plugin needs at least PHP %s.', 'fahrzeugsync' ),
+					__( 'The plugin needs at least PHP %s.', 'eingeparkt' ),
 					self::MIN_PHP
 				)
 				: ( $unpatched
 					? sprintf(
 						/* translators: %s: oldest PHP version still receiving security fixes. */
-						__( 'This PHP version no longer receives security updates. Please ask your host for PHP %s or later.', 'fahrzeugsync' ),
+						__( 'This PHP version no longer receives security updates. Please ask your host for PHP %s or later.', 'eingeparkt' ),
 						self::SUPPORTED_PHP
 					)
 					: '' )
@@ -75,14 +75,14 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'wp',
-			__( 'Platform', 'fahrzeugsync' ),
-			__( 'WordPress version', 'fahrzeugsync' ),
+			__( 'Platform', 'eingeparkt' ),
+			__( 'WordPress version', 'eingeparkt' ),
 			$wp,
 			$wp_old ? self::FAIL : self::OK,
 			$wp_old
 				? sprintf(
 					/* translators: %s: minimum WordPress version. */
-					__( 'The plugin needs at least WordPress %s.', 'fahrzeugsync' ),
+					__( 'The plugin needs at least WordPress %s.', 'eingeparkt' ),
 					self::MIN_WP
 				)
 				: ''
@@ -94,10 +94,10 @@ class WMDS_Requirements {
 	/** @return array */
 	private static function extensions() {
 		$extensions = array(
-			'json'     => array( self::FAIL, __( 'Required to process the API responses.', 'fahrzeugsync' ) ),
-			'openssl'  => array( self::FAIL, __( 'Needed for the HTTPS calls to mobile.de.', 'fahrzeugsync' ) ),
-			'curl'     => array( self::WARN, __( 'Without this extension, WordPress uses PHP streams, which is slower.', 'fahrzeugsync' ) ),
-			'mbstring' => array( self::WARN, __( 'Without this extension, umlauts in descriptions may be corrupted when text is shortened.', 'fahrzeugsync' ) ),
+			'json'     => array( self::FAIL, __( 'Required to process the API responses.', 'eingeparkt' ) ),
+			'openssl'  => array( self::FAIL, __( 'Needed for the HTTPS calls to mobile.de.', 'eingeparkt' ) ),
+			'curl'     => array( self::WARN, __( 'Without this extension, WordPress uses PHP streams, which is slower.', 'eingeparkt' ) ),
+			'mbstring' => array( self::WARN, __( 'Without this extension, umlauts in descriptions may be corrupted when text is shortened.', 'eingeparkt' ) ),
 		);
 
 		$checks = array();
@@ -108,9 +108,9 @@ class WMDS_Requirements {
 			$loaded   = extension_loaded( $name );
 			$checks[] = self::check(
 				'ext-' . $name,
-				__( 'PHP extensions', 'fahrzeugsync' ),
+				__( 'PHP extensions', 'eingeparkt' ),
 				$name,
-				$loaded ? __( 'available', 'fahrzeugsync' ) : __( 'missing', 'fahrzeugsync' ),
+				$loaded ? __( 'available', 'eingeparkt' ) : __( 'missing', 'eingeparkt' ),
 				$loaded ? self::OK : $level,
 				$loaded ? '' : $hint
 			);
@@ -120,13 +120,13 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'image-editor',
-			__( 'PHP extensions', 'fahrzeugsync' ),
-			__( 'Image processing', 'fahrzeugsync' ),
+			__( 'PHP extensions', 'eingeparkt' ),
+			__( 'Image processing', 'eingeparkt' ),
 			$editor
 				? ( extension_loaded( 'imagick' ) ? 'Imagick' : 'GD' )
-				: __( 'missing', 'fahrzeugsync' ),
+				: __( 'missing', 'eingeparkt' ),
 			$editor ? self::OK : self::FAIL,
-			$editor ? '' : __( 'Without GD or Imagick, WordPress cannot make the thumbnail sizes for vehicle images.', 'fahrzeugsync' )
+			$editor ? '' : __( 'Without GD or Imagick, WordPress cannot make the thumbnail sizes for vehicle images.', 'eingeparkt' )
 		);
 
 		return $checks;
@@ -141,28 +141,28 @@ class WMDS_Requirements {
 
 		if ( 0 === $execution ) {
 			$status = self::OK;
-			$value  = __( 'no limit', 'fahrzeugsync' );
+			$value  = __( 'no limit', 'eingeparkt' );
 			$hint   = '';
 		} elseif ( $execution >= self::WANTED_EXECUTION || $liftable ) {
 			$status = self::OK;
 			$value  = $execution . ' s';
 			$hint   = $liftable && $execution < self::WANTED_EXECUTION
-				? __( 'Low, but the plugin can increase it for the duration of a run.', 'fahrzeugsync' )
+				? __( 'Low, but the plugin can increase it for the duration of a run.', 'eingeparkt' )
 				: '';
 		} else {
 			$status = self::WARN;
 			$value  = $execution . ' s';
 			$hint   = sprintf(
 				/* translators: %d: seconds of execution time worth having. */
-				__( 'set_time_limit() is disabled on this server. A run is therefore interrupted after a few vehicles and continued in the next one. With %d seconds, a complete batch can be processed in one run.', 'fahrzeugsync' ),
+				__( 'set_time_limit() is disabled on this server. A run is therefore interrupted after a few vehicles and continued in the next one. With %d seconds, a complete batch can be processed in one run.', 'eingeparkt' ),
 				self::WANTED_EXECUTION
 			);
 		}
 
 		$checks[] = self::check(
 			'execution-time',
-			__( 'Limits', 'fahrzeugsync' ),
-			__( 'Execution time', 'fahrzeugsync' ),
+			__( 'Limits', 'eingeparkt' ),
+			__( 'Execution time', 'eingeparkt' ),
 			$value,
 			$status,
 			$hint
@@ -173,13 +173,13 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'memory',
-			__( 'Limits', 'fahrzeugsync' ),
-			__( 'Memory limit', 'fahrzeugsync' ),
-			$memory > 0 ? size_format( $memory ) : __( 'no limit', 'fahrzeugsync' ),
+			__( 'Limits', 'eingeparkt' ),
+			__( 'Memory limit', 'eingeparkt' ),
+			$memory > 0 ? size_format( $memory ) : __( 'no limit', 'eingeparkt' ),
 			$enough ? self::OK : self::WARN,
 			$enough ? '' : sprintf(
 				/* translators: %s: recommended memory limit. */
-				__( 'Below %s, there may not be enough memory to resize large vehicle photos.', 'fahrzeugsync' ),
+				__( 'Below %s, there may not be enough memory to resize large vehicle photos.', 'eingeparkt' ),
 				size_format( self::WANTED_MEMORY )
 			)
 		);
@@ -196,11 +196,11 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'uploads',
-			__( 'WordPress', 'fahrzeugsync' ),
-			__( 'Uploads folder', 'fahrzeugsync' ),
-			$writable ? __( 'writable', 'fahrzeugsync' ) : __( 'not writable', 'fahrzeugsync' ),
+			__( 'WordPress', 'eingeparkt' ),
+			__( 'Uploads folder', 'eingeparkt' ),
+			$writable ? __( 'writable', 'eingeparkt' ) : __( 'not writable', 'eingeparkt' ),
 			$writable ? self::OK : self::FAIL,
-			$writable ? '' : __( 'Vehicle images are stored in the media library, which requires write access.', 'fahrzeugsync' )
+			$writable ? '' : __( 'Vehicle images are stored in the media library, which requires write access.', 'eingeparkt' )
 		);
 
 		$permalinks = (string) get_option( 'permalink_structure', '' );
@@ -208,19 +208,19 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'permalinks',
-			__( 'WordPress', 'fahrzeugsync' ),
-			__( 'Permalinks', 'fahrzeugsync' ),
-			$pretty ? __( 'pretty', 'fahrzeugsync' ) : __( 'plain', 'fahrzeugsync' ),
+			__( 'WordPress', 'eingeparkt' ),
+			__( 'Permalinks', 'eingeparkt' ),
+			$pretty ? __( 'pretty', 'eingeparkt' ) : __( 'plain', 'eingeparkt' ),
 			$pretty ? self::OK : self::WARN,
-			$pretty ? '' : __( 'Vehicle pages work without it, but their addresses remain numeric.', 'fahrzeugsync' )
+			$pretty ? '' : __( 'Vehicle pages work without it, but their addresses remain numeric.', 'eingeparkt' )
 		);
 
 		$rewrite = self::rewrite();
 
 		$checks[] = self::check(
 			'rewrite',
-			__( 'WordPress', 'fahrzeugsync' ),
-			__( 'URL rewriting', 'fahrzeugsync' ),
+			__( 'WordPress', 'eingeparkt' ),
+			__( 'URL rewriting', 'eingeparkt' ),
 			$rewrite['value'],
 			$rewrite['status'],
 			$rewrite['hint']
@@ -230,13 +230,13 @@ class WMDS_Requirements {
 
 		$checks[] = self::check(
 			'cron',
-			__( 'WordPress', 'fahrzeugsync' ),
-			__( 'WP-Cron', 'fahrzeugsync' ),
-			$cron_off ? __( 'disabled', 'fahrzeugsync' ) : __( 'enabled', 'fahrzeugsync' ),
+			__( 'WordPress', 'eingeparkt' ),
+			__( 'WP-Cron', 'eingeparkt' ),
+			$cron_off ? __( 'disabled', 'eingeparkt' ) : __( 'enabled', 'eingeparkt' ),
 			self::OK,
 			$cron_off
-				? __( 'The recommended setting, as long as a system cron calls wp-cron.php regularly.', 'fahrzeugsync' )
-				: __( 'Runs are triggered by page views and are delayed on sites with little traffic.', 'fahrzeugsync' )
+				? __( 'The recommended setting, as long as a system cron calls wp-cron.php regularly.', 'eingeparkt' )
+				: __( 'Runs are triggered by page views and are delayed on sites with little traffic.', 'eingeparkt' )
 		);
 
 		$checks[] = self::outbound();
@@ -250,24 +250,24 @@ class WMDS_Requirements {
 			return array(
 				'value'  => 'nginx',
 				'status' => self::OK,
-				'hint'   => __( 'URL rewriting is handled by the server configuration.', 'fahrzeugsync' ),
+				'hint'   => __( 'URL rewriting is handled by the server configuration.', 'eingeparkt' ),
 			);
 		}
 
 		if ( ! function_exists( 'apache_get_modules' ) ) {
 			return array(
-				'value'  => __( 'not detectable', 'fahrzeugsync' ),
+				'value'  => __( 'not detectable', 'eingeparkt' ),
 				'status' => self::OK,
-				'hint'   => __( 'The server does not report its modules. If vehicle pages open, URL rewriting works.', 'fahrzeugsync' ),
+				'hint'   => __( 'The server does not report its modules. If vehicle pages open, URL rewriting works.', 'eingeparkt' ),
 			);
 		}
 
 		$loaded = in_array( 'mod_rewrite', apache_get_modules(), true );
 
 		return array(
-			'value'  => $loaded ? __( 'mod_rewrite active', 'fahrzeugsync' ) : __( 'mod_rewrite missing', 'fahrzeugsync' ),
+			'value'  => $loaded ? __( 'mod_rewrite active', 'eingeparkt' ) : __( 'mod_rewrite missing', 'eingeparkt' ),
 			'status' => $loaded ? self::OK : self::WARN,
-			'hint'   => $loaded ? '' : __( 'Without this module, pretty permalinks for vehicle pages do not work.', 'fahrzeugsync' ),
+			'hint'   => $loaded ? '' : __( 'Without this module, pretty permalinks for vehicle pages do not work.', 'eingeparkt' ),
 		);
 	}
 
@@ -284,14 +284,14 @@ class WMDS_Requirements {
 
 		return self::check(
 			'outbound',
-			__( 'WordPress', 'fahrzeugsync' ),
-			__( 'Outbound requests', 'fahrzeugsync' ),
-			$blocked ? __( 'blocked', 'fahrzeugsync' ) : __( 'allowed', 'fahrzeugsync' ),
+			__( 'WordPress', 'eingeparkt' ),
+			__( 'Outbound requests', 'eingeparkt' ),
+			$blocked ? __( 'blocked', 'eingeparkt' ) : __( 'allowed', 'eingeparkt' ),
 			$blocked ? self::FAIL : self::OK,
 			$blocked
 				? sprintf(
 					/* translators: %s: comma-separated list of host names. */
-					__( 'WP_HTTP_BLOCK_EXTERNAL is set and these hosts are not in WP_ACCESSIBLE_HOSTS: %s', 'fahrzeugsync' ),
+					__( 'WP_HTTP_BLOCK_EXTERNAL is set and these hosts are not in WP_ACCESSIBLE_HOSTS: %s', 'eingeparkt' ),
 					implode( ', ', $blocked )
 				)
 				: ''

@@ -95,13 +95,13 @@ class WMDS_Vehicle {
 
 		if ( $this->is_new() ) {
 			$signals[] = array(
-				'label' => __( 'Just arrived', 'fahrzeugsync' ),
+				'label' => __( 'Just arrived', 'eingeparkt' ),
 				'type'  => 'new',
 			);
 		}
 		if ( '' !== $this->previous_price() ) {
 			$signals[] = array(
-				'label' => __( 'Price reduced', 'fahrzeugsync' ),
+				'label' => __( 'Price reduced', 'eingeparkt' ),
 				'type'  => 'reduced',
 			);
 		}
@@ -143,16 +143,16 @@ class WMDS_Vehicle {
 	/** @return string */
 	public function vat_note() {
 		if ( 'false' === $this->get( 'vatable' ) ) {
-			return __( 'VAT not reclaimable', 'fahrzeugsync' );
+			return __( 'VAT not reclaimable', 'eingeparkt' );
 		}
 		$rate = $this->get( 'vat_rate' );
 
 		if ( '' === $rate ) {
-			return __( 'incl. VAT', 'fahrzeugsync' );
+			return __( 'incl. VAT', 'eingeparkt' );
 		}
 
 		/* translators: %s: VAT rate as a number, e.g. 19. */
-		return sprintf( __( 'incl. %s%% VAT', 'fahrzeugsync' ), self::plain_rate( $rate ) );
+		return sprintf( __( 'incl. %s%% VAT', 'eingeparkt' ), self::plain_rate( $rate ) );
 	}
 
 	/**
@@ -176,7 +176,7 @@ class WMDS_Vehicle {
 		}
 
 		/* translators: %s: mileage, already formatted with separators. */
-		return sprintf( __( '%s km', 'fahrzeugsync' ), $this->get( 'mileage' ) );
+		return sprintf( __( '%s km', 'eingeparkt' ), $this->get( 'mileage' ) );
 	}
 
 	/** @return string */
@@ -187,7 +187,7 @@ class WMDS_Vehicle {
 		}
 
 		/* translators: 1: power in kilowatts, 2: the same power in metric horsepower. */
-		return sprintf( __( '%1$d kW (%2$d hp)', 'fahrzeugsync' ), $kw, (int) round( $kw * 1.35962 ) );
+		return sprintf( __( '%1$d kW (%2$d hp)', 'eingeparkt' ), $kw, (int) round( $kw * 1.35962 ) );
 	}
 
 	/** @return string */
@@ -216,7 +216,7 @@ class WMDS_Vehicle {
 	public function inspection() {
 		if ( $this->has( 'nextInspection' ) ) {
 			/* translators: %s: expiry month and year, e.g. 11.2027. */
-			return sprintf( __( 'Inspection valid until %s', 'fahrzeugsync' ), self::month( $this->get( 'nextInspection' ) ) );
+			return sprintf( __( 'Inspection valid until %s', 'eingeparkt' ), self::month( $this->get( 'nextInspection' ) ) );
 		}
 
 		return $this->get( 'newHuAu' );
@@ -230,7 +230,7 @@ class WMDS_Vehicle {
 	/** @return string */
 	public function availability_note() {
 		if ( 'true' === $this->get( 'available_now' ) ) {
-			return __( 'Available immediately', 'fahrzeugsync' );
+			return __( 'Available immediately', 'eingeparkt' );
 		}
 
 		$from = $this->availability();
@@ -239,7 +239,7 @@ class WMDS_Vehicle {
 		}
 
 		/* translators: %s: a date, e.g. 01.09.2026. */
-		return sprintf( __( 'Available from %s', 'fahrzeugsync' ), $from );
+		return sprintf( __( 'Available from %s', 'eingeparkt' ), $from );
 	}
 
 	/** @return array<string, string> */
@@ -255,11 +255,11 @@ class WMDS_Vehicle {
 	/** @return array<string, array{label:string,value:string}> */
 	public function facts() {
 		$facts = array(
-			'mileage'      => array( __( 'Mileage', 'fahrzeugsync' ), $this->mileage() ),
-			'registration' => array( __( 'First registration', 'fahrzeugsync' ), $this->first_registration() ),
-			'power'        => array( __( 'Power', 'fahrzeugsync' ), $this->power() ),
-			'gearbox'      => array( __( 'Transmission', 'fahrzeugsync' ), $this->get( 'gearbox' ) ),
-			'fuel'         => array( __( 'Fuel', 'fahrzeugsync' ), $this->get( 'fuel' ) ),
+			'mileage'      => array( __( 'Mileage', 'eingeparkt' ), $this->mileage() ),
+			'registration' => array( __( 'First registration', 'eingeparkt' ), $this->first_registration() ),
+			'power'        => array( __( 'Power', 'eingeparkt' ), $this->power() ),
+			'gearbox'      => array( __( 'Transmission', 'eingeparkt' ), $this->get( 'gearbox' ) ),
+			'fuel'         => array( __( 'Fuel', 'eingeparkt' ), $this->get( 'fuel' ) ),
 		);
 
 		$out = array();
@@ -286,39 +286,39 @@ class WMDS_Vehicle {
 	 */
 	public function specifications( $with_energy = true ) {
 		$groups = array(
-			__( 'Vehicle', 'fahrzeugsync' )               => array(
-				__( 'Body type', 'fahrzeugsync' )          => $this->get( 'category' ),
-				__( 'Condition', 'fahrzeugsync' )          => $this->get( 'condition' ),
-				__( 'First registration', 'fahrzeugsync' ) => $this->first_registration(),
-				__( 'Model year', 'fahrzeugsync' )         => $this->get( 'construction-year' ),
-				__( 'Mileage', 'fahrzeugsync' )            => $this->mileage(),
-				__( 'Previous owners', 'fahrzeugsync' )    => $this->get( 'owners' ),
-				__( 'Inspection', 'fahrzeugsync' )         => $this->inspection(),
+			__( 'Vehicle', 'eingeparkt' )               => array(
+				__( 'Body type', 'eingeparkt' )          => $this->get( 'category' ),
+				__( 'Condition', 'eingeparkt' )          => $this->get( 'condition' ),
+				__( 'First registration', 'eingeparkt' ) => $this->first_registration(),
+				__( 'Model year', 'eingeparkt' )         => $this->get( 'construction-year' ),
+				__( 'Mileage', 'eingeparkt' )            => $this->mileage(),
+				__( 'Previous owners', 'eingeparkt' )    => $this->get( 'owners' ),
+				__( 'Inspection', 'eingeparkt' )         => $this->inspection(),
 			),
-			__( 'Engine & transmission', 'fahrzeugsync' ) => array(
-				__( 'Power', 'fahrzeugsync' )        => $this->power(),
-				__( 'Transmission', 'fahrzeugsync' ) => $this->get( 'gearbox' ),
-				__( 'Fuel', 'fahrzeugsync' )         => $this->get( 'fuel' ),
-				__( 'Displacement', 'fahrzeugsync' ) => $this->unit( 'cubic_capacity', __( 'cm³', 'fahrzeugsync' ) ),
+			__( 'Engine & transmission', 'eingeparkt' ) => array(
+				__( 'Power', 'eingeparkt' )        => $this->power(),
+				__( 'Transmission', 'eingeparkt' ) => $this->get( 'gearbox' ),
+				__( 'Fuel', 'eingeparkt' )         => $this->get( 'fuel' ),
+				__( 'Displacement', 'eingeparkt' ) => $this->unit( 'cubic_capacity', __( 'cm³', 'eingeparkt' ) ),
 			),
-			__( 'Exterior & interior', 'fahrzeugsync' )   => array(
-				__( 'Exterior colour', 'fahrzeugsync' ) => $this->get( 'exteriorColor' ),
-				__( 'Paint name', 'fahrzeugsync' )      => $this->get( 'manufacturer_color_name' ),
-				__( 'Interior', 'fahrzeugsync' )        => trim( $this->get( 'interior_type' ) . ' ' . $this->get( 'interior_color' ) ),
-				__( 'Doors', 'fahrzeugsync' )           => $this->get( 'door_count' ),
-				__( 'Seats', 'fahrzeugsync' )           => $this->get( 'num_seats' ),
+			__( 'Exterior & interior', 'eingeparkt' )   => array(
+				__( 'Exterior colour', 'eingeparkt' ) => $this->get( 'exteriorColor' ),
+				__( 'Paint name', 'eingeparkt' )      => $this->get( 'manufacturer_color_name' ),
+				__( 'Interior', 'eingeparkt' )        => trim( $this->get( 'interior_type' ) . ' ' . $this->get( 'interior_color' ) ),
+				__( 'Doors', 'eingeparkt' )           => $this->get( 'door_count' ),
+				__( 'Seats', 'eingeparkt' )           => $this->get( 'num_seats' ),
 			),
-			__( 'Energy & environment', 'fahrzeugsync' )  => array_merge(
+			__( 'Energy & environment', 'eingeparkt' )  => array_merge(
 				$with_energy ? $this->energy()->rows() : array(),
 				array(
-					__( 'Emission class', 'fahrzeugsync' ) => $this->get( 'emissionClass' ),
-					__( 'Emissions sticker', 'fahrzeugsync' ) => $this->get( 'emissionSticker' ),
-					__( 'Battery capacity', 'fahrzeugsync' ) => $this->unit( 'batteryCapacity', __( 'kWh', 'fahrzeugsync' ) ),
+					__( 'Emission class', 'eingeparkt' )   => $this->get( 'emissionClass' ),
+					__( 'Emissions sticker', 'eingeparkt' ) => $this->get( 'emissionSticker' ),
+					__( 'Battery capacity', 'eingeparkt' ) => $this->unit( 'batteryCapacity', __( 'kWh', 'eingeparkt' ) ),
 				)
 			),
-			__( 'Other', 'fahrzeugsync' )                 => array(
-				__( 'Listing number', 'fahrzeugsync' ) => $this->get( 'vehicleListingID' ),
-				__( 'Schwacke code', 'fahrzeugsync' )  => $this->get( 'schwacke-code' ),
+			__( 'Other', 'eingeparkt' )                 => array(
+				__( 'Listing number', 'eingeparkt' ) => $this->get( 'vehicleListingID' ),
+				__( 'Schwacke code', 'eingeparkt' )  => $this->get( 'schwacke-code' ),
 			),
 		);
 
@@ -359,10 +359,10 @@ class WMDS_Vehicle {
 		$out = array();
 
 		if ( 'true' === $this->get( 'damageUnrepaired' ) ) {
-			$out[] = __( 'Damaged, unrepaired', 'fahrzeugsync' );
+			$out[] = __( 'Damaged, unrepaired', 'eingeparkt' );
 		}
 		if ( 'false' === $this->get( 'roadWorthy' ) ) {
-			$out[] = __( 'Not roadworthy', 'fahrzeugsync' );
+			$out[] = __( 'Not roadworthy', 'eingeparkt' );
 		}
 
 		return $out;

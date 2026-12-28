@@ -1,25 +1,23 @@
 <div align="center">
 
-<img src="docs/icon.svg" alt="" width="72" height="72">
+# eingeparkt
 
-# fahrzeugsync
+**A dealer's mobile.de inventory on their own WordPress site: synced, searchable and ready for enquiries.**
 
-**A dealer's mobile.de inventory on a WordPress site — synced, searchable and ready for enquiries.**
+[![Release](https://img.shields.io/github/v/release/dmnktoe/eingeparkt?label=release&style=flat-square&color=000)](https://github.com/dmnktoe/eingeparkt/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/dmnktoe/eingeparkt/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/dmnktoe/eingeparkt/actions/workflows/ci.yml)
+[![WordPress](https://img.shields.io/badge/WordPress-5.8%2B-000?style=flat-square)](https://wordpress.org/)
+[![PHP](https://img.shields.io/badge/PHP-7.0%2B-000?style=flat-square)](https://www.php.net/)
+[![License](https://img.shields.io/badge/license-GPL--2.0--or--later-000?style=flat-square)](https://www.gnu.org/licenses/gpl-2.0.html)
 
-[![Release](https://img.shields.io/github/v/release/dmnktoe/fahrzeugsync?label=release&color=21759b)](https://github.com/dmnktoe/fahrzeugsync/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/dmnktoe/fahrzeugsync/ci.yml?branch=main&label=CI)](https://github.com/dmnktoe/fahrzeugsync/actions/workflows/ci.yml)
-[![WordPress](https://img.shields.io/badge/WordPress-5.8%2B-21759b)](https://wordpress.org/)
-[![PHP](https://img.shields.io/badge/PHP-7.0%2B-777bb4)](https://www.php.net/)
-[![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://www.gnu.org/licenses/gpl-2.0.html)
-
-[Project page](https://dmnktoe.github.io/fahrzeugsync/) ·
-[Download](https://github.com/dmnktoe/fahrzeugsync/releases/latest) ·
+[Project page](https://dmnktoe.github.io/eingeparkt/) ·
+[Download](https://github.com/dmnktoe/eingeparkt/releases/latest) ·
 [Changelog](CHANGELOG.md) ·
 [Documentation](#documentation)
 
 <br>
 
-<img src="docs/screenshots/cover.jpg" alt="fahrzeugsync: a vehicle card on the dealer's own site, in sync with mobile.de" width="860">
+<img src="docs/screenshots/cover.jpg" alt="The eingeparkt wordmark with a parking sign for the p, above three vehicle cards" width="860">
 
 </div>
 
@@ -29,7 +27,7 @@ The plugin reads a dealer's inventory from the **mobile.de Search API** on a
 schedule and keeps it in WordPress as ordinary posts: every listing becomes a
 vehicle page, every sold vehicle disappears again. It brings its own vehicle
 overview with filters, a detail page with gallery and enquiry form, blocks and
-shortcodes — and works with any theme, including block themes.
+shortcodes, and works with any theme, including block themes.
 
 ## Highlights
 
@@ -81,7 +79,7 @@ shortcodes — and works with any theme, including block themes.
 
 ## Getting started
 
-1. **Install.** Download `fahrzeugsync.zip` from the [latest release](https://github.com/dmnktoe/fahrzeugsync/releases/latest) and upload it under *Plugins → Add New → Upload Plugin*. Updates then arrive like any other plugin update.
+1. **Install.** Download `eingeparkt.zip` from the [latest release](https://github.com/dmnktoe/eingeparkt/releases/latest) and upload it under *Plugins → Add New → Upload Plugin*. Updates then arrive like any other plugin update.
 2. **Connect.** Under *Vehicles → Sync Settings → Settings*: API username, password and seller ID.
 3. **Test.** *Tools & system → Test connection* should answer *Connection OK – N vehicles in the inventory*.
 4. **Import.** *Overview → Sync now*, or for a large inventory on the command line:
@@ -122,7 +120,7 @@ the safety guards, error handling and the e-mail alerts.
 The overview at `/fahrzeuge/` and every vehicle page work without anything to
 set up. To place vehicles anywhere else:
 
-| Block (inserter → *fahrzeugsync*) | Shortcode |
+| Block (inserter → *eingeparkt*) | Shortcode |
 |---|---|
 | Vehicles | `[vehicles posts_per_page="6" columns="3"]` |
 | Vehicle filter | `[vehicle-filter layout="sidebar"]` |

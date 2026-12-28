@@ -94,7 +94,7 @@ if ( ! defined( 'WMDS_CPT' ) ) {
 	define( 'WMDS_CPT', 'fahrzeuge' );
 }
 if ( ! defined( 'WMDS_URL' ) ) {
-	define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/fahrzeugsync/' );
+	define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/eingeparkt/' );
 }
 if ( ! defined( 'WMDS_DIR' ) ) {
 	define( 'WMDS_DIR', dirname( __DIR__ ) . '/' );

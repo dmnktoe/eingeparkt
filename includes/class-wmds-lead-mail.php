@@ -32,15 +32,15 @@ class WMDS_Lead_Mail {
 	public static function delivery_note( $mailed, array $to, array $failure, $tried ) {
 		if ( $mailed ) {
 			/* translators: %s: the addresses the enquiry was sent to. */
-			return sprintf( __( 'Handed over to the mailer for %s', 'fahrzeugsync' ), implode( ', ', $to ) );
+			return sprintf( __( 'Handed over to the mailer for %s', 'eingeparkt' ), implode( ', ', $to ) );
 		}
 
 		if ( ! empty( $failure['message'] ) && isset( $failure['time'] ) && (int) $failure['time'] >= (int) $tried ) {
 			/* translators: %s: the error WordPress reported. */
-			return sprintf( __( 'Not sent: %s', 'fahrzeugsync' ), $failure['message'] );
+			return sprintf( __( 'Not sent: %s', 'eingeparkt' ), $failure['message'] );
 		}
 
-		return __( 'Not sent', 'fahrzeugsync' );
+		return __( 'Not sent', 'eingeparkt' );
 	}
 
 	/**
@@ -54,20 +54,20 @@ class WMDS_Lead_Mail {
 
 		$subject = '' !== $title
 			/* translators: 1: site name, 2: vehicle title. */
-			? sprintf( __( '[%1$s] Enquiry: %2$s', 'fahrzeugsync' ), $site, $title )
+			? sprintf( __( '[%1$s] Enquiry: %2$s', 'eingeparkt' ), $site, $title )
 			/* translators: %s: site name. */
-			: sprintf( __( '[%s] Enquiry', 'fahrzeugsync' ), $site );
+			: sprintf( __( '[%s] Enquiry', 'eingeparkt' ), $site );
 
 		$lines = array();
 
 		if ( '' !== $title ) {
-			$lines[] = __( 'Vehicle', 'fahrzeugsync' ) . ': ' . $title;
+			$lines[] = __( 'Vehicle', 'eingeparkt' ) . ': ' . $title;
 		}
 		if ( ! empty( $vehicle['ad_id'] ) ) {
-			$lines[] = __( 'Listing number', 'fahrzeugsync' ) . ': ' . $vehicle['ad_id'];
+			$lines[] = __( 'Listing number', 'eingeparkt' ) . ': ' . $vehicle['ad_id'];
 		}
 		if ( ! empty( $vehicle['price'] ) ) {
-			$lines[] = __( 'Price', 'fahrzeugsync' ) . ': ' . $vehicle['price'];
+			$lines[] = __( 'Price', 'eingeparkt' ) . ': ' . $vehicle['price'];
 		}
 		if ( ! empty( $vehicle['url'] ) ) {
 			$lines[] = $vehicle['url'];
@@ -77,11 +77,11 @@ class WMDS_Lead_Mail {
 			$lines[] = '';
 		}
 
-		$lines[] = __( 'Name', 'fahrzeugsync' ) . ': ' . $data['name'];
-		$lines[] = __( 'E-mail', 'fahrzeugsync' ) . ': ' . $data['email'];
+		$lines[] = __( 'Name', 'eingeparkt' ) . ': ' . $data['name'];
+		$lines[] = __( 'E-mail', 'eingeparkt' ) . ': ' . $data['email'];
 
 		if ( ! empty( $data['phone'] ) ) {
-			$lines[] = __( 'Phone', 'fahrzeugsync' ) . ': ' . $data['phone'];
+			$lines[] = __( 'Phone', 'eingeparkt' ) . ': ' . $data['phone'];
 		}
 
 		$lines[] = '';
@@ -103,18 +103,18 @@ class WMDS_Lead_Mail {
 		$title = isset( $vehicle['title'] ) ? (string) $vehicle['title'] : '';
 
 		/* translators: %s: site name. */
-		$subject = sprintf( __( '[%s] Confirmation of your enquiry', 'fahrzeugsync' ), $site );
+		$subject = sprintf( __( '[%s] Confirmation of your enquiry', 'eingeparkt' ), $site );
 
 		$lines = array();
 
 		/* translators: %s: the name the enquirer gave. */
-		$lines[] = sprintf( __( 'Hello %s,', 'fahrzeugsync' ), $data['name'] );
+		$lines[] = sprintf( __( 'Hello %s,', 'eingeparkt' ), $data['name'] );
 		$lines[] = '';
 
 		$lines[] = '' !== $title
 			/* translators: %s: vehicle title. */
-			? sprintf( __( 'thank you for your enquiry about the %s. We will get back to you.', 'fahrzeugsync' ), $title )
-			: __( 'thank you for your enquiry. We will get back to you.', 'fahrzeugsync' );
+			? sprintf( __( 'thank you for your enquiry about the %s. We will get back to you.', 'eingeparkt' ), $title )
+			: __( 'thank you for your enquiry. We will get back to you.', 'eingeparkt' );
 
 		if ( ! empty( $vehicle['url'] ) ) {
 			$lines[] = '';

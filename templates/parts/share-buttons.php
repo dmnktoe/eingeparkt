@@ -19,7 +19,7 @@ $wmds_links = WMDS_Share::links( $wmds_url, $wmds_title, $wmds_post_id );
 <div class="wmds-share" data-wmds-share
 	data-url="<?php echo esc_url( $wmds_url ); ?>"
 	data-title="<?php echo esc_attr( wp_specialchars_decode( $wmds_title, ENT_QUOTES ) ); ?>">
-	<p class="wmds-share__title"><?php esc_html_e( 'Share this vehicle', 'fahrzeugsync' ); ?></p>
+	<p class="wmds-share__title"><?php esc_html_e( 'Share this vehicle', 'eingeparkt' ); ?></p>
 	<ul class="wmds-share__list">
 		<?php foreach ( $wmds_links as $wmds_key => $wmds_link ) : ?>
 			<li>
@@ -35,16 +35,16 @@ $wmds_links = WMDS_Share::links( $wmds_url, $wmds_title, $wmds_post_id );
 		<?php endforeach; ?>
 		<li hidden>
 			<button type="button" class="wmds-share__link wmds-share__link--copy" data-wmds-share-copy
-				data-copied="<?php esc_attr_e( 'Link copied.', 'fahrzeugsync' ); ?>"
-				data-failed="<?php esc_attr_e( 'The link could not be copied.', 'fahrzeugsync' ); ?>">
+				data-copied="<?php esc_attr_e( 'Link copied.', 'eingeparkt' ); ?>"
+				data-failed="<?php esc_attr_e( 'The link could not be copied.', 'eingeparkt' ); ?>">
 				<?php WMDS_Templates::the_icon( 'link' ); ?>
-				<span><?php esc_html_e( 'Copy link', 'fahrzeugsync' ); ?></span>
+				<span><?php esc_html_e( 'Copy link', 'eingeparkt' ); ?></span>
 			</button>
 		</li>
 		<li hidden>
 			<button type="button" class="wmds-share__link wmds-share__link--more" data-wmds-share-native>
 				<?php WMDS_Templates::the_icon( 'share' ); ?>
-				<span><?php esc_html_e( 'More', 'fahrzeugsync' ); ?></span>
+				<span><?php esc_html_e( 'More', 'eingeparkt' ); ?></span>
 			</button>
 		</li>
 	</ul>

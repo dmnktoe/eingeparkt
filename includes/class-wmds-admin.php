@@ -24,8 +24,8 @@ class WMDS_Admin {
 	public static function menu() {
 		add_submenu_page(
 			'edit.php?post_type=' . WMDS_CPT,
-			'fahrzeugsync',
-			__( 'Sync Settings', 'fahrzeugsync' ),
+			'eingeparkt',
+			__( 'Sync Settings', 'eingeparkt' ),
 			'manage_options',
 			self::PAGE,
 			array( __CLASS__, 'render' )
@@ -42,14 +42,14 @@ class WMDS_Admin {
 			sprintf(
 				'<a href="%s">%s</a>',
 				esc_url( WMDS_Status::settings_url() ),
-				esc_html__( 'Settings', 'fahrzeugsync' )
+				esc_html__( 'Settings', 'eingeparkt' )
 			)
 		);
 
 		$links[] = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( WMDS_Status::action_url( 'check-update' ) ),
-			esc_html__( 'Check for updates', 'fahrzeugsync' )
+			esc_html__( 'Check for updates', 'eingeparkt' )
 		);
 
 		return $links;
@@ -74,16 +74,16 @@ class WMDS_Admin {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => current_user_can( 'manage_options' ) ? wp_create_nonce( self::NONCE ) : '',
 				'i18n'    => array(
-					'testing'    => __( 'Testing the connection…', 'fahrzeugsync' ),
-					'starting'   => __( 'Starting…', 'fahrzeugsync' ),
+					'testing'    => __( 'Testing the connection…', 'eingeparkt' ),
+					'starting'   => __( 'Starting…', 'eingeparkt' ),
 					/* translators: 1: vehicles processed so far, 2: total to process. */
-					'progress'   => __( '%1$d of %2$d vehicles processed', 'fahrzeugsync' ),
-					'done'       => __( 'Sync finished.', 'fahrzeugsync' ),
-					'failed'     => __( 'The request failed. The browser could not reach WordPress.', 'fahrzeugsync' ),
+					'progress'   => __( '%1$d of %2$d vehicles processed', 'eingeparkt' ),
+					'done'       => __( 'Sync finished.', 'eingeparkt' ),
+					'failed'     => __( 'The request failed. The browser could not reach WordPress.', 'eingeparkt' ),
 					/* translators: %1$d: HTTP status code. */
-					'unexpected' => __( 'WordPress returned an unexpected response (HTTP %1$d). Your session may have expired; please reload the page and try again.', 'fahrzeugsync' ),
+					'unexpected' => __( 'WordPress returned an unexpected response (HTTP %1$d). Your session may have expired; please reload the page and try again.', 'eingeparkt' ),
 					/* translators: %1$d: number of vehicles still to be imported. */
-					'unfinished' => __( '%1$d vehicles are still pending. The scheduled runs will continue processing.', 'fahrzeugsync' ),
+					'unfinished' => __( '%1$d vehicles are still pending. The scheduled runs will continue processing.', 'eingeparkt' ),
 				),
 			)
 		);
@@ -117,12 +117,12 @@ class WMDS_Admin {
 	/** @return array<string,string> */
 	public static function tabs() {
 		return array(
-			'overview'  => __( 'Overview', 'fahrzeugsync' ),
-			'settings'  => __( 'Settings', 'fahrzeugsync' ),
-			'design'    => __( 'Design', 'fahrzeugsync' ),
-			'enquiries' => __( 'Enquiries', 'fahrzeugsync' ),
-			'embed'     => __( 'Embedding', 'fahrzeugsync' ),
-			'tools'     => __( 'Tools & system', 'fahrzeugsync' ),
+			'overview'  => __( 'Overview', 'eingeparkt' ),
+			'settings'  => __( 'Settings', 'eingeparkt' ),
+			'design'    => __( 'Design', 'eingeparkt' ),
+			'enquiries' => __( 'Enquiries', 'eingeparkt' ),
+			'embed'     => __( 'Embedding', 'eingeparkt' ),
+			'tools'     => __( 'Tools & system', 'eingeparkt' ),
 		);
 	}
 
@@ -149,11 +149,11 @@ class WMDS_Admin {
 		$new    = WMDS_Leads::count_new();
 		?>
 		<div class="wrap wmds-wrap">
-			<h1><?php echo esc_html__( 'fahrzeugsync', 'fahrzeugsync' ); ?></h1>
+			<h1><?php echo esc_html__( 'eingeparkt', 'eingeparkt' ); ?></h1>
 
 			<?php WMDS_Admin_Notices::render_notices(); ?>
 
-			<nav class="nav-tab-wrapper wp-clearfix" aria-label="<?php esc_attr_e( 'Settings sections', 'fahrzeugsync' ); ?>">
+			<nav class="nav-tab-wrapper wp-clearfix" aria-label="<?php esc_attr_e( 'Settings sections', 'eingeparkt' ); ?>">
 				<?php foreach ( self::tabs() as $key => $label ) : ?>
 					<a class="nav-tab <?php echo $key === $tab ? 'nav-tab-active' : ''; ?>"
 						href="<?php echo esc_url( WMDS_Status::settings_url( $key ) ); ?>">

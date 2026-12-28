@@ -9,7 +9,7 @@ $wmds_args = isset( $args ) && is_array( $args ) ? $args : array();
 $wmds_vehicle_id = isset( $wmds_args['vehicle_id'] ) ? (int) $wmds_args['vehicle_id'] : 0;
 $wmds_heading    = isset( $wmds_args['heading'] ) && '' !== $wmds_args['heading']
 	? (string) $wmds_args['heading']
-	: __( 'Enquire about this vehicle', 'fahrzeugsync' );
+	: __( 'Enquire about this vehicle', 'eingeparkt' );
 
 $wmds_state   = WMDS_Lead_Form::state();
 $wmds_errors  = $wmds_state['errors'];
@@ -25,7 +25,7 @@ $wmds_value = function ( $field ) use ( $wmds_values ) {
 
 	<?php if ( $wmds_state['sent'] ) : ?>
 		<p class="wmds-enquiry__sent" role="status">
-			<?php esc_html_e( 'Thank you for your enquiry. We will get back to you shortly.', 'fahrzeugsync' ); ?>
+			<?php esc_html_e( 'Thank you for your enquiry. We will get back to you shortly.', 'eingeparkt' ); ?>
 		</p>
 	<?php else : ?>
 
@@ -44,14 +44,14 @@ $wmds_value = function ( $field ) use ( $wmds_values ) {
 			<?php endif; ?>
 
 			<p class="wmds-enquiry__trap" aria-hidden="true">
-				<label for="wmds_website"><?php esc_html_e( 'Leave this field empty', 'fahrzeugsync' ); ?></label>
+				<label for="wmds_website"><?php esc_html_e( 'Leave this field empty', 'eingeparkt' ); ?></label>
 				<input type="text" id="wmds_website" name="wmds_website" value="" tabindex="-1" autocomplete="off">
 			</p>
 
 			<div class="wmds-enquiry__fields">
 				<p class="wmds-field">
 					<label for="wmds_name">
-						<?php esc_html_e( 'Name', 'fahrzeugsync' ); ?> <span aria-hidden="true">*</span>
+						<?php esc_html_e( 'Name', 'eingeparkt' ); ?> <span aria-hidden="true">*</span>
 					</label>
 					<input type="text" id="wmds_name" name="wmds_name" required autocomplete="name"
 						value="<?php echo esc_attr( $wmds_value( 'name' ) ); ?>"
@@ -63,7 +63,7 @@ $wmds_value = function ( $field ) use ( $wmds_values ) {
 
 				<p class="wmds-field">
 					<label for="wmds_email">
-						<?php esc_html_e( 'E-mail', 'fahrzeugsync' ); ?> <span aria-hidden="true">*</span>
+						<?php esc_html_e( 'E-mail', 'eingeparkt' ); ?> <span aria-hidden="true">*</span>
 					</label>
 					<input type="email" id="wmds_email" name="wmds_email" required autocomplete="email"
 						value="<?php echo esc_attr( $wmds_value( 'email' ) ); ?>"
@@ -74,7 +74,7 @@ $wmds_value = function ( $field ) use ( $wmds_values ) {
 				</p>
 
 				<p class="wmds-field">
-					<label for="wmds_phone"><?php esc_html_e( 'Phone', 'fahrzeugsync' ); ?></label>
+					<label for="wmds_phone"><?php esc_html_e( 'Phone', 'eingeparkt' ); ?></label>
 					<input type="tel" id="wmds_phone" name="wmds_phone" autocomplete="tel"
 						value="<?php echo esc_attr( $wmds_value( 'phone' ) ); ?>"
 						<?php echo isset( $wmds_errors['phone'] ) ? 'aria-invalid="true"' : ''; ?>>
@@ -86,10 +86,10 @@ $wmds_value = function ( $field ) use ( $wmds_values ) {
 
 			<p class="wmds-field wmds-field--wide">
 				<label for="wmds_message">
-					<?php esc_html_e( 'Your message', 'fahrzeugsync' ); ?> <span aria-hidden="true">*</span>
+					<?php esc_html_e( 'Your message', 'eingeparkt' ); ?> <span aria-hidden="true">*</span>
 				</label>
 				<textarea id="wmds_message" name="wmds_message" rows="5" required
-					placeholder="<?php esc_attr_e( 'When could I come and see it?', 'fahrzeugsync' ); ?>"
+					placeholder="<?php esc_attr_e( 'When could I come and see it?', 'eingeparkt' ); ?>"
 					<?php echo isset( $wmds_errors['message'] ) ? 'aria-invalid="true"' : ''; ?>><?php echo esc_textarea( $wmds_value( 'message' ) ); ?></textarea>
 				<?php if ( isset( $wmds_errors['message'] ) ) : ?>
 					<span class="wmds-field__error"><?php echo esc_html( $wmds_errors['message'] ); ?></span>
@@ -111,15 +111,15 @@ $wmds_value = function ( $field ) use ( $wmds_values ) {
 
 			<?php if ( WMDS_Challenge::enabled() ) : ?>
 				<noscript>
-					<p class="wmds-warning"><?php esc_html_e( 'The form needs JavaScript to be sent. Alternatively, please call us.', 'fahrzeugsync' ); ?></p>
+					<p class="wmds-warning"><?php esc_html_e( 'The form needs JavaScript to be sent. Alternatively, please call us.', 'eingeparkt' ); ?></p>
 				</noscript>
 			<?php endif; ?>
 
 			<p class="wmds-enquiry__submit">
 				<button type="submit" class="wmds-button wmds-button--primary">
-					<?php esc_html_e( 'Send the enquiry', 'fahrzeugsync' ); ?>
+					<?php esc_html_e( 'Send the enquiry', 'eingeparkt' ); ?>
 				</button>
-				<small><?php esc_html_e( 'Fields marked * are required.', 'fahrzeugsync' ); ?></small>
+				<small><?php esc_html_e( 'Fields marked * are required.', 'eingeparkt' ); ?></small>
 			</p>
 		</form>
 	<?php endif; ?>

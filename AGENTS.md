@@ -2,9 +2,9 @@
 
 Rules, domain decisions and cross-file gotchas for this repo. Mirror existing conventions; don't invent new patterns without a strong reason. State each rule once and edit the existing entry instead of appending. How a single file works doesn't belong here, and neither does it belong in a code comment: the code carries no explanatory comments (see Code conventions).
 
-## Product intent (fahrzeugsync)
+## Product intent (eingeparkt)
 
-A WordPress plugin that keeps a car dealer's inventory from the **mobile.de Search API** ([manual](https://services.mobile.de/manual/search-api.html)) in WordPress as ordinary posts of the custom post type `fahrzeuge`, and brings what a dealer site needs around it: vehicle overview with filters, vehicle page, enquiry form, blocks and shortcodes, structured data. It works with any theme, classic or block. Its name is **fahrzeugsync**, always in lower case, published by yl33ly. "mobile.de" names only the source of the data, never the plugin. Plugin folder, main file, ZIP, text domain, template folder and repository are `fahrzeugsync`. The prefixes stay `wmds_` / `WMDS_` (also the WP-CLI command, CSS classes and block names): stored settings, enquiries, price history and blocks are found by them. Not affiliated with mobile.de; Search API access is arranged with mobile.de per dealer.
+A WordPress plugin that keeps a car dealer's inventory from the **mobile.de Search API** ([manual](https://services.mobile.de/manual/search-api.html)) in WordPress as ordinary posts of the custom post type `fahrzeuge`, and brings what a dealer site needs around it: vehicle overview with filters, vehicle page, enquiry form, blocks and shortcodes, structured data. It works with any theme, classic or block. Its name is **eingeparkt**, always in lower case, published by yl33ly. "mobile.de" names only the source of the data, never the plugin. Plugin folder, main file, ZIP, text domain, template folder and repository are `eingeparkt`. The prefixes stay `wmds_` / `WMDS_` (also the WP-CLI command, CSS classes and block names): stored settings, enquiries, price history and blocks are found by them. Not affiliated with mobile.de; Search API access is arranged with mobile.de per dealer.
 
 Who it serves: the dealer's site visitors (browse, filter, enquire), the site owner (status, enquiries, settings) and the developer building the theme (templates, hooks, meta keys). User-facing documentation lives in `docs/*.md`; the project site is built from it.
 
@@ -24,7 +24,7 @@ Who it serves: the dealer's site visitors (browse, filter, enquire), the site ow
 ### Website
 
 - **Pages work without setup**: `/fahrzeuge/` (archive with filters), `/fahrzeuge/<slug>/` (vehicle page). The address of a removed vehicle leads to the archive filtered by its make with a note, never to a 404.
-- **Templates** resolve through `WMDS_Templates` (child theme `fahrzeugsync/<file>`, then `<file>`, then `templates/`). Page templates open and close with `WMDS_Templates::header()` / `footer()`, never `get_header()` / `get_footer()`: block themes have no `header.php`. A theme's content wrapper comes through `wmds_theme_wrapper`.
+- **Templates** resolve through `WMDS_Templates` (child theme `eingeparkt/<file>`, then `<file>`, then `templates/`). Page templates open and close with `WMDS_Templates::header()` / `footer()`, never `get_header()` / `get_footer()`: block themes have no `header.php`. A theme's content wrapper comes through `wmds_theme_wrapper`.
 - **Filtering is the plugin's own** (`WMDS_Facets` and `WMDS_Facet_*`); FacetWP is optional and only gets meta keys, sort orders and a re-index after a vehicle is written. The filter bar is a plain GET form and works without JavaScript; filters live in the URL. With JavaScript, filters and pages fetch that same URL and swap the regions marked `data-wmds-swap` plus the form (`history.pushState`), so page caches keep working and anything that cannot be swapped falls back to a normal page load. Counts are against the rest of the selection, cached ten minutes and dropped when a vehicle changes; they follow the form before it is sent (`wmds_facet_counts` on `admin-ajax.php`). Whether a filter and its choices appear depends on the inventory, never on the selection: a choice that finds nothing is greyed out and a chosen value always stays, so nothing disappears while filtering.
 - **Numbers** have two readers and no general parser: `WMDS_Num::from_input()` for what a person types (`12.500` = twelve and a half thousand; a full stop followed by anything but groups of three digits is the decimal point a number field sends, `12500.5`), `WMDS_Num::from_feed()` for what the API sends (`12.500` = twelve and a half).
 - **Styling** is scoped under `.wmds-scope` with custom properties (`--wmds-accent`, `--wmds-radius`, …); the templates undo what themes do to lists, headings and selects. The dark set is opt-in (`wmds-dark`, on `<body>` when the Design tab chooses it) and never follows `prefers-color-scheme`: that describes the visitor's system, not the theme. The Design tab (`WMDS_Style`) prints only what the owner changed, as custom properties inline after the stylesheet, with a selector that also beats the dark set; an empty colour means the plugin's own. Its live preview asks the server (`wp_ajax_wmds_style_preview`), so the colour arithmetic exists once, in PHP. The look is set, not detected from the theme: a measured look depends on an admin visit and goes stale behind page caches.
@@ -45,7 +45,7 @@ Who it serves: the dealer's site visitors (browse, filter, enquire), the site ow
 **Stack:** PHP ≥ 7.0, WordPress ≥ 5.8, no runtime dependencies. Composer only for dev tooling (coding standards, project site), never shipped.
 
 ```
-fahrzeugsync.php   Plugin header and constants; calls WMDS_Plugin::boot()
+eingeparkt.php   Plugin header and constants; calls WMDS_Plugin::boot()
 includes/               One class per file, loaded on first use
   tabs/                 One admin screen (settings tab) per class
   integrations/         Code that talks to another plugin (CF7, FacetWP, SMTP plugins)
@@ -70,7 +70,7 @@ site/                   Templates of the project site
 ## Code conventions
 
 - **PHP 7.0 is the floor** for syntax and functions (PHPCompatibility, CI lints 7.0, 7.4 and 8.3). WordPress 5.8 is the floor for APIs.
-- **WordPress Coding Standards** (`phpcs.xml`), long array syntax, prefix `wmds_` / `WMDS_`, text domain `fahrzeugsync`. Every exclusion in `phpcs.xml` states why it exists; a new one does too.
+- **WordPress Coding Standards** (`phpcs.xml`), long array syntax, prefix `wmds_` / `WMDS_`, text domain `eingeparkt`. Every exclusion in `phpcs.xml` states why it exists; a new one does too.
 - **No explanatory comments in code.** No comment says what code does or why; rationale goes into `docs/` or `CHANGELOG.md`. What stays: `phpcs:` annotations (with their reason after `--`), `translators:` comments, the plugin headers WordPress reads, and the type part of `@param` / `@return` / `@var` tags.
 - **English is the source language** for code, strings, docs and commit messages; German exists only in `languages/` (`tests/no-german.sh` checks the tree).
 - **No credentials or customer data in the repository.** Fixtures are anonymised but structurally real API responses; e-mail addresses in them use `example.invalid`, `example.com` or `example.org`. A CI job checks both; its patterns stay generic, because a filter that names actual customers publishes them.
@@ -79,7 +79,7 @@ site/                   Templates of the project site
 
 ## Internationalization
 
-- Source strings are English; `languages/fahrzeugsync-de_DE.po` is the German catalogue. After editing it, rebuild the binary with `php bin/po2mo.php languages/fahrzeugsync-de_DE.po` (no `msgfmt` needed).
+- Source strings are English; `languages/eingeparkt-de_DE.po` is the German catalogue. After editing it, rebuild the binary with `php bin/po2mo.php languages/eingeparkt-de_DE.po` (no `msgfmt` needed).
 - A string with placeholders carries a `translators:` comment.
 - Vehicle labels (fuel, transmission, colours …) come from mobile.de's reference data in the configured language, not from the catalogue.
 
@@ -90,7 +90,7 @@ site/                   Templates of the project site
 - `sh tests/run.sh` runs every test without WordPress, PHPUnit or Composer: `tests/wp-fake.php` and `tests/wp-admin-fake.php` stand in for WordPress, `tests/test-admin.php` drives every tab and action through the real entry points. A behaviour change gets its test in the matching `tests/test-*.php`.
 - `sh tests/integration/run.sh` installs a real WordPress (MySQL, WP-CLI) against a mock mobile.de server and fails on any PHP notice, under a block and a classic theme.
 - `composer install && composer lint` runs phpcs; the tooling needs PHP 8.2+.
-- `php bin/build-site.php` builds the project site into `build/site`; a link to a missing file, page or section fails it. A highlight headline in `README.md` is the key of its icon in `site/icons.php`: every highlight has one, rename both together; the build fails on a highlight without an icon and on an icon without a highlight. Links in `README.md` and `docs/*.md` stay relative file links (`sync.md#scheduling`), so they work on GitHub and on the site.
+- `php bin/build-site.php` builds the project site into `build/site`; a link to a missing file, page or section fails it. The look follows yl33ly.dev (black on white, Arial, thin rules, no shadows or gradients); the glossy P sign is the only ornament, and `docs/icon.svg` and `assets/icon.svg` stay identical. Links in `README.md` and `docs/*.md` stay relative file links (`sync.md#scheduling`), so they work on GitHub and on the site.
 - **Dependencies**: Renovate (`renovate.json`) keeps Composer dev tooling and GitHub Actions current: Mondays, no dependency dashboard, coding-standards packages in one PR, actions pinned to digests, minor and patch updates merge themselves when CI passes. PHP_CodeSniffer stays on 3 while WPCS 3 requires it; the MySQL version of the integration test (an LTS line) is changed by hand.
 
 ---
@@ -105,5 +105,5 @@ site/                   Templates of the project site
 
 - **The version is stated in three places** (plugin header `Version`, `WMDS_VERSION`, `Stable tag` in `readme.txt`): set them with `sh bin/bump.sh X.Y.Z`, then write the entries in `CHANGELOG.md` and `readme.txt`. `tests/test-version.php` fails a half-finished bump.
 - **Merging a new version to `main` is the release**: the Release workflow runs the tests, builds the ZIP, tags `vX.Y.Z` and publishes the GitHub release; sites pick it up through the built-in updater. A version that is already tagged publishes nothing.
-- **The ZIP's top-level folder must be `fahrzeugsync`**, or WordPress unpacks an update beside the installed plugin and deactivates it; GitHub's source download is unusable for that reason. Dev-only files are excluded in `.github/workflows/release.yml`; a new one goes on that list.
+- **The ZIP's top-level folder must be `eingeparkt`**, or WordPress unpacks an update beside the installed plugin and deactivates it; GitHub's source download is unusable for that reason. Dev-only files are excluded in `.github/workflows/release.yml`; a new one goes on that list.
 - **The project site** (GitHub Pages, source "GitHub Actions") deploys after every successful Release run on `main`, so the version it names is published. Its checkout needs the full history (`fetch-depth: 0`): the sitemap dates each page by its last commit.

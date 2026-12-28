@@ -52,9 +52,8 @@ $wmds_in_docs = in_array( $page['active'], $wmds_docs, true );
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
-	<div class="topbar__inner">
+	<div class="wrap grid">
 		<a class="brand" href="./">
-			<img src="icon.svg" alt="" width="24" height="24">
 			<?php echo $site->e( $meta['name'] ); ?>
 		</a>
 

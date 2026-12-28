@@ -1,54 +1,54 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: fahrzeugsync 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/dmnktoe/fahrzeugsync/issues\n"
+"Project-Id-Version: eingeparkt 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/dmnktoe/eingeparkt/issues\n"
 "Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: fahrzeugsync\n"
+"X-Domain: eingeparkt\n"
 
-#: fahrzeugsync.php:79 fahrzeugsync.php:81
+#: eingeparkt.php:79 eingeparkt.php:81
 msgid "Vehicles"
 msgstr "Fahrzeuge"
 
-#: fahrzeugsync.php:80 includes/class-wmds-vehicle.php:158
+#: eingeparkt.php:80 includes/class-wmds-vehicle.php:158
 msgid "Vehicle"
 msgstr "Fahrzeug"
 
-#: fahrzeugsync.php:82
+#: eingeparkt.php:82
 msgid "All Vehicles"
 msgstr "Alle Fahrzeuge"
 
-#: fahrzeugsync.php:83
+#: eingeparkt.php:83
 msgid "Add New"
 msgstr "Erstellen"
 
-#: fahrzeugsync.php:84
+#: eingeparkt.php:84
 msgid "Add New Vehicle"
 msgstr "Neues Fahrzeug"
 
-#: fahrzeugsync.php:85
+#: eingeparkt.php:85
 msgid "Edit Vehicle"
 msgstr "Fahrzeug bearbeiten"
 
-#: fahrzeugsync.php:86
+#: eingeparkt.php:86
 msgid "View Vehicle"
 msgstr "Fahrzeug ansehen"
 
-#: fahrzeugsync.php:87
+#: eingeparkt.php:87
 msgid "Search Vehicles"
 msgstr "Fahrzeuge durchsuchen"
 
-#: fahrzeugsync.php:88
+#: eingeparkt.php:88
 msgid "No vehicles found"
 msgstr "Keine Fahrzeuge gefunden"
 
 #. translators: %d: number of minutes between sync runs.
-#: fahrzeugsync.php:181
-msgid "Every %d minutes (fahrzeugsync)"
-msgstr "Alle %d Minuten (fahrzeugsync)"
+#: eingeparkt.php:181
+msgid "Every %d minutes (eingeparkt)"
+msgstr "Alle %d Minuten (eingeparkt)"
 
 #: includes/class-wmds-admin.php:33
 msgid "Sync Settings"
@@ -149,8 +149,8 @@ msgid "“%s” was read again from mobile.de."
 msgstr "„%s“ wurde erneut von mobile.de eingelesen."
 
 #: includes/class-wmds-admin.php:526
-msgid "fahrzeugsync:"
-msgstr "fahrzeugsync:"
+msgid "eingeparkt:"
+msgstr "eingeparkt:"
 
 #: includes/class-wmds-admin.php:529
 msgid "Open settings"
@@ -161,8 +161,8 @@ msgid "Connection"
 msgstr "Verbindung"
 
 #: includes/class-wmds-admin.php:559
-msgid "fahrzeugsync"
-msgstr "fahrzeugsync"
+msgid "eingeparkt"
+msgstr "eingeparkt"
 
 #: includes/class-wmds-admin.php:565
 msgid "Settings sections"
@@ -539,8 +539,8 @@ msgstr[0] "%s Fahrzeug"
 msgstr[1] "%s Fahrzeuge"
 
 #: includes/class-wmds-dashboard.php:29
-msgid "fahrzeugsync — newest vehicles"
-msgstr "fahrzeugsync – neueste Fahrzeuge"
+msgid "eingeparkt — newest vehicles"
+msgstr "eingeparkt – neueste Fahrzeuge"
 
 #: includes/class-wmds-dashboard.php:61
 msgid "Newest import first"
@@ -1950,8 +1950,8 @@ msgstr "WordPress-Dashboard"
 msgid "Newest synced vehicles and the current sync status."
 msgstr "Die neuesten synchronisierten Fahrzeuge und der aktuelle Sync-Status."
 
-msgid "On the site: blocks under fahrzeugsync, or shortcodes such as [vehicles] and [vehicle-filter]."
-msgstr "Auf der Website: Blöcke unter fahrzeugsync oder Shortcodes wie [vehicles] und [vehicle-filter]."
+msgid "On the site: blocks under eingeparkt, or shortcodes such as [vehicles] and [vehicle-filter]."
+msgstr "Auf der Website: Blöcke unter eingeparkt oder Shortcodes wie [vehicles] und [vehicle-filter]."
 
 msgid "Usage guide"
 msgstr "Anleitung zur Verwendung"
@@ -2135,8 +2135,8 @@ msgstr "Unter dieser Adresse sind das Archiv und alle Fahrzeugseiten erreichbar.
 msgid "Blocks"
 msgstr "Blöcke"
 
-msgid "Inserter → fahrzeugsync. Each block renders the matching shortcode."
-msgstr "Block-Inserter → fahrzeugsync. Jeder Block gibt den passenden Shortcode aus."
+msgid "Inserter → eingeparkt. Each block renders the matching shortcode."
+msgstr "Block-Inserter → eingeparkt. Jeder Block gibt den passenden Shortcode aus."
 
 msgid "Block"
 msgstr "Block"
@@ -2338,8 +2338,8 @@ msgstr "[%s] Test-E-Mail"
 msgid "WordPress could not send the test mail to %s."
 msgstr "WordPress konnte die Test-E-Mail an %s nicht versenden."
 
-msgid "This is a test mail from the fahrzeugsync plugin. It was sent the same way as enquiries and sync alerts."
-msgstr "Dies ist eine Test-E-Mail des Plugins fahrzeugsync. Sie wurde auf demselben Weg versendet wie Anfragen und Sync-Benachrichtigungen."
+msgid "This is a test mail from the eingeparkt plugin. It was sent the same way as enquiries and sync alerts."
+msgstr "Dies ist eine Test-E-Mail des Plugins eingeparkt. Sie wurde auf demselben Weg versendet wie Anfragen und Sync-Benachrichtigungen."
 
 #. translators: %s: the addresses the test mail was sent to.
 msgid "The test mail to %s has been handed over for delivery. If it does not arrive within a few minutes, please check the spam folder and the mail settings of the site."

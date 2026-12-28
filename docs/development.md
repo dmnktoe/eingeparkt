@@ -18,7 +18,7 @@ composer install                # tooling: coding standards, site build (PHP 8.2
 composer lint                   # phpcs (WordPress standards + PHP compatibility)
 php bin/build-site.php          # the project site into build/site, failing on dead links
 sh bin/bump.sh 2.5.1            # set the version everywhere it is stated
-php bin/po2mo.php languages/fahrzeugsync-de_DE.po   # rebuild a catalogue
+php bin/po2mo.php languages/eingeparkt-de_DE.po   # rebuild a catalogue
 ```
 
 ## How the code is put together
@@ -137,12 +137,12 @@ from the fixture, enough to see pagination, facet counts and sliders work.
 
 ## Translations
 
-Source strings are English and translatable through the `fahrzeugsync`
+Source strings are English and translatable through the `eingeparkt`
 text domain; a German catalogue ships in `languages/`. After editing the
 `.po`, rebuild the binary catalogue WordPress reads:
 
 ```sh
-php bin/po2mo.php languages/fahrzeugsync-de_DE.po
+php bin/po2mo.php languages/eingeparkt-de_DE.po
 ```
 
 That tool exists because the project has no build step and `msgfmt` is not
@@ -164,7 +164,7 @@ fails before it reaches `main`.
 
 ## Project site
 
-The [project site](https://dmnktoe.github.io/fahrzeugsync/) is built
+The [project site](https://dmnktoe.github.io/eingeparkt/) is built
 from the files this repository keeps current anyway, so it cannot fall behind
 them:
 
@@ -192,15 +192,11 @@ illustrations:
 ```
 
 The bold start of an item is its headline; keep the rest to about two lines.
-`site/icons.php` gives each headline its icon, keyed by the headline's anchor
-(`changes-only-on-a-schedule`). Renaming a headline means renaming its key
-there too; an icon whose headline is gone fails the build.
 
-Above them, the overview grid of tiles comes from `site/bento.php`: each tile
-has a short label, a tone, its place in the 12-column grid and either an
-illustration or a small mock-up of the interface. Files it shows from the
-plugin, such as make logos, are listed there under `assets`; a missing one
-fails the build.
+The look follows [yl33ly.dev](https://yl33ly.dev): black on white, Arial, thin
+rules, no shadows, and one blue taken from the parking sign.
+`site/wordmark.svg` is the name with the sign in it, `docs/icon.svg` and
+`assets/icon.svg` are the sign alone and stay identical.
 
 `.github/workflows/pages.yml` deploys it to GitHub Pages after every successful
 run of the release workflow on `main`, so the version it names is already

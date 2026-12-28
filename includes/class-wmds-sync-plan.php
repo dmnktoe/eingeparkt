@@ -63,7 +63,7 @@ class WMDS_Sync_Plan {
 		);
 
 		if ( ! $is_full ) {
-			$result['abort'] = __( 'Partial listing - removal happens only once a full one has been read.', 'fahrzeugsync' );
+			$result['abort'] = __( 'Partial listing - removal happens only once a full one has been read.', 'eingeparkt' );
 			return $result;
 		}
 
@@ -72,7 +72,7 @@ class WMDS_Sync_Plan {
 		}
 
 		if ( ! $seen ) {
-			$result['abort'] = __( 'The run did not see a single vehicle, so nothing was removed.', 'fahrzeugsync' );
+			$result['abort'] = __( 'The run did not see a single vehicle, so nothing was removed.', 'eingeparkt' );
 			return $result;
 		}
 
@@ -95,7 +95,7 @@ class WMDS_Sync_Plan {
 		if ( count( $candidates ) > $limit ) {
 			$result['abort'] = sprintf(
 				/* translators: 1: vehicles that would be removed, 2: vehicles on the site, 3: the limit. */
-				__( 'Safety guard: %1$d of %2$d vehicles would be removed (limit %3$d). Nothing was deleted; please check the inventory on mobile.de and start the run again.', 'fahrzeugsync' ),
+				__( 'Safety guard: %1$d of %2$d vehicles would be removed (limit %3$d). Nothing was deleted; please check the inventory on mobile.de and start the run again.', 'eingeparkt' ),
 				count( $candidates ),
 				count( $known ),
 				$limit

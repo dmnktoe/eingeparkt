@@ -16,7 +16,7 @@ class WMDS_Tab_Embed {
 		self::contact_form_7();
 		self::facetwp();
 		self::merchant();
-		submit_button( __( 'Save', 'fahrzeugsync' ) );
+		submit_button( __( 'Save', 'eingeparkt' ) );
 		echo '</form>';
 
 		if ( WMDS_Merchant::enabled() ) {
@@ -27,13 +27,13 @@ class WMDS_Tab_Embed {
 	private static function usage() {
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'How to place vehicles on the site', 'fahrzeugsync' ); ?></h2>
+			<h2><?php esc_html_e( 'How to place vehicles on the site', 'eingeparkt' ); ?></h2>
 			<p>
 				<?php
 				echo wp_kses_post(
 					sprintf(
 						/* translators: 1: post type name, 2: archive URL. */
-						esc_html__( 'Blocks in the editor, shortcodes in content or templates, and a dashboard widget in wp-admin. The post type is %1$s; the archive is %2$s.', 'fahrzeugsync' ),
+						esc_html__( 'Blocks in the editor, shortcodes in content or templates, and a dashboard widget in wp-admin. The post type is %1$s; the archive is %2$s.', 'eingeparkt' ),
 						'<code>' . esc_html( WMDS_CPT ) . '</code>',
 						'<a href="' . esc_url( home_url( '/' . WMDS_Settings::slug() . '/' ) ) . '"><code>/' . esc_html( WMDS_Settings::slug() ) . '/</code></a>'
 					)
@@ -43,16 +43,16 @@ class WMDS_Tab_Embed {
 		</div>
 
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Blocks', 'fahrzeugsync' ); ?></h2>
+			<h2><?php esc_html_e( 'Blocks', 'eingeparkt' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'Inserter → fahrzeugsync. Each block renders the matching shortcode.', 'fahrzeugsync' ); ?>
+				<?php esc_html_e( 'Inserter → eingeparkt. Each block renders the matching shortcode.', 'eingeparkt' ); ?>
 			</p>
 			<table class="widefat striped wmds-table wmds-usage-table">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Block', 'fahrzeugsync' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Name', 'fahrzeugsync' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'What it does', 'fahrzeugsync' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Block', 'eingeparkt' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Name', 'eingeparkt' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'What it does', 'eingeparkt' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -68,16 +68,16 @@ class WMDS_Tab_Embed {
 		</div>
 
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Shortcodes', 'fahrzeugsync' ); ?></h2>
+			<h2><?php esc_html_e( 'Shortcodes', 'eingeparkt' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'Same attributes as the block sidebar controls.', 'fahrzeugsync' ); ?>
+				<?php esc_html_e( 'Same attributes as the block sidebar controls.', 'eingeparkt' ); ?>
 			</p>
 			<table class="widefat striped wmds-table wmds-usage-table">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Shortcode', 'fahrzeugsync' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'What it does', 'fahrzeugsync' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Example', 'fahrzeugsync' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Shortcode', 'eingeparkt' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'What it does', 'eingeparkt' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Example', 'eingeparkt' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -94,19 +94,19 @@ class WMDS_Tab_Embed {
 				</tbody>
 			</table>
 
-			<h3><?php esc_html_e( 'Vehicle list attributes', 'fahrzeugsync' ); ?></h3>
+			<h3><?php esc_html_e( 'Vehicle list attributes', 'eingeparkt' ); ?></h3>
 			<table class="widefat striped wmds-table wmds-usage-table">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Attribute', 'fahrzeugsync' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Values', 'fahrzeugsync' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Default', 'fahrzeugsync' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Attribute', 'eingeparkt' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Values', 'eingeparkt' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Default', 'eingeparkt' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
 						<td><code>posts_per_page</code></td>
-						<td><?php esc_html_e( 'Number of vehicles', 'fahrzeugsync' ); ?></td>
+						<td><?php esc_html_e( 'Number of vehicles', 'eingeparkt' ); ?></td>
 						<td><code>6</code></td>
 					</tr>
 					<tr>
@@ -117,7 +117,7 @@ class WMDS_Tab_Embed {
 					<tr>
 						<td><code>columns</code></td>
 						<td><code>2</code>, <code>3</code>, <code>4</code></td>
-						<td><?php esc_html_e( 'Theme default', 'fahrzeugsync' ); ?></td>
+						<td><?php esc_html_e( 'Theme default', 'eingeparkt' ); ?></td>
 					</tr>
 					<tr>
 						<td><code>filters</code></td>
@@ -136,12 +136,12 @@ class WMDS_Tab_Embed {
 					</tr>
 					<tr>
 						<td><code>orderby</code> / <code>order</code></td>
-						<td><?php esc_html_e( 'WordPress orderby; ASC or DESC', 'fahrzeugsync' ); ?></td>
+						<td><?php esc_html_e( 'WordPress orderby; ASC or DESC', 'eingeparkt' ); ?></td>
 						<td><code>date</code> / <code>DESC</code></td>
 					</tr>
 					<tr>
 						<td><code>make</code>, <code>model</code>, <code>fuel</code>, …</td>
-						<td><?php esc_html_e( 'Any vehicle meta key filters the list', 'fahrzeugsync' ); ?></td>
+						<td><?php esc_html_e( 'Any vehicle meta key filters the list', 'eingeparkt' ); ?></td>
 						<td>—</td>
 					</tr>
 				</tbody>
@@ -149,16 +149,16 @@ class WMDS_Tab_Embed {
 		</div>
 
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Widgets', 'fahrzeugsync' ); ?></h2>
+			<h2><?php esc_html_e( 'Widgets', 'eingeparkt' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'Admin only. For the front end use a block or shortcode.', 'fahrzeugsync' ); ?>
+				<?php esc_html_e( 'Admin only. For the front end use a block or shortcode.', 'eingeparkt' ); ?>
 			</p>
 			<table class="widefat striped wmds-table wmds-usage-table">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Widget', 'fahrzeugsync' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Where', 'fahrzeugsync' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'What it does', 'fahrzeugsync' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Widget', 'eingeparkt' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Where', 'eingeparkt' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'What it does', 'eingeparkt' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -184,11 +184,11 @@ class WMDS_Tab_Embed {
 		if ( ! $active ) {
 			printf(
 				'<p class="wmds-requirement-summary"><span class="wmds-requirement-badge">%s</span> %s</p>',
-				esc_html__( 'Not installed', 'fahrzeugsync' ),
+				esc_html__( 'Not installed', 'eingeparkt' ),
 				esc_html(
 					sprintf(
 						/* translators: %s: name of the third-party plugin. */
-						__( '%s is not active on this site. The following settings therefore have no effect.', 'fahrzeugsync' ),
+						__( '%s is not active on this site. The following settings therefore have no effect.', 'eingeparkt' ),
 						$name
 					)
 				)
@@ -199,7 +199,7 @@ class WMDS_Tab_Embed {
 
 		printf(
 			'<p class="wmds-requirement-summary wmds-requirement-ok"><span class="wmds-requirement-badge wmds-requirement-ok">%s</span> %s</p>',
-			esc_html__( 'Active', 'fahrzeugsync' ),
+			esc_html__( 'Active', 'eingeparkt' ),
 			esc_html( '' === $version ? $name : $name . ' ' . $version )
 		);
 	}
@@ -212,14 +212,14 @@ class WMDS_Tab_Embed {
 			<?php self::badge( WMDS_Cf7::active(), WMDS_Cf7::version(), 'Contact Form 7' ); ?>
 
 			<p class="description">
-				<?php esc_html_e( 'A custom form can refer to the vehicle currently being viewed. Mail tags in the form\'s mail template are filled in automatically when the form is submitted from a vehicle page; no additional form field is required.', 'fahrzeugsync' ); ?>
+				<?php esc_html_e( 'A custom form can refer to the vehicle currently being viewed. Mail tags in the form\'s mail template are filled in automatically when the form is submitted from a vehicle page; no additional form field is required.', 'eingeparkt' ); ?>
 			</p>
 
 			<table class="widefat striped wmds-table">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Mail tag', 'fahrzeugsync' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Value', 'fahrzeugsync' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Mail tag', 'eingeparkt' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Value', 'eingeparkt' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -236,7 +236,7 @@ class WMDS_Tab_Embed {
 				<?php
 				printf(
 					/* translators: 1: an example form tag, 2: the field option, both already marked up. */
-					esc_html__( 'The same values are available as a form tag if they should be submitted with the form: %1$s, where %2$s accepts any of the names above.', 'fahrzeugsync' ),
+					esc_html__( 'The same values are available as a form tag if they should be submitted with the form: %1$s, where %2$s accepts any of the names above.', 'eingeparkt' ),
 					'<code>[wmds_vehicle vehicle field:price]</code>',
 					'<code>field:</code>'
 				);
@@ -245,28 +245,28 @@ class WMDS_Tab_Embed {
 
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Keep a record', 'fahrzeugsync' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Keep a record', 'eingeparkt' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="wmds_cf7_store" value="yes"
 								<?php checked( WMDS_Cf7::stores() ); ?>>
-							<?php esc_html_e( 'Store submissions from vehicle pages under Enquiries', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Store submissions from vehicle pages under Enquiries', 'eingeparkt' ); ?>
 						</label>
 						<p class="description">
-							<?php esc_html_e( 'Name, e-mail address, phone number and message are taken from the form\'s field names. Submissions from other pages are not recorded.', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Name, e-mail address, phone number and message are taken from the form\'s field names. Submissions from other pages are not recorded.', 'eingeparkt' ); ?>
 						</p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Also to the seller', 'fahrzeugsync' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Also to the seller', 'eingeparkt' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="wmds_cf7_copy_seller" value="yes"
 								<?php checked( WMDS_Cf7::copies_seller() ); ?>>
-							<?php esc_html_e( 'Add the address stored in the feed for this vehicle as a recipient', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Add the address stored in the feed for this vehicle as a recipient', 'eingeparkt' ); ?>
 						</label>
 						<p class="description">
-							<?php esc_html_e( 'Applies only to the e-mail sent to you, not to the confirmation sent to the visitor.', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Applies only to the e-mail sent to you, not to the confirmation sent to the visitor.', 'eingeparkt' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -276,11 +276,11 @@ class WMDS_Tab_Embed {
 				<?php
 				printf(
 					/* translators: %s: link to the Enquiries tab, already marked up. */
-					esc_html__( 'The plugin\'s built-in form can be disabled under %s so that only one form appears on a vehicle page.', 'fahrzeugsync' ),
+					esc_html__( 'The plugin\'s built-in form can be disabled under %s so that only one form appears on a vehicle page.', 'eingeparkt' ),
 					sprintf(
 						'<a href="%s">%s</a>',
 						esc_url( WMDS_Status::settings_url( 'enquiries' ) ),
-						esc_html__( 'Enquiries', 'fahrzeugsync' )
+						esc_html__( 'Enquiries', 'eingeparkt' )
 					)
 				);
 				?>
@@ -297,20 +297,20 @@ class WMDS_Tab_Embed {
 			<?php self::badge( WMDS_Facetwp::active(), WMDS_Facetwp::version(), 'FacetWP' ); ?>
 
 			<p class="description">
-				<?php esc_html_e( 'The plugin includes its own filters and does not require FacetWP. Existing FacetWP setups continue to work: the meta keys are unchanged, appear in the facet source list under "mobile.de" with readable labels, and the filter bar\'s sort orders are also available to FacetWP templates.', 'fahrzeugsync' ); ?>
+				<?php esc_html_e( 'The plugin includes its own filters and does not require FacetWP. Existing FacetWP setups continue to work: the meta keys are unchanged, appear in the facet source list under "mobile.de" with readable labels, and the filter bar\'s sort orders are also available to FacetWP templates.', 'eingeparkt' ); ?>
 			</p>
 
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Re-index', 'fahrzeugsync' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Re-index', 'eingeparkt' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="wmds_facetwp_reindex" value="yes"
 								<?php checked( WMDS_Facetwp::reindexes() ); ?>>
-							<?php esc_html_e( 'Re-index a vehicle once the sync has finished saving it', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Re-index a vehicle once the sync has finished saving it', 'eingeparkt' ); ?>
 						</label>
 						<p class="description">
-							<?php esc_html_e( 'FacetWP indexes when a post is saved. The import saves the post first and the meta data afterwards, so FacetWP\'s automatic index reflects the state before the update, which leads to outdated counts. Keep this enabled unless the index is maintained elsewhere.', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'FacetWP indexes when a post is saved. The import saves the post first and the meta data afterwards, so FacetWP\'s automatic index reflects the state before the update, which leads to outdated counts. Keep this enabled unless the index is maintained elsewhere.', 'eingeparkt' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -321,32 +321,32 @@ class WMDS_Tab_Embed {
 	private static function merchant() {
 		?>
 		<div class="wmds-card" id="wmds-merchant">
-			<h2><?php esc_html_e( 'Google vehicle ads', 'fahrzeugsync' ); ?></h2>
+			<h2><?php esc_html_e( 'Google vehicle ads', 'eingeparkt' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'A feed of the inventory for Google Merchant Center, the basis for vehicle ads with picture, price and location in Google Search. The feed lists passenger cars only and refreshes itself whenever the sync changes a vehicle.', 'fahrzeugsync' ); ?>
+				<?php esc_html_e( 'A feed of the inventory for Google Merchant Center, the basis for vehicle ads with picture, price and location in Google Search. The feed lists passenger cars only and refreshes itself whenever the sync changes a vehicle.', 'eingeparkt' ); ?>
 			</p>
 			<p class="description">
-				<?php esc_html_e( 'In Germany and the rest of Europe, vehicle ads are in an open beta: Google enables them for a Merchant Center account on request. The dealership needs a Google Business Profile, whose store code goes below.', 'fahrzeugsync' ); ?>
+				<?php esc_html_e( 'In Germany and the rest of Europe, vehicle ads are in an open beta: Google enables them for a Merchant Center account on request. The dealership needs a Google Business Profile, whose store code goes below.', 'eingeparkt' ); ?>
 			</p>
 
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Feed', 'fahrzeugsync' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Feed', 'eingeparkt' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="wmds_merchant_enabled" value="yes"
 								<?php checked( WMDS_Merchant::enabled() ); ?>>
-							<?php esc_html_e( 'Provide the vehicle ads feed', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'Provide the vehicle ads feed', 'eingeparkt' ); ?>
 						</label>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="wmds_merchant_store_code"><?php esc_html_e( 'Store code', 'fahrzeugsync' ); ?></label></th>
+					<th scope="row"><label for="wmds_merchant_store_code"><?php esc_html_e( 'Store code', 'eingeparkt' ); ?></label></th>
 					<td>
 						<input name="wmds_merchant_store_code" id="wmds_merchant_store_code" type="text" class="regular-text code"
 							value="<?php echo esc_attr( WMDS_Merchant::store_code() ); ?>">
 						<p class="description">
-							<?php esc_html_e( 'The store code of the dealership in its Google Business Profile, exactly as written there (letters are case-sensitive).', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'The store code of the dealership in its Google Business Profile, exactly as written there (letters are case-sensitive).', 'eingeparkt' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -359,20 +359,20 @@ class WMDS_Tab_Embed {
 		$report = WMDS_Merchant::report();
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Vehicle ads feed', 'fahrzeugsync' ); ?></h2>
+			<h2><?php esc_html_e( 'Vehicle ads feed', 'eingeparkt' ); ?></h2>
 
 			<p>
-				<label for="wmds-merchant-url"><strong><?php esc_html_e( 'Feed address for Merchant Center', 'fahrzeugsync' ); ?></strong></label><br>
+				<label for="wmds-merchant-url"><strong><?php esc_html_e( 'Feed address for Merchant Center', 'eingeparkt' ); ?></strong></label><br>
 				<input id="wmds-merchant-url" type="text" class="large-text code" readonly
 					value="<?php echo esc_attr( WMDS_Merchant::url() ); ?>">
 			</p>
 			<p class="description">
-				<?php esc_html_e( 'Add a primary data source for vehicle ads in Merchant Center and let it fetch this address daily. The address carries a key because the feed lists vehicle identification numbers; keep it to Merchant Center.', 'fahrzeugsync' ); ?>
+				<?php esc_html_e( 'Add a primary data source for vehicle ads in Merchant Center and let it fetch this address daily. The address carries a key because the feed lists vehicle identification numbers; keep it to Merchant Center.', 'eingeparkt' ); ?>
 			</p>
 
 			<?php if ( '' === WMDS_Merchant::store_code() ) : ?>
 				<div class="notice notice-warning inline">
-					<p><?php esc_html_e( 'No store code yet: Google refuses vehicles that do not name the dealership they stand at.', 'fahrzeugsync' ); ?></p>
+					<p><?php esc_html_e( 'No store code yet: Google refuses vehicles that do not name the dealership they stand at.', 'eingeparkt' ); ?></p>
 				</div>
 			<?php endif; ?>
 
@@ -381,7 +381,7 @@ class WMDS_Tab_Embed {
 				echo esc_html(
 					sprintf(
 						/* translators: 1: vehicles in the feed, 2: vehicles left out. */
-						__( '%1$d vehicles in the feed, %2$d left out.', 'fahrzeugsync' ),
+						__( '%1$d vehicles in the feed, %2$d left out.', 'eingeparkt' ),
 						$report['listed'],
 						$report['left_out']
 					)
@@ -390,20 +390,20 @@ class WMDS_Tab_Embed {
 			</p>
 
 			<?php if ( $report['vehicles'] ) : ?>
-				<h3><?php esc_html_e( 'Checklist', 'fahrzeugsync' ); ?></h3>
+				<h3><?php esc_html_e( 'Checklist', 'eingeparkt' ); ?></h3>
 				<table class="widefat striped wmds-table">
 					<thead>
 						<tr>
-							<th scope="col"><?php esc_html_e( 'Vehicle', 'fahrzeugsync' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'In the feed', 'fahrzeugsync' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'What is missing', 'fahrzeugsync' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Vehicle', 'eingeparkt' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'In the feed', 'eingeparkt' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'What is missing', 'eingeparkt' ); ?></th>
 						</tr>
 					</thead>
 					<tbody>
 						<?php foreach ( $report['vehicles'] as $item ) : ?>
 							<tr>
 								<td><a href="<?php echo esc_url( (string) get_edit_post_link( $item['post_id'] ) ); ?>"><?php echo esc_html( $item['title'] ); ?></a></td>
-								<td><?php echo $item['listed'] ? esc_html__( 'Yes', 'fahrzeugsync' ) : esc_html__( 'No', 'fahrzeugsync' ); ?></td>
+								<td><?php echo $item['listed'] ? esc_html__( 'Yes', 'eingeparkt' ) : esc_html__( 'No', 'eingeparkt' ); ?></td>
 								<td>
 									<ul class="wmds-merchant-problems">
 										<?php foreach ( $item['problems'] as $problem ) : ?>
@@ -418,19 +418,19 @@ class WMDS_Tab_Embed {
 					</tbody>
 				</table>
 				<p class="description">
-					<?php esc_html_e( 'A vehicle without picture, price, make, model, year, mileage or colour is left out of the feed. The rest is listed and Merchant Center decides; what it rejects it names under Products → Needs attention.', 'fahrzeugsync' ); ?>
+					<?php esc_html_e( 'A vehicle without picture, price, make, model, year, mileage or colour is left out of the feed. The rest is listed and Merchant Center decides; what it rejects it names under Products → Needs attention.', 'eingeparkt' ); ?>
 				</p>
 			<?php elseif ( $report['listed'] ) : ?>
-				<p class="wmds-requirement-ok"><?php esc_html_e( 'Every vehicle has what the feed needs.', 'fahrzeugsync' ); ?></p>
+				<p class="wmds-requirement-ok"><?php esc_html_e( 'Every vehicle has what the feed needs.', 'eingeparkt' ); ?></p>
 			<?php endif; ?>
 
 			<p>
 				<?php
 				WMDS_Admin_Ui::action_button(
 					'merchant-key',
-					__( 'New feed address', 'fahrzeugsync' ),
+					__( 'New feed address', 'eingeparkt' ),
 					'secondary',
-					__( 'The current address stops working and Merchant Center needs the new one. Continue?', 'fahrzeugsync' ),
+					__( 'The current address stops working and Merchant Center needs the new one. Continue?', 'eingeparkt' ),
 					'embed'
 				);
 				?>

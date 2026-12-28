@@ -19,7 +19,7 @@ $wmds_found     = (int) $GLOBALS['wp_query']->found_posts;
 			echo esc_html(
 				sprintf(
 					/* translators: %d: number of vehicles the current filters leave. */
-					_n( '%d vehicle in stock', '%d vehicles in stock', $wmds_found, 'fahrzeugsync' ),
+					_n( '%d vehicle in stock', '%d vehicles in stock', $wmds_found, 'eingeparkt' ),
 					$wmds_found
 				)
 			);
@@ -29,7 +29,7 @@ $wmds_found     = (int) $GLOBALS['wp_query']->found_posts;
 
 	<?php if ( WMDS_Removed::arrived() ) : ?>
 		<p class="wmds-notice" role="status">
-			<?php esc_html_e( 'The vehicle you were looking for is no longer available. Here is our current inventory.', 'fahrzeugsync' ); ?>
+			<?php esc_html_e( 'The vehicle you were looking for is no longer available. Here is our current inventory.', 'eingeparkt' ); ?>
 		</p>
 	<?php endif; ?>
 
@@ -66,26 +66,26 @@ $wmds_found     = (int) $GLOBALS['wp_query']->found_posts;
 		<?php
 		$wmds_pages = (string) paginate_links(
 			array(
-				'prev_text' => WMDS_Templates::icon( 'chevron-left' ) . '<span class="screen-reader-text">' . esc_html__( 'Previous', 'fahrzeugsync' ) . '</span>',
-				'next_text' => '<span class="screen-reader-text">' . esc_html__( 'Next', 'fahrzeugsync' ) . '</span>' . WMDS_Templates::icon( 'chevron-right' ),
+				'prev_text' => WMDS_Templates::icon( 'chevron-left' ) . '<span class="screen-reader-text">' . esc_html__( 'Previous', 'eingeparkt' ) . '</span>',
+				'next_text' => '<span class="screen-reader-text">' . esc_html__( 'Next', 'eingeparkt' ) . '</span>' . WMDS_Templates::icon( 'chevron-right' ),
 				'add_args'  => WMDS_Facets::to_query( $wmds_selection ),
 			)
 		);
 		?>
 		<?php if ( '' !== $wmds_pages ) : ?>
-			<nav class="wmds-pagination" aria-label="<?php esc_attr_e( 'Vehicle pages', 'fahrzeugsync' ); ?>">
+			<nav class="wmds-pagination" aria-label="<?php esc_attr_e( 'Vehicle pages', 'eingeparkt' ); ?>">
 				<?php echo $wmds_pages; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built by paginate_links() from escaped parts and the fixed icons. ?>
 			</nav>
 		<?php endif; ?>
 
 	<?php elseif ( WMDS_Facets::is_filtered( $wmds_selection ) ) : ?>
 		<div class="wmds-empty">
-			<p><?php esc_html_e( 'No vehicle matches these filters.', 'fahrzeugsync' ); ?></p>
-			<a class="wmds-button" href="<?php echo esc_url( WMDS_Facets::base_url() ); ?>"><?php esc_html_e( 'Reset the filters', 'fahrzeugsync' ); ?></a>
+			<p><?php esc_html_e( 'No vehicle matches these filters.', 'eingeparkt' ); ?></p>
+			<a class="wmds-button" href="<?php echo esc_url( WMDS_Facets::base_url() ); ?>"><?php esc_html_e( 'Reset the filters', 'eingeparkt' ); ?></a>
 		</div>
 	<?php else : ?>
 		<div class="wmds-empty">
-			<p><?php esc_html_e( 'No vehicles are available at the moment.', 'fahrzeugsync' ); ?></p>
+			<p><?php esc_html_e( 'No vehicles are available at the moment.', 'eingeparkt' ); ?></p>
 		</div>
 	<?php endif; ?>
 	</div>
