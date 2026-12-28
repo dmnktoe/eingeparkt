@@ -122,6 +122,7 @@ class WMDS_Admin {
 			'design'    => __( 'Design', 'eingeparkt' ),
 			'enquiries' => __( 'Enquiries', 'eingeparkt' ),
 			'embed'     => __( 'Embedding', 'eingeparkt' ),
+			'license'   => __( 'Licence', 'eingeparkt' ),
 			'tools'     => __( 'Tools & system', 'eingeparkt' ),
 		);
 	}
@@ -175,6 +176,8 @@ class WMDS_Admin {
 					WMDS_Tab_Enquiries::render();
 				} elseif ( 'embed' === $tab ) {
 					WMDS_Tab_Embed::render();
+				} elseif ( 'license' === $tab ) {
+					WMDS_Tab_License::render();
 				} elseif ( 'tools' === $tab ) {
 					WMDS_Tab_Tools::render( $status );
 				} else {

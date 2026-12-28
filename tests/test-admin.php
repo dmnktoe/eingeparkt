@@ -41,6 +41,7 @@ foreach ( array(
 	'spam',
 	'challenge',
 	'plugin',
+	'license',
 	'updater',
 	'posts',
 	'admin-notices',
@@ -60,7 +61,7 @@ foreach ( array( 'smtp', 'cf7', 'facetwp' ) as $wmds_integration ) {
 	require_once dirname( __DIR__ ) . '/includes/integrations/class-wmds-' . $wmds_integration . '.php';
 }
 
-foreach ( array( 'overview', 'settings', 'design', 'enquiries', 'embed', 'tools' ) as $wmds_tab ) {
+foreach ( array( 'overview', 'settings', 'design', 'enquiries', 'embed', 'license', 'tools' ) as $wmds_tab ) {
 	require_once dirname( __DIR__ ) . '/includes/tabs/class-wmds-tab-' . $wmds_tab . '.php';
 }
 
@@ -129,13 +130,13 @@ wmds_assert( 'and the username is still there', 'dealer', WMDS_Settings::get( 'u
 wmds_run_action( 'save', array() );
 wmds_assert( 'a form without a tab saves nothing', 'dealer', WMDS_Settings::get( 'username' ) );
 
-wmds_section( 'The six tabs, the overview first' );
+wmds_section( 'The seven tabs, the overview first' );
 
 wmds_admin_fake_reset();
 
-$tabs = array( 'overview', 'settings', 'design', 'enquiries', 'embed', 'tools' );
+$tabs = array( 'overview', 'settings', 'design', 'enquiries', 'embed', 'license', 'tools' );
 
-wmds_assert( 'six tabs, in this order', $tabs, array_keys( WMDS_Admin::tabs() ) );
+wmds_assert( 'seven tabs, in this order', $tabs, array_keys( WMDS_Admin::tabs() ) );
 
 foreach ( $tabs as $tab ) {
 	$markup = wmds_render_tab( $tab );
@@ -438,20 +439,95 @@ wmds_assert_contains( 'a new address is offered', 'value="merchant-key"', $merch
 wmds_run_action( 'merchant-key' );
 wmds_assert( 'a new address has a new key', true, WMDS_Merchant::key() !== $old_key );
 
+wmds_section( 'A licence key is activated, shown and removed' );
+
+/**
+ * @param int   $code
+ * @param array $data
+ */
+function wmds_answer( $code, array $data ) {
+	$GLOBALS['wmds_admin_answer'] = array(
+		'code' => $code,
+		'body' => json_encode( $data ),
+	);
+}
+
+$wmds_plan = array(
+	'status'  => 'active',
+	'plan'    => 'Dealer',
+	'sites'   => 1,
+	'used'    => 1,
+	'expires' => 1830000000,
+	'ends'    => false,
+);
+
+wmds_admin_fake_reset();
+$page = wmds_render_tab( 'license' );
+wmds_assert_contains( 'without a key there is a form', 'name="wmds_license_key"', $page );
+wmds_assert_contains( 'and a way to buy one', WMDS_License::SERVER . '/buy', $page );
+
+wmds_answer( 404, array( 'error' => 'unknown' ) );
+wmds_run_action( 'license-activate', array( 'wmds_license_key' => 'EP-WRONG' ) );
+wmds_assert( 'a refused key is not kept', '', WMDS_License::key() );
+
+wmds_answer( 200, array( 'license' => $wmds_plan ) );
+wmds_run_action( 'license-activate', array( 'wmds_license_key' => ' ep-aaaaa-bbbbb ' ) );
+$wmds_sent = json_decode( $GLOBALS['wmds_admin_posted']['args']['body'], true );
+wmds_assert( 'the key is sent as printed', 'EP-AAAAA-BBBBB', $wmds_sent['key'] );
+wmds_assert( 'with the address of the site', 'https://example.invalid/', $wmds_sent['site'] );
+wmds_assert( 'and is active', true, WMDS_License::active() );
+
+ob_start();
+WMDS_Tab_License::render();
+$page = (string) ob_get_clean();
+wmds_assert( 'the screen never shows the whole key', false, strpos( $page, 'EP-AAAAA-BBBBB' ) );
+wmds_assert_contains( 'only its end', '-BBBBB', $page );
+wmds_assert_contains( 'the renewal', 'Renews on', $page );
+wmds_assert( 'the form is gone', false, strpos( $page, 'name="wmds_license_key"' ) );
+
+wmds_answer( 200, array( 'url' => 'https://billing.stripe.com/p/session/one' ) );
+wmds_assert( 'the subscription is managed at Stripe', 'https://billing.stripe.com/p/session/one', wmds_run_action( 'license-portal' ) );
+wmds_answer( 200, array( 'url' => 'javascript:alert(1)' ) );
+wmds_assert_contains( 'nothing but https is followed', 'tab=license', wmds_run_action( 'license-portal' ) );
+
+wmds_answer(
+	409,
+	array(
+		'error'   => 'limit',
+		'license' => array_merge( $wmds_plan, array( 'status' => 'inactive' ) ),
+	)
+);
+wmds_run_action( 'license-activate' );
+wmds_assert( 'a site pushed out by another is told so', 'inactive', WMDS_License::state()['status'] );
+
+wmds_answer( 502, array( 'error' => 'server' ) );
+wmds_run_action( 'license-activate' );
+wmds_assert( 'a broken server changes nothing', 'inactive', WMDS_License::state()['status'] );
+wmds_run_action( 'license-deactivate' );
+wmds_assert( 'nor does it lose the key', 'EP-AAAAA-BBBBB', WMDS_License::key() );
+
+wmds_answer( 200, array( 'license' => $wmds_plan ) );
+wmds_run_action( 'license-deactivate' );
+wmds_assert( 'removed', '', WMDS_License::key() );
+unset( $GLOBALS['wmds_admin_answer'] );
+
 wmds_section( 'Every action lands where it says it does' );
 
 $targets = array(
-	'save'         => 'tab=settings',
-	'forget'       => 'tab=settings',
-	'test'         => 'tab=tools',
-	'sync'         => 'tab=overview',
-	'full'         => 'tab=tools',
-	'clear-log'    => 'tab=tools',
-	'flush'        => 'tab=tools',
-	'unlock'       => 'tab=tools',
-	'clean-images' => 'tab=tools',
-	'test-mail'    => 'tab=enquiries',
-	'merchant-key' => 'tab=embed',
+	'save'               => 'tab=settings',
+	'forget'             => 'tab=settings',
+	'test'               => 'tab=tools',
+	'sync'               => 'tab=overview',
+	'full'               => 'tab=tools',
+	'clear-log'          => 'tab=tools',
+	'flush'              => 'tab=tools',
+	'unlock'             => 'tab=tools',
+	'clean-images'       => 'tab=tools',
+	'test-mail'          => 'tab=enquiries',
+	'merchant-key'       => 'tab=embed',
+	'license-activate'   => 'tab=license',
+	'license-deactivate' => 'tab=license',
+	'license-portal'     => 'tab=license',
 );
 
 foreach ( $targets as $action => $expected ) {

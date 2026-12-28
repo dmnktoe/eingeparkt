@@ -22,19 +22,22 @@ class WMDS_Admin_Actions {
 		}
 
 		$handlers = array(
-			'save'         => array( __CLASS__, 'do_save' ),
-			'test'         => array( __CLASS__, 'do_test' ),
-			'sync'         => array( __CLASS__, 'do_sync' ),
-			'full'         => array( __CLASS__, 'do_full' ),
-			'flush'        => array( __CLASS__, 'do_flush' ),
-			'clear-log'    => array( __CLASS__, 'do_clear_log' ),
-			'forget'       => array( __CLASS__, 'do_forget' ),
-			'refresh'      => array( __CLASS__, 'do_refresh' ),
-			'unlock'       => array( __CLASS__, 'do_unlock' ),
-			'check-update' => array( __CLASS__, 'do_check_update' ),
-			'test-mail'    => array( __CLASS__, 'do_test_mail' ),
-			'clean-images' => array( __CLASS__, 'do_clean_images' ),
-			'merchant-key' => array( __CLASS__, 'do_merchant_key' ),
+			'save'               => array( __CLASS__, 'do_save' ),
+			'test'               => array( __CLASS__, 'do_test' ),
+			'sync'               => array( __CLASS__, 'do_sync' ),
+			'full'               => array( __CLASS__, 'do_full' ),
+			'flush'              => array( __CLASS__, 'do_flush' ),
+			'clear-log'          => array( __CLASS__, 'do_clear_log' ),
+			'forget'             => array( __CLASS__, 'do_forget' ),
+			'refresh'            => array( __CLASS__, 'do_refresh' ),
+			'unlock'             => array( __CLASS__, 'do_unlock' ),
+			'check-update'       => array( __CLASS__, 'do_check_update' ),
+			'test-mail'          => array( __CLASS__, 'do_test_mail' ),
+			'clean-images'       => array( __CLASS__, 'do_clean_images' ),
+			'merchant-key'       => array( __CLASS__, 'do_merchant_key' ),
+			'license-activate'   => array( __CLASS__, 'do_license_activate' ),
+			'license-deactivate' => array( __CLASS__, 'do_license_deactivate' ),
+			'license-portal'     => array( __CLASS__, 'do_license_portal' ),
 		);
 
 		if ( isset( $handlers[ $action ] ) ) {
@@ -65,17 +68,20 @@ class WMDS_Admin_Actions {
 		}
 
 		$tabs = array(
-			'save'         => 'settings',
-			'forget'       => 'settings',
-			'test'         => 'tools',
-			'sync'         => 'overview',
-			'full'         => 'tools',
-			'clear-log'    => 'tools',
-			'flush'        => 'tools',
-			'unlock'       => 'tools',
-			'clean-images' => 'tools',
-			'test-mail'    => 'enquiries',
-			'merchant-key' => 'embed',
+			'save'               => 'settings',
+			'forget'             => 'settings',
+			'test'               => 'tools',
+			'sync'               => 'overview',
+			'full'               => 'tools',
+			'clear-log'          => 'tools',
+			'flush'              => 'tools',
+			'unlock'             => 'tools',
+			'clean-images'       => 'tools',
+			'test-mail'          => 'enquiries',
+			'merchant-key'       => 'embed',
+			'license-activate'   => 'license',
+			'license-deactivate' => 'license',
+			'license-portal'     => 'license',
 		);
 
 		$tab = isset( $tabs[ $action ] ) ? $tabs[ $action ] : '';
@@ -381,6 +387,44 @@ class WMDS_Admin_Actions {
 				get_the_title( $post_id )
 			)
 		);
+	}
+
+	private static function do_license_activate() {
+		$key    = isset( $_POST['wmds_license_key'] ) ? sanitize_text_field( wp_unslash( $_POST['wmds_license_key'] ) ) : WMDS_License::key(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in handle() before this runs.
+		$result = WMDS_License::activate( $key );
+
+		WMDS_Updater::flush();
+
+		if ( is_wp_error( $result ) ) {
+			WMDS_Admin_Notices::notice( 'error', $result->get_error_message() );
+			return;
+		}
+
+		WMDS_Admin_Notices::notice( 'success', __( 'Licence activated. New versions now arrive in WordPress.', 'eingeparkt' ) );
+	}
+
+	private static function do_license_deactivate() {
+		$result = WMDS_License::deactivate();
+
+		if ( is_wp_error( $result ) ) {
+			WMDS_Admin_Notices::notice( 'error', $result->get_error_message() );
+			return;
+		}
+
+		WMDS_Updater::flush();
+		WMDS_Admin_Notices::notice( 'success', __( 'Licence key removed. It can now be used on another site.', 'eingeparkt' ) );
+	}
+
+	private static function do_license_portal() {
+		$url = WMDS_License::portal_url();
+
+		if ( is_wp_error( $url ) ) {
+			WMDS_Admin_Notices::notice( 'error', $url->get_error_message() );
+			return;
+		}
+
+		wp_redirect( $url ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- the customer portal is at Stripe, and its address comes from the licence server.
+		exit;
 	}
 
 	private static function export_log() {

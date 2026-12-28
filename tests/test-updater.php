@@ -18,6 +18,38 @@ if ( ! defined( 'WMDS_URL' ) ) {
 	define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/eingeparkt/' );
 }
 
+if ( ! function_exists( 'home_url' ) ) {
+	function home_url( $path = '' ) {
+		return 'https://example.invalid' . $path;
+	}
+}
+
+if ( ! function_exists( 'untrailingslashit' ) ) {
+	function untrailingslashit( $value ) {
+		return rtrim( (string) $value, '/' );
+	}
+}
+
+if ( ! function_exists( 'sanitize_text_field' ) ) {
+	function sanitize_text_field( $value ) {
+		return trim( strip_tags( (string) $value ) );
+	}
+}
+
+$GLOBALS['wmds_test_options'] = array();
+
+if ( ! function_exists( 'get_option' ) ) {
+	function get_option( $key, $default = false ) {
+		return isset( $GLOBALS['wmds_test_options'][ $key ] ) ? $GLOBALS['wmds_test_options'][ $key ] : $default;
+	}
+
+	function update_option( $key, $value, $autoload = null ) {
+		$GLOBALS['wmds_test_options'][ $key ] = $value;
+
+		return true;
+	}
+}
+
 if ( ! function_exists( 'plugin_basename' ) ) {
 	function plugin_basename( $file ) {
 		return ltrim( substr( $file, strpos( $file, 'plugins/' ) + 8 ), '/' );
@@ -56,6 +88,20 @@ if ( ! function_exists( 'delete_transient' ) ) {
 	}
 }
 
+if ( ! class_exists( 'WMDS_Status' ) ) {
+	class WMDS_Status {
+		public static function settings_url( $tab = '' ) {
+			return 'https://example.invalid/wp-admin/?tab=' . $tab;
+		}
+	}
+}
+
+if ( ! function_exists( 'esc_url' ) ) {
+	function esc_url( $url ) {
+		return $url;
+	}
+}
+
 $GLOBALS['wmds_http_calls'] = 0;
 $GLOBALS['wmds_http_body']  = '';
 $GLOBALS['wmds_http_code']  = 200;
@@ -63,6 +109,7 @@ $GLOBALS['wmds_http_code']  = 200;
 if ( ! function_exists( 'wp_remote_get' ) ) {
 	function wp_remote_get( $url, $args = array() ) {
 		++$GLOBALS['wmds_http_calls'];
+		$GLOBALS['wmds_http_last'] = compact( 'url', 'args' );
 
 		return array(
 			'code' => $GLOBALS['wmds_http_code'],
@@ -79,13 +126,15 @@ if ( ! function_exists( 'wp_remote_get' ) ) {
 	}
 }
 
+require_once __DIR__ . '/../includes/class-wmds-license.php';
 require_once __DIR__ . '/../includes/class-wmds-updater.php';
 
 /**
- * @param array $overrides
+ * @param array      $overrides
+ * @param array|null $license
  * @return string
  */
-function release_json( array $overrides = array() ) {
+function release_json( array $overrides = array(), $license = array( 'status' => 'active' ) ) {
 	$data = array_merge(
 		array(
 			'tag_name'     => 'v2.1.0',
@@ -103,7 +152,12 @@ function release_json( array $overrides = array() ) {
 		$overrides
 	);
 
-	return json_encode( $data );
+	return json_encode(
+		array(
+			'license' => $license,
+			'release' => $data,
+		)
+	);
 }
 
 wmds_section( 'A valid release is evaluated' );
@@ -150,7 +204,7 @@ wmds_assert( 'HTTP 404', false, WMDS_Updater::parse( 404, '{}' ) );
 wmds_assert( 'Rate Limit', false, WMDS_Updater::parse( 403, '{"message":"API rate limit exceeded"}' ) );
 wmds_assert( 'network error', false, WMDS_Updater::parse( 0, '' ) );
 wmds_assert( 'not JSON', false, WMDS_Updater::parse( 200, '<html>' ) );
-wmds_assert( 'no tag_name', false, WMDS_Updater::parse( 200, '{"assets":[]}' ) );
+wmds_assert( 'no tag_name', false, WMDS_Updater::parse( 200, '{"release":{"assets":[]}}' ) );
 wmds_assert(
 	'tag without a version number',
 	false,
@@ -262,7 +316,7 @@ wmds_assert( 'so is what the earlier version cached', 1, $GLOBALS['wmds_http_cal
 
 wmds_section( 'A check that found nothing says why' );
 
-wmds_assert_contains( 'rate limit', 'rate limit', WMDS_Updater::reason( 403, '' ) );
+wmds_assert_contains( 'refused', 'rejected the request', WMDS_Updater::reason( 429, '' ) );
 wmds_assert_contains( 'other status codes', 'HTTP 500', WMDS_Updater::reason( 500, '' ) );
 wmds_assert_contains( 'unreachable', 'could not be reached', WMDS_Updater::reason( 0, '', 'cURL error 6' ) );
 wmds_assert_contains(
@@ -284,7 +338,7 @@ wmds_assert( 'no update is claimed', false, WMDS_Updater::check( false, array(),
 
 $state = WMDS_Updater::state();
 
-wmds_assert_contains( 'the reason is kept for the admin', 'rate limit', $state['error'] );
+wmds_assert_contains( 'the reason is kept for the admin', 'rejected the request', $state['error'] );
 wmds_assert( 'and no version is claimed with it', '', $state['version'] );
 
 WMDS_Updater::flush();
@@ -301,6 +355,58 @@ wmds_assert( 'listed as an update', true, isset( $transient->response[ $basename
 wmds_assert( 'with the new version', '2.0.1', $transient->response[ $basename ]->new_version );
 wmds_assert_contains( 'and the ZIP to install', '.zip', $transient->response[ $basename ]->package );
 wmds_assert( 'not also filed as current', false, isset( $transient->no_update[ $basename ] ) );
+
+wmds_section( 'Without a licence a new version is announced, not installed' );
+
+foreach ( array(
+	'no key'       => null,
+	'an ended one' => array( 'status' => 'expired' ),
+) as $label => $license ) {
+	WMDS_Updater::flush();
+	$GLOBALS['wmds_http_code'] = 200;
+	$GLOBALS['wmds_http_body'] = release_json( array( 'assets' => array() ), $license );
+	$update                    = WMDS_Updater::check( false, array(), $basename );
+
+	wmds_assert( $label . ': the version is known', '2.1.0', $update['version'] );
+	wmds_assert( $label . ': there is no package', '', $update['package'] );
+	wmds_assert( $label . ': WordPress does not try on its own', true, $update['disable_autoupdate'] );
+	wmds_assert( $label . ': and it is not an error', '', WMDS_Updater::state()['error'] );
+}
+
+ob_start();
+WMDS_Updater::license_hint();
+wmds_assert_contains( 'the plugin list says where the key goes', 'tab=license', (string) ob_get_clean() );
+
+wmds_section( 'The check carries the key and keeps the licence current' );
+
+update_option(
+	WMDS_License::OPTION,
+	array(
+		'key'    => 'EP-TEST',
+		'status' => 'active',
+	)
+);
+WMDS_Updater::flush();
+$GLOBALS['wmds_http_body'] = release_json(
+	array(),
+	array(
+		'status' => 'active',
+		'plan'   => 'Dealer',
+		'sites'  => 1,
+		'used'   => 1,
+	)
+);
+$update                    = WMDS_Updater::check( false, array(), $basename );
+
+wmds_assert( 'the key travels in a header', 'Bearer EP-TEST', $GLOBALS['wmds_http_last']['args']['headers']['Authorization'] );
+wmds_assert( 'not in the address', false, strpos( $GLOBALS['wmds_http_last']['url'], 'EP-TEST' ) );
+wmds_assert_contains( 'the ZIP is there', '.zip', $update['package'] );
+wmds_assert( 'updates may run on their own', false, $update['disable_autoupdate'] );
+wmds_assert( 'the plan is taken over', 'Dealer', WMDS_License::state()['plan'] );
+
+ob_start();
+WMDS_Updater::license_hint();
+wmds_assert( 'and the hint is gone', '', (string) ob_get_clean() );
 
 wmds_section( 'Being up to date is reported as such' );
 

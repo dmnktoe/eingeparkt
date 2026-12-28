@@ -15,6 +15,7 @@ Everything is under *Vehicles → Sync Settings*:
 | **Design** | colours, borders and corners with a live preview, see [Styling](website.md#styling) |
 | **Enquiries** | the form, who receives it, spam, test mail |
 | **Embedding** | blocks and shortcodes, Contact Form 7, FacetWP, [Google vehicle ads](website.md#google-vehicle-ads) |
+| **Licence** | the licence key for updates, see [Licence](licence.md) |
 | **Tools & system** | connection test, log, server check, maintenance |
 
 Under *Tools & system → Maintenance* you can force a full sync, load the mobile.de

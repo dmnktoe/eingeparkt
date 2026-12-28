@@ -21,6 +21,14 @@ Who it serves: the dealer's site visitors (browse, filter, enquire), the site ow
 - **The data contract is stable within a major version**: post type `fahrzeuge`, one meta key per property (`make`, `model`, `price_raw`, `mileage`, `firstRegistration`, …, plus every equipment feature), `mobileAdId` linking a post to its ad, and the FacetWP sources `cf/<key>`. Renaming or removing one is a major release.
 - **Inventory is addressed by seller ID** (the only documented route); the dealer name from `home.mobile.de/NAME` is accepted but undocumented. Never both.
 
+### Licence and updates
+
+- **A licence covers updates, nothing else.** No feature checks it; when it ends, a site keeps everything it has. Without a valid one, a new version is announced with an empty package (`disable_autoupdate`), never hidden.
+- **The plugin never talks to Stripe.** It knows only the licence server (`WMDS_LICENSE_SERVER` overrides the address); the Stripe key lives there. The server is a repository of its own, `dmnktoe/eingeparkt-license`; its `npm run demo` serves a shop with a pretend Stripe to try the plugin against.
+- **Stripe is the source of truth** for plans, prices and subscriptions. Prices are found by lookup key, the number of sites is the price's `sites` metadata; none of it is stated in this repo. Webhooks are only a signal: the server reads the subscription from Stripe again. The Stripe account sells other products too, so everything is checked for `metadata.product = eingeparkt`.
+- **A key is derived** from the subscription ID and `LICENSE_SECRET`, and stored only as a hash. Changing that secret invalidates every key sold.
+- **A place is freed** by deactivating, or on its own when a site has not asked for updates for 30 days. A late payment keeps the licence for 14 days past the paid period.
+
 ### Website
 
 - **Pages work without setup**: `/fahrzeuge/` (archive with filters), `/fahrzeuge/<slug>/` (vehicle page). The address of a removed vehicle leads to the archive filtered by its make with a note, never to a 404.
@@ -62,7 +70,7 @@ site/                   Templates of the project site
 - **Integrations** load on `plugins_loaded`, check that the other plugin is there before hooking anything, and leave the site working without it.
 - **Settings** are described once in `WMDS_Settings::fields()` (type, default, sanitising). A tab is one form and names its fields; saving a tab touches only them. A new setting is a line in `fields()` and a field in a tab.
 - **Admin actions** go through `admin-post.php` and leave through a redirect, so a reload never repeats them. Only what is offered as a link may arrive as one.
-- **Updates** come from the GitHub releases of this repo (`WMDS_Updater`, `Update URI` in the header), not from wordpress.org.
+- **Updates** come from the GitHub releases of this repo through the licence server (`WMDS_Updater`, `Update URI` in the header), not from wordpress.org.
 - **Hooks** are public API: every filter and action is listed in `docs/hooks.md`; a new one goes there in the same change.
 
 ---

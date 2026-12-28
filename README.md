@@ -39,8 +39,9 @@ taken over, sold ones disappear. It works with any theme.
 3. Go to *Vehicles → Sync Settings → Settings* and enter the API username, password and seller ID from mobile.de.
 4. Open the *Overview* tab and click *Sync now*.
 
-That's it. The vehicles are at `/fahrzeuge/` on your site. Updates arrive in
-WordPress like those of any other plugin.
+That's it. The vehicles are at `/fahrzeuge/` on your site. With a
+[licence key](docs/licence.md), updates arrive in WordPress like those of any
+other plugin.
 
 If another mobile.de plugin is active, deactivate it first.
 
@@ -125,6 +126,7 @@ All options are in the [website docs](docs/website.md#shortcodes).
 | [Website](docs/website.md) | pages, filters, shortcodes, blocks, design, templates |
 | [Enquiries](docs/enquiries.md) | the form, spam, Contact Form 7, mail delivery |
 | [Admin](docs/admin.md) | the settings and where to find what |
+| [Licence](docs/licence.md) | the licence key and automatic updates |
 | [Hooks](docs/hooks.md) | filters and actions for developers |
 | [Development](docs/development.md) | code, tests, translations, releases |
 

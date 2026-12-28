@@ -1989,26 +1989,26 @@ msgstr "Der letzte Lauf ist deutlich überfällig. Vermutlich wird der Zeitplan 
 msgid "mobile.de could not be reached or rejected the request; nothing was imported. The log below shows the cause — incorrect credentials are the most common one."
 msgstr "mobile.de war nicht erreichbar oder hat die Anfrage abgelehnt; es wurde nichts importiert. Die Ursache steht im Protokoll unten – häufig sind es fehlerhafte Zugangsdaten."
 
-msgid "GitHub could not be reached: %s"
-msgstr "GitHub war nicht erreichbar: %s"
+msgid "The update server could not be reached: %s"
+msgstr "Der Update-Server war nicht erreichbar: %s"
 
-msgid "GitHub rejected the request. The API rate limit for this server has probably been reached; it resets within an hour."
-msgstr "GitHub hat die Anfrage abgelehnt. Vermutlich ist das API-Limit für diesen Server erreicht; es wird innerhalb einer Stunde zurückgesetzt."
+msgid "The update server rejected the request. Please try again later."
+msgstr "Der Update-Server hat die Anfrage abgelehnt. Bitte versuchen Sie es später erneut."
 
-msgid "GitHub answered with HTTP %d."
-msgstr "GitHub hat mit HTTP %d geantwortet."
+msgid "The update server answered with HTTP %d."
+msgstr "Der Update-Server hat mit HTTP %d geantwortet."
 
-msgid "GitHub did not return a release."
-msgstr "GitHub hat keine Version geliefert."
+msgid "The update server did not return a release."
+msgstr "Der Update-Server hat keine Version geliefert."
 
-msgid "The latest release on GitHub is a draft or pre-release and is skipped."
-msgstr "Die neueste Version auf GitHub ist ein Entwurf oder eine Vorabversion und wird übersprungen."
+msgid "The latest release is a draft or pre-release and is skipped."
+msgstr "Die neueste Version ist ein Entwurf oder eine Vorabversion und wird übersprungen."
 
-msgid "The latest release on GitHub does not contain an installable ZIP file."
-msgstr "Die neueste Version auf GitHub enthält kein installierbares ZIP-Archiv."
+msgid "The latest release does not contain an installable ZIP file."
+msgstr "Die neueste Version enthält kein installierbares ZIP-Archiv."
 
-msgid "The update check against GitHub failed, so no new version can be offered here: %s"
-msgstr "Die Update-Prüfung bei GitHub ist fehlgeschlagen, deshalb kann hier keine neue Version angeboten werden: %s"
+msgid "The update check failed, so no new version can be offered here: %s"
+msgstr "Die Update-Prüfung ist fehlgeschlagen, deshalb kann hier keine neue Version angeboten werden: %s"
 
 msgid "Title"
 msgstr "Titel"
@@ -3012,3 +3012,108 @@ msgstr "Text ist auf diesen Karten in diesem Farbschema schwer lesbar. Wählen S
 
 msgid "Changes show here at once; the site follows when you save. With a page cache, clear it after saving."
 msgstr "Änderungen erscheinen hier sofort, auf der Website nach dem Speichern. Leeren Sie einen Seiten-Cache nach dem Speichern."
+
+msgid "Enter a licence key to install new versions."
+msgstr "Geben Sie einen Lizenzschlüssel ein, um neue Versionen zu installieren."
+
+msgid "Enter a licence key."
+msgstr "Geben Sie einen Lizenzschlüssel ein."
+
+msgid "The licence server could not be reached: %s"
+msgstr "Der Lizenzserver war nicht erreichbar: %s"
+
+msgid "This licence key does not exist. Check it for typing errors."
+msgstr "Diesen Lizenzschlüssel gibt es nicht. Prüfen Sie ihn auf Tippfehler."
+
+msgid "This licence has ended."
+msgstr "Diese Lizenz ist abgelaufen."
+
+msgid "This key is already in use on as many sites as the licence covers. Deactivate it on another site first."
+msgstr "Dieser Schlüssel wird bereits auf so vielen Websites verwendet, wie die Lizenz umfasst. Deaktivieren Sie ihn zuerst auf einer anderen Website."
+
+msgid "The licence server gave an unexpected answer (HTTP %d). Please try again later."
+msgstr "Der Lizenzserver hat unerwartet geantwortet (HTTP %d). Bitte versuchen Sie es später erneut."
+
+msgid "Licence activated. New versions now arrive in WordPress."
+msgstr "Lizenz aktiviert. Neue Versionen erscheinen jetzt in WordPress."
+
+msgid "Licence key removed. It can now be used on another site."
+msgstr "Lizenzschlüssel entfernt. Er kann jetzt auf einer anderen Website verwendet werden."
+
+msgid "Licence active"
+msgstr "Lizenz aktiv"
+
+msgid "New versions arrive like the updates of any other plugin."
+msgstr "Neue Versionen erscheinen wie die Updates jedes anderen Plugins."
+
+msgid "Licence ended"
+msgstr "Lizenz abgelaufen"
+
+msgid "The sync, the vehicle pages and the enquiries keep running. New versions are no longer installed."
+msgstr "Synchronisierung, Fahrzeugseiten und Anfragen laufen weiter. Neue Versionen werden nicht mehr installiert."
+
+msgid "Not activated for this site"
+msgstr "Nicht für diese Website aktiviert"
+
+msgid "The key is valid but not in use at this address, for example because the site has moved."
+msgstr "Der Schlüssel ist gültig, wird aber unter dieser Adresse nicht verwendet, zum Beispiel weil die Website umgezogen ist."
+
+msgid "Licence key unknown"
+msgstr "Lizenzschlüssel unbekannt"
+
+msgid "The licence server does not know this key."
+msgstr "Der Lizenzserver kennt diesen Schlüssel nicht."
+
+msgid "Licence key"
+msgstr "Lizenzschlüssel"
+
+msgid "Plan"
+msgstr "Tarif"
+
+msgid "%1$d of %2$d"
+msgstr "%1$d von %2$d"
+
+msgid "Sites"
+msgstr "Websites"
+
+msgid "Paid until"
+msgstr "Bezahlt bis"
+
+msgid "Ends on"
+msgstr "Endet am"
+
+msgid "Renews on"
+msgstr "Verlängert sich am"
+
+msgid "Activate for this site"
+msgstr "Für diese Website aktivieren"
+
+msgid "Manage subscription"
+msgstr "Abo verwalten"
+
+msgid "Deactivate"
+msgstr "Deaktivieren"
+
+msgid "Remove key"
+msgstr "Schlüssel entfernen"
+
+msgid "Remove the licence key from this site? Updates stop until a key is entered again."
+msgstr "Lizenzschlüssel von dieser Website entfernen? Updates sind erst wieder möglich, wenn ein Schlüssel eingegeben wird."
+
+msgid "Manage subscription leads to Stripe: invoices, payment method, cancellation."
+msgstr "„Abo verwalten“ führt zu Stripe: Rechnungen, Zahlungsart, Kündigung."
+
+msgid "Enter a licence key"
+msgstr "Lizenzschlüssel eingeben"
+
+msgid "With a licence, new versions are installed in WordPress. Everything else works without one."
+msgstr "Mit einer Lizenz werden neue Versionen in WordPress installiert. Alles andere funktioniert auch ohne."
+
+msgid "Activate"
+msgstr "Aktivieren"
+
+msgid "Buy a licence"
+msgstr "Lizenz kaufen"
+
+msgid "The licence server receives the key, the address of this site and the plugin version. No vehicle, enquiry or visitor data is sent."
+msgstr "Der Lizenzserver erhält den Schlüssel, die Adresse dieser Website und die Plugin-Version. Fahrzeug-, Anfrage- oder Besucherdaten werden nicht übertragen."

@@ -46,7 +46,8 @@ Everything else is a class in `includes/`, loaded on first use.
 | `WMDS_Leads`, `WMDS_Lead_Form`, `WMDS_Lead_Mail` | stored enquiries; the form; the mails it sends |
 | `WMDS_Spam`, `WMDS_Challenge` | what marks an enquiry as spam; the proof of work of the form |
 | `WMDS_Admin*`, `WMDS_Tab_*` | the settings screen, one class per tab |
-| `WMDS_Updater` | updates from GitHub releases |
+| `WMDS_License` | the licence key: activating, removing, its state |
+| `WMDS_Updater` | updates from the licence server |
 
 ### How a class gets loaded
 
@@ -156,8 +157,9 @@ translation of the English source.
 `readme.txt`, merge to `main`. That is the whole release: the workflow reads
 the version out of the plugin header, stops if that tag already exists, runs
 the tests, builds the ZIP and publishes the tag and the release, with the
-changelog entry as its notes (`bin/release-notes.sh`). Sites pick it up through
-the built-in updater.
+changelog entry as its notes (`bin/release-notes.sh`). The licence server, a
+repository of its own (`dmnktoe/eingeparkt-license`), hands it to the sites,
+which pick it up through the built-in updater.
 
 `tests/test-version.php` holds the three places that state the version to the
 same answer and insists on a changelog entry for it, so a half-finished bump

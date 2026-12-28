@@ -493,6 +493,22 @@ if ( ! function_exists( 'get_post_type_archive_link' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_redirect' ) ) {
+	function wp_redirect( $url, $status = 302 ) {
+		throw new WMDS_Test_Redirect( $url );
+	}
+}
+
+if ( ! function_exists( 'wp_remote_post' ) ) {
+	function wp_remote_post( $url, $args = array() ) {
+		$GLOBALS['wmds_admin_posted'] = compact( 'url', 'args' );
+
+		return isset( $GLOBALS['wmds_admin_answer'] )
+			? $GLOBALS['wmds_admin_answer']
+			: new WP_Error( 'wmds_test_no_http', 'No HTTP in the test harness.' );
+	}
+}
+
 if ( ! function_exists( 'wp_remote_get' ) ) {
 	function wp_remote_get( $url, $args = array() ) {
 		return new WP_Error( 'wmds_test_no_http', 'No HTTP in the test harness.' );
@@ -501,13 +517,13 @@ if ( ! function_exists( 'wp_remote_get' ) ) {
 
 if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {
 	function wp_remote_retrieve_response_code( $response ) {
-		return 0;
+		return isset( $response['code'] ) ? $response['code'] : 0;
 	}
 }
 
 if ( ! function_exists( 'wp_remote_retrieve_body' ) ) {
 	function wp_remote_retrieve_body( $response ) {
-		return '';
+		return isset( $response['body'] ) ? $response['body'] : '';
 	}
 }
 
