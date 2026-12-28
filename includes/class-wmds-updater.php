@@ -259,6 +259,7 @@ class WMDS_Updater {
 		$response = wp_remote_get(
 			add_query_arg(
 				array(
+					'product' => WMDS_License::PRODUCT,
 					'site'    => rawurlencode( home_url( '/' ) ),
 					'version' => WMDS_VERSION,
 				),

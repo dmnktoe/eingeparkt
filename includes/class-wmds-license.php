@@ -4,8 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class WMDS_License {
-	const OPTION = 'wmds_license';
-	const SERVER = 'https://license.yl33ly.dev';
+	const OPTION  = 'wmds_license';
+	const SERVER  = 'https://license.yl33ly.dev';
+	const PRODUCT = 'eingeparkt';
 
 	const ACTIVE   = 'active';
 	const INACTIVE = 'inactive';
@@ -19,7 +20,7 @@ class WMDS_License {
 
 	/** @return string */
 	public static function buy_url() {
-		return self::server() . '/buy';
+		return self::server() . '/buy/' . self::PRODUCT;
 	}
 
 	/** @return array{key:string,status:string,plan:string,sites:int,used:int,expires:int,ends:bool} */
@@ -185,6 +186,7 @@ class WMDS_License {
 				'headers' => array( 'Content-Type' => 'application/json' ),
 				'body'    => wp_json_encode(
 					array(
+						'product' => self::PRODUCT,
 						'key'     => $key,
 						'site'    => home_url( '/' ),
 						'version' => WMDS_VERSION,

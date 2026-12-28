@@ -464,7 +464,7 @@ $wmds_plan = array(
 wmds_admin_fake_reset();
 $page = wmds_render_tab( 'license' );
 wmds_assert_contains( 'without a key there is a form', 'name="wmds_license_key"', $page );
-wmds_assert_contains( 'and a way to buy one', WMDS_License::SERVER . '/buy', $page );
+wmds_assert_contains( 'and a way to buy one', WMDS_License::SERVER . '/buy/eingeparkt', $page );
 
 wmds_answer( 404, array( 'error' => 'unknown' ) );
 wmds_run_action( 'license-activate', array( 'wmds_license_key' => 'EP-WRONG' ) );
