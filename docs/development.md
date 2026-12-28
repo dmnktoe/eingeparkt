@@ -192,7 +192,7 @@ illustrations:
 
 The bold start of an item is its headline; keep the rest to one short sentence.
 
-The site looks like a parking lot: a black header and hero, thick white lines as
+The site looks like a parking lot: a black header and hero, thin lines as
 parking bays, headings in Anton and the blue of the parking sign. The font is in
 `site/fonts/` with its license, the cars of the hero are in `site/cars/`. The
 *Installation* steps come right after the introduction, numbered like bays.
