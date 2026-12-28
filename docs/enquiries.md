@@ -2,7 +2,12 @@
 
 [← README](../README.md)
 
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="screenshots/enquiries-phone-dark.jpg">
+<source media="(max-width: 600px)" srcset="screenshots/enquiries-phone.jpg">
+<source media="(prefers-color-scheme: dark)" srcset="screenshots/enquiries-dark.jpg">
 <img src="screenshots/enquiries.jpg" alt="The enquiry form with its unnoticed spam check, and the stored enquiries (illustration)" width="860">
+</picture>
 
 - [The form](#the-form)
 - [Status and replies](#status-and-replies)

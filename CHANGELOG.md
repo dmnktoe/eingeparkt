@@ -3,6 +3,15 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [4.0.1] – 2026-12-28
+
+### Changed
+- **Icon with more shine**: finer rays run out from the centre of the parking
+  sign, on the update screen and the project site.
+- **New illustrations** in the documentation and on the project site: cars in
+  parking bays, in black and white, with their own versions for phones and dark
+  mode.
+
 ## [4.0.0] – 2026-12-28
 
 ### Changed
