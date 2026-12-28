@@ -21,6 +21,14 @@ Who it serves: the dealer's site visitors (browse, filter, enquire), the site ow
 - **The data contract is stable within a major version**: post type `fahrzeuge`, one meta key per property (`make`, `model`, `price_raw`, `mileage`, `firstRegistration`, …, plus every equipment feature), `mobileAdId` linking a post to its ad, and the FacetWP sources `cf/<key>`. Renaming or removing one is a major release.
 - **Inventory is addressed by seller ID** (the only documented route); the dealer name from `home.mobile.de/NAME` is accepted but undocumented. Never both.
 
+### Licence and updates
+
+- **A licence covers updates, nothing else.** No feature checks it; when it ends, a site keeps everything it has. Without a valid one, a new version is announced with an empty package (`disable_autoupdate`), never hidden.
+- **The plugin never talks to Stripe.** It knows only the licence server (`WMDS_LICENSE_SERVER` overrides the address); the Stripe key lives there.
+- **Stripe is the source of truth** for plans, prices and subscriptions. Prices are found by lookup key, the number of sites is the price's `sites` metadata; none of it is stated in this repo. Webhooks are only a signal: the server reads the subscription from Stripe again. The Stripe account sells other products too, so everything is checked for `metadata.product = eingeparkt`.
+- **A key is derived** from the subscription ID and `LICENSE_SECRET`, and stored only as a hash. Changing that secret invalidates every key sold.
+- **A place is freed** by deactivating, or on its own when a site has not asked for updates for 30 days. A late payment keeps the licence for 14 days past the paid period.
+
 ### Website
 
 - **Pages work without setup**: `/fahrzeuge/` (archive with filters), `/fahrzeuge/<slug>/` (vehicle page). The address of a removed vehicle leads to the archive filtered by its make with a note, never to a 404.
@@ -54,6 +62,7 @@ assets/                 CSS, JS, make logos, emission stickers
 languages/              German catalogue (.po + .mo)
 tests/                  Unit tests (plain PHP), integration test, fixtures
 bin/                    bump.sh, po2mo.php, build-site.php
+license-server/         Sells licences through Stripe and hands out updates (Cloudflare Worker, never shipped)
 docs/                   User documentation and screenshots (source of the project site)
 site/                   Templates of the project site
 ```
@@ -62,7 +71,7 @@ site/                   Templates of the project site
 - **Integrations** load on `plugins_loaded`, check that the other plugin is there before hooking anything, and leave the site working without it.
 - **Settings** are described once in `WMDS_Settings::fields()` (type, default, sanitising). A tab is one form and names its fields; saving a tab touches only them. A new setting is a line in `fields()` and a field in a tab.
 - **Admin actions** go through `admin-post.php` and leave through a redirect, so a reload never repeats them. Only what is offered as a link may arrive as one.
-- **Updates** come from the GitHub releases of this repo (`WMDS_Updater`, `Update URI` in the header), not from wordpress.org.
+- **Updates** come from the GitHub releases of this repo through the licence server (`WMDS_Updater`, `Update URI` in the header), not from wordpress.org.
 - **Hooks** are public API: every filter and action is listed in `docs/hooks.md`; a new one goes there in the same change.
 
 ---
@@ -89,6 +98,7 @@ site/                   Templates of the project site
 
 - `sh tests/run.sh` runs every test without WordPress, PHPUnit or Composer: `tests/wp-fake.php` and `tests/wp-admin-fake.php` stand in for WordPress, `tests/test-admin.php` drives every tab and action through the real entry points. A behaviour change gets its test in the matching `tests/test-*.php`.
 - `sh tests/integration/run.sh` installs a real WordPress (MySQL, WP-CLI) against a mock mobile.de server and fails on any PHP notice, under a block and a classic theme.
+- `npm test --prefix license-server` tests the licence server against a pretend Stripe, GitHub and Brevo; `npm run demo --prefix license-server` serves the shop the same way.
 - `composer install && composer lint` runs phpcs; the tooling needs PHP 8.2+.
 - `php bin/build-site.php` builds the project site into `build/site`; a link to a missing file, page or section fails it. The site has a look of its own, a parking lot: black asphalt header and hero, hairlines as parking bays, never thick bars (also in the illustrations), Anton for headings, the blue of the P sign for actions. It shares neither header nor layout with yl33ly.dev; `docs/icon.svg` and `assets/icon.svg` stay identical. Illustrations show cars in parking bays, black and white and without a make, each in four files (`x.jpg`, `-dark`, `-phone`, `-phone-dark`). Links in `README.md` and `docs/*.md` stay relative file links (`sync.md#scheduling`), so they work on GitHub and on the site.
 - **Dependencies**: Renovate (`renovate.json`) keeps Composer dev tooling and GitHub Actions current: Mondays, no dependency dashboard, coding-standards packages in one PR, actions pinned to digests, minor and patch updates merge themselves when CI passes. PHP_CodeSniffer stays on 3 while WPCS 3 requires it; the MySQL version of the integration test (an LTS line) is changed by hand.

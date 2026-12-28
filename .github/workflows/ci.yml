@@ -94,6 +94,15 @@ jobs:
             tail -n 100 "$log" 2>/dev/null || echo "(missing)"
           done
 
+  license-server:
+    name: Licence server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tests
+        working-directory: license-server
+        run: npm test
+
   phpcs:
     name: Coding standards and PHP compatibility
     runs-on: ubuntu-latest

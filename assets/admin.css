@@ -779,3 +779,27 @@
 		position: static;
 	}
 }
+
+.wmds-license-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 16px 0 8px;
+}
+
+.wmds-license-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.wmds-license-form label {
+	width: 100%;
+	font-weight: 600;
+}
+
+.wmds-license-form .regular-text {
+	width: 24em;
+	max-width: 100%;
+}

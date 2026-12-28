@@ -1,0 +1,19 @@
+name = "eingeparkt-license"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+PLANS = "eingeparkt_single,eingeparkt_agency"
+GITHUB_REPO = "dmnktoe/eingeparkt"
+AUTOMATIC_TAX = "false"
+MAIL_FROM = ""
+TERMS_URL = ""
+
+[assets]
+directory = "../site/fonts"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eingeparkt-license"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

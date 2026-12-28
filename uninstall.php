@@ -15,6 +15,7 @@ delete_option( 'wmds_last_alert' );
 delete_option( 'wmds_mail_failure' );
 delete_option( 'wmds_facet_version' );
 delete_option( 'wmds_challenge_key' );
+delete_option( 'wmds_license' );
 
 wp_clear_scheduled_hook( 'wmds_import_event' );
 wp_clear_scheduled_hook( 'wmds_import_followup' );

@@ -6,7 +6,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WMDS_Updater {
 	const REPO  = 'dmnktoe/eingeparkt';
 	const HOST  = 'github.com';
-	const API   = 'https://api.github.com/repos/';
 	const CACHE = 'wmds_release';
 
 	const TTL_OK    = 3600;
@@ -26,6 +25,7 @@ class WMDS_Updater {
 		add_filter( 'site_transient_update_plugins', array( __CLASS__, 'inject' ) );
 		add_filter( 'plugins_api', array( __CLASS__, 'details' ), 10, 3 );
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'after_update' ), 10, 2 );
+		add_action( 'in_plugin_update_message-' . self::$basename, array( __CLASS__, 'license_hint' ) );
 		add_action( 'after_plugin_row_' . self::$basename, array( __CLASS__, 'row_notice' ) );
 	}
 
@@ -54,17 +54,19 @@ class WMDS_Updater {
 	 */
 	private static function item( array $release ) {
 		return array(
-			'id'           => self::HOST . '/' . self::REPO,
-			'slug'         => self::$slug,
-			'plugin'       => self::$basename,
-			'version'      => $release['version'],
-			'new_version'  => $release['version'],
-			'url'          => 'https://' . self::HOST . '/' . self::REPO,
-			'package'      => $release['package'],
-			'tested'       => $release['tested'],
-			'requires'     => $release['requires'],
-			'requires_php' => $release['requires_php'],
-			'icons'        => self::icons(),
+			'id'                 => self::HOST . '/' . self::REPO,
+			'slug'               => self::$slug,
+			'plugin'             => self::$basename,
+			'version'            => $release['version'],
+			'new_version'        => $release['version'],
+			'url'                => 'https://' . self::HOST . '/' . self::REPO,
+			'package'            => $release['package'],
+			'tested'             => $release['tested'],
+			'requires'           => $release['requires'],
+			'requires_php'       => $release['requires_php'],
+			'icons'              => self::icons(),
+
+			'disable_autoupdate' => '' === $release['package'],
 		);
 	}
 
@@ -255,13 +257,16 @@ class WMDS_Updater {
 		self::$asked = true;
 
 		$response = wp_remote_get(
-			self::API . self::REPO . '/releases/latest',
+			add_query_arg(
+				array(
+					'site'    => rawurlencode( home_url( '/' ) ),
+					'version' => WMDS_VERSION,
+				),
+				WMDS_License::server() . '/v1/update'
+			),
 			array(
 				'timeout' => 15,
-				'headers' => array(
-					'Accept'     => 'application/vnd.github+json',
-					'User-Agent' => 'eingeparkt/' . WMDS_VERSION,
-				),
+				'headers' => WMDS_License::headers(),
 			)
 		);
 
@@ -270,6 +275,11 @@ class WMDS_Updater {
 		$body   = $failed ? '' : (string) wp_remote_retrieve_body( $response );
 
 		$parsed = self::parse( $code, $body );
+		$answer = json_decode( $body, true );
+
+		if ( 200 === $code && isset( $answer['license'] ) ) {
+			WMDS_License::refresh( $answer['license'] );
+		}
 
 		set_transient(
 			self::CACHE,
@@ -294,29 +304,42 @@ class WMDS_Updater {
 	public static function reason( $code, $body, $transport = '' ) {
 		if ( '' !== $transport ) {
 			/* translators: %s: error message of the failed HTTP request. */
-			return sprintf( __( 'GitHub could not be reached: %s', 'eingeparkt' ), $transport );
+			return sprintf( __( 'The update server could not be reached: %s', 'eingeparkt' ), $transport );
 		}
 
 		if ( 403 === (int) $code || 429 === (int) $code ) {
-			return __( 'GitHub rejected the request. The API rate limit for this server has probably been reached; it resets within an hour.', 'eingeparkt' );
+			return __( 'The update server rejected the request. Please try again later.', 'eingeparkt' );
 		}
 
 		if ( 200 !== (int) $code ) {
-			/* translators: %d: HTTP status code GitHub answered with. */
-			return sprintf( __( 'GitHub answered with HTTP %d.', 'eingeparkt' ), (int) $code );
+			/* translators: %d: HTTP status code the update server answered with. */
+			return sprintf( __( 'The update server answered with HTTP %d.', 'eingeparkt' ), (int) $code );
 		}
 
-		$data = json_decode( (string) $body, true );
+		$answer = json_decode( (string) $body, true );
+		$data   = isset( $answer['release'] ) ? $answer['release'] : null;
 
 		if ( ! is_array( $data ) || empty( $data['tag_name'] ) ) {
-			return __( 'GitHub did not return a release.', 'eingeparkt' );
+			return __( 'The update server did not return a release.', 'eingeparkt' );
 		}
 
 		if ( ! empty( $data['draft'] ) || ! empty( $data['prerelease'] ) ) {
-			return __( 'The latest release on GitHub is a draft or pre-release and is skipped.', 'eingeparkt' );
+			return __( 'The latest release is a draft or pre-release and is skipped.', 'eingeparkt' );
 		}
 
-		return __( 'The latest release on GitHub does not contain an installable ZIP file.', 'eingeparkt' );
+		return __( 'The latest release does not contain an installable ZIP file.', 'eingeparkt' );
+	}
+
+	public static function license_hint() {
+		if ( WMDS_License::active() ) {
+			return;
+		}
+
+		printf(
+			' <a href="%s">%s</a>',
+			esc_url( WMDS_Status::settings_url( 'license' ) ),
+			esc_html__( 'Enter a licence key to install new versions.', 'eingeparkt' )
+		);
 	}
 
 	/** @param string $plugin_file */
@@ -340,7 +363,7 @@ class WMDS_Updater {
 			absint( $columns ),
 			sprintf(
 				/* translators: %s: reason the update check failed. */
-				esc_html__( 'The update check against GitHub failed, so no new version can be offered here: %s', 'eingeparkt' ),
+				esc_html__( 'The update check failed, so no new version can be offered here: %s', 'eingeparkt' ),
 				esc_html( $state['error'] )
 			)
 		);
@@ -356,7 +379,8 @@ class WMDS_Updater {
 			return false;
 		}
 
-		$data = json_decode( (string) $body, true );
+		$answer = json_decode( (string) $body, true );
+		$data   = isset( $answer['release'] ) ? $answer['release'] : null;
 		if ( ! is_array( $data ) || empty( $data['tag_name'] ) ) {
 			return false;
 		}
@@ -370,8 +394,9 @@ class WMDS_Updater {
 			return false;
 		}
 
-		$package = self::asset( $data );
-		if ( '' === $package ) {
+		$package  = self::asset( $data );
+		$licensed = isset( $answer['license']['status'] ) && WMDS_License::ACTIVE === $answer['license']['status'];
+		if ( '' === $package && $licensed ) {
 			return false;
 		}
 

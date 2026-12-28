@@ -67,6 +67,7 @@ jobs:
           bin/
           build/
           docs/
+          license-server/
           site/
           _site/
           tests/

@@ -1,0 +1,12 @@
+{
+	"name": "eingeparkt-license-server",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22.13"
+	},
+	"scripts": {
+		"test": "node --test test/server.test.js",
+		"demo": "node test/demo.js"
+	}
+}

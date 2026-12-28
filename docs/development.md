@@ -13,6 +13,7 @@
 
 ```sh
 sh tests/run.sh                 # all tests, no PHPUnit and no Composer
+npm test --prefix license-server # the licence server
 sh tests/integration/run.sh     # end to end: real WordPress, real database, mock API
 composer install                # tooling: coding standards, site build (PHP 8.2+)
 composer lint                   # phpcs (WordPress standards + PHP compatibility)
@@ -46,7 +47,8 @@ Everything else is a class in `includes/`, loaded on first use.
 | `WMDS_Leads`, `WMDS_Lead_Form`, `WMDS_Lead_Mail` | stored enquiries; the form; the mails it sends |
 | `WMDS_Spam`, `WMDS_Challenge` | what marks an enquiry as spam; the proof of work of the form |
 | `WMDS_Admin*`, `WMDS_Tab_*` | the settings screen, one class per tab |
-| `WMDS_Updater` | updates from GitHub releases |
+| `WMDS_License` | the licence key: activating, removing, its state |
+| `WMDS_Updater` | updates from the licence server |
 
 ### How a class gets loaded
 
@@ -155,8 +157,9 @@ translation of the English source.
 `sh bin/bump.sh <version>`, write the entry in `CHANGELOG.md` and
 `readme.txt`, merge to `main`. That is the whole release: the workflow reads
 the version out of the plugin header, stops if that tag already exists, runs
-the tests, builds the ZIP and publishes the tag and the release. Sites pick it
-up through the built-in updater.
+the tests, builds the ZIP and publishes the tag and the release. The
+[licence server](../license-server/README.md) hands it to the sites, which pick
+it up through the built-in updater.
 
 `tests/test-version.php` holds the three places that state the version to the
 same answer and insists on a changelog entry for it, so a half-finished bump
