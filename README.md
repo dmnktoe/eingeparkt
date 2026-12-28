@@ -99,7 +99,7 @@ The *Tools & system* tab checks the server and tests the connection.
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/admin-phone-dark.jpg">
 <source media="(max-width: 600px)" srcset="docs/screenshots/admin-phone.jpg">
 <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/admin-dark.jpg">
-<img src="docs/screenshots/admin.jpg" alt="One health verdict for the overview, the admin bar and the alert mail (illustration)" width="860">
+<img src="docs/screenshots/admin.jpg" alt="The WordPress admin bar says the vehicles are up to date, above a car on the site (illustration)" width="860">
 </picture></p>
 
 ## Blocks and shortcodes
