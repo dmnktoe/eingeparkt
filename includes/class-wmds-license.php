@@ -23,7 +23,7 @@ class WMDS_License {
 		return self::server() . '/buy/' . self::PRODUCT;
 	}
 
-	/** @return array{key:string,status:string,plan:string,sites:int,used:int,expires:int,ends:bool} */
+	/** @return array{key:string,status:string,plan:string,sites:int,used:int,expires:int,ends:bool,manual:bool} */
 	public static function state() {
 		$stored = get_option( self::OPTION, array() );
 
@@ -36,6 +36,7 @@ class WMDS_License {
 				'used'    => 0,
 				'expires' => 0,
 				'ends'    => false,
+				'manual'  => false,
 			),
 			is_array( $stored ) ? $stored : array()
 		);
@@ -166,6 +167,7 @@ class WMDS_License {
 			'used'    => isset( $license['used'] ) ? (int) $license['used'] : 0,
 			'expires' => isset( $license['expires'] ) ? (int) $license['expires'] : 0,
 			'ends'    => ! empty( $license['ends'] ),
+			'manual'  => ! empty( $license['manual'] ),
 		);
 
 		if ( self::state() !== $state ) {

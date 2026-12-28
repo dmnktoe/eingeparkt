@@ -491,6 +491,25 @@ wmds_answer( 200, array( 'url' => 'javascript:alert(1)' ) );
 wmds_assert_contains( 'nothing but https is followed', 'tab=license', wmds_run_action( 'license-portal' ) );
 
 wmds_answer(
+	200,
+	array(
+		'license' => array_merge(
+			$wmds_plan,
+			array(
+				'expires' => 0,
+				'manual'  => true,
+			)
+		),
+	)
+);
+wmds_run_action( 'license-activate' );
+ob_start();
+WMDS_Tab_License::render();
+$page = (string) ob_get_clean();
+wmds_assert( 'a licence without an end shows no date', false, strpos( $page, 'Renews on' ) );
+wmds_assert( 'a licence made by hand has no subscription', false, strpos( $page, 'Manage subscription' ) );
+
+wmds_answer(
 	409,
 	array(
 		'error'   => 'limit',

@@ -9,7 +9,8 @@ Everything else works without one, and keeps working when a licence ends.
 
 ## Entering the key
 
-1. Buy a licence. The key is shown right after the payment.
+1. Buy a licence. The key is shown right after the payment, with a link to
+   the ZIP file.
 2. Go to *Vehicles → Sync Settings → Licence*, paste the key and click *Activate*.
 3. To have updates installed on their own, click *Enable auto-updates* next to
    eingeparkt on the *Plugins* screen.
@@ -27,7 +28,8 @@ tab.
 
 *Manage subscription* opens the customer area at Stripe with invoices, payment
 method and cancellation. After a cancellation the licence runs to the end of the
-paid period.
+paid period. A licence that was issued by hand, not bought, has no subscription
+and no such button.
 
 ## What is sent
 

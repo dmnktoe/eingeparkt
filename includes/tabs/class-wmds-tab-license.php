@@ -56,6 +56,7 @@ class WMDS_Tab_License {
 	private static function current( array $license ) {
 		$verdict = self::verdict( $license );
 		$active  = WMDS_License::ACTIVE === $license['status'];
+		$billed  = WMDS_License::UNKNOWN !== $license['status'] && ! $license['manual'];
 		?>
 		<div class="wmds-card wmds-status-card wmds-sev-bg-<?php echo esc_attr( $verdict['severity'] ); ?>">
 			<div class="wmds-status-head">
@@ -83,20 +84,22 @@ class WMDS_Tab_License {
 						</span>
 						<span class="wmds-metric-label"><?php esc_html_e( 'Sites', 'eingeparkt' ); ?></span>
 					</li>
-					<li>
-						<span class="wmds-metric-value"><?php echo esc_html( wp_date( get_option( 'date_format' ), $license['expires'] ) ); ?></span>
-						<span class="wmds-metric-label">
-							<?php
-							if ( WMDS_License::EXPIRED === $license['status'] ) {
-								esc_html_e( 'Paid until', 'eingeparkt' );
-							} elseif ( $license['ends'] ) {
-								esc_html_e( 'Ends on', 'eingeparkt' );
-							} else {
-								esc_html_e( 'Renews on', 'eingeparkt' );
-							}
-							?>
-						</span>
-					</li>
+					<?php if ( $license['expires'] > 0 ) : ?>
+						<li>
+							<span class="wmds-metric-value"><?php echo esc_html( wp_date( get_option( 'date_format' ), $license['expires'] ) ); ?></span>
+							<span class="wmds-metric-label">
+								<?php
+								if ( WMDS_License::EXPIRED === $license['status'] ) {
+									esc_html_e( 'Paid until', 'eingeparkt' );
+								} elseif ( $license['ends'] ) {
+									esc_html_e( 'Ends on', 'eingeparkt' );
+								} else {
+									esc_html_e( 'Renews on', 'eingeparkt' );
+								}
+								?>
+							</span>
+						</li>
+					<?php endif; ?>
 				<?php endif; ?>
 			</ul>
 
@@ -105,7 +108,7 @@ class WMDS_Tab_License {
 				if ( WMDS_License::INACTIVE === $license['status'] ) {
 					WMDS_Admin_Ui::action_button( 'license-activate', __( 'Activate for this site', 'eingeparkt' ), 'primary' );
 				}
-				if ( WMDS_License::UNKNOWN !== $license['status'] ) {
+				if ( $billed ) {
 					WMDS_Admin_Ui::action_button( 'license-portal', __( 'Manage subscription', 'eingeparkt' ), 'secondary' );
 				}
 				WMDS_Admin_Ui::action_button(
@@ -116,7 +119,7 @@ class WMDS_Tab_License {
 				);
 				?>
 			</div>
-			<?php if ( WMDS_License::UNKNOWN !== $license['status'] ) : ?>
+			<?php if ( $billed ) : ?>
 				<p class="description"><?php esc_html_e( 'Manage subscription leads to Stripe: invoices, payment method, cancellation.', 'eingeparkt' ); ?></p>
 			<?php endif; ?>
 		</div>
