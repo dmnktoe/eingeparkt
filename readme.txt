@@ -1,10 +1,10 @@
-=== fahrzeugsync ===
+=== eingeparkt ===
 Contributors: dmnktoe
 Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 3.0.0
+Stable tag: 4.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,7 +102,7 @@ finds the file.
 = Can I run the plugin in another language? =
 
 German ships with the plugin. Source strings are English and translatable
-through the `fahrzeugsync` text domain; for another language put a further
+through the `eingeparkt` text domain; for another language put a further
 `.mo` file into `languages/`. The reference-data labels come from mobile.de in
 the language you configure.
 
@@ -114,6 +114,15 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 4.0.0 =
+* Changed: the plugin is now called eingeparkt, including its folder, text
+  domain and theme template folder. Hooks, CSS classes, blocks, shortcodes and
+  mail tags keep their names.
+* Upgrading: not offered as an update to 3.0.0 and earlier. Back up, deactivate
+  the old plugin, install this one. Do not delete the old plugin on the Plugins
+  screen, that removes the shared settings: delete its folder over FTP or leave
+  it deactivated. All data is kept.
 
 = 3.0.0 =
 * Changed: the plugin is now called fahrzeugsync, including its folder, text

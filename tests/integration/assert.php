@@ -327,25 +327,25 @@ if ( 'unconfigured' === $wmds_it_phase ) {
 
 	wmds_it_ok( 'snapshot still readable', isset( $snapshot['posts'] ) );
 } elseif ( 'translation' === $wmds_it_phase ) {
-	$mofile = WMDS_DIR . 'languages/fahrzeugsync-de_DE.mo';
+	$mofile = WMDS_DIR . 'languages/eingeparkt-de_DE.mo';
 
 	wmds_it_ok( 'the compiled catalogue ships', file_exists( $mofile ), $mofile );
 
-	unload_textdomain( 'fahrzeugsync' );
+	unload_textdomain( 'eingeparkt' );
 	add_filter( 'locale', 'wmds_it_german' );
-	load_plugin_textdomain( 'fahrzeugsync', false, 'fahrzeugsync/languages' );
+	load_plugin_textdomain( 'eingeparkt', false, 'eingeparkt/languages' );
 
 	wmds_it_same( 'WordPress resolves the locale', 'de_DE', get_locale() );
-	wmds_it_same( 'post type label', 'Fahrzeuge', __( 'Vehicles', 'fahrzeugsync' ) );
-	wmds_it_same( 'settings screen title', 'Sync-Einstellungen', __( 'Sync Settings', 'fahrzeugsync' ) );
-	wmds_it_same( 'an untranslated string falls through', 'wmds nonexistent', __( 'wmds nonexistent', 'fahrzeugsync' ) );
+	wmds_it_same( 'post type label', 'Fahrzeuge', __( 'Vehicles', 'eingeparkt' ) );
+	wmds_it_same( 'settings screen title', 'Sync-Einstellungen', __( 'Sync Settings', 'eingeparkt' ) );
+	wmds_it_same( 'an untranslated string falls through', 'wmds nonexistent', __( 'wmds nonexistent', 'eingeparkt' ) );
 
 	remove_filter( 'locale', 'wmds_it_german' );
 } elseif ( 'uninstalled' === $wmds_it_phase ) {
 	$active = (array) get_option( 'active_plugins', array() );
 	wmds_it_ok(
 		'the plugin is deactivated',
-		! in_array( 'fahrzeugsync/fahrzeugsync.php', $active, true )
+		! in_array( 'eingeparkt/eingeparkt.php', $active, true )
 	);
 
 	foreach ( array( 'wmds_settings', 'wmds_last_run', 'wmds_watermark', 'wmds_log', 'wmds_dashboard' ) as $option ) {

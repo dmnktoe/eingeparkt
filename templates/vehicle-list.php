@@ -142,15 +142,15 @@ if ( 'list' === $wmds_layout ) {
 		</ul>
 
 		<?php if ( $wmds_paginated && $wmds_vehicles->max_num_pages > 1 ) : ?>
-			<nav class="wmds-pagination" aria-label="<?php esc_attr_e( 'Vehicle pages', 'fahrzeugsync' ); ?>">
+			<nav class="wmds-pagination" aria-label="<?php esc_attr_e( 'Vehicle pages', 'eingeparkt' ); ?>">
 				<?php
 				// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- built by paginate_links() from escaped parts and the fixed icons.
 				echo (string) paginate_links(
 					array(
 						'total'     => (int) $wmds_vehicles->max_num_pages,
 						'current'   => $wmds_paged,
-						'prev_text' => WMDS_Templates::icon( 'chevron-left' ) . '<span class="screen-reader-text">' . esc_html__( 'Previous', 'fahrzeugsync' ) . '</span>',
-						'next_text' => '<span class="screen-reader-text">' . esc_html__( 'Next', 'fahrzeugsync' ) . '</span>' . WMDS_Templates::icon( 'chevron-right' ),
+						'prev_text' => WMDS_Templates::icon( 'chevron-left' ) . '<span class="screen-reader-text">' . esc_html__( 'Previous', 'eingeparkt' ) . '</span>',
+						'next_text' => '<span class="screen-reader-text">' . esc_html__( 'Next', 'eingeparkt' ) . '</span>' . WMDS_Templates::icon( 'chevron-right' ),
 						'add_args'  => WMDS_Facets::to_query( $wmds_selection ),
 					)
 				);
@@ -161,11 +161,11 @@ if ( 'list' === $wmds_layout ) {
 
 	<?php elseif ( WMDS_Facets::is_filtered( $wmds_selection ) ) : ?>
 		<p class="wmds-empty">
-			<?php esc_html_e( 'No vehicle matches these filters.', 'fahrzeugsync' ); ?>
-			<a href="<?php echo esc_url( WMDS_Facets::base_url() ); ?>"><?php esc_html_e( 'Reset the filters', 'fahrzeugsync' ); ?></a>
+			<?php esc_html_e( 'No vehicle matches these filters.', 'eingeparkt' ); ?>
+			<a href="<?php echo esc_url( WMDS_Facets::base_url() ); ?>"><?php esc_html_e( 'Reset the filters', 'eingeparkt' ); ?></a>
 		</p>
 	<?php else : ?>
-		<p class="wmds-empty"><?php esc_html_e( 'No vehicles are available at the moment.', 'fahrzeugsync' ); ?></p>
+		<p class="wmds-empty"><?php esc_html_e( 'No vehicles are available at the moment.', 'eingeparkt' ); ?></p>
 	<?php endif; ?>
 	</div>
 </div>

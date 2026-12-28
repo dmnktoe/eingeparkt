@@ -15,7 +15,7 @@ if ( 'cli' !== PHP_SAPI ) {
 
 class WMDS_Site_Builder {
 
-	const ZIP = 'fahrzeugsync.zip';
+	const ZIP = 'eingeparkt.zip';
 
 	/** @var string */
 	private $root;
@@ -77,10 +77,10 @@ class WMDS_Site_Builder {
 		$this->out  = rtrim( $out, '/' );
 
 		$url            = getenv( 'SITE_URL' );
-		$this->site_url = rtrim( $url ? $url : 'https://dmnktoe.github.io/fahrzeugsync', '/' ) . '/';
+		$this->site_url = rtrim( $url ? $url : 'https://dmnktoe.github.io/eingeparkt', '/' ) . '/';
 
 		$repo       = getenv( 'GITHUB_REPOSITORY' );
-		$this->repo = $repo ? $repo : 'dmnktoe/fahrzeugsync';
+		$this->repo = $repo ? $repo : 'dmnktoe/eingeparkt';
 
 		$environment = new Environment(
 			array(
@@ -145,7 +145,7 @@ class WMDS_Site_Builder {
 
 	/** @return array<string,string> */
 	private function read_meta() {
-		$plugin = $this->read( 'fahrzeugsync.php' );
+		$plugin = $this->read( 'eingeparkt.php' );
 		$readme = $this->read( 'readme.txt' );
 
 		$header = function ( $text, $name ) {

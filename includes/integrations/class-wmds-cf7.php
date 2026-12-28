@@ -43,20 +43,20 @@ class WMDS_Cf7 {
 	/** @return array<string, string> */
 	public static function properties() {
 		return array(
-			'title'        => __( 'Title', 'fahrzeugsync' ),
-			'url'          => __( 'Address of the vehicle page', 'fahrzeugsync' ),
-			'id'           => __( 'Post ID', 'fahrzeugsync' ),
-			'listing'      => __( 'Listing number', 'fahrzeugsync' ),
-			'price'        => __( 'Price', 'fahrzeugsync' ),
-			'make'         => __( 'Make', 'fahrzeugsync' ),
-			'model'        => __( 'Model', 'fahrzeugsync' ),
-			'year'         => __( 'First registration', 'fahrzeugsync' ),
-			'mileage'      => __( 'Mileage', 'fahrzeugsync' ),
-			'fuel'         => __( 'Fuel', 'fahrzeugsync' ),
-			'gearbox'      => __( 'Transmission', 'fahrzeugsync' ),
-			'seller'       => __( 'Seller', 'fahrzeugsync' ),
-			'seller_email' => __( 'Seller e-mail', 'fahrzeugsync' ),
-			'seller_phone' => __( 'Seller phone', 'fahrzeugsync' ),
+			'title'        => __( 'Title', 'eingeparkt' ),
+			'url'          => __( 'Address of the vehicle page', 'eingeparkt' ),
+			'id'           => __( 'Post ID', 'eingeparkt' ),
+			'listing'      => __( 'Listing number', 'eingeparkt' ),
+			'price'        => __( 'Price', 'eingeparkt' ),
+			'make'         => __( 'Make', 'eingeparkt' ),
+			'model'        => __( 'Model', 'eingeparkt' ),
+			'year'         => __( 'First registration', 'eingeparkt' ),
+			'mileage'      => __( 'Mileage', 'eingeparkt' ),
+			'fuel'         => __( 'Fuel', 'eingeparkt' ),
+			'gearbox'      => __( 'Transmission', 'eingeparkt' ),
+			'seller'       => __( 'Seller', 'eingeparkt' ),
+			'seller_email' => __( 'Seller e-mail', 'eingeparkt' ),
+			'seller_phone' => __( 'Seller phone', 'eingeparkt' ),
 		);
 	}
 

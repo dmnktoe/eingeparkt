@@ -1,5 +1,5 @@
 {
-	"name": "dmnktoe/fahrzeugsync",
+	"name": "dmnktoe/eingeparkt",
 	"description": "Synchronises a dealer's vehicle inventory from mobile.de into the vehicles custom post type.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",

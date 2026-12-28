@@ -4,7 +4,7 @@ define( 'ABSPATH', __DIR__ . '/wp-stubs/' );
 define( 'WMDS_CPT', 'fahrzeuge' );
 define( 'WMDS_CRON_HOOK', 'wmds_import_event' );
 define( 'WMDS_DIR', dirname( __DIR__ ) . '/' );
-define( 'WMDS_URL', 'https://example.invalid/plugins/fahrzeugsync/' );
+define( 'WMDS_URL', 'https://example.invalid/plugins/eingeparkt/' );
 
 require_once __DIR__ . '/bootstrap.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-str.php';

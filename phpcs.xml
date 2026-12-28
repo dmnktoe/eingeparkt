@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="fahrzeugsync">
+<ruleset name="eingeparkt">
 	<description>
 		Coding standards and PHP compatibility.
 
@@ -13,7 +13,7 @@
 		a real defect is annotated inline instead, at the line it applies to.
 	</description>
 
-	<file>fahrzeugsync.php</file>
+	<file>eingeparkt.php</file>
 	<file>includes</file>
 	<file>templates</file>
 	<file>tests</file>
@@ -87,7 +87,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="fahrzeugsync"/>
+				<element value="eingeparkt"/>
 			</property>
 		</properties>
 		<!-- Tests run without WordPress and have no translatable strings. -->

@@ -46,11 +46,11 @@ if ( ! $wmds_images ) :
 endif;
 ?>
 <div class="wmds-gallery" data-wmds-gallery
-	data-label-prev="<?php esc_attr_e( 'Previous image', 'fahrzeugsync' ); ?>"
-	data-label-next="<?php esc_attr_e( 'Next image', 'fahrzeugsync' ); ?>"
-	data-label-close="<?php esc_attr_e( 'Close', 'fahrzeugsync' ); ?>"
-	data-label-dialog="<?php esc_attr_e( 'Pictures of the vehicle', 'fahrzeugsync' ); ?>"
-	data-label-zoom="<?php esc_attr_e( 'Show the picture in full size', 'fahrzeugsync' ); ?>">
+	data-label-prev="<?php esc_attr_e( 'Previous image', 'eingeparkt' ); ?>"
+	data-label-next="<?php esc_attr_e( 'Next image', 'eingeparkt' ); ?>"
+	data-label-close="<?php esc_attr_e( 'Close', 'eingeparkt' ); ?>"
+	data-label-dialog="<?php esc_attr_e( 'Pictures of the vehicle', 'eingeparkt' ); ?>"
+	data-label-zoom="<?php esc_attr_e( 'Show the picture in full size', 'eingeparkt' ); ?>">
 	<a class="wmds-gallery__main" href="<?php echo esc_url( $wmds_images[0]['full'] ); ?>" data-wmds-gallery-link
 		data-zoom="<?php echo esc_url( $wmds_images[0]['full'] ); ?>">
 		<img src="<?php echo esc_url( $wmds_images[0]['url'] ); ?>"

@@ -214,7 +214,7 @@ models with the right counts.
 
 ## Blocks
 
-Under **fahrzeugsync** in the block inserter. Each block renders the
+Under **eingeparkt** in the block inserter. Each block renders the
 shortcode it stands for, and its sidebar controls map onto the attributes.
 
 | Block | Shortcode |
@@ -228,7 +228,7 @@ shortcode it stands for, and its sidebar controls map onto the attributes.
 
 Every template is resolved through the same hierarchy, first match wins:
 
-1. `fahrzeugsync/<file>` in the child theme, then in the parent theme
+1. `eingeparkt/<file>` in the child theme, then in the parent theme
 2. `<file>` in the child theme, then in the parent theme
 3. the bundled file under `templates/`
 

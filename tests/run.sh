@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 status=0
 
 echo "== php -l across all PHP files =="
-for file in fahrzeugsync.php includes/*.php includes/tabs/*.php includes/integrations/*.php templates/*.php templates/parts/*.php tests/*.php tests/integration/*.php bin/*.php; do
+for file in eingeparkt.php includes/*.php includes/tabs/*.php includes/integrations/*.php templates/*.php templates/parts/*.php tests/*.php tests/integration/*.php bin/*.php; do
 	php -l "$file" > /dev/null || status=1
 done
 [ "$status" -eq 0 ] && echo "   no syntax errors"

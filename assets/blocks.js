@@ -37,9 +37,9 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Display', 'fahrzeugsync' ), initialOpen: true },
+						{ title: __( 'Display', 'eingeparkt' ), initialOpen: true },
 						el( RangeControl, {
-							label: __( 'Vehicles per page', 'fahrzeugsync' ),
+							label: __( 'Vehicles per page', 'eingeparkt' ),
 							value: attributes.postsPerPage,
 							min: 1,
 							max: 48,
@@ -48,21 +48,21 @@
 							},
 						} ),
 						el( SelectControl, {
-							label: __( 'Layout', 'fahrzeugsync' ),
+							label: __( 'Layout', 'eingeparkt' ),
 							value: attributes.layout,
 							options: [
-								{ label: __( 'Grid', 'fahrzeugsync' ), value: 'grid' },
-								{ label: __( 'List', 'fahrzeugsync' ), value: 'list' },
+								{ label: __( 'Grid', 'eingeparkt' ), value: 'grid' },
+								{ label: __( 'List', 'eingeparkt' ), value: 'list' },
 							],
 							onChange: function ( value ) {
 								setAttributes( { layout: value } );
 							},
 						} ),
 						el( SelectControl, {
-							label: __( 'Columns', 'fahrzeugsync' ),
+							label: __( 'Columns', 'eingeparkt' ),
 							value: attributes.columns,
 							options: [
-								{ label: __( 'Theme default', 'fahrzeugsync' ), value: '' },
+								{ label: __( 'Theme default', 'eingeparkt' ), value: '' },
 								{ label: '2', value: '2' },
 								{ label: '3', value: '3' },
 								{ label: '4', value: '4' },
@@ -72,7 +72,7 @@
 							},
 						} ),
 						el( SelectControl, {
-							label: __( 'Title level', 'fahrzeugsync' ),
+							label: __( 'Title level', 'eingeparkt' ),
 							value: attributes.heading,
 							options: [
 								{ label: 'H2', value: 'h2' },
@@ -84,14 +84,14 @@
 							},
 						} ),
 						el( ToggleControl, {
-							label: __( 'Show filters', 'fahrzeugsync' ),
+							label: __( 'Show filters', 'eingeparkt' ),
 							checked: !! attributes.filters,
 							onChange: function ( value ) {
 								setAttributes( { filters: value } );
 							},
 						} ),
 						el( ToggleControl, {
-							label: __( 'Pagination', 'fahrzeugsync' ),
+							label: __( 'Pagination', 'eingeparkt' ),
 							checked: !! attributes.pagination,
 							onChange: function ( value ) {
 								setAttributes( { pagination: value } );
@@ -100,20 +100,20 @@
 					),
 					el(
 						PanelBody,
-						{ title: __( 'Order', 'fahrzeugsync' ), initialOpen: false },
+						{ title: __( 'Order', 'eingeparkt' ), initialOpen: false },
 						el( TextControl, {
-							label: __( 'Order by', 'fahrzeugsync' ),
+							label: __( 'Order by', 'eingeparkt' ),
 							value: attributes.orderby,
 							onChange: function ( value ) {
 								setAttributes( { orderby: value } );
 							},
 						} ),
 						el( SelectControl, {
-							label: __( 'Direction', 'fahrzeugsync' ),
+							label: __( 'Direction', 'eingeparkt' ),
 							value: attributes.order,
 							options: [
-								{ label: __( 'Descending', 'fahrzeugsync' ), value: 'DESC' },
-								{ label: __( 'Ascending', 'fahrzeugsync' ), value: 'ASC' },
+								{ label: __( 'Descending', 'eingeparkt' ), value: 'DESC' },
+								{ label: __( 'Ascending', 'eingeparkt' ), value: 'ASC' },
 							],
 							onChange: function ( value ) {
 								setAttributes( { order: value } );
@@ -142,35 +142,35 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Filter', 'fahrzeugsync' ), initialOpen: true },
+						{ title: __( 'Filter', 'eingeparkt' ), initialOpen: true },
 						el( SelectControl, {
-							label: __( 'Layout', 'fahrzeugsync' ),
+							label: __( 'Layout', 'eingeparkt' ),
 							value: attributes.layout,
 							options: [
-								{ label: __( 'Bar', 'fahrzeugsync' ), value: 'bar' },
-								{ label: __( 'Sidebar', 'fahrzeugsync' ), value: 'sidebar' },
+								{ label: __( 'Bar', 'eingeparkt' ), value: 'bar' },
+								{ label: __( 'Sidebar', 'eingeparkt' ), value: 'sidebar' },
 							],
 							onChange: function ( value ) {
 								setAttributes( { layout: value } );
 							},
 						} ),
 						el( TextControl, {
-							label: __( 'Facets', 'fahrzeugsync' ),
+							label: __( 'Facets', 'eingeparkt' ),
 							value: attributes.facets,
-							help: __( 'Comma-separated, e.g. make,price,fuel. Empty = all.', 'fahrzeugsync' ),
+							help: __( 'Comma-separated, e.g. make,price,fuel. Empty = all.', 'eingeparkt' ),
 							onChange: function ( value ) {
 								setAttributes( { facets: value } );
 							},
 						} ),
 						el( TextControl, {
-							label: __( 'Heading', 'fahrzeugsync' ),
+							label: __( 'Heading', 'eingeparkt' ),
 							value: attributes.heading,
 							onChange: function ( value ) {
 								setAttributes( { heading: value } );
 							},
 						} ),
 						el( ToggleControl, {
-							label: __( 'Show counts', 'fahrzeugsync' ),
+							label: __( 'Show counts', 'eingeparkt' ),
 							checked: false !== attributes.counts,
 							onChange: function ( value ) {
 								setAttributes( { counts: value } );
@@ -199,9 +199,9 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Count', 'fahrzeugsync' ), initialOpen: true },
+						{ title: __( 'Count', 'eingeparkt' ), initialOpen: true },
 						el( ToggleControl, {
-							label: __( 'Respect current filters', 'fahrzeugsync' ),
+							label: __( 'Respect current filters', 'eingeparkt' ),
 							checked: false !== attributes.filtered,
 							onChange: function ( value ) {
 								setAttributes( { filtered: value } );
@@ -230,18 +230,18 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Enquiry', 'fahrzeugsync' ), initialOpen: true },
+						{ title: __( 'Enquiry', 'eingeparkt' ), initialOpen: true },
 						el( TextControl, {
-							label: __( 'Vehicle ID', 'fahrzeugsync' ),
+							label: __( 'Vehicle ID', 'eingeparkt' ),
 							type: 'number',
 							value: attributes.vehicle || '',
-							help: __( 'Empty = current vehicle.', 'fahrzeugsync' ),
+							help: __( 'Empty = current vehicle.', 'eingeparkt' ),
 							onChange: function ( value ) {
 								setAttributes( { vehicle: parseInt( value, 10 ) || 0 } );
 							},
 						} ),
 						el( TextControl, {
-							label: __( 'Heading', 'fahrzeugsync' ),
+							label: __( 'Heading', 'eingeparkt' ),
 							value: attributes.heading,
 							onChange: function ( value ) {
 								setAttributes( { heading: value } );

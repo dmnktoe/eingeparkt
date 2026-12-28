@@ -58,7 +58,7 @@ class WMDS_Plugin {
 	}
 
 	public static function load_textdomain() {
-		load_plugin_textdomain( 'fahrzeugsync', false, dirname( plugin_basename( self::$file ) ) . '/languages' );
+		load_plugin_textdomain( 'eingeparkt', false, dirname( plugin_basename( self::$file ) ) . '/languages' );
 	}
 
 	public static function register_post_type() {
@@ -66,16 +66,16 @@ class WMDS_Plugin {
 			WMDS_CPT,
 			array(
 				'labels'             => array(
-					'name'          => __( 'Vehicles', 'fahrzeugsync' ),
-					'singular_name' => __( 'Vehicle', 'fahrzeugsync' ),
-					'menu_name'     => __( 'Vehicles', 'fahrzeugsync' ),
-					'all_items'     => __( 'All Vehicles', 'fahrzeugsync' ),
-					'add_new'       => __( 'Add New', 'fahrzeugsync' ),
-					'add_new_item'  => __( 'Add New Vehicle', 'fahrzeugsync' ),
-					'edit_item'     => __( 'Edit Vehicle', 'fahrzeugsync' ),
-					'view_item'     => __( 'View Vehicle', 'fahrzeugsync' ),
-					'search_items'  => __( 'Search Vehicles', 'fahrzeugsync' ),
-					'not_found'     => __( 'No vehicles found', 'fahrzeugsync' ),
+					'name'          => __( 'Vehicles', 'eingeparkt' ),
+					'singular_name' => __( 'Vehicle', 'eingeparkt' ),
+					'menu_name'     => __( 'Vehicles', 'eingeparkt' ),
+					'all_items'     => __( 'All Vehicles', 'eingeparkt' ),
+					'add_new'       => __( 'Add New', 'eingeparkt' ),
+					'add_new_item'  => __( 'Add New Vehicle', 'eingeparkt' ),
+					'edit_item'     => __( 'Edit Vehicle', 'eingeparkt' ),
+					'view_item'     => __( 'View Vehicle', 'eingeparkt' ),
+					'search_items'  => __( 'Search Vehicles', 'eingeparkt' ),
+					'not_found'     => __( 'No vehicles found', 'eingeparkt' ),
 				),
 				'public'             => true,
 				'publicly_queryable' => true,
@@ -117,7 +117,7 @@ class WMDS_Plugin {
 				$schedules[ $key ] = array(
 					'interval' => $minutes * 60,
 					/* translators: %d: number of minutes between sync runs. */
-					'display'  => sprintf( __( 'Every %d minutes (fahrzeugsync)', 'fahrzeugsync' ), $minutes ),
+					'display'  => sprintf( __( 'Every %d minutes (eingeparkt)', 'eingeparkt' ), $minutes ),
 				);
 			}
 		}

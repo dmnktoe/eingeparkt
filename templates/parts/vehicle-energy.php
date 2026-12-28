@@ -18,7 +18,7 @@ $wmds_costs   = $wmds_energy->costs();
 $wmds_notes   = $wmds_energy->cost_notes();
 ?>
 <section class="wmds-section wmds-energy" id="wmds-energy">
-	<h2 class="wmds-section__title"><?php esc_html_e( 'Consumption and emissions', 'fahrzeugsync' ); ?></h2>
+	<h2 class="wmds-section__title"><?php esc_html_e( 'Consumption and emissions', 'eingeparkt' ); ?></h2>
 
 	<div class="wmds-energy__body">
 		<?php if ( $wmds_classes ) : ?>
@@ -26,7 +26,7 @@ $wmds_notes   = $wmds_energy->cost_notes();
 				<?php foreach ( $wmds_classes as $wmds_class ) : ?>
 					<figure class="wmds-co2">
 						<figcaption class="wmds-co2__caption">
-							<?php esc_html_e( 'CO₂ class', 'fahrzeugsync' ); ?>
+							<?php esc_html_e( 'CO₂ class', 'eingeparkt' ); ?>
 							<?php if ( '' !== $wmds_class['label'] ) : ?>
 								<span><?php echo esc_html( $wmds_class['label'] ); ?></span>
 							<?php endif; ?>
@@ -59,7 +59,7 @@ $wmds_notes   = $wmds_energy->cost_notes();
 	</div>
 
 	<?php if ( $wmds_costs ) : ?>
-		<h3 class="wmds-energy__subtitle"><?php esc_html_e( 'Costs', 'fahrzeugsync' ); ?></h3>
+		<h3 class="wmds-energy__subtitle"><?php esc_html_e( 'Costs', 'eingeparkt' ); ?></h3>
 		<dl class="wmds-energy__costs">
 			<?php foreach ( $wmds_costs as $wmds_label => $wmds_value ) : ?>
 				<div class="wmds-specs__row">

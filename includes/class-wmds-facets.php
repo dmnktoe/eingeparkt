@@ -38,80 +38,80 @@ class WMDS_Facets {
 		$facets = array(
 			'q'         => array(
 				'type'  => 'search',
-				'label' => __( 'Search', 'fahrzeugsync' ),
+				'label' => __( 'Search', 'eingeparkt' ),
 			),
 			'class'     => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Vehicle category', 'fahrzeugsync' ),
+				'label' => __( 'Vehicle category', 'eingeparkt' ),
 				'meta'  => 'class',
 				'icons' => 'class_key',
 			),
 			'make'      => array(
 				'type'  => 'select',
-				'label' => __( 'Make', 'fahrzeugsync' ),
+				'label' => __( 'Make', 'eingeparkt' ),
 				'meta'  => 'make',
 				'logos' => true,
 			),
 			'model'     => array(
 				'type'  => 'select',
-				'label' => __( 'Model', 'fahrzeugsync' ),
+				'label' => __( 'Model', 'eingeparkt' ),
 				'meta'  => 'model',
 			),
 			'category'  => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Body type', 'fahrzeugsync' ),
+				'label' => __( 'Body type', 'eingeparkt' ),
 				'meta'  => 'category',
 				'icons' => 'category_key',
 			),
 			'condition' => array(
 				'type'  => 'radio',
-				'label' => __( 'Condition', 'fahrzeugsync' ),
+				'label' => __( 'Condition', 'eingeparkt' ),
 				'meta'  => 'condition',
 			),
 			'fuel'      => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Fuel', 'fahrzeugsync' ),
+				'label' => __( 'Fuel', 'eingeparkt' ),
 				'meta'  => 'fuel',
 			),
 			'gearbox'   => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Transmission', 'fahrzeugsync' ),
+				'label' => __( 'Transmission', 'eingeparkt' ),
 				'meta'  => 'gearbox',
 			),
 			'colour'    => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Exterior colour', 'fahrzeugsync' ),
+				'label' => __( 'Exterior colour', 'eingeparkt' ),
 				'meta'  => 'exteriorColor',
 			),
 			'price'     => array(
 				'type'  => 'range',
-				'label' => __( 'Price', 'fahrzeugsync' ),
+				'label' => __( 'Price', 'eingeparkt' ),
 				'meta'  => 'price_raw',
 				'unit'  => '€',
 				'step'  => 500,
 			),
 			'rating'    => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Price rating', 'fahrzeugsync' ),
+				'label' => __( 'Price rating', 'eingeparkt' ),
 				'meta'  => 'priceRating_badge',
 			),
 			'mileage'   => array(
 				'type'  => 'range',
-				'label' => __( 'Mileage', 'fahrzeugsync' ),
+				'label' => __( 'Mileage', 'eingeparkt' ),
 				'meta'  => 'mileage_raw',
-				'unit'  => __( 'km', 'fahrzeugsync' ),
+				'unit'  => __( 'km', 'eingeparkt' ),
 				'step'  => 5000,
 			),
 			'power'     => array(
 				'type'  => 'range',
-				'label' => __( 'Power', 'fahrzeugsync' ),
+				'label' => __( 'Power', 'eingeparkt' ),
 				'meta'  => 'power',
-				'unit'  => __( 'kW', 'fahrzeugsync' ),
+				'unit'  => __( 'kW', 'eingeparkt' ),
 				'step'  => 5,
 			),
 			'year'      => array(
 				'type'     => 'range',
-				'label'    => __( 'First registration', 'fahrzeugsync' ),
+				'label'    => __( 'First registration', 'eingeparkt' ),
 				'meta'     => 'firstRegistration_year',
 				'unit'     => '',
 				'step'     => 1,
@@ -132,49 +132,49 @@ class WMDS_Facets {
 	public static function sorts() {
 		$sorts = array(
 			'newest'       => array(
-				'label' => __( 'Newest first', 'fahrzeugsync' ),
+				'label' => __( 'Newest first', 'eingeparkt' ),
 				'meta'  => '',
 				'order' => 'DESC',
 				'type'  => '',
 			),
 			'price-asc'    => array(
-				'label' => __( 'Price, lowest first', 'fahrzeugsync' ),
+				'label' => __( 'Price, lowest first', 'eingeparkt' ),
 				'meta'  => 'price_raw',
 				'order' => 'ASC',
 				'type'  => 'NUMERIC',
 			),
 			'price-desc'   => array(
-				'label' => __( 'Price, highest first', 'fahrzeugsync' ),
+				'label' => __( 'Price, highest first', 'eingeparkt' ),
 				'meta'  => 'price_raw',
 				'order' => 'DESC',
 				'type'  => 'NUMERIC',
 			),
 			'mileage-asc'  => array(
-				'label' => __( 'Mileage, lowest first', 'fahrzeugsync' ),
+				'label' => __( 'Mileage, lowest first', 'eingeparkt' ),
 				'meta'  => 'mileage_raw',
 				'order' => 'ASC',
 				'type'  => 'NUMERIC',
 			),
 			'mileage-desc' => array(
-				'label' => __( 'Mileage, highest first', 'fahrzeugsync' ),
+				'label' => __( 'Mileage, highest first', 'eingeparkt' ),
 				'meta'  => 'mileage_raw',
 				'order' => 'DESC',
 				'type'  => 'NUMERIC',
 			),
 			'year-desc'    => array(
-				'label' => __( 'First registration, newest first', 'fahrzeugsync' ),
+				'label' => __( 'First registration, newest first', 'eingeparkt' ),
 				'meta'  => 'firstRegistration_year',
 				'order' => 'DESC',
 				'type'  => 'NUMERIC',
 			),
 			'year-asc'     => array(
-				'label' => __( 'First registration, oldest first', 'fahrzeugsync' ),
+				'label' => __( 'First registration, oldest first', 'eingeparkt' ),
 				'meta'  => 'firstRegistration_year',
 				'order' => 'ASC',
 				'type'  => 'NUMERIC',
 			),
 			'power-desc'   => array(
-				'label' => __( 'Power, highest first', 'fahrzeugsync' ),
+				'label' => __( 'Power, highest first', 'eingeparkt' ),
 				'meta'  => 'power',
 				'order' => 'DESC',
 				'type'  => 'NUMERIC',
@@ -269,11 +269,11 @@ class WMDS_Facets {
 	 */
 	public static function button_label( $total ) {
 		if ( $total < 1 ) {
-			return __( 'No matching vehicles', 'fahrzeugsync' );
+			return __( 'No matching vehicles', 'eingeparkt' );
 		}
 
 		/* translators: %s: number of vehicles */
-		return sprintf( _n( 'Show %s vehicle', 'Show %s vehicles', $total, 'fahrzeugsync' ), number_format_i18n( $total ) );
+		return sprintf( _n( 'Show %s vehicle', 'Show %s vehicles', $total, 'eingeparkt' ), number_format_i18n( $total ) );
 	}
 
 	/**

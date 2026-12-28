@@ -195,15 +195,15 @@ class WMDS_Facet_Request {
 
 		if ( isset( $range['min'], $range['max'] ) ) {
 			/* translators: 1: lower bound, 2: upper bound including the unit. */
-			return sprintf( __( '%1$s to %2$s', 'fahrzeugsync' ), self::number( $range['min'], $grouping ), self::number( $range['max'], $grouping ) . $unit );
+			return sprintf( __( '%1$s to %2$s', 'eingeparkt' ), self::number( $range['min'], $grouping ), self::number( $range['max'], $grouping ) . $unit );
 		}
 		if ( isset( $range['min'] ) ) {
 			/* translators: %s: lower bound including the unit. */
-			return sprintf( __( 'from %s', 'fahrzeugsync' ), self::number( $range['min'], $grouping ) . $unit );
+			return sprintf( __( 'from %s', 'eingeparkt' ), self::number( $range['min'], $grouping ) . $unit );
 		}
 		if ( isset( $range['max'] ) ) {
 			/* translators: %s: upper bound including the unit. */
-			return sprintf( __( 'up to %s', 'fahrzeugsync' ), self::number( $range['max'], $grouping ) . $unit );
+			return sprintf( __( 'up to %s', 'eingeparkt' ), self::number( $range['max'], $grouping ) . $unit );
 		}
 
 		return '';

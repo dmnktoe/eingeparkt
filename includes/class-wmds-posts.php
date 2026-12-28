@@ -40,17 +40,17 @@ class WMDS_Posts {
 
 		foreach ( $columns as $key => $label ) {
 			if ( 'title' === $key ) {
-				$out['wmds_thumb'] = '<span class="screen-reader-text">' . esc_html__( 'Photo', 'fahrzeugsync' ) . '</span>';
+				$out['wmds_thumb'] = '<span class="screen-reader-text">' . esc_html__( 'Photo', 'eingeparkt' ) . '</span>';
 			}
 
 			$out[ $key ] = $label;
 
 			if ( 'title' === $key ) {
-				$out['wmds_make']    = __( 'Make & model', 'fahrzeugsync' );
-				$out['wmds_price']   = __( 'Price', 'fahrzeugsync' );
-				$out['wmds_mileage'] = __( 'Mileage', 'fahrzeugsync' );
-				$out['wmds_reg']     = __( 'First registration', 'fahrzeugsync' );
-				$out['wmds_ad']      = __( 'mobile.de ad', 'fahrzeugsync' );
+				$out['wmds_make']    = __( 'Make & model', 'eingeparkt' );
+				$out['wmds_price']   = __( 'Price', 'eingeparkt' );
+				$out['wmds_mileage'] = __( 'Mileage', 'eingeparkt' );
+				$out['wmds_reg']     = __( 'First registration', 'eingeparkt' );
+				$out['wmds_ad']      = __( 'mobile.de ad', 'eingeparkt' );
 			}
 		}
 
@@ -112,7 +112,7 @@ class WMDS_Posts {
 
 		printf(
 			'<span class="wmds-col-thumb wmds-col-thumb-empty" title="%s"><span class="dashicons dashicons-format-image" aria-hidden="true"></span></span>',
-			esc_attr__( 'No photo imported', 'fahrzeugsync' )
+			esc_attr__( 'No photo imported', 'eingeparkt' )
 		);
 	}
 
@@ -145,8 +145,8 @@ class WMDS_Posts {
 		if ( '' === $ad_id ) {
 			printf(
 				'<span class="wmds-badge wmds-badge-warning" title="%s">%s</span>',
-				esc_attr__( 'Created manually, not imported. The sync does not modify this entry.', 'fahrzeugsync' ),
-				esc_html__( 'not synced', 'fahrzeugsync' )
+				esc_attr__( 'Created manually, not imported. The sync does not modify this entry.', 'eingeparkt' ),
+				esc_html__( 'not synced', 'eingeparkt' )
 			);
 			return;
 		}
@@ -206,9 +206,9 @@ class WMDS_Posts {
 
 		$current = isset( $_GET['wmds_make'] ) ? sanitize_text_field( wp_unslash( $_GET['wmds_make'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a read-only list filter.
 		?>
-		<label class="screen-reader-text" for="wmds_make"><?php esc_html_e( 'Filter by make', 'fahrzeugsync' ); ?></label>
+		<label class="screen-reader-text" for="wmds_make"><?php esc_html_e( 'Filter by make', 'eingeparkt' ); ?></label>
 		<select name="wmds_make" id="wmds_make">
-			<option value=""><?php esc_html_e( 'All makes', 'fahrzeugsync' ); ?></option>
+			<option value=""><?php esc_html_e( 'All makes', 'eingeparkt' ); ?></option>
 			<?php foreach ( $makes as $make ) : ?>
 				<option value="<?php echo esc_attr( $make ); ?>" <?php selected( $current, $make ); ?>>
 					<?php echo esc_html( $make ); ?>
@@ -320,7 +320,7 @@ class WMDS_Posts {
 		$actions['wmds_refresh'] = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( WMDS_Status::action_url( 'refresh', array( 'post' => $post->ID ) ) ),
-			esc_html__( 'Reload from mobile.de', 'fahrzeugsync' )
+			esc_html__( 'Reload from mobile.de', 'eingeparkt' )
 		);
 
 		$detail = (string) get_post_meta( $post->ID, 'detail_page_url', true );
@@ -328,7 +328,7 @@ class WMDS_Posts {
 			$actions['wmds_source'] = sprintf(
 				'<a href="%s" target="_blank" rel="noopener">%s</a>',
 				esc_url( $detail ),
-				esc_html__( 'View on mobile.de', 'fahrzeugsync' )
+				esc_html__( 'View on mobile.de', 'eingeparkt' )
 			);
 		}
 
@@ -338,7 +338,7 @@ class WMDS_Posts {
 	public static function meta_box() {
 		add_meta_box(
 			self::METABOX,
-			__( 'mobile.de source', 'fahrzeugsync' ),
+			__( 'mobile.de source', 'eingeparkt' ),
 			array( __CLASS__, 'render_meta_box' ),
 			WMDS_CPT,
 			'side',
@@ -351,15 +351,15 @@ class WMDS_Posts {
 		$ad_id = (string) get_post_meta( $post->ID, WMDS_Importer::META_AD_ID, true );
 
 		if ( '' === $ad_id ) {
-			echo '<p>' . esc_html__( 'This vehicle was not imported. The sync does not modify it.', 'fahrzeugsync' ) . '</p>';
+			echo '<p>' . esc_html__( 'This vehicle was not imported. The sync does not modify it.', 'eingeparkt' ) . '</p>';
 			return;
 		}
 
 		$images = get_post_meta( $post->ID, WMDS_Images::META_LIST, true );
 		$rows   = array(
-			__( 'Ad ID', 'fahrzeugsync' )                => $ad_id,
-			__( 'Changed on mobile.de', 'fahrzeugsync' ) => (string) get_post_meta( $post->ID, WMDS_Importer::META_MODIFIED, true ),
-			__( 'Photos imported', 'fahrzeugsync' )      => (string) ( is_array( $images ) ? count( $images ) : 0 ),
+			__( 'Ad ID', 'eingeparkt' )                => $ad_id,
+			__( 'Changed on mobile.de', 'eingeparkt' ) => (string) get_post_meta( $post->ID, WMDS_Importer::META_MODIFIED, true ),
+			__( 'Photos imported', 'eingeparkt' )      => (string) ( is_array( $images ) ? count( $images ) : 0 ),
 		);
 
 		echo '<table class="wmds-meta-table"><tbody>';
@@ -377,7 +377,7 @@ class WMDS_Posts {
 			printf(
 				'<p><a href="%s" target="_blank" rel="noopener">%s</a></p>',
 				esc_url( $detail ),
-				esc_html__( 'View the ad on mobile.de', 'fahrzeugsync' )
+				esc_html__( 'View the ad on mobile.de', 'eingeparkt' )
 			);
 		}
 
@@ -385,7 +385,7 @@ class WMDS_Posts {
 			printf(
 				'<p><a class="button button-secondary" href="%s">%s</a></p>',
 				esc_url( WMDS_Status::action_url( 'refresh', array( 'post' => $post->ID ) ) ),
-				esc_html__( 'Reload this vehicle', 'fahrzeugsync' )
+				esc_html__( 'Reload this vehicle', 'eingeparkt' )
 			);
 		}
 	}
@@ -402,8 +402,8 @@ class WMDS_Posts {
 		}
 
 		echo '<div class="notice notice-warning wmds-edit-notice"><p>';
-		echo '<strong>' . esc_html__( 'Managed by the import.', 'fahrzeugsync' ) . '</strong> ';
-		esc_html_e( 'Title, description, fields and photos are overwritten as soon as the listing changes on mobile.de. Please make changes in the listing on mobile.de.', 'fahrzeugsync' );
+		echo '<strong>' . esc_html__( 'Managed by the import.', 'eingeparkt' ) . '</strong> ';
+		esc_html_e( 'Title, description, fields and photos are overwritten as soon as the listing changes on mobile.de. Please make changes in the listing on mobile.de.', 'eingeparkt' );
 		echo '</p></div>';
 	}
 

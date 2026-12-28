@@ -40,34 +40,34 @@ class WMDS_Lead_Form {
 
 		$name = isset( $data['name'] ) ? trim( (string) $data['name'] ) : '';
 		if ( '' === $name ) {
-			$errors['name'] = __( 'Please tell us your name.', 'fahrzeugsync' );
+			$errors['name'] = __( 'Please tell us your name.', 'eingeparkt' );
 		} elseif ( self::length( $name ) > self::MAX_FIELD ) {
-			$errors['name'] = __( 'That name is too long.', 'fahrzeugsync' );
+			$errors['name'] = __( 'That name is too long.', 'eingeparkt' );
 		}
 
 		$email = isset( $data['email'] ) ? trim( (string) $data['email'] ) : '';
 		if ( '' === $email ) {
-			$errors['email'] = __( 'Please enter an e-mail address so that we can reply.', 'fahrzeugsync' );
+			$errors['email'] = __( 'Please enter an e-mail address so that we can reply.', 'eingeparkt' );
 		} elseif ( ! is_email( $email ) ) {
-			$errors['email'] = __( 'Please enter a valid e-mail address.', 'fahrzeugsync' );
+			$errors['email'] = __( 'Please enter a valid e-mail address.', 'eingeparkt' );
 		}
 
 		$phone = isset( $data['phone'] ) ? trim( (string) $data['phone'] ) : '';
 		if ( '' !== $phone && ( self::length( $phone ) > self::MAX_PHONE || ! preg_match( '/^[0-9 +()\/-]+$/', $phone ) ) ) {
-			$errors['phone'] = __( 'Please enter a valid phone number.', 'fahrzeugsync' );
+			$errors['phone'] = __( 'Please enter a valid phone number.', 'eingeparkt' );
 		}
 
 		$message = isset( $data['message'] ) ? trim( (string) $data['message'] ) : '';
 		if ( '' === $message ) {
-			$errors['message'] = __( 'Please enter a message.', 'fahrzeugsync' );
+			$errors['message'] = __( 'Please enter a message.', 'eingeparkt' );
 		} elseif ( self::length( $message ) < self::MIN_MESSAGE ) {
-			$errors['message'] = __( 'Please enter a more detailed message.', 'fahrzeugsync' );
+			$errors['message'] = __( 'Please enter a more detailed message.', 'eingeparkt' );
 		} elseif ( self::length( $message ) > self::MAX_MESSAGE ) {
-			$errors['message'] = __( 'That message is too long.', 'fahrzeugsync' );
+			$errors['message'] = __( 'That message is too long.', 'eingeparkt' );
 		}
 
 		if ( $consent_required && empty( $data['consent'] ) ) {
-			$errors['consent'] = __( 'Please agree to the privacy notice.', 'fahrzeugsync' );
+			$errors['consent'] = __( 'Please agree to the privacy notice.', 'eingeparkt' );
 		}
 
 		return $errors;
@@ -155,7 +155,7 @@ class WMDS_Lead_Form {
 			if ( $stored ) {
 				WMDS_Leads::set_status( $stored, WMDS_Leads::SPAM );
 				update_post_meta( $stored, WMDS_Leads::META_SPAM, wp_slash( $spam ) );
-				update_post_meta( $stored, '_wmds_delivery', __( 'Not sent: recognised as spam', 'fahrzeugsync' ) );
+				update_post_meta( $stored, '_wmds_delivery', __( 'Not sent: recognised as spam', 'eingeparkt' ) );
 			}
 
 			WMDS_Leads::purge_spam();
@@ -174,7 +174,7 @@ class WMDS_Lead_Form {
 		}
 
 		if ( ! $stored && ! $mailed ) {
-			self::bounce( $back, array( 'form' => __( 'Unfortunately, the enquiry could not be sent. Please contact us by phone.', 'fahrzeugsync' ) ), $posted );
+			self::bounce( $back, array( 'form' => __( 'Unfortunately, the enquiry could not be sent. Please contact us by phone.', 'eingeparkt' ) ), $posted );
 		}
 
 		set_transient( $key, $sent + 1, self::RATE_TTL );
@@ -254,11 +254,11 @@ class WMDS_Lead_Form {
 	/** @return array<string, string> */
 	private static function refusals() {
 		return array(
-			'expired' => __( 'The form has expired. Please send it again.', 'fahrzeugsync' ),
-			'off'     => __( 'Enquiries are switched off.', 'fahrzeugsync' ),
-			'quick'   => __( 'The form was submitted too quickly. Please try again.', 'fahrzeugsync' ),
-			'limit'   => __( 'Several enquiries have already been sent. Please try again later.', 'fahrzeugsync' ),
-			'check'   => __( 'The security check did not succeed. Please send the enquiry again; JavaScript has to be enabled for it. Alternatively, call us.', 'fahrzeugsync' ),
+			'expired' => __( 'The form has expired. Please send it again.', 'eingeparkt' ),
+			'off'     => __( 'Enquiries are switched off.', 'eingeparkt' ),
+			'quick'   => __( 'The form was submitted too quickly. Please try again.', 'eingeparkt' ),
+			'limit'   => __( 'Several enquiries have already been sent. Please try again later.', 'eingeparkt' ),
+			'check'   => __( 'The security check did not succeed. Please send the enquiry again; JavaScript has to be enabled for it. Alternatively, call us.', 'eingeparkt' ),
 		);
 	}
 

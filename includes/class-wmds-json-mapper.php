@@ -312,7 +312,7 @@ class WMDS_Json_Mapper {
 			'firstRegistration'      => self::format_month( $first_reg ),
 			'firstRegistration_year' => self::year( $first_reg ),
 			'nextInspection'         => self::format_month( $this->str( $ad, 'generalInspection' ) ),
-			'newHuAu'                => ! empty( $ad['newHuAu'] ) ? __( 'New inspection on purchase', 'fahrzeugsync' ) : '',
+			'newHuAu'                => ! empty( $ad['newHuAu'] ) ? __( 'New inspection on purchase', 'eingeparkt' ) : '',
 			'construction-year'      => $this->str( $ad, 'constructionYear' ),
 			'owners'                 => $this->str( $ad, 'numberOfPreviousOwners' ),
 			'damageUnrepaired'       => ! empty( $ad['damageUnrepaired'] ) ? 'true' : 'false',
@@ -479,7 +479,7 @@ class WMDS_Json_Mapper {
 		$now  = '';
 
 		if ( isset( $ad['deliveryPeriod'] ) && (int) $ad['deliveryPeriod'] <= 1 ) {
-			$from = __( 'Immediately', 'fahrzeugsync' );
+			$from = __( 'Immediately', 'eingeparkt' );
 			$now  = 'true';
 		} elseif ( '' !== $this->str( $ad, 'deliveryDate' ) ) {
 			$from = self::format_day( $this->str( $ad, 'deliveryDate' ) );
@@ -537,61 +537,61 @@ class WMDS_Json_Mapper {
 	/** @return array<string, string> */
 	private static function feature_labels() {
 		return array(
-			'ABS'                         => __( 'ABS', 'fahrzeugsync' ),
-			'AUTOMATIC_RAIN_SENSOR'       => __( 'Rain sensor', 'fahrzeugsync' ),
-			'AUXILIARY_HEATING'           => __( 'Auxiliary heating', 'fahrzeugsync' ),
-			'CENTRAL_LOCKING'             => __( 'Central locking', 'fahrzeugsync' ),
-			'ELECTRIC_ADJUSTABLE_SEATS'   => __( 'Electrically adjustable seats', 'fahrzeugsync' ),
-			'ELECTRIC_EXTERIOR_MIRRORS'   => __( 'Electrically adjustable mirrors', 'fahrzeugsync' ),
-			'ELECTRIC_HEATED_SEATS'       => __( 'Heated seats', 'fahrzeugsync' ),
-			'ELECTRIC_WINDOWS'            => __( 'Electric windows', 'fahrzeugsync' ),
-			'ESP'                         => __( 'ESP', 'fahrzeugsync' ),
-			'FRONT_FOG_LIGHTS'            => __( 'Front fog lights', 'fahrzeugsync' ),
-			'FULL_SERVICE_HISTORY'        => __( 'Full service history', 'fahrzeugsync' ),
-			'HEAD_UP_DISPLAY'             => __( 'Head-up display', 'fahrzeugsync' ),
-			'IMMOBILIZER'                 => __( 'Immobiliser', 'fahrzeugsync' ),
-			'ISOFIX'                      => __( 'Isofix', 'fahrzeugsync' ),
-			'LIGHT_SENSOR'                => __( 'Light sensor', 'fahrzeugsync' ),
-			'METALLIC'                    => __( 'Metallic paint', 'fahrzeugsync' ),
-			'MULTIFUNCTIONAL_WHEEL'       => __( 'Multifunction steering wheel', 'fahrzeugsync' ),
-			'NAVIGATION_SYSTEM'           => __( 'Navigation system', 'fahrzeugsync' ),
-			'PANORAMIC_GLASS_ROOF'        => __( 'Panoramic glass roof', 'fahrzeugsync' ),
-			'POWER_ASSISTED_STEERING'     => __( 'Power steering', 'fahrzeugsync' ),
-			'START_STOP_SYSTEM'           => __( 'Start/stop system', 'fahrzeugsync' ),
-			'SUNROOF'                     => __( 'Sunroof', 'fahrzeugsync' ),
-			'TRACTION_CONTROL_SYSTEM'     => __( 'Traction control', 'fahrzeugsync' ),
-			'XENON_HEADLIGHTS'            => __( 'Xenon headlights', 'fahrzeugsync' ),
-			'BENDING_LIGHTS'              => __( 'Cornering lights', 'fahrzeugsync' ),
-			'DAYTIME_RUNNING_LIGHTS'      => __( 'Daytime running lights', 'fahrzeugsync' ),
-			'CRUISE_CONTROL'              => __( 'Cruise control', 'fahrzeugsync' ),
-			'PARKING_SENSORS'             => __( 'Parking sensors', 'fahrzeugsync' ),
+			'ABS'                         => __( 'ABS', 'eingeparkt' ),
+			'AUTOMATIC_RAIN_SENSOR'       => __( 'Rain sensor', 'eingeparkt' ),
+			'AUXILIARY_HEATING'           => __( 'Auxiliary heating', 'eingeparkt' ),
+			'CENTRAL_LOCKING'             => __( 'Central locking', 'eingeparkt' ),
+			'ELECTRIC_ADJUSTABLE_SEATS'   => __( 'Electrically adjustable seats', 'eingeparkt' ),
+			'ELECTRIC_EXTERIOR_MIRRORS'   => __( 'Electrically adjustable mirrors', 'eingeparkt' ),
+			'ELECTRIC_HEATED_SEATS'       => __( 'Heated seats', 'eingeparkt' ),
+			'ELECTRIC_WINDOWS'            => __( 'Electric windows', 'eingeparkt' ),
+			'ESP'                         => __( 'ESP', 'eingeparkt' ),
+			'FRONT_FOG_LIGHTS'            => __( 'Front fog lights', 'eingeparkt' ),
+			'FULL_SERVICE_HISTORY'        => __( 'Full service history', 'eingeparkt' ),
+			'HEAD_UP_DISPLAY'             => __( 'Head-up display', 'eingeparkt' ),
+			'IMMOBILIZER'                 => __( 'Immobiliser', 'eingeparkt' ),
+			'ISOFIX'                      => __( 'Isofix', 'eingeparkt' ),
+			'LIGHT_SENSOR'                => __( 'Light sensor', 'eingeparkt' ),
+			'METALLIC'                    => __( 'Metallic paint', 'eingeparkt' ),
+			'MULTIFUNCTIONAL_WHEEL'       => __( 'Multifunction steering wheel', 'eingeparkt' ),
+			'NAVIGATION_SYSTEM'           => __( 'Navigation system', 'eingeparkt' ),
+			'PANORAMIC_GLASS_ROOF'        => __( 'Panoramic glass roof', 'eingeparkt' ),
+			'POWER_ASSISTED_STEERING'     => __( 'Power steering', 'eingeparkt' ),
+			'START_STOP_SYSTEM'           => __( 'Start/stop system', 'eingeparkt' ),
+			'SUNROOF'                     => __( 'Sunroof', 'eingeparkt' ),
+			'TRACTION_CONTROL_SYSTEM'     => __( 'Traction control', 'eingeparkt' ),
+			'XENON_HEADLIGHTS'            => __( 'Xenon headlights', 'eingeparkt' ),
+			'BENDING_LIGHTS'              => __( 'Cornering lights', 'eingeparkt' ),
+			'DAYTIME_RUNNING_LIGHTS'      => __( 'Daytime running lights', 'eingeparkt' ),
+			'CRUISE_CONTROL'              => __( 'Cruise control', 'eingeparkt' ),
+			'PARKING_SENSORS'             => __( 'Parking sensors', 'eingeparkt' ),
 
-			'AIR_SUSPENSION'              => __( 'Air suspension', 'fahrzeugsync' ),
-			'ALLOY_WHEELS'                => __( 'Alloy wheels', 'fahrzeugsync' ),
-			'BIODIESEL_SUITABLE'          => __( 'Suitable for biodiesel', 'fahrzeugsync' ),
-			'BLUETOOTH'                   => __( 'Bluetooth', 'fahrzeugsync' ),
-			'CD_MULTICHANGER'             => __( 'CD multichanger', 'fahrzeugsync' ),
-			'CD_PLAYER'                   => __( 'CD player', 'fahrzeugsync' ),
-			'DISABLED_ACCESSIBLE'         => __( 'Disabled accessible', 'fahrzeugsync' ),
-			'E10_ENABLED'                 => __( 'E10 compatible', 'fahrzeugsync' ),
-			'EXPORT'                      => __( 'Export vehicle', 'fahrzeugsync' ),
-			'HANDS_FREE_PHONE_SYSTEM'     => __( 'Hands-free system', 'fahrzeugsync' ),
-			'HU_AU_NEU'                   => __( 'New inspection on purchase', 'fahrzeugsync' ),
-			'HYBRID_PLUGIN'               => __( 'Plug-in hybrid', 'fahrzeugsync' ),
-			'MP3_INTERFACE'               => __( 'MP3 interface', 'fahrzeugsync' ),
-			'NONSMOKER_VEHICLE'           => __( 'Non-smoker vehicle', 'fahrzeugsync' ),
-			'ON_BOARD_COMPUTER'           => __( 'On-board computer', 'fahrzeugsync' ),
-			'PARTICULATE_FILTER_DIESEL'   => __( 'Diesel particulate filter', 'fahrzeugsync' ),
-			'PERFORMANCE_HANDLING_SYSTEM' => __( 'Sport suspension', 'fahrzeugsync' ),
-			'ROOF_RAILS'                  => __( 'Roof rails', 'fahrzeugsync' ),
-			'SKI_BAG'                     => __( 'Ski bag', 'fahrzeugsync' ),
-			'SPORT_PACKAGE'               => __( 'Sport package', 'fahrzeugsync' ),
-			'SPORT_SEATS'                 => __( 'Sport seats', 'fahrzeugsync' ),
-			'TAXI'                        => __( 'Taxi or rental car', 'fahrzeugsync' ),
-			'TRAILER_COUPLING'            => __( 'Trailer coupling', 'fahrzeugsync' ),
-			'TUNER'                       => __( 'Radio', 'fahrzeugsync' ),
-			'VEGETABLEOILFUEL_SUITABLE'   => __( 'Suitable for vegetable oil', 'fahrzeugsync' ),
-			'WARRANTY'                    => __( 'Warranty', 'fahrzeugsync' ),
+			'AIR_SUSPENSION'              => __( 'Air suspension', 'eingeparkt' ),
+			'ALLOY_WHEELS'                => __( 'Alloy wheels', 'eingeparkt' ),
+			'BIODIESEL_SUITABLE'          => __( 'Suitable for biodiesel', 'eingeparkt' ),
+			'BLUETOOTH'                   => __( 'Bluetooth', 'eingeparkt' ),
+			'CD_MULTICHANGER'             => __( 'CD multichanger', 'eingeparkt' ),
+			'CD_PLAYER'                   => __( 'CD player', 'eingeparkt' ),
+			'DISABLED_ACCESSIBLE'         => __( 'Disabled accessible', 'eingeparkt' ),
+			'E10_ENABLED'                 => __( 'E10 compatible', 'eingeparkt' ),
+			'EXPORT'                      => __( 'Export vehicle', 'eingeparkt' ),
+			'HANDS_FREE_PHONE_SYSTEM'     => __( 'Hands-free system', 'eingeparkt' ),
+			'HU_AU_NEU'                   => __( 'New inspection on purchase', 'eingeparkt' ),
+			'HYBRID_PLUGIN'               => __( 'Plug-in hybrid', 'eingeparkt' ),
+			'MP3_INTERFACE'               => __( 'MP3 interface', 'eingeparkt' ),
+			'NONSMOKER_VEHICLE'           => __( 'Non-smoker vehicle', 'eingeparkt' ),
+			'ON_BOARD_COMPUTER'           => __( 'On-board computer', 'eingeparkt' ),
+			'PARTICULATE_FILTER_DIESEL'   => __( 'Diesel particulate filter', 'eingeparkt' ),
+			'PERFORMANCE_HANDLING_SYSTEM' => __( 'Sport suspension', 'eingeparkt' ),
+			'ROOF_RAILS'                  => __( 'Roof rails', 'eingeparkt' ),
+			'SKI_BAG'                     => __( 'Ski bag', 'eingeparkt' ),
+			'SPORT_PACKAGE'               => __( 'Sport package', 'eingeparkt' ),
+			'SPORT_SEATS'                 => __( 'Sport seats', 'eingeparkt' ),
+			'TAXI'                        => __( 'Taxi or rental car', 'eingeparkt' ),
+			'TRAILER_COUPLING'            => __( 'Trailer coupling', 'eingeparkt' ),
+			'TUNER'                       => __( 'Radio', 'eingeparkt' ),
+			'VEGETABLEOILFUEL_SUITABLE'   => __( 'Suitable for vegetable oil', 'eingeparkt' ),
+			'WARRANTY'                    => __( 'Warranty', 'eingeparkt' ),
 		);
 	}
 
@@ -623,7 +623,7 @@ class WMDS_Json_Mapper {
 		}
 
 		if ( ! empty( $ad['newHuAu'] ) ) {
-			$out['HU_AU_NEU'] = __( 'New inspection on purchase', 'fahrzeugsync' );
+			$out['HU_AU_NEU'] = __( 'New inspection on purchase', 'eingeparkt' );
 		}
 
 		ksort( $out );
@@ -657,18 +657,18 @@ class WMDS_Json_Mapper {
 	 */
 	private static function vehicle_class_label( $class ) {
 		$labels = array(
-			'Car'                 => __( 'Car', 'fahrzeugsync' ),
-			'Motorbike'           => __( 'Motorbike', 'fahrzeugsync' ),
-			'Motorhome'           => __( 'Motorhome', 'fahrzeugsync' ),
-			'VanUpTo7500'         => __( 'Van up to 7.5 t', 'fahrzeugsync' ),
-			'TruckOver7500'       => __( 'Truck over 7.5 t', 'fahrzeugsync' ),
-			'Trailer'             => __( 'Trailer', 'fahrzeugsync' ),
-			'SemiTrailer'         => __( 'Semi-trailer', 'fahrzeugsync' ),
-			'SemiTrailerTruck'    => __( 'Semi-trailer truck', 'fahrzeugsync' ),
-			'Bus'                 => __( 'Bus', 'fahrzeugsync' ),
-			'AgriculturalVehicle' => __( 'Agricultural vehicle', 'fahrzeugsync' ),
-			'ConstructionMachine' => __( 'Construction machine', 'fahrzeugsync' ),
-			'ForkLiftTruck'       => __( 'Forklift truck', 'fahrzeugsync' ),
+			'Car'                 => __( 'Car', 'eingeparkt' ),
+			'Motorbike'           => __( 'Motorbike', 'eingeparkt' ),
+			'Motorhome'           => __( 'Motorhome', 'eingeparkt' ),
+			'VanUpTo7500'         => __( 'Van up to 7.5 t', 'eingeparkt' ),
+			'TruckOver7500'       => __( 'Truck over 7.5 t', 'eingeparkt' ),
+			'Trailer'             => __( 'Trailer', 'eingeparkt' ),
+			'SemiTrailer'         => __( 'Semi-trailer', 'eingeparkt' ),
+			'SemiTrailerTruck'    => __( 'Semi-trailer truck', 'eingeparkt' ),
+			'Bus'                 => __( 'Bus', 'eingeparkt' ),
+			'AgriculturalVehicle' => __( 'Agricultural vehicle', 'eingeparkt' ),
+			'ConstructionMachine' => __( 'Construction machine', 'eingeparkt' ),
+			'ForkLiftTruck'       => __( 'Forklift truck', 'eingeparkt' ),
 		);
 
 		$class = (string) $class;

@@ -132,7 +132,7 @@ class WMDS_Smtp {
 	 */
 	public static function describe( array $found, $transport ) {
 		if ( ! $found ) {
-			return __( 'PHP mail()', 'fahrzeugsync' );
+			return __( 'PHP mail()', 'eingeparkt' );
 		}
 
 		$name = isset( $found['name'] ) ? (string) $found['name'] : '';
@@ -143,7 +143,7 @@ class WMDS_Smtp {
 
 		if ( 'mail' === (string) $transport ) {
 			/* translators: %s: name and version of the mailer plugin. */
-			return sprintf( __( '%s, still set to PHP mail()', 'fahrzeugsync' ), $name );
+			return sprintf( __( '%s, still set to PHP mail()', 'eingeparkt' ), $name );
 		}
 
 		if ( '' === (string) $transport ) {
@@ -151,12 +151,12 @@ class WMDS_Smtp {
 		}
 
 		/* translators: 1: name and version of the mailer plugin, 2: the transport it is configured for, e.g. smtp. */
-		return sprintf( __( '%1$s, sending through %2$s', 'fahrzeugsync' ), $name, $transport );
+		return sprintf( __( '%1$s, sending through %2$s', 'eingeparkt' ), $name, $transport );
 	}
 
 	/** @return array<int, array{key:string,group:string,label:string,value:string,status:string,hint:string}> */
 	public static function checks() {
-		$group = __( 'E-mail', 'fahrzeugsync' );
+		$group = __( 'E-mail', 'eingeparkt' );
 
 		$found     = self::detect();
 		$transport = $found ? self::transport( $found['key'] ) : '';
@@ -166,12 +166,12 @@ class WMDS_Smtp {
 			array(
 				'key'    => 'mail-delivery',
 				'group'  => $group,
-				'label'  => __( 'Mail delivery', 'fahrzeugsync' ),
+				'label'  => __( 'Mail delivery', 'eingeparkt' ),
 				'value'  => self::describe( $found, $transport ),
 				'status' => $sound ? WMDS_Requirements::OK : WMDS_Requirements::WARN,
 				'hint'   => $sound
 					? ''
-					: __( 'PHP mail() is unauthenticated, so many e-mail providers classify enquiries and alerts as spam or reject them without notice. An SMTP plugin that sends through the site\'s mailbox is recommended.', 'fahrzeugsync' ),
+					: __( 'PHP mail() is unauthenticated, so many e-mail providers classify enquiries and alerts as spam or reject them without notice. An SMTP plugin that sends through the site\'s mailbox is recommended.', 'eingeparkt' ),
 			),
 		);
 
@@ -181,10 +181,10 @@ class WMDS_Smtp {
 			$checks[] = array(
 				'key'    => 'mail-failure',
 				'group'  => $group,
-				'label'  => __( 'Last mail error', 'fahrzeugsync' ),
+				'label'  => __( 'Last mail error', 'eingeparkt' ),
 				'value'  => $failure['message'],
 				'status' => WMDS_Requirements::WARN,
-				'hint'   => __( 'Reported by WordPress when an e-mail could not be handed over. The notice is removed automatically once the plugin has sent an e-mail successfully.', 'fahrzeugsync' ),
+				'hint'   => __( 'Reported by WordPress when an e-mail could not be handed over. The notice is removed automatically once the plugin has sent an e-mail successfully.', 'eingeparkt' ),
 			);
 		}
 

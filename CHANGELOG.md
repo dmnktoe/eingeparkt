@@ -3,6 +3,27 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [4.0.0] – 2026-12-28
+
+### Changed
+- **The plugin is now called eingeparkt**, everywhere it shows its name: plugin
+  list, settings screen, admin bar, dashboard, block inserter and update screen.
+- **The plugin folder, text domain and theme template folder are now
+  `eingeparkt`** instead of `fahrzeugsync`. Hooks, CSS classes, block names,
+  shortcodes, Contact Form 7 mail tags and the `wp wmds` command keep their
+  names.
+
+### Upgrading
+- **This version is not offered as an update to 3.0.0 and earlier**, because
+  the plugin folder has a new name. Back up the site, deactivate the old plugin,
+  then install and activate this one.
+- **Do not delete the old plugin on the *Plugins* screen**: that removes the
+  settings both versions share. Delete its folder (`fahrzeugsync` or
+  `wp-mobile-de-sync` in `wp-content/plugins/`) over FTP or the host's file
+  manager, or leave it deactivated.
+- Settings, credentials, vehicles, pictures, enquiries and price history are
+  kept. Template overrides move to `eingeparkt/` in the theme.
+
 ## [3.0.0] – 2026-12-27
 
 ### Changed

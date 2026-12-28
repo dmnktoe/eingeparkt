@@ -290,21 +290,21 @@ class WMDS_Merchant {
 
 		if ( '' !== $class && 'Car' !== $class ) {
 			$problems['class'] = array(
-				'label'    => __( 'Not a passenger car: Google only takes cars in vehicle ads.', 'fahrzeugsync' ),
+				'label'    => __( 'Not a passenger car: Google only takes cars in vehicle ads.', 'eingeparkt' ),
 				'blocking' => true,
 			);
 		}
 
 		$required = array(
-			'id'         => __( 'No mobile.de ad number', 'fahrzeugsync' ),
-			'link'       => __( 'No address on the site', 'fahrzeugsync' ),
-			'image_link' => __( 'No picture', 'fahrzeugsync' ),
-			'price'      => __( 'No price', 'fahrzeugsync' ),
-			'brand'      => __( 'No make', 'fahrzeugsync' ),
-			'model'      => __( 'No model', 'fahrzeugsync' ),
-			'year'       => __( 'No year: neither first registration nor year of manufacture', 'fahrzeugsync' ),
-			'mileage'    => __( 'No mileage', 'fahrzeugsync' ),
-			'color'      => __( 'No colour', 'fahrzeugsync' ),
+			'id'         => __( 'No mobile.de ad number', 'eingeparkt' ),
+			'link'       => __( 'No address on the site', 'eingeparkt' ),
+			'image_link' => __( 'No picture', 'eingeparkt' ),
+			'price'      => __( 'No price', 'eingeparkt' ),
+			'brand'      => __( 'No make', 'eingeparkt' ),
+			'model'      => __( 'No model', 'eingeparkt' ),
+			'year'       => __( 'No year: neither first registration nor year of manufacture', 'eingeparkt' ),
+			'mileage'    => __( 'No mileage', 'eingeparkt' ),
+			'color'      => __( 'No colour', 'eingeparkt' ),
 		);
 
 		foreach ( $required as $column => $label ) {
@@ -318,14 +318,14 @@ class WMDS_Merchant {
 
 		if ( empty( $row['vin'] ) ) {
 			$problems['vin'] = array(
-				'label'    => __( 'No VIN: Google asks for it in most countries.', 'fahrzeugsync' ),
+				'label'    => __( 'No VIN: Google asks for it in most countries.', 'eingeparkt' ),
 				'blocking' => false,
 			);
 		}
 
 		if ( self::needs_certification( $vehicle ) && empty( $row['certification:certification_value'] ) ) {
 			$problems['certification'] = array(
-				'label'    => __( 'No CO₂ class: required in Germany for new and nearly new cars.', 'fahrzeugsync' ),
+				'label'    => __( 'No CO₂ class: required in Germany for new and nearly new cars.', 'eingeparkt' ),
 				'blocking' => false,
 			);
 		}

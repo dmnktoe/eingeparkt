@@ -69,7 +69,7 @@ wmds_assert(
 
 wmds_section( 'A file that acts when it loads is loaded on purpose' );
 
-$header = (string) file_get_contents( WMDS_DIR . 'fahrzeugsync.php' );
+$header = (string) file_get_contents( WMDS_DIR . 'eingeparkt.php' );
 
 foreach ( array( 'logos', 'stickers' ) as $eager ) {
 	wmds_assert_contains(
