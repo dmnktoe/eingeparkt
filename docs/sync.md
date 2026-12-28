@@ -6,7 +6,7 @@
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="screenshots/sync-phone-dark.jpg">
 <source media="(max-width: 600px)" srcset="screenshots/sync-phone.jpg">
 <source media="(prefers-color-scheme: dark)" srcset="screenshots/sync-dark.jpg">
-<img src="screenshots/sync.jpg" alt="A car sold on mobile.de passes three guards, then its bay on the site is free again (illustration)" width="860">
+<img src="screenshots/sync.jpg" alt="One car, half on mobile.de and half on your site, with the same price on both sides (illustration)" width="860">
 </picture>
 
 - [How it works](#how-it-works)
