@@ -24,7 +24,7 @@ foreach ( $sections as $wmds_index => $wmds_section ) {
 
 	<div class="lot" aria-hidden="true">
 		<?php foreach ( array( 'estate', 'coupe', 'suv' ) as $wmds_car ) : ?>
-			<div class="lot__bay"><img src="assets/cars/<?php echo $site->e( $wmds_car ); ?>.jpg" alt="" width="1000" height="501"></div>
+			<div class="lot__bay"><img src="assets/cars/<?php echo $site->e( $wmds_car ); ?>.webp" alt="" width="1000" height="501"></div>
 		<?php endforeach; ?>
 	</div>
 </header>
