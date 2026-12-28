@@ -41,7 +41,6 @@ foreach ( array(
 	'spam',
 	'challenge',
 	'plugin',
-	'updater',
 	'posts',
 	'admin-notices',
 	'admin-ui',
@@ -458,9 +457,6 @@ foreach ( $targets as $action => $expected ) {
 	wmds_admin_fake_reset();
 	wmds_assert_contains( sprintf( '%s returns to its own tab', $action ), $expected, wmds_run_action( $action ) );
 }
-
-wmds_admin_fake_reset();
-wmds_assert_contains( 'check-update goes to the updates screen', 'update-core.php', wmds_run_action( 'check-update' ) );
 
 wmds_admin_fake_reset();
 wmds_assert_contains( 'refresh goes back where it came from', 'edit.php', wmds_run_action( 'refresh' ) );

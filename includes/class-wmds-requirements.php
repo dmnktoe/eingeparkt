@@ -273,7 +273,7 @@ class WMDS_Requirements {
 
 	/** @return array */
 	private static function outbound() {
-		$hosts   = array( 'services.mobile.de', 'api.github.com' );
+		$hosts   = array( 'services.mobile.de' );
 		$blocked = array();
 
 		foreach ( $hosts as $host ) {

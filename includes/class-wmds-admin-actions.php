@@ -13,7 +13,7 @@ class WMDS_Admin_Actions {
 		$action = isset( $_REQUEST['wmds_action'] ) ? sanitize_key( wp_unslash( $_REQUEST['wmds_action'] ) ) : '';
 
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
-		if ( 'POST' !== $method && ! in_array( $action, array( 'sync', 'refresh', 'check-update', 'export-log' ), true ) ) {
+		if ( 'POST' !== $method && ! in_array( $action, array( 'sync', 'refresh', 'export-log' ), true ) ) {
 			wp_die( esc_html__( 'This action must be submitted from its form.', 'eingeparkt' ), '', array( 'response' => 405 ) );
 		}
 
@@ -31,7 +31,6 @@ class WMDS_Admin_Actions {
 			'forget'       => array( __CLASS__, 'do_forget' ),
 			'refresh'      => array( __CLASS__, 'do_refresh' ),
 			'unlock'       => array( __CLASS__, 'do_unlock' ),
-			'check-update' => array( __CLASS__, 'do_check_update' ),
 			'test-mail'    => array( __CLASS__, 'do_test_mail' ),
 			'clean-images' => array( __CLASS__, 'do_clean_images' ),
 			'merchant-key' => array( __CLASS__, 'do_merchant_key' ),
@@ -51,10 +50,6 @@ class WMDS_Admin_Actions {
 	 * @return string
 	 */
 	private static function redirect_target( $action ) {
-		if ( 'check-update' === $action ) {
-			return self_admin_url( 'update-core.php?force-check=1' );
-		}
-
 		if ( 'refresh' === $action ) {
 			$referer = wp_get_referer();
 			if ( $referer ) {
@@ -283,11 +278,6 @@ class WMDS_Admin_Actions {
 		WMDS_Posts::flush_makes();
 
 		WMDS_Admin_Notices::notice( 'success', __( 'Reference data reset. It will be retrieved again on the next run.', 'eingeparkt' ) );
-	}
-
-	private static function do_check_update() {
-		WMDS_Updater::flush();
-		delete_site_transient( 'update_plugins' );
 	}
 
 	private static function do_test_mail() {

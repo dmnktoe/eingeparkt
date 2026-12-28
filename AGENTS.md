@@ -29,7 +29,7 @@ Who it serves: the dealer's site visitors (browse, filter, enquire), the site ow
 - **Numbers** have two readers and no general parser: `WMDS_Num::from_input()` for what a person types (`12.500` = twelve and a half thousand; a full stop followed by anything but groups of three digits is the decimal point a number field sends, `12500.5`), `WMDS_Num::from_feed()` for what the API sends (`12.500` = twelve and a half).
 - **Styling** is scoped under `.wmds-scope` with custom properties (`--wmds-accent`, `--wmds-radius`, …); the templates undo what themes do to lists, headings and selects. The dark set is opt-in (`wmds-dark`, on `<body>` when the Design tab chooses it) and never follows `prefers-color-scheme`: that describes the visitor's system, not the theme. The Design tab (`WMDS_Style`) prints only what the owner changed, as custom properties inline after the stylesheet, with a selector that also beats the dark set; an empty colour means the plugin's own. Its live preview asks the server (`wp_ajax_wmds_style_preview`), so the colour arithmetic exists once, in PHP. The look is set, not detected from the theme: a measured look depends on an admin visit and goes stale behind page caches.
 - **Structured data**: a full `Car` + `Offer` in JSON-LD with UN/CEFACT unit codes; what the feed doesn't state is left out (no invented brand, no offer without a price). Open Graph and Twitter tags are suppressed when an SEO plugin (Yoast, Rank Math, SEOPress, AIOSEO, The SEO Framework) is active; the JSON-LD stays.
-- **Logos and emission stickers**: logos in `assets/logos/<Make>.png`, overridable from `wp-content/uploads/wmds-logos/`; the lookup normalises case, spaces and special characters (`VW` finds `Volkswagen`). The consumption disclaimer on the vehicle page is prescribed verbatim by the Pkw-EnVKV, so the German catalogue carries the statutory wording, not a translation.
+- **Logos and emission stickers**: logos come from `wp-content/uploads/wmds-logos/<Make>.png` only. The plugin ships none, because they are the manufacturers' trademarks and not GPL; `logos/` in the repository becomes the separate download `make-logos.zip`, whose name must not start with `eingeparkt` (1.0.0 installs the first ZIP that does); the lookup normalises case, spaces and special characters (`VW` finds `Volkswagen`). The consumption disclaimer on the vehicle page is prescribed verbatim by the Pkw-EnVKV, so the German catalogue carries the statutory wording, not a translation.
 
 ### Enquiries and alerts
 
@@ -50,10 +50,11 @@ includes/               One class per file, loaded on first use
   tabs/                 One admin screen (settings tab) per class
   integrations/         Code that talks to another plugin (CF7, FacetWP, SMTP plugins)
 templates/              Front-end templates, overridable from the theme
-assets/                 CSS, JS, make logos, emission stickers
+assets/                 CSS, JS, emission stickers
 languages/              German catalogue (.po + .mo)
 tests/                  Unit tests (plain PHP), integration test, fixtures
-bin/                    bump.sh, po2mo.php, build-site.php
+logos/                  Make logos, published as make-logos.zip, not part of the plugin
+bin/                    bump.sh, build-zip.sh, po2mo.php, build-site.php
 docs/                   User documentation and screenshots (source of the project site)
 site/                   Templates of the project site
 ```
@@ -62,7 +63,7 @@ site/                   Templates of the project site
 - **Integrations** load on `plugins_loaded`, check that the other plugin is there before hooking anything, and leave the site working without it.
 - **Settings** are described once in `WMDS_Settings::fields()` (type, default, sanitising). A tab is one form and names its fields; saving a tab touches only them. A new setting is a line in `fields()` and a field in a tab.
 - **Admin actions** go through `admin-post.php` and leave through a redirect, so a reload never repeats them. Only what is offered as a link may arrive as one.
-- **Updates** come from the GitHub releases of this repo (`WMDS_Updater`, `Update URI` in the header), not from wordpress.org.
+- **Updates** come from the WordPress plugin directory. The plugin carries no updater and no `Update URI`; both are forbidden there.
 - **Hooks** are public API: every filter and action is listed in `docs/hooks.md`; a new one goes there in the same change.
 
 ---
@@ -104,6 +105,6 @@ site/                   Templates of the project site
 ## Releases & deploys
 
 - **The version is stated in three places** (plugin header `Version`, `WMDS_VERSION`, `Stable tag` in `readme.txt`): set them with `sh bin/bump.sh X.Y.Z`, then write the entries in `CHANGELOG.md` and `readme.txt`. `tests/test-version.php` fails a half-finished bump.
-- **Merging a new version to `main` is the release**: the Release workflow runs the tests, builds the ZIP, tags `vX.Y.Z` and publishes the GitHub release; sites pick it up through the built-in updater. A version that is already tagged publishes nothing.
-- **The ZIP's top-level folder must be `eingeparkt`**, or WordPress unpacks an update beside the installed plugin and deactivates it; GitHub's source download is unusable for that reason. Dev-only files are excluded in `.github/workflows/release.yml`; a new one goes on that list.
+- **Merging a new version to `main` is the release**: the Release workflow runs the tests, builds the ZIP, tags `vX.Y.Z` and publishes the GitHub release with `eingeparkt.zip` and `make-logos.zip`. A version that is already tagged publishes nothing.
+- **The ZIP's top-level folder must be `eingeparkt`**, or WordPress unpacks an update beside the installed plugin and deactivates it; GitHub's source download is unusable for that reason. `bin/build-zip.sh` names what goes into the ZIP; a new top-level file or folder the plugin needs goes on that list. The ZIP must pass the directory's Plugin Check without errors (CI job `plugin-check`), and a new external service must be described in `readme.txt`.
 - **The project site** (GitHub Pages, source "GitHub Actions") deploys after every successful Release run on `main`, so the version it names is published. Its checkout needs the full history (`fetch-depth: 0`): the sitemap dates each page by its last commit.

@@ -824,10 +824,6 @@ msgstr "Der Bestand ist synchron."
 msgid "%1$d seen · %2$d created · %3$d updated · %4$d skipped · %5$d removed · %6$d images"
 msgstr "%1$d gesehen · %2$d angelegt · %3$d aktualisiert · %4$d übersprungen · %5$d entfernt · %6$d Bilder"
 
-#: includes/class-wmds-updater.php:233
-msgid "No notes for this version."
-msgstr "Keine Hinweise zu dieser Version."
-
 #: includes/class-wmds-vehicle.php:64
 msgid "VAT not reclaimable"
 msgstr "MwSt. nicht ausweisbar"
@@ -1361,10 +1357,6 @@ msgid "WP_HTTP_BLOCK_EXTERNAL is set and these hosts are not in WP_ACCESSIBLE_HO
 msgstr "WP_HTTP_BLOCK_EXTERNAL ist gesetzt und diese Hosts stehen nicht in WP_ACCESSIBLE_HOSTS: %s"
 
 #: includes/class-wmds-admin.php
-msgid "Check for updates"
-msgstr "Nach Updates suchen"
-
-#: includes/class-wmds-admin.php
 msgid "Requirements"
 msgstr "Systemvoraussetzungen"
 
@@ -1414,10 +1406,6 @@ msgstr "Synchronisiert den Fahrzeugbestand eines Händlers auf mobile.de mit die
 #: includes/class-wmds-admin.php
 msgid "Installed version"
 msgstr "Installierte Version"
-
-#: includes/class-wmds-admin.php
-msgid "- version %s is available"
-msgstr "– Version %s ist verfügbar"
 
 #: includes/class-wmds-admin.php
 msgid "Post type"
@@ -1988,27 +1976,6 @@ msgstr "Der letzte Lauf ist deutlich überfällig. Vermutlich wird der Zeitplan 
 
 msgid "mobile.de could not be reached or rejected the request; nothing was imported. The log below shows the cause — incorrect credentials are the most common one."
 msgstr "mobile.de war nicht erreichbar oder hat die Anfrage abgelehnt; es wurde nichts importiert. Die Ursache steht im Protokoll unten – häufig sind es fehlerhafte Zugangsdaten."
-
-msgid "GitHub could not be reached: %s"
-msgstr "GitHub war nicht erreichbar: %s"
-
-msgid "GitHub rejected the request. The API rate limit for this server has probably been reached; it resets within an hour."
-msgstr "GitHub hat die Anfrage abgelehnt. Vermutlich ist das API-Limit für diesen Server erreicht; es wird innerhalb einer Stunde zurückgesetzt."
-
-msgid "GitHub answered with HTTP %d."
-msgstr "GitHub hat mit HTTP %d geantwortet."
-
-msgid "GitHub did not return a release."
-msgstr "GitHub hat keine Version geliefert."
-
-msgid "The latest release on GitHub is a draft or pre-release and is skipped."
-msgstr "Die neueste Version auf GitHub ist ein Entwurf oder eine Vorabversion und wird übersprungen."
-
-msgid "The latest release on GitHub does not contain an installable ZIP file."
-msgstr "Die neueste Version auf GitHub enthält kein installierbares ZIP-Archiv."
-
-msgid "The update check against GitHub failed, so no new version can be offered here: %s"
-msgstr "Die Update-Prüfung bei GitHub ist fehlgeschlagen, deshalb kann hier keine neue Version angeboten werden: %s"
 
 msgid "Title"
 msgstr "Titel"

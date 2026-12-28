@@ -224,8 +224,10 @@ To change the HTML, copy a file from the plugin's `templates/` folder into
 
 ## Logos and emission stickers
 
-32 make logos are included, from Abarth to Volvo. To add one, put a file named
-after the make into `wp-content/uploads/wmds-logos/`, for example `Tesla.png`.
+The logos of the makes come from `wp-content/uploads/wmds-logos/`. For 32 makes,
+from Abarth to Volvo, unpack `make-logos.zip` from the
+[latest release](https://github.com/dmnktoe/eingeparkt/releases/latest) into that
+folder. To add one, put a file named after the make there, for example `Tesla.png`.
 Upper and lower case do not matter, and `VW` also finds `Volkswagen`.
 
 The green, yellow and red emission stickers are included. The shortcode picks the

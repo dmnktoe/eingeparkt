@@ -58,30 +58,7 @@ jobs:
 
       - name: Build ZIP
         if: steps.version.outputs.publish == 'true'
-        run: |
-          SLUG=eingeparkt
-          mkdir -p build/$SLUG
-          rsync -a --exclude-from=- ./ build/$SLUG/ <<'EOF'
-          .git/
-          .github/
-          bin/
-          build/
-          docs/
-          site/
-          _site/
-          tests/
-          vendor/
-          node_modules/
-          composer.json
-          composer.lock
-          phpcs.xml
-          .gitignore
-          AGENTS.md
-          CLAUDE.md
-          renovate.json
-          EOF
-          cd build && zip -rq $SLUG.zip $SLUG
-          unzip -l $SLUG.zip | head -20
+        run: sh bin/build-zip.sh
 
       - name: Release notes
         if: steps.version.outputs.publish == 'true'
@@ -91,7 +68,7 @@ jobs:
         run: |
           mkdir -p build
           {
-            echo 'Install via **Plugins → Add New → Upload Plugin**, or as an update from the plugins list once an earlier version is installed.'
+            echo 'Install via **Plugins → Add New → Upload Plugin** with `eingeparkt.zip`. `make-logos.zip` holds the logos of the makes for `wp-content/uploads/wmds-logos/`.'
             echo
             echo 'Requires at least: 5.8'
             echo 'Requires PHP: 7.0'
@@ -106,5 +83,7 @@ jobs:
         uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           tag_name: v${{ steps.version.outputs.version }}
-          files: build/eingeparkt.zip
+          files: |
+            build/eingeparkt.zip
+            build/make-logos.zip
           body_path: build/notes.md

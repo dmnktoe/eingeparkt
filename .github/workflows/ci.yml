@@ -109,6 +109,19 @@ jobs:
       - name: phpcs
         run: vendor/bin/phpcs
 
+  plugin-check:
+    name: WordPress plugin directory rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build ZIP
+        run: sh bin/build-zip.sh
+      - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          build-dir: build/eingeparkt
+          slug: eingeparkt
+          ignore-warnings: true
+
   site:
     name: Project site builds, no dead links
     runs-on: ubuntu-latest

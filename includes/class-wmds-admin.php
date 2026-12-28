@@ -46,12 +46,6 @@ class WMDS_Admin {
 			)
 		);
 
-		$links[] = sprintf(
-			'<a href="%s">%s</a>',
-			esc_url( WMDS_Status::action_url( 'check-update' ) ),
-			esc_html__( 'Check for updates', 'eingeparkt' )
-		);
-
 		return $links;
 	}
 

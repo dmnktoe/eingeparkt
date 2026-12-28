@@ -4,10 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class WMDS_Logos {
-	const DIR      = 'assets/logos/';
-	const OVERRIDE = 'wmds-logos';
+	const FOLDER = 'wmds-logos';
 
-	/** @var array<string,string>|null */
+	/** @var array<string, string>|null */
 	private static $index = null;
 
 	/** @var array<int, string[]> */
@@ -25,14 +24,12 @@ class WMDS_Logos {
 			return '';
 		}
 
-		$entry = self::find( self::index(), $needle );
-		if ( ! $entry ) {
+		$file = self::find( self::index(), $needle );
+		if ( '' === $file ) {
 			return apply_filters( 'wmds_logo_url', '', $make_key );
 		}
 
-		$url = ( 'override' === $entry['source'] )
-			? trailingslashit( self::override_url() ) . rawurlencode( $entry['file'] )
-			: WMDS_URL . self::DIR . rawurlencode( $entry['file'] );
+		$url = trailingslashit( self::url_base() ) . rawurlencode( $file );
 
 		return apply_filters( 'wmds_logo_url', $url, $make_key );
 	}
@@ -88,9 +85,9 @@ class WMDS_Logos {
 	}
 
 	/**
-	 * @param array<string, array{file:string,source:string}> $index
-	 * @param string                                          $needle
-	 * @return array{file:string,source:string}|null
+	 * @param array<string, string> $index
+	 * @param string                $needle
+	 * @return string
 	 */
 	private static function find( array $index, $needle ) {
 		if ( isset( $index[ $needle ] ) ) {
@@ -108,10 +105,10 @@ class WMDS_Logos {
 			}
 		}
 
-		return null;
+		return '';
 	}
 
-	/** @return array<string, array{file:string,source:string}> */
+	/** @return array<string, string> */
 	private static function index() {
 		if ( null !== self::$index ) {
 			return self::$index;
@@ -119,25 +116,18 @@ class WMDS_Logos {
 
 		self::$index = array();
 
-		foreach ( array(
-			'bundled'  => WMDS_DIR . self::DIR,
-			'override' => self::override_dir(),
-		) as $source => $dir ) {
-			if ( ! is_dir( $dir ) ) {
+		$dir = self::dir();
+		if ( ! is_dir( $dir ) ) {
+			return self::$index;
+		}
+
+		foreach ( (array) scandir( $dir ) as $file ) {
+			if ( ! preg_match( '/\.(png|svg|jpe?g|webp)$/i', (string) $file ) ) {
 				continue;
 			}
-			foreach ( (array) scandir( $dir ) as $file ) {
-				if ( ! preg_match( '/\.(png|svg|jpe?g|webp)$/i', (string) $file ) ) {
-					continue;
-				}
-				$key = self::normalize( pathinfo( $file, PATHINFO_FILENAME ) );
-				if ( '' === $key ) {
-					continue;
-				}
-				self::$index[ $key ] = array(
-					'file'   => $file,
-					'source' => $source,
-				);
+			$key = self::normalize( pathinfo( $file, PATHINFO_FILENAME ) );
+			if ( '' !== $key ) {
+				self::$index[ $key ] = $file;
 			}
 		}
 
@@ -145,15 +135,15 @@ class WMDS_Logos {
 	}
 
 	/** @return string */
-	private static function override_dir() {
+	private static function dir() {
 		$uploads = wp_upload_dir();
-		return trailingslashit( $uploads['basedir'] ) . self::OVERRIDE . '/';
+		return trailingslashit( $uploads['basedir'] ) . self::FOLDER . '/';
 	}
 
 	/** @return string */
-	private static function override_url() {
+	private static function url_base() {
 		$uploads = wp_upload_dir();
-		return trailingslashit( $uploads['baseurl'] ) . self::OVERRIDE;
+		return trailingslashit( $uploads['baseurl'] ) . self::FOLDER;
 	}
 
 	public static function flush() {

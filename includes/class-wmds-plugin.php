@@ -14,8 +14,6 @@ class WMDS_Plugin {
 		register_activation_hook( $file, array( __CLASS__, 'activate' ) );
 		register_deactivation_hook( $file, array( __CLASS__, 'deactivate' ) );
 
-		WMDS_Updater::init();
-
 		add_action( 'init', array( 'WMDS_Adminbar', 'init' ) );
 		WMDS_Alerts::init();
 

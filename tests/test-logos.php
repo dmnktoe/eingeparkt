@@ -1,9 +1,15 @@
 <?php
 
-require_once __DIR__ . '/bootstrap.php';
+$GLOBALS['wmds_test_uploads'] = sys_get_temp_dir() . '/wmds-test-logos-' . getmypid();
 
-define( 'WMDS_DIR', dirname( __DIR__ ) . '/' );
-define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/eingeparkt/' );
+function wp_upload_dir() {
+	return array(
+		'basedir' => $GLOBALS['wmds_test_uploads'],
+		'baseurl' => 'https://example.invalid/wp-content/uploads',
+	);
+}
+
+require_once __DIR__ . '/bootstrap.php';
 
 require_once __DIR__ . '/../includes/class-wmds-logos.php';
 
@@ -21,10 +27,20 @@ wmds_assert( 'Alfa Romeo', 'alfaromeo', WMDS_Logos::normalize( 'ALFA ROMEO' ) );
 wmds_assert( 'Harley-Davidson', 'harleydavidson', WMDS_Logos::normalize( 'HARLEY-DAVIDSON' ) );
 wmds_assert( 'empty stays empty', '', WMDS_Logos::normalize( '   ' ) );
 
-wmds_section( 'Matching against assets/logos/' );
+wmds_section( 'Without an uploaded logo there is none' );
 
-$files = glob( WMDS_DIR . 'assets/logos/*.png' );
-wmds_assert( '32 logos bundled', 32, count( (array) $files ) );
+wmds_assert( 'no folder, no logo', '', WMDS_Logos::url( 'BMW' ) );
+
+wmds_section( 'Matching against the uploaded logos' );
+
+$files = glob( dirname( __DIR__ ) . '/logos/*.png' );
+wmds_assert( '32 logos in the download', 32, count( (array) $files ) );
+
+mkdir( $GLOBALS['wmds_test_uploads'] . '/wmds-logos', 0777, true );
+foreach ( $files as $file ) {
+	copy( $file, $GLOBALS['wmds_test_uploads'] . '/wmds-logos/' . basename( $file ) );
+}
+WMDS_Logos::flush();
 
 $keys = array(
 	'LAND ROVER'      => 'Land Rover',
@@ -60,9 +76,13 @@ wmds_assert( 'make with no file', '', WMDS_Logos::url( 'TESLA' ) );
 wmds_assert( 'empty key', '', WMDS_Logos::url( '' ) );
 wmds_assert( 'nonsense', '', WMDS_Logos::url( '###' ) );
 
-wmds_section( 'The URL points into the plugin directory' );
+wmds_section( 'The URL points into the uploads folder' );
 
-wmds_assert_contains( 'base URL', WMDS_URL . 'assets/logos/', WMDS_Logos::url( 'VOLVO' ) );
+wmds_assert_contains( 'base URL', 'https://example.invalid/wp-content/uploads/wmds-logos/', WMDS_Logos::url( 'VOLVO' ) );
 wmds_assert_contains( 'spaces encoded', 'Land%20Rover', WMDS_Logos::url( 'LAND ROVER' ) );
+
+array_map( 'unlink', glob( $GLOBALS['wmds_test_uploads'] . '/wmds-logos/*' ) );
+rmdir( $GLOBALS['wmds_test_uploads'] . '/wmds-logos' );
+rmdir( $GLOBALS['wmds_test_uploads'] );
 
 wmds_result();

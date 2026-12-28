@@ -259,8 +259,6 @@ class WMDS_Tab_Tools {
 	}
 
 	private static function about() {
-		$state  = WMDS_Updater::state();
-		$newer  = '' !== $state['version'] && version_compare( $state['version'], WMDS_VERSION, '>' );
 		$counts = wp_count_posts( WMDS_CPT );
 		?>
 		<div class="wmds-card">
@@ -274,22 +272,7 @@ class WMDS_Tab_Tools {
 				<tbody>
 					<tr>
 						<td><?php esc_html_e( 'Installed version', 'eingeparkt' ); ?></td>
-						<td>
-							<?php echo esc_html( WMDS_VERSION ); ?>
-							<?php if ( $newer ) : ?>
-								<strong>
-									<?php
-									echo esc_html(
-										sprintf(
-											/* translators: %s: version number of the available release. */
-											__( '- version %s is available', 'eingeparkt' ),
-											$state['version']
-										)
-									);
-									?>
-								</strong>
-							<?php endif; ?>
-						</td>
+						<td><?php echo esc_html( WMDS_VERSION ); ?></td>
 					</tr>
 					<tr>
 						<td><?php esc_html_e( 'Vehicles published', 'eingeparkt' ); ?></td>

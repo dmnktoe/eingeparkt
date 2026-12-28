@@ -3,22 +3,22 @@
  * Plugin Name: eingeparkt
  * Plugin URI:  https://github.com/dmnktoe/eingeparkt
  * Description: Synchronises a dealer's vehicle inventory from the mobile.de Search API into a "fahrzeuge" custom post type. Brings its own filters, templates, blocks and shortcodes, and works with existing theme templates.
- * Version:     1.0.0
+ * Version:     1.1.0
  * Author:      yl33ly
  * Author URI:  https://yl33ly.dev
  * License:     GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: eingeparkt
  * Domain Path: /languages
  * Requires at least: 5.8
  * Requires PHP: 7.0
- * Update URI: https://github.com/dmnktoe/eingeparkt
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WMDS_VERSION', '1.0.0' );
+define( 'WMDS_VERSION', '1.1.0' );
 define( 'WMDS_FILE', __FILE__ );
 define( 'WMDS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WMDS_URL', plugin_dir_url( __FILE__ ) );

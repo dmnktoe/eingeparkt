@@ -39,8 +39,10 @@ taken over, sold ones disappear. It works with any theme.
 3. Go to *Vehicles → Sync Settings → Settings* and enter the API username, password and seller ID from mobile.de.
 4. Open the *Overview* tab and click *Sync now*.
 
-That's it. The vehicles are at `/fahrzeuge/` on your site. Updates arrive in
-WordPress like those of any other plugin.
+That's it. The vehicles are at `/fahrzeuge/` on your site.
+
+For the logos of the makes, unpack `make-logos.zip` from the same release into
+`wp-content/uploads/wmds-logos/`.
 
 If another mobile.de plugin is active, deactivate it first.
 
