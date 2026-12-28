@@ -192,15 +192,11 @@ illustrations:
 ```
 
 The bold start of an item is its headline; keep the rest to about two lines.
-`site/icons.php` gives each headline its icon, keyed by the headline's anchor
-(`changes-only-on-a-schedule`). Renaming a headline means renaming its key
-there too; an icon whose headline is gone fails the build.
 
-Above them, the overview grid of tiles comes from `site/bento.php`: each tile
-has a short label, a tone, its place in the 12-column grid and either an
-illustration or a small mock-up of the interface. Files it shows from the
-plugin, such as make logos, are listed there under `assets`; a missing one
-fails the build.
+The look follows [yl33ly.dev](https://yl33ly.dev): black on white, Arial, thin
+rules, no shadows, and one blue taken from the parking sign.
+`site/wordmark.svg` is the name with the sign in it, `docs/icon.svg` and
+`assets/icon.svg` are the sign alone and stay identical.
 
 `.github/workflows/pages.yml` deploys it to GitHub Pages after every successful
 run of the release workflow on `main`, so the version it names is already

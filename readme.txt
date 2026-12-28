@@ -119,6 +119,7 @@ than a translation of the English source.
 * Changed: the plugin is now called eingeparkt, including its folder, text
   domain and theme template folder. Hooks, CSS classes, blocks, shortcodes and
   mail tags keep their names.
+* Changed: new icon, a parking sign.
 * Upgrading: not offered as an update to 3.0.0 and earlier. Back up, deactivate
   the old plugin, install this one. Do not delete the old plugin on the Plugins
   screen, that removes the shared settings: delete its folder over FTP or leave

@@ -12,6 +12,8 @@ versioning follows [Semantic Versioning](https://semver.org/).
   `eingeparkt`** instead of `fahrzeugsync`. Hooks, CSS classes, block names,
   shortcodes, Contact Form 7 mail tags and the `wp wmds` command keep their
   names.
+- **New icon**: a parking sign, on the update screen and the project site,
+  which now has a plain black and white look.
 
 ### Upgrading
 - **This version is not offered as an update to 3.0.0 and earlier**, because
