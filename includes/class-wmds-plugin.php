@@ -90,7 +90,7 @@ class WMDS_Plugin {
 				'has_archive'        => true,
 				'hierarchical'       => false,
 				'menu_position'      => 25,
-				'menu_icon'          => 'dashicons-car',
+				'menu_icon'          => WMDS_URL . 'assets/brand/menu-icon.svg',
 				'supports'           => array( 'title', 'editor', 'thumbnail', 'custom-fields' ),
 				'show_in_rest'       => true,
 			)

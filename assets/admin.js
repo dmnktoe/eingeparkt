@@ -167,7 +167,7 @@
 				fill.style.width = share + '%';
 			}
 			if ( label ) {
-				label.textContent = format( text.progress, [ done, total ] );
+				label.textContent = total > 0 ? format( text.progress, [ done, total ] ) : '';
 			}
 		}
 
@@ -177,6 +177,11 @@
 					window.setTimeout( function () {
 						step( index, total, ( waited || 0 ) + 1 );
 					}, 5000 );
+					return;
+				}
+
+				if ( ! ok && payload.busy === false ) {
+					window.location.reload();
 					return;
 				}
 
@@ -193,8 +198,15 @@
 				paint( Math.max( 0, total - payload.pending ), total );
 
 				if ( payload.done ) {
-					button.disabled = false;
-					result( 'wmds-sync-result', text.done + ' ' + payload.summary, payload.failed ? 'error' : 'ok' );
+					if ( payload.failed ) {
+						window.location.reload();
+						return;
+					}
+
+					result( 'wmds-sync-result', text.done, 'ok' );
+					window.setTimeout( function () {
+						window.location.reload();
+					}, 1500 );
 					return;
 				}
 

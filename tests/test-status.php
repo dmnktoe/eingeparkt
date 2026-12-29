@@ -139,7 +139,7 @@ wmds_assert(
 );
 wmds_assert( 'catching up is informational', 'info', WMDS_Status::severity( WMDS_Status::CATCHING_UP ) );
 wmds_assert( 'and nobody is alerted over it', false, WMDS_Status::is_actionable( WMDS_Status::CATCHING_UP ) );
-wmds_assert_contains( 'the explanation names the backlog', '60 vehicles are still to be processed', WMDS_Status::explanation( WMDS_Status::CATCHING_UP, 60 ) );
+wmds_assert_contains( 'the explanation names the backlog', '60 vehicles are still to come', WMDS_Status::explanation( WMDS_Status::CATCHING_UP, 60 ) );
 
 wmds_section( 'Level: the edge of the stale window' );
 

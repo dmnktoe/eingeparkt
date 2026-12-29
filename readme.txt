@@ -35,9 +35,9 @@ dealer. The plugin is not affiliated with mobile.de.
 1. If another mobile.de plugin is active, deactivate it.
 2. Upload `eingeparkt.zip` under **Plugins → Add New → Upload Plugin** and
    activate it.
-3. Under **Vehicles → Sync Settings → Settings** enter the API username,
+3. Under **Vehicles → Overview & settings → Settings** enter the API username,
    password and seller ID from mobile.de.
-4. Open the **Overview** tab and click **Sync now**.
+4. Open the **Overview** tab and click **Import vehicles**.
 
 The vehicles are at `/fahrzeuge/`. With several hundred vehicles, the first
 import is best run on the command line: `wp wmds sync --full --all`

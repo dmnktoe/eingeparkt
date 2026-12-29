@@ -179,7 +179,7 @@ class WMDS_Admin_Actions {
 	private static function do_unlock() {
 		WMDS_Importer::unlock();
 
-		WMDS_Admin_Notices::notice( 'success', __( 'The import lock has been released. You can start a new run.', 'eingeparkt' ) );
+		WMDS_Admin_Notices::notice( 'success', __( 'The stuck update has been released. You can start a new one.', 'eingeparkt' ) );
 	}
 
 	private static function do_test() {
@@ -279,7 +279,7 @@ class WMDS_Admin_Actions {
 
 		WMDS_Admin_Notices::notice(
 			'success',
-			__( 'Change marker reset. The next run reads the entire inventory and removes sold vehicles.', 'eingeparkt' )
+			__( 'The next update reads every vehicle.', 'eingeparkt' )
 		);
 	}
 
@@ -288,7 +288,7 @@ class WMDS_Admin_Actions {
 		WMDS_Logos::flush();
 		WMDS_Posts::flush_makes();
 
-		WMDS_Admin_Notices::notice( 'success', __( 'Reference data reset. It will be retrieved again on the next run.', 'eingeparkt' ) );
+		WMDS_Admin_Notices::notice( 'success', __( 'The labels are loaded again with the next update.', 'eingeparkt' ) );
 	}
 
 	private static function do_check_update() {

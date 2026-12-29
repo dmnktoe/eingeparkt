@@ -11,7 +11,7 @@ Everything else works without one, and keeps working when a licence ends.
 
 1. Buy a licence. The key is shown right after the payment, with a link to
    the ZIP file.
-2. Go to *Vehicles → Sync Settings → Licence*, paste the key and click *Activate*.
+2. Go to *Vehicles → Overview & settings → Licence*, paste the key and click *Activate*.
 3. To have updates installed on their own, click *Enable auto-updates* next to
    eingeparkt on the *Plugins* screen.
 

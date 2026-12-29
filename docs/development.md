@@ -202,6 +202,10 @@ parking bays, headings in Anton and the blue of the parking sign. The font is in
 `site/wordmark.svg` is the name with the sign in it, `docs/icon.svg` and
 `assets/icon.svg` are the sign alone and stay identical.
 
+The admin has the same look. What it needs is shipped in `assets/brand/`: the
+font, the wordmark in white, a car and `menu-icon.svg`, the sign drawn for 20
+pixels without the rays.
+
 An illustration comes in four files: `overview.jpg`, `overview-dark.jpg`,
 `overview-phone.jpg` and `overview-phone-dark.jpg`. The Markdown names all four
 in a `<picture>`; the home page uses the phone versions beside the text. The cars

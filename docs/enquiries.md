@@ -67,7 +67,7 @@ has the final say. See [Hooks](hooks.md).
 
 ## Settings
 
-*Vehicles → Sync Settings → Enquiries*:
+*Vehicles → Overview & settings → Enquiry form*:
 
 | Setting | |
 |---|---|
@@ -106,7 +106,7 @@ To send a value along as a form field, use a form tag:
 ```
 
 Forms sent from a vehicle page are also saved under *Vehicles → Enquiries*. Forms
-on other pages are left alone. Under *Embedding* you can also have the seller
+on other pages are left alone. Under *Add to pages* you can also have the seller
 receive a copy.
 
 ## Mail delivery
@@ -115,6 +115,6 @@ WordPress often sends mail in a way that other mail servers reject. Install an
 SMTP plugin, for example WP Mail SMTP, FluentSMTP or Post SMTP, and set it up with
 your mailbox.
 
-The *Enquiries* tab shows which mail plugin is active and the last error, if there
+The *Enquiry form* tab shows which mail plugin is active and the last error, if there
 was one. **Send a test mail** sends a message to every address the plugin writes
 to. Check that it arrives.

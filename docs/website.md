@@ -162,7 +162,7 @@ The font and text colour come from your theme. The rest you set in the plugin.
 
 ### The Design tab
 
-*Vehicles → Sync Settings → Design* has a live preview:
+*Vehicles → Overview & settings → Design* has a live preview:
 
 | Setting | Changes |
 |---|---|
@@ -247,7 +247,7 @@ AIOSEO or The SEO Framework is active, that plugin handles this part.
 Google can show your vehicles in Search with picture and price. For this the
 plugin offers a feed for **Google Merchant Center**:
 
-1. Switch it on under *Sync Settings → Embedding* and enter the
+1. Switch it on under *Overview & settings → Add to pages* and enter the
    store code from your Google Business Profile.
 2. Copy the feed address shown there.
 3. Add it in Merchant Center as a primary data source for vehicle ads, fetched
@@ -274,4 +274,4 @@ says why under *Products → Needs attention*. Developers can change a line with
 You do not need FacetWP. If your site already uses it, the vehicle fields are in
 its source list under **mobile.de**, the sort orders are available, and each
 vehicle is indexed again after an import. You can switch the indexing off under
-*Embedding*.
+*Add to pages*.

@@ -337,7 +337,7 @@ if ( 'unconfigured' === $wmds_it_phase ) {
 
 	wmds_it_same( 'WordPress resolves the locale', 'de_DE', get_locale() );
 	wmds_it_same( 'post type label', 'Fahrzeuge', __( 'Vehicles', 'eingeparkt' ) );
-	wmds_it_same( 'settings screen title', 'Sync-Einstellungen', __( 'Sync Settings', 'eingeparkt' ) );
+	wmds_it_same( 'settings screen title', 'Übersicht & Einstellungen', __( 'Overview & settings', 'eingeparkt' ) );
 	wmds_it_same( 'an untranslated string falls through', 'wmds nonexistent', __( 'wmds nonexistent', 'eingeparkt' ) );
 
 	remove_filter( 'locale', 'wmds_it_german' );

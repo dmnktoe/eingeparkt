@@ -36,8 +36,8 @@ taken over, sold ones disappear. It works with any theme.
 
 1. Download `eingeparkt.zip` from the [latest release](https://github.com/dmnktoe/eingeparkt/releases/latest).
 2. In WordPress, go to *Plugins → Add New → Upload Plugin*, choose the file and activate it.
-3. Go to *Vehicles → Sync Settings → Settings* and enter the API username, password and seller ID from mobile.de.
-4. Open the *Overview* tab and click *Sync now*.
+3. Go to *Vehicles → Overview & settings → Settings* and enter the API username, password and seller ID from mobile.de.
+4. Open the *Overview* tab and click *Import vehicles*.
 
 That's it. The vehicles are at `/fahrzeuge/` on your site. With a
 [licence key](docs/licence.md), updates arrive in WordPress like those of any
@@ -50,7 +50,7 @@ If another mobile.de plugin is active, deactivate it first.
 - WordPress 5.8 or newer, PHP 7.0 or newer
 - Access to the mobile.de Search API, which mobile.de sets up for the dealer
 
-The *Tools & system* tab checks the server and tests the connection.
+The *Help & technical* tab checks the server and tests the connection.
 
 ## Features
 

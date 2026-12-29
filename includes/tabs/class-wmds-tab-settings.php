@@ -60,7 +60,7 @@ class WMDS_Tab_Settings {
 	private static function credentials() {
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'API credentials', 'eingeparkt' ); ?></h2>
+			<h2><?php esc_html_e( 'Login for mobile.de', 'eingeparkt' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row">
@@ -69,7 +69,7 @@ class WMDS_Tab_Settings {
 					<td>
 						<input name="wmds_username" id="wmds_username" type="text" class="regular-text"
 							value="<?php echo esc_attr( WMDS_Settings::username() ); ?>">
-						<p class="description"><?php esc_html_e( 'Your mobile.de API username.', 'eingeparkt' ); ?></p>
+						<p class="description"><?php esc_html_e( 'You receive the username and password from mobile.de when your access to the Search API is switched on.', 'eingeparkt' ); ?></p>
 					</td>
 				</tr>
 				<tr>
@@ -101,9 +101,9 @@ class WMDS_Tab_Settings {
 		$mode = ( '' === WMDS_Settings::seller_id() && '' !== WMDS_Settings::dealer() ) ? 'dealer' : 'id';
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Which inventory', 'eingeparkt' ); ?></h2>
+			<h2><?php esc_html_e( 'Your vehicles at mobile.de', 'eingeparkt' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'Use only one of the two options. Saving clears the other.', 'eingeparkt' ); ?>
+				<?php esc_html_e( 'This tells the website which dealer the vehicles belong to. One of the two is enough.', 'eingeparkt' ); ?>
 			</p>
 
 			<fieldset class="wmds-seller-modes">
@@ -117,14 +117,14 @@ class WMDS_Tab_Settings {
 						inputmode="numeric" placeholder="<?php esc_attr_e( 'e.g. 12345678', 'eingeparkt' ); ?>"
 						value="<?php echo esc_attr( WMDS_Settings::seller_id() ); ?>">
 					<p class="description">
-						<?php esc_html_e( 'The dealer\'s numeric identifier. This is the method mobile.de documents for querying an inventory.', 'eingeparkt' ); ?>
+						<?php esc_html_e( 'The dealer\'s number at mobile.de, digits only.', 'eingeparkt' ); ?>
 					</p>
 				</div>
 
 				<label class="wmds-mode">
 					<input type="radio" name="wmds_seller_mode" value="dealer" <?php checked( $mode, 'dealer' ); ?>>
-					<span><strong><?php esc_html_e( 'Dealer name (vanity)', 'eingeparkt' ); ?></strong>
-						<em><?php esc_html_e( 'undocumented', 'eingeparkt' ); ?></em></span>
+					<span><strong><?php esc_html_e( 'Dealer name', 'eingeparkt' ); ?></strong>
+						<em><?php esc_html_e( 'only if you do not have the seller ID', 'eingeparkt' ); ?></em></span>
 				</label>
 				<div class="wmds-mode-body" data-wmds-mode="dealer">
 					<input name="wmds_dealer" id="wmds_dealer" type="text" class="regular-text"
@@ -155,11 +155,11 @@ class WMDS_Tab_Settings {
 			'daily'      => __( 'Once a day', 'eingeparkt' ),
 		);
 		?>
-		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Synchronisation', 'eingeparkt' ); ?></h2>
+		<div class="wmds-card" id="wmds-schedule">
+			<h2><?php esc_html_e( 'Automatic updates', 'eingeparkt' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><label for="wmds_interval"><?php esc_html_e( 'Run every', 'eingeparkt' ); ?></label></th>
+					<th scope="row"><label for="wmds_interval"><?php esc_html_e( 'Look for changes', 'eingeparkt' ); ?></label></th>
 					<td>
 						<select name="wmds_interval" id="wmds_interval">
 							<?php foreach ( $intervals as $key => $label ) : ?>
@@ -169,13 +169,13 @@ class WMDS_Tab_Settings {
 							<?php endforeach; ?>
 						</select>
 						<p class="description">
-							<?php esc_html_e( 'Each run retrieves the listings changed since the last one and checks whether mobile.de still lists as many vehicles as the site shows. If not, the run reads the whole inventory and removes the vehicles that are gone. A full sync also runs once a day.', 'eingeparkt' ); ?>
+							<?php esc_html_e( 'New vehicles appear, changes are taken over and sold vehicles disappear, all by itself.', 'eingeparkt' ); ?>
 						</p>
 						<p class="description">
 							<?php
 							printf(
 								'%s <strong>%s</strong>',
-								esc_html__( 'Next scheduled run:', 'eingeparkt' ),
+								esc_html__( 'Next automatic update:', 'eingeparkt' ),
 								esc_html( $status['next'] ? WMDS_Status::local_time( $status['next'] ) : __( 'not scheduled', 'eingeparkt' ) )
 							);
 							?>
@@ -183,7 +183,7 @@ class WMDS_Tab_Settings {
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="wmds_language"><?php esc_html_e( 'Label language', 'eingeparkt' ); ?></label></th>
+					<th scope="row"><label for="wmds_language"><?php esc_html_e( 'Language of the vehicle details', 'eingeparkt' ); ?></label></th>
 					<td>
 						<select name="wmds_language" id="wmds_language">
 							<option value="" <?php selected( '', (string) WMDS_Settings::get( 'language' ) ); ?>>
@@ -196,13 +196,18 @@ class WMDS_Tab_Settings {
 							<?php endforeach; ?>
 						</select>
 						<p class="description">
-							<?php esc_html_e( 'Language of the reference data labels (transmission, fuel, colours …). Labels are applied during import, so a change takes effect after the next full sync.', 'eingeparkt' ); ?>
+							<?php esc_html_e( 'For details such as fuel, transmission and colour. A change shows after the next complete update, at the latest a day later.', 'eingeparkt' ); ?>
 						</p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'How runs are triggered', 'eingeparkt' ); ?></th>
-					<td><?php self::cron_explainer(); ?></td>
+					<th scope="row"><?php esc_html_e( 'Updates arrive late?', 'eingeparkt' ); ?></th>
+					<td>
+						<details class="wmds-details">
+							<summary><?php esc_html_e( 'Information for your web host', 'eingeparkt' ); ?></summary>
+							<?php self::cron_explainer(); ?>
+						</details>
+					</td>
 				</tr>
 			</table>
 		</div>
@@ -331,7 +336,7 @@ class WMDS_Tab_Settings {
 		<div class="wmds-card">
 			<h2><?php esc_html_e( 'Notifications about problems', 'eingeparkt' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'When enabled, an e-mail is sent if a run fails or is overdue — once per problem, not for every run. An e-mail is also sent once the sync is working again.', 'eingeparkt' ); ?>
+				<?php esc_html_e( 'You receive an e-mail when the vehicles can no longer be updated, and another when it works again.', 'eingeparkt' ); ?>
 			</p>
 
 			<table class="form-table" role="presentation">
@@ -341,7 +346,7 @@ class WMDS_Tab_Settings {
 						<label>
 							<input type="checkbox" name="wmds_alerts_enabled" value="yes"
 								<?php checked( WMDS_Alerts::enabled() ); ?>>
-							<?php esc_html_e( 'Send an e-mail notification when the sync encounters a problem', 'eingeparkt' ); ?>
+							<?php esc_html_e( 'Send me an e-mail when the updates stop working', 'eingeparkt' ); ?>
 						</label>
 					</td>
 				</tr>

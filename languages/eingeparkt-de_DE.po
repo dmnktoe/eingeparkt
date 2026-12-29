@@ -50,10 +50,6 @@ msgstr "Keine Fahrzeuge gefunden"
 msgid "Every %d minutes (eingeparkt)"
 msgstr "Alle %d Minuten (eingeparkt)"
 
-#: includes/class-wmds-admin.php:33
-msgid "Sync Settings"
-msgstr "Sync-Einstellungen"
-
 #: includes/class-wmds-admin.php:50
 msgid "Settings"
 msgstr "Einstellungen"
@@ -65,16 +61,6 @@ msgstr "Verbindung wird getestet …"
 #: includes/class-wmds-admin.php:83
 msgid "Starting…"
 msgstr "Wird gestartet …"
-
-#. translators: 1: vehicles processed so far, 2: total to process.
-#: includes/class-wmds-admin.php:85
-msgid "%1$d of %2$d vehicles processed"
-msgstr "%1$d von %2$d Fahrzeugen verarbeitet"
-
-#. translators: 1: vehicles processed so far, 2: total to process.
-#: includes/class-wmds-admin.php:86
-msgid "Sync finished."
-msgstr "Sync abgeschlossen."
 
 #. translators: 1: vehicles processed so far, 2: total to process.
 #: includes/class-wmds-admin.php:87
@@ -117,14 +103,6 @@ msgstr "Lauf fehlgeschlagen: %s"
 #: includes/class-wmds-admin.php:287
 msgid "%d vehicles pending. Processing will continue automatically."
 msgstr "Noch %d Fahrzeuge ausstehend. Die Verarbeitung wird automatisch fortgesetzt."
-
-#: includes/class-wmds-admin.php:315
-msgid "Change marker reset. The next run reads the entire inventory and removes sold vehicles."
-msgstr "Änderungsstand zurückgesetzt. Der nächste Lauf liest den gesamten Bestand neu ein und entfernt dabei verkaufte Fahrzeuge."
-
-#: includes/class-wmds-admin.php:324
-msgid "Reference data reset. It will be retrieved again on the next run."
-msgstr "Referenzdaten zurückgesetzt. Sie werden beim nächsten Lauf neu abgerufen."
 
 #: includes/class-wmds-admin.php:330
 msgid "Log cleared."
@@ -184,18 +162,6 @@ msgstr "nicht eingeplant"
 msgid "Next run"
 msgstr "Nächster Lauf"
 
-#: includes/class-wmds-admin.php:632
-msgid "full"
-msgstr "vollständig"
-
-#: includes/class-wmds-admin.php:636
-msgid "Next run type"
-msgstr "Art des nächsten Laufs"
-
-#: includes/class-wmds-admin.php:657
-msgid "Store the mobile.de credentials"
-msgstr "Zugangsdaten von mobile.de hinterlegen"
-
 #: includes/class-wmds-admin.php:659
 msgid "Enter now"
 msgstr "Jetzt eintragen"
@@ -208,37 +174,13 @@ msgstr "Verbindung testen"
 msgid "Run the test"
 msgstr "Test starten"
 
-#: includes/class-wmds-admin.php:669
-msgid "Import the inventory once"
-msgstr "Bestand einmal importieren"
-
-#: includes/class-wmds-admin.php:671
-msgid "Start the import"
-msgstr "Import starten"
-
-#: includes/class-wmds-admin.php:675
-msgid "Confirm the schedule is running"
-msgstr "Prüfen, ob der Zeitplan läuft"
-
-#: includes/class-wmds-admin.php:677
-msgid "Check"
-msgstr "Prüfen"
-
 #: includes/class-wmds-admin.php:682
 msgid "Getting started"
 msgstr "Erste Schritte"
 
-#: includes/class-wmds-admin.php:715
-msgid "API credentials"
-msgstr "API-Zugangsdaten"
-
 #: includes/class-wmds-admin.php:719
 msgid "Username"
 msgstr "Benutzername"
-
-#: includes/class-wmds-admin.php:724
-msgid "Your mobile.de API username."
-msgstr "Der API-Benutzername von mobile.de."
 
 #: includes/class-wmds-admin.php:729
 msgid "Password"
@@ -256,14 +198,6 @@ msgstr "Passwort anzeigen"
 msgid "Stored unencrypted in the WordPress database, as is usual for options. Leave empty to keep the stored password."
 msgstr "Wird unverschlüsselt in der WordPress-Datenbank abgelegt, wie bei Optionen üblich. Leer lassen, um das hinterlegte Passwort zu behalten."
 
-#: includes/class-wmds-admin.php:751
-msgid "Which inventory"
-msgstr "Welcher Bestand"
-
-#: includes/class-wmds-admin.php:753
-msgid "Use only one of the two options. Saving clears the other."
-msgstr "Bitte nur eine der beiden Angaben verwenden. Beim Speichern wird die jeweils andere geleert."
-
 #: includes/class-wmds-admin.php:759
 msgid "Seller ID"
 msgstr "Verkäufer-ID"
@@ -275,18 +209,6 @@ msgstr "empfohlen"
 #: includes/class-wmds-admin.php:764
 msgid "e.g. 12345678"
 msgstr "z. B. 12345678"
-
-#: includes/class-wmds-admin.php:767
-msgid "The dealer's numeric identifier. This is the method mobile.de documents for querying an inventory."
-msgstr "Die numerische Kennung des Händlers. Dies ist die von mobile.de dokumentierte Methode, einen Bestand abzufragen."
-
-#: includes/class-wmds-admin.php:773
-msgid "Dealer name (vanity)"
-msgstr "Händlername (Vanity)"
-
-#: includes/class-wmds-admin.php:774
-msgid "undocumented"
-msgstr "undokumentiert"
 
 #: includes/class-wmds-admin.php:778
 msgid "e.g. EXAMPLEDEALER"
@@ -313,10 +235,6 @@ msgstr "Entfernt Benutzername, Passwort sowie Verkäufer-ID bzw. Händlername au
 msgid "Delete the stored credentials?"
 msgstr "Die hinterlegten Zugangsdaten löschen?"
 
-#: includes/class-wmds-admin.php:825
-msgid "Run every"
-msgstr "Lauf alle"
-
 #: includes/class-wmds-admin.php:830
 msgid "Every 5 minutes"
 msgstr "Alle 5 Minuten"
@@ -337,21 +255,9 @@ msgstr "Stündlich"
 msgid "Once a day"
 msgstr "Einmal täglich"
 
-#: includes/class-wmds-admin.php:851
-msgid "Label language"
-msgstr "Sprache der Bezeichnungen"
-
 #: includes/class-wmds-admin.php:855
 msgid "Site language"
 msgstr "Sprache der Website"
-
-#: includes/class-wmds-admin.php:864
-msgid "Language of the reference data labels (transmission, fuel, colours …). Labels are applied during import, so a change takes effect after the next full sync."
-msgstr "Sprache der Bezeichnungen aus den Referenzdaten (Getriebe, Kraftstoff, Farben …). Sie werden beim Import übernommen; eine Änderung wirkt sich daher erst nach dem nächsten vollständigen Sync aus."
-
-#: includes/class-wmds-admin.php:874
-msgid "How runs are triggered"
-msgstr "Auslösung der Läufe"
 
 #: includes/class-wmds-admin.php:885
 msgid "German"
@@ -391,10 +297,6 @@ msgstr "<strong>WP-Cron ist deaktiviert</strong> (%1$s). Das ist die empfohlene 
 msgid "<strong>WP-Cron is triggered by page views, not by a timer.</strong> On sites with little traffic, runs are delayed accordingly. A more reliable option is %s together with a cron job at your host."
 msgstr "<strong>WP-Cron wird durch Seitenaufrufe ausgelöst, nicht zeitgesteuert.</strong> Bei geringem Besucheraufkommen verzögern sich die Läufe entsprechend. Zuverlässiger ist %s in Verbindung mit einem Cronjob beim Hoster."
 
-#: includes/class-wmds-admin.php:925
-msgid "Next scheduled run:"
-msgstr "Nächster geplanter Lauf:"
-
 #: includes/class-wmds-admin.php:947 includes/class-wmds-admin.php:1033
 msgid "Time"
 msgstr "Zeitpunkt"
@@ -428,9 +330,9 @@ msgstr "Das Protokoll leeren?"
 msgid "The log is empty."
 msgstr "Das Protokoll ist leer."
 
-#: includes/class-wmds-admin.php:1034
+msgctxt "what the enquirer wrote"
 msgid "Message"
-msgstr "Meldung"
+msgstr "Nachricht"
 
 #: includes/class-wmds-admin.php:1084
 msgid "Asks mobile.de for a single vehicle. Writes nothing."
@@ -440,50 +342,9 @@ msgstr "Fragt bei mobile.de ein einzelnes Fahrzeug ab. Schreibt nichts."
 msgid "Test connection"
 msgstr "Verbindung testen"
 
-#: includes/class-wmds-admin.php:1099
-msgid "Runs the sync in batches of 20 vehicles until all are processed. Leaving this page interrupts the process; the schedule processes the remaining vehicles automatically."
-msgstr "Führt den Sync in Paketen von 20 Fahrzeugen aus, bis alle verarbeitet sind. Beim Verlassen dieser Seite wird der Vorgang unterbrochen; die verbleibenden Fahrzeuge verarbeitet der Zeitplan automatisch."
-
-#: includes/class-wmds-admin.php:1103 includes/class-wmds-admin.php:1112 includes/class-wmds-adminbar.php:178
-msgid "Sync now"
-msgstr "Jetzt synchronisieren"
-
-#. translators: %s: the WP-CLI command, already marked up.
-#: includes/class-wmds-admin.php:1118
-msgid "For the initial import of a large inventory, the command line is recommended because it has no time limit: %s"
-msgstr "Für den ersten Import eines großen Bestands empfiehlt sich die Kommandozeile, da dort kein Zeitlimit gilt: %s"
-
 #: includes/class-wmds-admin.php:1126
 msgid "Maintenance"
 msgstr "Wartung"
-
-#: includes/class-wmds-admin.php:1131
-msgid "Force a full sync"
-msgstr "Vollständigen Sync erzwingen"
-
-#: includes/class-wmds-admin.php:1133
-msgid "Resets the change marker. The next run reads all listings instead of only changed ones and removes sold vehicles."
-msgstr "Setzt den Änderungsstand zurück. Der nächste Lauf liest alle Anzeigen statt nur der geänderten und entfernt dabei verkaufte Fahrzeuge."
-
-#: includes/class-wmds-admin.php:1140
-msgid "Force"
-msgstr "Erzwingen"
-
-#: includes/class-wmds-admin.php:1142
-msgid "The change marker will be reset and the next run will read the entire inventory. Continue?"
-msgstr "Der Änderungsstand wird zurückgesetzt; der nächste Lauf liest den gesamten Bestand neu ein. Fortfahren?"
-
-#: includes/class-wmds-admin.php:1149
-msgid "Re-fetch reference data"
-msgstr "Referenzdaten neu holen"
-
-#: includes/class-wmds-admin.php:1151
-msgid "Deletes the cached labels for transmission, fuel and colours, as well as the logo index."
-msgstr "Löscht die zwischengespeicherten Bezeichnungen für Getriebe, Kraftstoff und Farben sowie den Logo-Index."
-
-#: includes/class-wmds-admin.php:1155
-msgid "Discard"
-msgstr "Verwerfen"
 
 #. translators: %d: number of vehicles in the inventory.
 #: includes/class-wmds-adminbar.php:66 templates/archive-fahrzeuge.php:23
@@ -492,36 +353,9 @@ msgid_plural "%d vehicles"
 msgstr[0] "%d Fahrzeug"
 msgstr[1] "%d Fahrzeuge"
 
-#: includes/class-wmds-adminbar.php:104
-msgid "Enter credentials"
-msgstr "Zugangsdaten eintragen"
-
-#. translators: 1: date and time of the last run, 2: its result.
-#: includes/class-wmds-adminbar.php:119
-msgid "Last run: %1$s — %2$s"
-msgstr "Letzter Lauf: %1$s — %2$s"
-
-#. translators: %s: a human-readable duration, e.g. "12 mins".
-#: includes/class-wmds-adminbar.php:135
-msgid "Next run in %s"
-msgstr "Nächster Lauf in %s"
-
-#: includes/class-wmds-adminbar.php:138
-msgid "No run scheduled"
-msgstr "Kein Lauf eingeplant"
-
-#. translators: %d: number of vehicles still queued.
-#: includes/class-wmds-adminbar.php:150
-msgid "%d vehicles still queued"
-msgstr "Noch %d Fahrzeuge in der Warteschlange"
-
 #: includes/class-wmds-adminbar.php:168 includes/class-wmds-dashboard.php:237
 msgid "All vehicles"
 msgstr "Alle Fahrzeuge"
-
-#: includes/class-wmds-adminbar.php:188 includes/class-wmds-dashboard.php:244
-msgid "Sync settings"
-msgstr "Sync-Einstellungen"
 
 #: includes/class-wmds-adminbar.php:219 includes/class-wmds-posts.php:426
 msgid "Reload this vehicle"
@@ -565,15 +399,6 @@ msgstr "Sortierung"
 #: includes/class-wmds-dashboard.php:115
 msgid "No vehicles yet."
 msgstr "Noch keine Fahrzeuge."
-
-#. translators: %s: date and time of the last run.
-#: includes/class-wmds-dashboard.php:147
-msgid "last run %s"
-msgstr "letzter Lauf %s"
-
-#: includes/class-wmds-dashboard.php:160
-msgid "Open sync settings"
-msgstr "Sync-Einstellungen öffnen"
 
 #: includes/class-wmds-json-mapper.php:194
 msgid "New inspection on purchase"
@@ -775,49 +600,9 @@ msgstr "Wird durch den Import verwaltet."
 msgid "Title, description, fields and photos are overwritten as soon as the listing changes on mobile.de. Please make changes in the listing on mobile.de."
 msgstr "Titel, Beschreibung, Felder und Fotos werden überschrieben, sobald sich die Anzeige auf mobile.de ändert. Änderungen bitte direkt in der Anzeige auf mobile.de vornehmen."
 
-#: includes/class-wmds-status.php:80
-msgid "Not configured"
-msgstr "Nicht konfiguriert"
-
-#: includes/class-wmds-status.php:81
-msgid "Sync running"
-msgstr "Sync läuft"
-
-#: includes/class-wmds-status.php:82
-msgid "Waiting for the first run"
-msgstr "Wartet auf den ersten Lauf"
-
-#: includes/class-wmds-status.php:83
-msgid "Sync overdue"
-msgstr "Sync überfällig"
-
-#: includes/class-wmds-status.php:84
-msgid "Last run had failures"
-msgstr "Letzter Lauf mit Fehlern"
-
 #: includes/class-wmds-status.php:85
 msgid "Up to date"
-msgstr "Aktuell"
-
-#: includes/class-wmds-status.php:99
-msgid "Username, password and seller ID (or dealer name) are missing. No vehicles will be imported until they are saved."
-msgstr "Benutzername, Passwort und die Verkäufer-ID (oder ersatzweise ein Händlername) fehlen. Bis sie hinterlegt sind, wird nichts importiert."
-
-#: includes/class-wmds-status.php:100
-msgid "An import is in progress. Large inventories are processed in batches across several runs."
-msgstr "Ein Import läuft gerade. Große Bestände werden in Paketen über mehrere Läufe verarbeitet."
-
-#: includes/class-wmds-status.php:101
-msgid "The credentials are saved, but no run has been completed yet. Please start the first import using the tools below."
-msgstr "Die Zugangsdaten sind hinterlegt, es wurde jedoch noch kein Lauf ausgeführt. Bitte den ersten Import unten unter „Werkzeuge“ starten."
-
-#: includes/class-wmds-status.php:103
-msgid "Some vehicles could not be processed in the last run. See the log below for details."
-msgstr "Im letzten Lauf konnten einige Fahrzeuge nicht verarbeitet werden. Details enthält das Protokoll unten."
-
-#: includes/class-wmds-status.php:104
-msgid "The inventory is in sync."
-msgstr "Der Bestand ist synchron."
+msgstr "Alles aktuell"
 
 #. translators: 1: seen, 2: created, 3: updated, 4: skipped, 5: removed, 6: images.
 #: includes/class-wmds-status.php:179
@@ -1153,15 +938,6 @@ msgstr "Pflanzenöl geeignet"
 
 msgid "Warranty"
 msgstr "Garantie"
-
-msgid "The import lock has been released. You can start a new run."
-msgstr "Die Import-Sperre wurde aufgehoben. Ein neuer Lauf kann starten."
-
-msgid "Release the lock"
-msgstr "Sperre aufheben"
-
-msgid "The import lock has been set since %s. It remains in place if a run was interrupted by a PHP time limit. Once it is released, the next run can start."
-msgstr "Die Import-Sperre ist seit %s gesetzt. Sie bleibt bestehen, wenn ein Lauf durch ein PHP-Zeitlimit abgebrochen wurde. Nach dem Aufheben kann der nächste Lauf starten."
 
 msgid "Emission sticker red"
 msgstr "Feinstaubplakette rot"
@@ -1826,17 +1602,9 @@ msgstr "Höchstens einmal täglich"
 msgid "Notifications about problems"
 msgstr "Benachrichtigungen bei Problemen"
 
-#: includes/class-wmds-admin.php:868
-msgid "When enabled, an e-mail is sent if a run fails or is overdue — once per problem, not for every run. An e-mail is also sent once the sync is working again."
-msgstr "Bei aktivierter Option wird per E-Mail benachrichtigt, wenn ein Lauf fehlschlägt oder überfällig ist – einmal pro Problem, nicht bei jedem Lauf. Ebenso wird gemeldet, sobald die Synchronisation wieder fehlerfrei läuft."
-
 #: includes/class-wmds-admin.php:873
 msgid "Notifications"
 msgstr "Benachrichtigungen"
-
-#: includes/class-wmds-admin.php:878
-msgid "Send an e-mail notification when the sync encounters a problem"
-msgstr "Bei Problemen mit der Synchronisation per E-Mail benachrichtigen"
 
 #: includes/class-wmds-admin.php:898
 msgid "How often at most"
@@ -1889,12 +1657,6 @@ msgstr "Nichts gespeichert: Das Formular enthielt keine Angabe zum Einstellungsb
 
 msgid "WordPress returned an unexpected response (HTTP %1$d). Your session may have expired; please reload the page and try again."
 msgstr "WordPress hat unerwartet geantwortet (HTTP %1$d). Möglicherweise ist die Sitzung abgelaufen – Seite neu laden und erneut versuchen."
-
-msgid "%1$d vehicles are still pending. The scheduled runs will continue processing."
-msgstr "%1$d Fahrzeuge stehen noch aus. Die geplanten Läufe setzen die Verarbeitung fort."
-
-msgid "Run overdue by %s"
-msgstr "Lauf seit %s überfällig"
 
 msgid "A list of vehicles from the synced inventory."
 msgstr "Eine Liste von Fahrzeugen aus dem synchronisierten Bestand."
@@ -1956,9 +1718,6 @@ msgstr "Auf der Website: Blöcke unter eingeparkt oder Shortcodes wie [vehicles]
 msgid "Usage guide"
 msgstr "Anleitung zur Verwendung"
 
-msgid "Blocks & shortcodes"
-msgstr "Blöcke & Shortcodes"
-
 msgid "No credentials stored."
 msgstr "Keine Zugangsdaten hinterlegt."
 
@@ -1979,36 +1738,6 @@ msgstr "Eingegangen über"
 
 msgid "Vehicle enquiries"
 msgstr "Fahrzeuganfragen"
-
-msgid "Last run was aborted"
-msgstr "Letzter Lauf abgebrochen"
-
-msgid "The last run is significantly overdue. The schedule is probably not being triggered; please check the cron setup."
-msgstr "Der letzte Lauf ist deutlich überfällig. Vermutlich wird der Zeitplan nicht ausgelöst; bitte die Cron-Einrichtung prüfen."
-
-msgid "mobile.de could not be reached or rejected the request; nothing was imported. The log below shows the cause — incorrect credentials are the most common one."
-msgstr "mobile.de war nicht erreichbar oder hat die Anfrage abgelehnt; es wurde nichts importiert. Die Ursache steht im Protokoll unten – häufig sind es fehlerhafte Zugangsdaten."
-
-msgid "The update server could not be reached: %s"
-msgstr "Der Update-Server war nicht erreichbar: %s"
-
-msgid "The update server rejected the request. Please try again later."
-msgstr "Der Update-Server hat die Anfrage abgelehnt. Bitte versuchen Sie es später erneut."
-
-msgid "The update server answered with HTTP %d."
-msgstr "Der Update-Server hat mit HTTP %d geantwortet."
-
-msgid "The update server did not return a release."
-msgstr "Der Update-Server hat keine Version geliefert."
-
-msgid "The latest release is a draft or pre-release and is skipped."
-msgstr "Die neueste Version ist ein Entwurf oder eine Vorabversion und wird übersprungen."
-
-msgid "The latest release does not contain an installable ZIP file."
-msgstr "Die neueste Version enthält kein installierbares ZIP-Archiv."
-
-msgid "The update check failed, so no new version can be offered here: %s"
-msgstr "Die Update-Prüfung ist fehlgeschlagen, deshalb kann hier keine neue Version angeboten werden: %s"
 
 msgid "Title"
 msgstr "Titel"
@@ -2114,9 +1843,6 @@ msgstr "Fahrzeug neu indexieren, sobald der Sync es vollständig gespeichert hat
 
 msgid "FacetWP indexes when a post is saved. The import saves the post first and the meta data afterwards, so FacetWP's automatic index reflects the state before the update, which leads to outdated counts. Keep this enabled unless the index is maintained elsewhere."
 msgstr "FacetWP indexiert beim Speichern eines Beitrags. Der Import speichert zuerst den Beitrag und danach die Metadaten; der automatische FacetWP-Index entspricht daher dem Stand vor der Aktualisierung, was zu veralteten Zählern führt. Diese Option aktiviert lassen, sofern der Index nicht anderweitig gepflegt wird."
-
-msgid "Only release the lock if you are certain that no import is running. Two simultaneous runs can interfere with each other. Continue?"
-msgstr "Die Sperre nur aufheben, wenn sicher kein Import mehr läuft. Zwei gleichzeitige Läufe können sich gegenseitig stören. Fortfahren?"
 
 msgid "How to place vehicles on the site"
 msgstr "So kommen Fahrzeuge auf die Website"
@@ -2303,19 +2029,6 @@ msgstr "Vorheriges Bild"
 msgid "Next image"
 msgstr "Nächstes Bild"
 
-msgid "Sync in progress"
-msgstr "Abgleich läuft noch"
-
-#. translators: %d: number of vehicles still to be processed.
-msgid "%d vehicle is still to be processed. The next pass starts automatically; vehicles sold in the meantime are removed once the entire inventory has been read."
-msgid_plural "%d vehicles are still to be processed. The next pass starts automatically; vehicles sold in the meantime are removed once the entire inventory has been read."
-msgstr[0] "%d Fahrzeug ist noch zu verarbeiten. Der nächste Durchgang startet automatisch; inzwischen verkaufte Fahrzeuge werden entfernt, sobald der gesamte Bestand gelesen wurde."
-msgstr[1] "%d Fahrzeuge sind noch zu verarbeiten. Der nächste Durchgang startet automatisch; inzwischen verkaufte Fahrzeuge werden entfernt, sobald der gesamte Bestand gelesen wurde."
-
-msgctxt "what the enquirer wrote"
-msgid "Message"
-msgstr "Nachricht"
-
 msgid "Delivery"
 msgstr "Zustellung"
 
@@ -2416,17 +2129,8 @@ msgstr "Der Lauf hat kein einziges Fahrzeug erhalten; es wurde nichts entfernt."
 msgid "Safety guard: %1$d of %2$d vehicles would be removed (limit %3$d). Nothing was deleted; please check the inventory on mobile.de and start the run again."
 msgstr "Sicherheitssperre: %1$d von %2$d Fahrzeugen würden entfernt (Grenze %3$d). Es wurde nichts gelöscht; bitte den Bestand auf mobile.de prüfen und den Lauf erneut starten."
 
-msgid "changes only"
-msgstr "nur Änderungen"
-
 msgid "Overview"
 msgstr "Übersicht"
-
-msgid "Embedding"
-msgstr "Einbinden"
-
-msgid "Tools & system"
-msgstr "Werkzeuge & System"
 
 msgid ", %d failed"
 msgstr ", %d fehlgeschlagen"
@@ -2473,20 +2177,8 @@ msgstr "Neueste Anfragen"
 msgid "All enquiries"
 msgstr "Alle Anfragen"
 
-msgid "Recent log entries"
-msgstr "Neueste Protokolleinträge"
-
-msgid "Full log"
-msgstr "Vollständiges Protokoll"
-
-msgid "Synchronisation"
-msgstr "Synchronisation"
-
 msgid "Save settings"
 msgstr "Einstellungen speichern"
-
-msgid "Each run retrieves the listings changed since the last one and checks whether mobile.de still lists as many vehicles as the site shows. If not, the run reads the whole inventory and removes the vehicles that are gone. A full sync also runs once a day."
-msgstr "Jeder Lauf ruft die seit dem letzten Lauf geänderten Anzeigen ab und prüft, ob mobile.de noch so viele Fahrzeuge listet, wie die Website zeigt. Falls nicht, liest der Lauf den gesamten Bestand und entfernt nicht mehr vorhandene Fahrzeuge. Zusätzlich findet einmal täglich ein vollständiger Abgleich statt."
 
 msgid "Website"
 msgstr "Website"
@@ -3013,6 +2705,281 @@ msgstr "Text ist auf diesen Karten in diesem Farbschema schwer lesbar. Wählen S
 msgid "Changes show here at once; the site follows when you save. With a page cache, clear it after saving."
 msgstr "Änderungen erscheinen hier sofort, auf der Website nach dem Speichern. Leeren Sie einen Seiten-Cache nach dem Speichern."
 
+msgid "The stuck update has been released. You can start a new one."
+msgstr "Die hängende Aktualisierung wurde beendet. Sie können eine neue starten."
+
+msgid "The next update reads every vehicle."
+msgstr "Die nächste Aktualisierung liest alle Fahrzeuge neu ein."
+
+msgid "The labels are loaded again with the next update."
+msgstr "Die Bezeichnungen werden mit der nächsten Aktualisierung neu geladen."
+
+msgid "Vehicles on the website"
+msgstr "Fahrzeuge auf der Website"
+
+msgid "Show all vehicles"
+msgstr "Alle Fahrzeuge anzeigen"
+
+msgid "New enquiries"
+msgstr "Neue Anfragen"
+
+msgid "Read and answer"
+msgstr "Lesen und beantworten"
+
+msgid "Show all enquiries"
+msgstr "Alle Anfragen anzeigen"
+
+msgid "Last updated"
+msgstr "Zuletzt aktualisiert"
+
+msgid "Next automatic update: %s"
+msgstr "Nächste automatische Aktualisierung: %s"
+
+msgid "Enter login details"
+msgstr "Zugangsdaten eingeben"
+
+msgid "Check login details"
+msgstr "Zugangsdaten prüfen"
+
+msgid "Show details"
+msgstr "Details anzeigen"
+
+msgid "Information for your web host"
+msgstr "Hinweise für Ihren Webhoster"
+
+msgid "Update vehicles now"
+msgstr "Fahrzeuge jetzt aktualisieren"
+
+msgid "Import vehicles"
+msgstr "Fahrzeuge importieren"
+
+msgid "An update has been running since %s. If nothing has happened for a long time, it got stuck. Release it so that the next one can start."
+msgstr "Seit %s läuft eine Aktualisierung. Wenn schon lange nichts mehr passiert, hängt sie. Beenden Sie sie dann, damit die nächste starten kann."
+
+msgid "Release the stuck update"
+msgstr "Hängende Aktualisierung beenden"
+
+msgid "Only do this if the update has clearly got stuck. Two updates at the same time can interfere with each other. Continue?"
+msgstr "Bitte nur, wenn die Aktualisierung wirklich hängt. Zwei gleichzeitige Aktualisierungen können sich stören. Fortfahren?"
+
+msgid "Enter the login details from mobile.de"
+msgstr "Zugangsdaten von mobile.de eingeben"
+
+msgid "Import your vehicles with the button above"
+msgstr "Fahrzeuge oben über den Button importieren"
+
+msgid "Overview & settings"
+msgstr "Übersicht & Einstellungen"
+
+msgid "%1$d of %2$d vehicles done"
+msgstr "%1$d von %2$d Fahrzeugen fertig"
+
+msgid "Done. The vehicles are up to date."
+msgstr "Fertig. Die Fahrzeuge sind aktuell."
+
+msgid "%1$d vehicles are still to come. This continues by itself."
+msgstr "%1$d Fahrzeuge fehlen noch. Das läuft von selbst weiter."
+
+msgid "Add to pages"
+msgstr "In Seiten einbauen"
+
+msgid "Help & technical"
+msgstr "Hilfe & Technik"
+
+msgid "Last updated %s"
+msgstr "Zuletzt aktualisiert %s"
+
+msgid "%d vehicles still to come"
+msgstr "%d Fahrzeuge fehlen noch"
+
+msgid "No automatic update planned"
+msgstr "Keine automatische Aktualisierung geplant"
+
+msgid "Update overdue by %s"
+msgstr "Aktualisierung seit %s überfällig"
+
+msgid "Next update in %s"
+msgstr "Nächste Aktualisierung in %s"
+
+msgid "updated %s"
+msgstr "aktualisiert %s"
+
+msgid "Open the overview"
+msgstr "Übersicht öffnen"
+
+msgid "Set-up not finished"
+msgstr "Einrichtung noch nicht fertig"
+
+msgid "Updating vehicles"
+msgstr "Fahrzeuge werden aktualisiert"
+
+msgid "Ready for the first import"
+msgstr "Bereit für den ersten Import"
+
+msgid "Update overdue"
+msgstr "Aktualisierung überfällig"
+
+msgid "Last update failed"
+msgstr "Letzte Aktualisierung fehlgeschlagen"
+
+msgid "Some vehicles were not updated"
+msgstr "Einige Fahrzeuge wurden nicht aktualisiert"
+
+msgid "Still updating"
+msgstr "Aktualisierung läuft noch"
+
+msgid "The login details from mobile.de are missing. Once they are saved, your vehicles appear on the website."
+msgstr "Es fehlen noch die Zugangsdaten von mobile.de. Sobald sie gespeichert sind, kommen Ihre Fahrzeuge auf die Website."
+
+msgid "Your vehicles are being fetched from mobile.de. With many vehicles this takes a few minutes."
+msgstr "Ihre Fahrzeuge werden gerade von mobile.de geholt. Bei vielen Fahrzeugen dauert das ein paar Minuten."
+
+msgid "The login details are saved. You can now fetch your vehicles from mobile.de."
+msgstr "Die Zugangsdaten sind gespeichert. Sie können Ihre Fahrzeuge jetzt von mobile.de holen."
+
+msgid "The vehicles have not been updated for a while. Update them now; if this keeps happening, your web host has to set up the automatic updates."
+msgstr "Die Fahrzeuge wurden länger nicht aktualisiert. Aktualisieren Sie sie jetzt. Passiert das öfter, muss Ihr Webhoster die automatische Aktualisierung einrichten."
+
+msgid "mobile.de did not answer or refused the login. Your vehicles stay on the website as they were. Please try again; if it fails once more, check the login details."
+msgstr "mobile.de hat nicht geantwortet oder die Anmeldung abgelehnt. Ihre Fahrzeuge bleiben unverändert auf der Website. Bitte versuchen Sie es noch einmal. Klappt es wieder nicht, prüfen Sie die Zugangsdaten."
+
+msgid "The website shows an older version of them or not all of them. The next update tries them again."
+msgstr "Die Website zeigt sie in einem älteren Stand oder noch gar nicht. Die nächste Aktualisierung versucht es erneut."
+
+msgid "The website shows the same vehicles as mobile.de."
+msgstr "Die Website zeigt dieselben Fahrzeuge wie mobile.de."
+
+msgid "No enquiries yet. They appear here as soon as someone uses the form on a vehicle page."
+msgstr "Noch keine Anfragen. Sie erscheinen hier, sobald jemand das Formular auf einer Fahrzeugseite nutzt."
+
+msgid "See the vehicles on the website"
+msgstr "Fahrzeuge auf der Website ansehen"
+
+msgid "Choose who receives the enquiries"
+msgstr "Festlegen, wer die Anfragen bekommt"
+
+msgid "Change colours and corners"
+msgstr "Farben und Ecken ändern"
+
+msgid "Show vehicles on another page"
+msgstr "Fahrzeuge auf einer weiteren Seite zeigen"
+
+msgid "What would you like to do?"
+msgstr "Was möchten Sie tun?"
+
+msgid "Changing a price, a photo or a text?"
+msgstr "Preis, Foto oder Text ändern?"
+
+msgid "Do it at mobile.de. The website takes it over by itself."
+msgstr "Machen Sie das bei mobile.de. Die Website übernimmt es von selbst."
+
+msgid "Login for mobile.de"
+msgstr "Zugang zu mobile.de"
+
+msgid "You receive the username and password from mobile.de when your access to the Search API is switched on."
+msgstr "Benutzername und Passwort bekommen Sie von mobile.de, wenn Ihr Zugang zur Search-API freigeschaltet wird."
+
+msgid "Your vehicles at mobile.de"
+msgstr "Ihre Fahrzeuge bei mobile.de"
+
+msgid "This tells the website which dealer the vehicles belong to. One of the two is enough."
+msgstr "Damit weiß die Website, zu welchem Händler die Fahrzeuge gehören. Eine der beiden Angaben genügt."
+
+msgid "The dealer's number at mobile.de, digits only."
+msgstr "Die Nummer des Händlers bei mobile.de, nur Ziffern."
+
+msgid "Dealer name"
+msgstr "Händlername"
+
+msgid "only if you do not have the seller ID"
+msgstr "nur, wenn Sie die Verkäufer-ID nicht haben"
+
+msgid "Automatic updates"
+msgstr "Automatische Aktualisierung"
+
+msgid "Look for changes"
+msgstr "Nach Änderungen suchen"
+
+msgid "New vehicles appear, changes are taken over and sold vehicles disappear, all by itself."
+msgstr "Neue Fahrzeuge erscheinen, Änderungen werden übernommen und verkaufte Fahrzeuge verschwinden, alles von selbst."
+
+msgid "Next automatic update:"
+msgstr "Nächste automatische Aktualisierung:"
+
+msgid "Language of the vehicle details"
+msgstr "Sprache der Fahrzeugdaten"
+
+msgid "For details such as fuel, transmission and colour. A change shows after the next complete update, at the latest a day later."
+msgstr "Für Angaben wie Kraftstoff, Getriebe und Farbe. Eine Änderung erscheint nach der nächsten vollständigen Aktualisierung, spätestens nach einem Tag."
+
+msgid "Updates arrive late?"
+msgstr "Aktualisierungen kommen zu spät?"
+
+msgid "You receive an e-mail when the vehicles can no longer be updated, and another when it works again."
+msgstr "Sie bekommen eine E-Mail, wenn die Fahrzeuge nicht mehr aktualisiert werden können, und eine weitere, wenn es wieder klappt."
+
+msgid "Send me an e-mail when the updates stop working"
+msgstr "Per E-Mail benachrichtigen, wenn die Aktualisierung nicht mehr klappt"
+
+msgid "Read all vehicles again"
+msgstr "Alle Fahrzeuge neu einlesen"
+
+msgid "Normally only changes are fetched, and everything is compared once a day. This makes the next update read every vehicle."
+msgstr "Normalerweise werden nur Änderungen geholt, und einmal am Tag wird alles verglichen. Hiermit liest die nächste Aktualisierung jedes Fahrzeug neu ein."
+
+msgid "Read again"
+msgstr "Neu einlesen"
+
+msgid "The next update will read every vehicle, which takes longer. Continue?"
+msgstr "Die nächste Aktualisierung liest jedes Fahrzeug neu ein und dauert deshalb länger. Fortfahren?"
+
+msgid "Load the labels again"
+msgstr "Bezeichnungen neu laden"
+
+msgid "Helps when names for fuel, transmission or colours are wrong or a make logo is missing."
+msgstr "Hilft, wenn Bezeichnungen für Kraftstoff, Getriebe oder Farben falsch sind oder ein Markenlogo fehlt."
+
+msgid "Load again"
+msgstr "Neu laden"
+
+msgid "For developers: the first import of a large inventory has no time limit on the command line: %s"
+msgstr "Für Entwickler: Auf der Kommandozeile hat der erste Import eines großen Bestands kein Zeitlimit: %s"
+
+msgid "%d vehicle is still to come. This continues by itself; you do not have to do anything."
+msgid_plural "%d vehicles are still to come. This continues by itself; you do not have to do anything."
+msgstr[0] "%d Fahrzeug fehlt noch. Das läuft von selbst weiter, Sie müssen nichts tun."
+msgstr[1] "%d Fahrzeuge fehlen noch. Das läuft von selbst weiter, Sie müssen nichts tun."
+
+msgid "Last attempt"
+msgstr "Letzter Versuch"
+
+msgid "Last attempt %s"
+msgstr "Letzter Versuch %s"
+
+msgid "tried %s"
+msgstr "versucht %s"
+
+msgid "The update server could not be reached: %s"
+msgstr "Der Update-Server war nicht erreichbar: %s"
+
+msgid "The update server rejected the request. Please try again later."
+msgstr "Der Update-Server hat die Anfrage abgelehnt. Bitte versuchen Sie es später erneut."
+
+msgid "The update server answered with HTTP %d."
+msgstr "Der Update-Server hat mit HTTP %d geantwortet."
+
+msgid "The update server did not return a release."
+msgstr "Der Update-Server hat keine Version geliefert."
+
+msgid "The latest release is a draft or pre-release and is skipped."
+msgstr "Die neueste Version ist ein Entwurf oder eine Vorabversion und wird übersprungen."
+
+msgid "The latest release does not contain an installable ZIP file."
+msgstr "Die neueste Version enthält kein installierbares ZIP-Archiv."
+
+msgid "The update check failed, so no new version can be offered here: %s"
+msgstr "Die Update-Prüfung ist fehlgeschlagen, deshalb kann hier keine neue Version angeboten werden: %s"
+
 msgid "Enter a licence key to install new versions."
 msgstr "Geben Sie einen Lizenzschlüssel ein, um neue Versionen zu installieren."
 
@@ -3049,8 +3016,8 @@ msgstr "Neue Versionen erscheinen wie die Updates jedes anderen Plugins."
 msgid "Licence ended"
 msgstr "Lizenz abgelaufen"
 
-msgid "The sync, the vehicle pages and the enquiries keep running. New versions are no longer installed."
-msgstr "Synchronisierung, Fahrzeugseiten und Anfragen laufen weiter. Neue Versionen werden nicht mehr installiert."
+msgid "Your vehicles and the enquiries keep working. New versions are no longer installed."
+msgstr "Ihre Fahrzeuge und die Anfragen funktionieren weiter. Neue Versionen werden nicht mehr installiert."
 
 msgid "Not activated for this site"
 msgstr "Nicht für diese Website aktiviert"
@@ -3066,9 +3033,6 @@ msgstr "Der Lizenzserver kennt diesen Schlüssel nicht."
 
 msgid "Licence key"
 msgstr "Lizenzschlüssel"
-
-msgid "Plan"
-msgstr "Tarif"
 
 msgid "%1$d of %2$d"
 msgstr "%1$d von %2$d"
@@ -3117,3 +3081,9 @@ msgstr "Lizenz kaufen"
 
 msgid "The licence server receives the key, the address of this site and the plugin version. No vehicle, enquiry or visitor data is sent."
 msgstr "Der Lizenzserver erhält den Schlüssel, die Adresse dieser Website und die Plugin-Version. Fahrzeug-, Anfrage- oder Besucherdaten werden nicht übertragen."
+
+msgid "Good to know"
+msgstr "Gut zu wissen"
+
+msgid "Moving to another site? Deactivate the key here first, then enter it there."
+msgstr "Zieht die Website um? Deaktivieren Sie den Schlüssel erst hier und geben Sie ihn dann dort ein."
