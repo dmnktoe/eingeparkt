@@ -3,13 +3,14 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.1.0] – 2026-12-29
+
+A clearer admin for WordPress.
 
 ### Changed
 - **New look in the WordPress admin**: the menu entry and the admin bar show the
   blue parking sign, and the settings, the overview and the dashboard widget
   match the look of eingeparkt.
-
 - **Easier to understand**: the overview shows the vehicles on the website, new
   enquiries and the last update, says what to do when something is wrong, and
   has the button for it. Technical details moved to *Help & technical*, and the

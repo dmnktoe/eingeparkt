@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,14 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 1.1.0 =
+* New look in the WordPress admin, with the blue parking sign in the menu.
+* Easier to understand: the overview shows vehicles, new enquiries and the last
+  update, and says what to do when something is wrong.
+* Sync Settings is now called Overview & settings. Technical details moved to
+  Help & technical.
+* Fixed: the vehicle count under At a Glance showed a light bulb as its icon.
 
 = 1.0.0 =
 * First release of eingeparkt.
