@@ -25,7 +25,7 @@ class WMDS_Admin {
 		add_submenu_page(
 			'edit.php?post_type=' . WMDS_CPT,
 			'eingeparkt',
-			__( 'Sync Settings', 'eingeparkt' ),
+			__( 'Overview & settings', 'eingeparkt' ),
 			'manage_options',
 			self::PAGE,
 			array( __CLASS__, 'render' )
@@ -77,13 +77,13 @@ class WMDS_Admin {
 					'testing'    => __( 'Testing the connection…', 'eingeparkt' ),
 					'starting'   => __( 'Starting…', 'eingeparkt' ),
 					/* translators: 1: vehicles processed so far, 2: total to process. */
-					'progress'   => __( '%1$d of %2$d vehicles processed', 'eingeparkt' ),
-					'done'       => __( 'Sync finished.', 'eingeparkt' ),
+					'progress'   => __( '%1$d of %2$d vehicles done', 'eingeparkt' ),
+					'done'       => __( 'Done. The vehicles are up to date.', 'eingeparkt' ),
 					'failed'     => __( 'The request failed. The browser could not reach WordPress.', 'eingeparkt' ),
 					/* translators: %1$d: HTTP status code. */
 					'unexpected' => __( 'WordPress returned an unexpected response (HTTP %1$d). Your session may have expired; please reload the page and try again.', 'eingeparkt' ),
 					/* translators: %1$d: number of vehicles still to be imported. */
-					'unfinished' => __( '%1$d vehicles are still pending. The scheduled runs will continue processing.', 'eingeparkt' ),
+					'unfinished' => __( '%1$d vehicles are still to come. This continues by itself.', 'eingeparkt' ),
 				),
 			)
 		);
@@ -118,11 +118,11 @@ class WMDS_Admin {
 	public static function tabs() {
 		return array(
 			'overview'  => __( 'Overview', 'eingeparkt' ),
-			'settings'  => __( 'Settings', 'eingeparkt' ),
+			'enquiries' => __( 'Enquiry form', 'eingeparkt' ),
 			'design'    => __( 'Design', 'eingeparkt' ),
-			'enquiries' => __( 'Enquiries', 'eingeparkt' ),
-			'embed'     => __( 'Embedding', 'eingeparkt' ),
-			'tools'     => __( 'Tools & system', 'eingeparkt' ),
+			'embed'     => __( 'Add to pages', 'eingeparkt' ),
+			'settings'  => __( 'Settings', 'eingeparkt' ),
+			'tools'     => __( 'Help & technical', 'eingeparkt' ),
 		);
 	}
 
@@ -146,26 +146,31 @@ class WMDS_Admin {
 	public static function render() {
 		$status = WMDS_Status::get();
 		$tab    = self::current_tab();
-		$new    = WMDS_Leads::count_new();
 		?>
 		<div class="wrap wmds-wrap">
-			<h1><?php echo esc_html__( 'eingeparkt', 'eingeparkt' ); ?></h1>
+			<div class="wmds-masthead">
+				<h1 class="wmds-wordmark"><img src="<?php echo esc_url( WMDS_URL . 'assets/brand/wordmark.svg' ); ?>" alt="<?php esc_attr_e( 'eingeparkt', 'eingeparkt' ); ?>" width="190" height="44"></h1>
 
+				<nav class="wmds-nav" aria-label="<?php esc_attr_e( 'Settings sections', 'eingeparkt' ); ?>">
+					<?php foreach ( self::tabs() as $key => $label ) : ?>
+						<a class="wmds-nav__tab"<?php echo $key === $tab ? ' aria-current="page"' : ''; ?>
+							href="<?php echo esc_url( WMDS_Status::settings_url( $key ) ); ?>">
+							<?php echo esc_html( $label ); ?>
+						</a>
+					<?php endforeach; ?>
+				</nav>
+
+				<?php
+				if ( 'overview' === $tab ) {
+					WMDS_Admin_Ui::render_status_card( $status );
+				}
+				?>
+			</div>
+
+			<hr class="wp-header-end">
 			<?php WMDS_Admin_Notices::render_notices(); ?>
 
-			<nav class="nav-tab-wrapper wp-clearfix" aria-label="<?php esc_attr_e( 'Settings sections', 'eingeparkt' ); ?>">
-				<?php foreach ( self::tabs() as $key => $label ) : ?>
-					<a class="nav-tab <?php echo $key === $tab ? 'nav-tab-active' : ''; ?>"
-						href="<?php echo esc_url( WMDS_Status::settings_url( $key ) ); ?>">
-						<?php echo esc_html( $label ); ?>
-						<?php if ( 'enquiries' === $key && $new ) : ?>
-							<span class="wmds-tab-count"><?php echo esc_html( number_format_i18n( $new ) ); ?></span>
-						<?php endif; ?>
-					</a>
-				<?php endforeach; ?>
-			</nav>
-
-			<div class="wmds-tab-body">
+			<div class="wmds-tab-body wmds-tab-body--<?php echo esc_attr( $tab ); ?>">
 				<?php
 				if ( 'settings' === $tab ) {
 					WMDS_Tab_Settings::render( $status );

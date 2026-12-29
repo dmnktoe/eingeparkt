@@ -10,7 +10,7 @@ class WMDS_CLI {
 	 */
 	public function sync( $args, $assoc ) {
 		if ( ! WMDS_Settings::is_configured() ) {
-			WP_CLI::error( 'Not configured. Enter credentials under Vehicles -> Sync Settings.' );
+			WP_CLI::error( 'Not configured. Enter credentials under Vehicles -> Overview & settings.' );
 		}
 
 		$options = array(

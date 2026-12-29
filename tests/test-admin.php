@@ -60,7 +60,7 @@ foreach ( array( 'smtp', 'cf7', 'facetwp' ) as $wmds_integration ) {
 	require_once dirname( __DIR__ ) . '/includes/integrations/class-wmds-' . $wmds_integration . '.php';
 }
 
-foreach ( array( 'overview', 'settings', 'design', 'enquiries', 'embed', 'tools' ) as $wmds_tab ) {
+foreach ( array( 'overview', 'enquiries', 'design', 'embed', 'settings', 'tools' ) as $wmds_tab ) {
 	require_once dirname( __DIR__ ) . '/includes/tabs/class-wmds-tab-' . $wmds_tab . '.php';
 }
 
@@ -133,7 +133,7 @@ wmds_section( 'The six tabs, the overview first' );
 
 wmds_admin_fake_reset();
 
-$tabs = array( 'overview', 'settings', 'design', 'enquiries', 'embed', 'tools' );
+$tabs = array( 'overview', 'enquiries', 'design', 'embed', 'settings', 'tools' );
 
 wmds_assert( 'six tabs, in this order', $tabs, array_keys( WMDS_Admin::tabs() ) );
 
@@ -142,10 +142,50 @@ foreach ( $tabs as $tab ) {
 
 	wmds_assert( sprintf( 'the %s tab renders', $tab ), true, strlen( $markup ) > 200 );
 	wmds_assert_contains( sprintf( 'the %s tab is the active one', $tab ), 'tab=' . $tab, $markup );
+	wmds_assert( sprintf( 'the %s tab marks one tab as current', $tab ), 1, preg_match_all( '/aria-current="page"[^>]*tab=' . $tab . '"/', $markup ) );
+	wmds_assert( sprintf( 'the status panel on the %s tab', $tab ), 'overview' === $tab ? 1 : 0, substr_count( $markup, 'class="wmds-status-card"' ) );
 }
 
 wmds_assert_contains( 'an unknown tab falls back to the overview', 'wmds-status-card', wmds_render_tab( 'nonsense' ) );
 wmds_assert_contains( 'and so does no tab at all', 'wmds-status-card', wmds_render_tab( '' ) );
+
+$wmds_overview = wmds_render_tab( 'overview' );
+wmds_assert_contains( 'the overview counts the vehicles', 'Vehicles on the website', $wmds_overview );
+wmds_assert_contains( 'and the new enquiries', 'New enquiries', $wmds_overview );
+wmds_assert( 'without the kind of the next run', false, strpos( $wmds_overview, 'changes only' ) );
+
+foreach (
+	array(
+		WMDS_Status::OK           => array( true, 'Update vehicles now', 'Last updated' ),
+		WMDS_Status::ABORTED      => array( true, 'Check login details', 'Last attempt' ),
+		WMDS_Status::FAILED       => array( true, '#wmds-log', 'Last updated' ),
+		WMDS_Status::STALE        => array( true, '#wmds-schedule', 'Last updated' ),
+		WMDS_Status::UNCONFIGURED => array( false, 'Enter login details', 'Last updated' ),
+	) as $level => $expected
+) {
+	ob_start();
+	WMDS_Admin_Ui::render_status_card(
+		array(
+			'level'       => $level,
+			'severity'    => WMDS_Status::severity( $level ),
+			'label'       => WMDS_Status::label( $level ),
+			'explanation' => WMDS_Status::explanation( $level ),
+			'configured'  => $expected[0],
+			'count'       => 3,
+			'last_ts'     => time() - 60,
+			'next'        => time() + 600,
+		)
+	);
+	$panel = ob_get_clean();
+
+	wmds_assert_contains( sprintf( 'status %s offers the next step', $level ), $expected[1], $panel );
+	wmds_assert_contains( sprintf( 'status %s names the time correctly', $level ), $expected[2], $panel );
+	wmds_assert( sprintf( 'status %s has the update button only with a login', $level ), $expected[0] ? 1 : 0, substr_count( $panel, 'id="wmds-sync"' ) );
+}
+
+foreach ( array( 'menu-icon.svg', 'wordmark.svg', 'car.webp', 'anton.woff2', 'anton-LICENSE.txt' ) as $file ) {
+	wmds_assert( sprintf( 'the admin ships %s', $file ), true, is_readable( WMDS_DIR . 'assets/brand/' . $file ) );
+}
 
 wmds_section( 'Each tab carries the fields it owns' );
 

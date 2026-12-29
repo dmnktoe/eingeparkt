@@ -59,7 +59,7 @@ class WMDS_Adminbar {
 			);
 
 		return sprintf(
-			'<span class="ab-icon dashicons dashicons-car" aria-hidden="true"></span>'
+			'<span class="ab-icon wmds-sign" aria-hidden="true"></span>'
 			. '<span class="ab-label">%s</span>'
 			. '<span class="wmds-bar-dot wmds-sev-%s" aria-hidden="true"></span>'
 			. '<span class="screen-reader-text">%s</span>',
@@ -92,7 +92,7 @@ class WMDS_Adminbar {
 				array(
 					'parent' => self::ID,
 					'id'     => self::ID . '-setup',
-					'title'  => __( 'Enter credentials', 'eingeparkt' ),
+					'title'  => __( 'Enter login details', 'eingeparkt' ),
 					'href'   => WMDS_Status::settings_url( 'settings' ),
 				)
 			);
@@ -106,10 +106,12 @@ class WMDS_Adminbar {
 					'parent' => self::ID,
 					'id'     => self::ID . '-last',
 					'title'  => sprintf(
-						/* translators: 1: date and time of the last run, 2: its result. */
-						esc_html__( 'Last run: %1$s — %2$s', 'eingeparkt' ),
-						esc_html( WMDS_Status::local_time( $status['last_ts'] ) ),
-						esc_html( WMDS_Status::summarise( $status['last'] ) )
+						WMDS_Status::ABORTED === $status['level']
+							/* translators: %s: how long ago the last update was tried, e.g. "12 mins ago". */
+							? esc_html__( 'Last attempt %s', 'eingeparkt' )
+							/* translators: %s: how long ago the vehicles were last updated, e.g. "12 mins ago". */
+							: esc_html__( 'Last updated %s', 'eingeparkt' ),
+						esc_html( WMDS_Status::relative_time( $status['last_ts'] ) )
 					),
 					'href'   => WMDS_Status::settings_url( 'overview' ),
 				)
@@ -132,7 +134,7 @@ class WMDS_Adminbar {
 					'id'     => self::ID . '-pending',
 					'title'  => sprintf(
 						/* translators: %d: number of vehicles still queued. */
-						esc_html__( '%d vehicles still queued', 'eingeparkt' ),
+						esc_html__( '%d vehicles still to come', 'eingeparkt' ),
 						$status['pending']
 					),
 					'href'   => WMDS_Status::settings_url( 'overview' ),
@@ -160,7 +162,7 @@ class WMDS_Adminbar {
 				array(
 					'parent' => self::ID,
 					'id'     => self::ID . '-sync',
-					'title'  => __( 'Sync now', 'eingeparkt' ),
+					'title'  => __( 'Update vehicles now', 'eingeparkt' ),
 					'href'   => WMDS_Status::action_url( 'sync' ),
 				)
 			);
@@ -170,7 +172,7 @@ class WMDS_Adminbar {
 			array(
 				'parent' => self::ID,
 				'id'     => self::ID . '-settings',
-				'title'  => __( 'Sync settings', 'eingeparkt' ),
+				'title'  => __( 'Overview & settings', 'eingeparkt' ),
 				'href'   => WMDS_Status::settings_url(),
 			)
 		);
@@ -227,20 +229,20 @@ class WMDS_Adminbar {
 	 */
 	public static function next_run( $next, $now ) {
 		if ( ! $next ) {
-			return esc_html__( 'No run scheduled', 'eingeparkt' );
+			return esc_html__( 'No automatic update planned', 'eingeparkt' );
 		}
 
 		if ( $next < $now - 60 ) {
 			return sprintf(
 				/* translators: %s: a human-readable duration, e.g. "3 hours". */
-				esc_html__( 'Run overdue by %s', 'eingeparkt' ),
+				esc_html__( 'Update overdue by %s', 'eingeparkt' ),
 				esc_html( human_time_diff( $next, $now ) )
 			);
 		}
 
 		return sprintf(
 			/* translators: %s: a human-readable duration, e.g. "12 mins". */
-			esc_html__( 'Next run in %s', 'eingeparkt' ),
+			esc_html__( 'Next update in %s', 'eingeparkt' ),
 			esc_html( human_time_diff( $now, $next ) )
 		);
 	}
