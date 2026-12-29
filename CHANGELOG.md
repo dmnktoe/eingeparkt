@@ -3,7 +3,7 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.1.1] – 2026-12-29
 
 ### Fixed
 - Ticks and selected options in the settings were blue on blue and hard to see

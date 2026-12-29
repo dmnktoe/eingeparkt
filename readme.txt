@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,11 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed: ticks and selected options in the settings were hard to see in older
+  WordPress versions.
+* Fixed: on a phone, the field for the seller ID stuck out of its box.
 
 = 1.1.0 =
 * New look in the WordPress admin, with the blue parking sign in the menu.
