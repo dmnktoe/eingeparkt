@@ -59,7 +59,7 @@ class WMDS_Adminbar {
 			);
 
 		return sprintf(
-			'<span class="ab-icon dashicons dashicons-car" aria-hidden="true"></span>'
+			'<span class="ab-icon wmds-sign" aria-hidden="true"></span>'
 			. '<span class="ab-label">%s</span>'
 			. '<span class="wmds-bar-dot wmds-sev-%s" aria-hidden="true"></span>'
 			. '<span class="screen-reader-text">%s</span>',

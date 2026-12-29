@@ -142,10 +142,16 @@ foreach ( $tabs as $tab ) {
 
 	wmds_assert( sprintf( 'the %s tab renders', $tab ), true, strlen( $markup ) > 200 );
 	wmds_assert_contains( sprintf( 'the %s tab is the active one', $tab ), 'tab=' . $tab, $markup );
+	wmds_assert( sprintf( 'the %s tab marks one tab as current', $tab ), 1, preg_match_all( '/aria-current="page"[^>]*tab=' . $tab . '"/', $markup ) );
+	wmds_assert( sprintf( 'the status panel on the %s tab', $tab ), 'overview' === $tab ? 1 : 0, substr_count( $markup, 'class="wmds-status-card"' ) );
 }
 
 wmds_assert_contains( 'an unknown tab falls back to the overview', 'wmds-status-card', wmds_render_tab( 'nonsense' ) );
 wmds_assert_contains( 'and so does no tab at all', 'wmds-status-card', wmds_render_tab( '' ) );
+
+foreach ( array( 'menu-icon.svg', 'wordmark.svg', 'car.webp', 'anton.woff2', 'anton-LICENSE.txt' ) as $file ) {
+	wmds_assert( sprintf( 'the admin ships %s', $file ), true, is_readable( WMDS_DIR . 'assets/brand/' . $file ) );
+}
 
 wmds_section( 'Each tab carries the fields it owns' );
 

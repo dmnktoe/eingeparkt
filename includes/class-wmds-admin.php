@@ -149,23 +149,32 @@ class WMDS_Admin {
 		$new    = WMDS_Leads::count_new();
 		?>
 		<div class="wrap wmds-wrap">
-			<h1><?php echo esc_html__( 'eingeparkt', 'eingeparkt' ); ?></h1>
+			<div class="wmds-masthead">
+				<h1 class="wmds-wordmark"><img src="<?php echo esc_url( WMDS_URL . 'assets/brand/wordmark.svg' ); ?>" alt="<?php esc_attr_e( 'eingeparkt', 'eingeparkt' ); ?>" width="190" height="44"></h1>
 
+				<nav class="wmds-nav" aria-label="<?php esc_attr_e( 'Settings sections', 'eingeparkt' ); ?>">
+					<?php foreach ( self::tabs() as $key => $label ) : ?>
+						<a class="wmds-nav__tab"<?php echo $key === $tab ? ' aria-current="page"' : ''; ?>
+							href="<?php echo esc_url( WMDS_Status::settings_url( $key ) ); ?>">
+							<?php echo esc_html( $label ); ?>
+							<?php if ( 'enquiries' === $key && $new ) : ?>
+								<span class="wmds-tab-count"><?php echo esc_html( number_format_i18n( $new ) ); ?></span>
+							<?php endif; ?>
+						</a>
+					<?php endforeach; ?>
+				</nav>
+
+				<?php
+				if ( 'overview' === $tab ) {
+					WMDS_Admin_Ui::render_status_card( $status );
+				}
+				?>
+			</div>
+
+			<hr class="wp-header-end">
 			<?php WMDS_Admin_Notices::render_notices(); ?>
 
-			<nav class="nav-tab-wrapper wp-clearfix" aria-label="<?php esc_attr_e( 'Settings sections', 'eingeparkt' ); ?>">
-				<?php foreach ( self::tabs() as $key => $label ) : ?>
-					<a class="nav-tab <?php echo $key === $tab ? 'nav-tab-active' : ''; ?>"
-						href="<?php echo esc_url( WMDS_Status::settings_url( $key ) ); ?>">
-						<?php echo esc_html( $label ); ?>
-						<?php if ( 'enquiries' === $key && $new ) : ?>
-							<span class="wmds-tab-count"><?php echo esc_html( number_format_i18n( $new ) ); ?></span>
-						<?php endif; ?>
-					</a>
-				<?php endforeach; ?>
-			</nav>
-
-			<div class="wmds-tab-body">
+			<div class="wmds-tab-body wmds-tab-body--<?php echo esc_attr( $tab ); ?>">
 				<?php
 				if ( 'settings' === $tab ) {
 					WMDS_Tab_Settings::render( $status );

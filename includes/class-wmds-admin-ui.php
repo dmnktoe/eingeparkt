@@ -85,12 +85,16 @@ class WMDS_Admin_Ui {
 	/** @param array $status */
 	public static function render_status_card( array $status ) {
 		?>
-		<div class="wmds-card wmds-status-card wmds-sev-bg-<?php echo esc_attr( $status['severity'] ); ?>">
+		<div class="wmds-status-card">
 			<div class="wmds-status-head">
-				<span class="wmds-bar-dot wmds-sev-<?php echo esc_attr( $status['severity'] ); ?>" aria-hidden="true"></span>
-				<h2><?php echo esc_html( $status['label'] ); ?></h2>
+				<div class="wmds-status-text">
+					<h2><span class="wmds-bar-dot wmds-sev-<?php echo esc_attr( $status['severity'] ); ?>" aria-hidden="true"></span><?php echo esc_html( $status['label'] ); ?></h2>
+					<p class="wmds-status-explanation"><?php echo esc_html( $status['explanation'] ); ?></p>
+				</div>
+				<?php if ( $status['count'] > 0 ) : ?>
+					<img class="wmds-status-car" src="<?php echo esc_url( WMDS_URL . 'assets/brand/car.webp' ); ?>" alt="">
+				<?php endif; ?>
 			</div>
-			<p class="wmds-status-explanation"><?php echo esc_html( $status['explanation'] ); ?></p>
 
 			<ul class="wmds-metrics">
 				<li>

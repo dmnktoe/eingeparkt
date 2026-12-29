@@ -3,6 +3,17 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- **New look in the WordPress admin**: the menu entry and the admin bar show the
+  blue parking sign, and the settings, the overview and the dashboard widget
+  match the look of eingeparkt.
+
+### Fixed
+- The vehicle count under *At a Glance* on the dashboard showed a light bulb as
+  its icon.
+
 ## [1.0.0] – 2026-12-28
 
 First release of eingeparkt.

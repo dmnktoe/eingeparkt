@@ -6,7 +6,8 @@
 
 ## The settings
 
-Everything is under *Vehicles → Sync Settings*:
+Everything is under *Vehicles → Sync Settings*. In the WordPress menu and the
+admin bar, *Vehicles* carries the blue parking sign:
 
 | Tab | Holds |
 |---|---|
@@ -24,7 +25,7 @@ labels again, delete leftover pictures and release a run that got stuck.
 
 - **Admin bar:** the number of vehicles and a coloured status. Its menu has *Sync
   now*, and on a vehicle page a link to the ad and a reload for that vehicle.
-- **Dashboard:** a widget with the newest vehicles.
+- **Dashboard:** a widget with the status and the newest vehicles.
 - **Notice:** appears in the admin when the sync needs attention.
 
 ## Vehicle list

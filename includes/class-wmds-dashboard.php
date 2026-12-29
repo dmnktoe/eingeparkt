@@ -131,8 +131,7 @@ class WMDS_Dashboard {
 		$status = WMDS_Status::get();
 
 		printf(
-			'<p class="wmds-widget-status wmds-sev-bg-%s"><span class="wmds-bar-dot wmds-sev-%s" aria-hidden="true"></span> <strong>%s</strong>',
-			esc_attr( $status['severity'] ),
+			'<p class="wmds-widget-status"><span class="wmds-bar-dot wmds-sev-%s" aria-hidden="true"></span> <strong>%s</strong>',
 			esc_attr( $status['severity'] ),
 			esc_html( $status['label'] )
 		);
@@ -195,7 +194,6 @@ class WMDS_Dashboard {
 
 		$facts = array_filter(
 			array(
-				$vehicle->price(),
 				$vehicle->mileage(),
 				$vehicle->first_registration(),
 				$vehicle->get( 'fuel' ),
@@ -222,6 +220,10 @@ class WMDS_Dashboard {
 			echo '<span class="wmds-widget-facts">' . esc_html( implode( ' · ', $facts ) ) . '</span>';
 		}
 		echo '</span>';
+
+		if ( $vehicle->price() ) {
+			echo '<span class="wmds-widget-price">' . esc_html( $vehicle->price() ) . '</span>';
+		}
 
 		echo '</li>';
 	}
