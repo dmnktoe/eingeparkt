@@ -9,50 +9,12 @@ class WMDS_Tab_Overview {
 	/** @param array $status */
 	public static function render( array $status ) {
 		WMDS_Admin_Ui::render_checklist( $status );
-
-		if ( $status['configured'] ) {
-			self::sync_card();
-		}
 		?>
 		<div class="wmds-columns">
 			<?php
 			self::enquiries_card();
-			self::log_card();
+			self::help_card();
 			?>
-		</div>
-		<?php
-	}
-
-	private static function sync_card() {
-		?>
-		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Synchronisation', 'eingeparkt' ); ?></h2>
-			<p class="description">
-				<?php esc_html_e( 'Runs the sync in batches of 20 vehicles until all are processed. Leaving this page interrupts the process; the schedule processes the remaining vehicles automatically.', 'eingeparkt' ); ?>
-			</p>
-			<p>
-				<button type="button" class="button button-primary" id="wmds-sync">
-					<?php esc_html_e( 'Sync now', 'eingeparkt' ); ?>
-				</button>
-			</p>
-			<div class="wmds-progress" id="wmds-progress" hidden>
-				<div class="wmds-progress-bar"><span id="wmds-progress-fill"></span></div>
-				<p class="wmds-progress-text" id="wmds-progress-text" role="status" aria-live="polite"></p>
-			</div>
-			<div class="wmds-result" id="wmds-sync-result" role="status" aria-live="polite"></div>
-			<noscript>
-				<?php WMDS_Admin_Ui::action_button( 'sync', __( 'Sync now', 'eingeparkt' ), 'primary' ); ?>
-			</noscript>
-			<?php WMDS_Admin_Ui::render_lock_notice(); ?>
-			<p class="description">
-				<?php
-				printf(
-					/* translators: %s: the WP-CLI command, already marked up. */
-					esc_html__( 'For the initial import of a large inventory, the command line is recommended because it has no time limit: %s', 'eingeparkt' ),
-					'<code>wp wmds sync --full --all</code>'
-				);
-				?>
-			</p>
 		</div>
 		<?php
 	}
@@ -89,7 +51,7 @@ class WMDS_Tab_Overview {
 			</div>
 
 			<?php if ( ! $leads ) : ?>
-				<p><em><?php esc_html_e( 'No enquiries yet', 'eingeparkt' ); ?></em></p>
+				<p><em><?php esc_html_e( 'No enquiries yet. They appear here as soon as someone uses the form on a vehicle page.', 'eingeparkt' ); ?></em></p>
 			<?php else : ?>
 				<ul class="wmds-recent">
 					<?php foreach ( $leads as $lead ) : ?>
@@ -113,31 +75,25 @@ class WMDS_Tab_Overview {
 		<?php
 	}
 
-	private static function log_card() {
-		$log = WMDS_Log::entries( self::RECENT );
+	private static function help_card() {
+		$archive = get_post_type_archive_link( WMDS_CPT );
+		$links   = array(
+			array( $archive ? $archive : home_url( '/' ), __( 'See the vehicles on the website', 'eingeparkt' ) ),
+			array( WMDS_Status::settings_url( 'enquiries' ), __( 'Choose who receives the enquiries', 'eingeparkt' ) ),
+			array( WMDS_Status::settings_url( 'design' ), __( 'Change colours and corners', 'eingeparkt' ) ),
+			array( WMDS_Status::settings_url( 'embed' ), __( 'Show vehicles on another page', 'eingeparkt' ) ),
+		);
 		?>
 		<div class="wmds-card">
-			<h2><?php esc_html_e( 'Recent log entries', 'eingeparkt' ); ?></h2>
-
-			<?php if ( ! $log ) : ?>
-				<p><em><?php esc_html_e( 'The log is empty.', 'eingeparkt' ); ?></em></p>
-			<?php else : ?>
-				<ul class="wmds-recent">
-					<?php foreach ( $log as $entry ) : ?>
-						<li class="<?php echo WMDS_Log::is_problem( $entry ) ? 'wmds-recent-problem' : ''; ?>">
-							<span><?php echo esc_html( $entry['message'] ); ?></span>
-							<span class="wmds-recent-meta">
-								<?php WMDS_Admin_Ui::print_time( WMDS_Status::timestamp( $entry['time'] ), 'relative', $entry['time'] ); ?>
-							</span>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-			<?php endif; ?>
-
-			<p>
-				<a href="<?php echo esc_url( WMDS_Status::settings_url( 'tools' ) . '#wmds-log' ); ?>">
-					<?php esc_html_e( 'Full log', 'eingeparkt' ); ?>
-				</a>
+			<h2><?php esc_html_e( 'What would you like to do?', 'eingeparkt' ); ?></h2>
+			<ul class="wmds-tasks">
+				<?php foreach ( $links as $link ) : ?>
+					<li><a href="<?php echo esc_url( $link[0] ); ?>"><?php echo esc_html( $link[1] ); ?></a></li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="wmds-hint">
+				<strong><?php esc_html_e( 'Changing a price, a photo or a text?', 'eingeparkt' ); ?></strong>
+				<?php esc_html_e( 'Do it at mobile.de. The website takes it over by itself.', 'eingeparkt' ); ?>
 			</p>
 		</div>
 		<?php

@@ -79,13 +79,13 @@ class WMDS_Status {
 	 */
 	public static function label( $level ) {
 		$labels = array(
-			self::UNCONFIGURED => __( 'Not configured', 'eingeparkt' ),
-			self::RUNNING      => __( 'Sync running', 'eingeparkt' ),
-			self::NEVER        => __( 'Waiting for the first run', 'eingeparkt' ),
-			self::STALE        => __( 'Sync overdue', 'eingeparkt' ),
-			self::ABORTED      => __( 'Last run was aborted', 'eingeparkt' ),
-			self::FAILED       => __( 'Last run had failures', 'eingeparkt' ),
-			self::CATCHING_UP  => __( 'Sync in progress', 'eingeparkt' ),
+			self::UNCONFIGURED => __( 'Set-up not finished', 'eingeparkt' ),
+			self::RUNNING      => __( 'Updating vehicles', 'eingeparkt' ),
+			self::NEVER        => __( 'Ready for the first import', 'eingeparkt' ),
+			self::STALE        => __( 'Update overdue', 'eingeparkt' ),
+			self::ABORTED      => __( 'Last update failed', 'eingeparkt' ),
+			self::FAILED       => __( 'Some vehicles were not updated', 'eingeparkt' ),
+			self::CATCHING_UP  => __( 'Still updating', 'eingeparkt' ),
 			self::OK           => __( 'Up to date', 'eingeparkt' ),
 		);
 
@@ -102,8 +102,8 @@ class WMDS_Status {
 			return sprintf(
 				/* translators: %d: number of vehicles still to be processed. */
 				_n(
-					'%d vehicle is still to be processed. The next pass starts automatically; vehicles sold in the meantime are removed once the entire inventory has been read.',
-					'%d vehicles are still to be processed. The next pass starts automatically; vehicles sold in the meantime are removed once the entire inventory has been read.',
+					'%d vehicle is still to come. This continues by itself; you do not have to do anything.',
+					'%d vehicles are still to come. This continues by itself; you do not have to do anything.',
 					max( 1, (int) $pending ),
 					'eingeparkt'
 				),
@@ -112,13 +112,13 @@ class WMDS_Status {
 		}
 
 		$texts = array(
-			self::UNCONFIGURED => __( 'Username, password and seller ID (or dealer name) are missing. No vehicles will be imported until they are saved.', 'eingeparkt' ),
-			self::RUNNING      => __( 'An import is in progress. Large inventories are processed in batches across several runs.', 'eingeparkt' ),
-			self::NEVER        => __( 'The credentials are saved, but no run has been completed yet. Please start the first import using the tools below.', 'eingeparkt' ),
-			self::STALE        => __( 'The last run is significantly overdue. The schedule is probably not being triggered; please check the cron setup.', 'eingeparkt' ),
-			self::ABORTED      => __( 'mobile.de could not be reached or rejected the request; nothing was imported. The log below shows the cause — incorrect credentials are the most common one.', 'eingeparkt' ),
-			self::FAILED       => __( 'Some vehicles could not be processed in the last run. See the log below for details.', 'eingeparkt' ),
-			self::OK           => __( 'The inventory is in sync.', 'eingeparkt' ),
+			self::UNCONFIGURED => __( 'The login details from mobile.de are missing. Once they are saved, your vehicles appear on the website.', 'eingeparkt' ),
+			self::RUNNING      => __( 'Your vehicles are being fetched from mobile.de. With many vehicles this takes a few minutes.', 'eingeparkt' ),
+			self::NEVER        => __( 'The login details are saved. You can now fetch your vehicles from mobile.de.', 'eingeparkt' ),
+			self::STALE        => __( 'The vehicles have not been updated for a while. Update them now; if this keeps happening, your web host has to set up the automatic updates.', 'eingeparkt' ),
+			self::ABORTED      => __( 'mobile.de did not answer or refused the login. Your vehicles stay on the website as they were. Please try again; if it fails once more, check the login details.', 'eingeparkt' ),
+			self::FAILED       => __( 'The website shows an older version of them or not all of them. The next update tries them again.', 'eingeparkt' ),
+			self::OK           => __( 'The website shows the same vehicles as mobile.de.', 'eingeparkt' ),
 		);
 
 		return isset( $texts[ $level ] ) ? $texts[ $level ] : '';

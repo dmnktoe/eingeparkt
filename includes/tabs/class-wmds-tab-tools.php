@@ -43,31 +43,31 @@ class WMDS_Tab_Tools {
 				<tbody>
 					<tr>
 						<td>
-							<strong><?php esc_html_e( 'Force a full sync', 'eingeparkt' ); ?></strong>
+							<strong><?php esc_html_e( 'Read all vehicles again', 'eingeparkt' ); ?></strong>
 							<p class="description">
-								<?php esc_html_e( 'Resets the change marker. The next run reads all listings instead of only changed ones and removes sold vehicles.', 'eingeparkt' ); ?>
+								<?php esc_html_e( 'Normally only changes are fetched, and everything is compared once a day. This makes the next update read every vehicle.', 'eingeparkt' ); ?>
 							</p>
 						</td>
 						<td>
 							<?php
 							WMDS_Admin_Ui::action_button(
 								'full',
-								__( 'Force', 'eingeparkt' ),
+								__( 'Read again', 'eingeparkt' ),
 								'secondary',
-								__( 'The change marker will be reset and the next run will read the entire inventory. Continue?', 'eingeparkt' )
+								__( 'The next update will read every vehicle, which takes longer. Continue?', 'eingeparkt' )
 							);
 							?>
 						</td>
 					</tr>
 					<tr>
 						<td>
-							<strong><?php esc_html_e( 'Re-fetch reference data', 'eingeparkt' ); ?></strong>
+							<strong><?php esc_html_e( 'Load the labels again', 'eingeparkt' ); ?></strong>
 							<p class="description">
-								<?php esc_html_e( 'Deletes the cached labels for transmission, fuel and colours, as well as the logo index.', 'eingeparkt' ); ?>
+								<?php esc_html_e( 'Helps when names for fuel, transmission or colours are wrong or a make logo is missing.', 'eingeparkt' ); ?>
 							</p>
 						</td>
 						<td>
-							<?php WMDS_Admin_Ui::action_button( 'flush', __( 'Discard', 'eingeparkt' ), 'secondary' ); ?>
+							<?php WMDS_Admin_Ui::action_button( 'flush', __( 'Load again', 'eingeparkt' ), 'secondary' ); ?>
 						</td>
 					</tr>
 					<?php $orphans = count( WMDS_Images::orphans() ); ?>
@@ -108,6 +108,15 @@ class WMDS_Tab_Tools {
 					</tr>
 				</tbody>
 			</table>
+			<p class="description">
+				<?php
+				printf(
+					/* translators: %s: the WP-CLI command, already marked up. */
+					esc_html__( 'For developers: the first import of a large inventory has no time limit on the command line: %s', 'eingeparkt' ),
+					'<code>wp wmds sync --full --all</code>'
+				);
+				?>
+			</p>
 		</div>
 		<?php WMDS_Admin_Ui::render_lock_notice(); ?>
 		<?php

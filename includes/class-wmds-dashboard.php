@@ -142,8 +142,11 @@ class WMDS_Dashboard {
 				esc_attr( WMDS_Status::local_time( $status['last_ts'] ) )
 			);
 			printf(
-				/* translators: %s: how long ago the last run was, e.g. "12 mins ago". */
-				esc_html__( 'last run %s', 'eingeparkt' ),
+				WMDS_Status::ABORTED === $status['level']
+					/* translators: %s: how long ago the last update was tried, e.g. "12 mins ago". */
+					? esc_html__( 'tried %s', 'eingeparkt' )
+					/* translators: %s: how long ago the vehicles were last updated, e.g. "12 mins ago". */
+					: esc_html__( 'updated %s', 'eingeparkt' ),
 				esc_html( WMDS_Status::relative_time( $status['last_ts'] ) )
 			);
 			echo '</span>';
@@ -156,7 +159,7 @@ class WMDS_Dashboard {
 				'<p class="wmds-widget-hint">%s <a href="%s">%s</a></p>',
 				esc_html( $status['explanation'] ),
 				esc_url( WMDS_Status::settings_url( 'overview' ) ),
-				esc_html__( 'Open sync settings', 'eingeparkt' )
+				esc_html__( 'Open the overview', 'eingeparkt' )
 			);
 		}
 	}
@@ -241,12 +244,7 @@ class WMDS_Dashboard {
 			printf(
 				' <span class="wmds-muted">|</span> <a href="%s">%s</a>',
 				esc_url( WMDS_Status::settings_url() ),
-				esc_html__( 'Sync settings', 'eingeparkt' )
-			);
-			printf(
-				' <span class="wmds-muted">|</span> <a href="%s">%s</a>',
-				esc_url( WMDS_Status::settings_url( 'embed' ) ),
-				esc_html__( 'Blocks & shortcodes', 'eingeparkt' )
+				esc_html__( 'Overview & settings', 'eingeparkt' )
 			);
 		}
 

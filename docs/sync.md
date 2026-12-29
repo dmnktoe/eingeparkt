@@ -33,7 +33,7 @@ reads the full list anyway.
 
 ## Scheduling
 
-Choose the interval under *Settings → Synchronisation*: every 5, 15 (the
+Choose the interval under *Settings → Automatic updates*: every 5, 15 (the
 default), 30 or 60 minutes, or once a day.
 
 WordPress starts scheduled tasks only when somebody visits the site. If your
@@ -66,8 +66,8 @@ So that no vehicle is removed by mistake, nothing is removed when
 - more than 30 percent of the vehicles would go. Up to three vehicles can
   always be removed.
 
-Pictures that no longer belong to a vehicle can be deleted under *Tools &
-system → Maintenance*.
+Pictures that no longer belong to a vehicle can be deleted under *Help &
+technical → Maintenance*.
 
 ## When something goes wrong
 
@@ -76,9 +76,9 @@ system → Maintenance*.
 - **A vehicle could not be loaded:** the next run tries it again.
 - **A picture could not be loaded:** it is tried in three runs, then skipped.
 - **A run was killed by the server:** if the next one does not start, release the
-  lock under *Tools & system*.
+  lock under *Help & technical*.
 
-The log is under *Tools & system*.
+The log is under *Help & technical*.
 
 ## E-mail alerts
 

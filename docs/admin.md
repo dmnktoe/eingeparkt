@@ -6,19 +6,19 @@
 
 ## The settings
 
-Everything is under *Vehicles → Sync Settings*. In the WordPress menu and the
+Everything is under *Vehicles → Overview & settings*. In the WordPress menu and the
 admin bar, *Vehicles* carries the blue parking sign:
 
 | Tab | Holds |
 |---|---|
-| **Overview** | the status, *Sync now*, the first steps, the newest enquiries |
-| **Settings** | mobile.de login, interval, label language, address of the vehicle pages, similar vehicles, share buttons, price badges, e-mail alerts |
+| **Overview** | the status with *Update vehicles now*, new enquiries, the first steps, links to what is needed most |
+| **Enquiry form** | the form, who receives it, spam, test mail |
 | **Design** | colours, borders and corners with a live preview, see [Styling](website.md#styling) |
-| **Enquiries** | the form, who receives it, spam, test mail |
-| **Embedding** | blocks and shortcodes, Contact Form 7, FacetWP, [Google vehicle ads](website.md#google-vehicle-ads) |
-| **Tools & system** | connection test, log, server check, maintenance |
+| **Add to pages** | blocks and shortcodes, Contact Form 7, FacetWP, [Google vehicle ads](website.md#google-vehicle-ads) |
+| **Settings** | mobile.de login, interval, label language, address of the vehicle pages, similar vehicles, share buttons, price badges, e-mail alerts |
+| **Help & technical** | connection test, log, server check, maintenance |
 
-Under *Tools & system → Maintenance* you can force a full sync, load the mobile.de
+Under *Help & technical → Maintenance* you can read all vehicles again, load the mobile.de
 labels again, delete leftover pictures and release a run that got stuck.
 
 ## Where you see the status

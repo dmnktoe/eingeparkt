@@ -25,7 +25,7 @@ class WMDS_Admin {
 		add_submenu_page(
 			'edit.php?post_type=' . WMDS_CPT,
 			'eingeparkt',
-			__( 'Sync Settings', 'eingeparkt' ),
+			__( 'Overview & settings', 'eingeparkt' ),
 			'manage_options',
 			self::PAGE,
 			array( __CLASS__, 'render' )
@@ -77,13 +77,13 @@ class WMDS_Admin {
 					'testing'    => __( 'Testing the connection…', 'eingeparkt' ),
 					'starting'   => __( 'Starting…', 'eingeparkt' ),
 					/* translators: 1: vehicles processed so far, 2: total to process. */
-					'progress'   => __( '%1$d of %2$d vehicles processed', 'eingeparkt' ),
-					'done'       => __( 'Sync finished.', 'eingeparkt' ),
+					'progress'   => __( '%1$d of %2$d vehicles done', 'eingeparkt' ),
+					'done'       => __( 'Done. The vehicles are up to date.', 'eingeparkt' ),
 					'failed'     => __( 'The request failed. The browser could not reach WordPress.', 'eingeparkt' ),
 					/* translators: %1$d: HTTP status code. */
 					'unexpected' => __( 'WordPress returned an unexpected response (HTTP %1$d). Your session may have expired; please reload the page and try again.', 'eingeparkt' ),
 					/* translators: %1$d: number of vehicles still to be imported. */
-					'unfinished' => __( '%1$d vehicles are still pending. The scheduled runs will continue processing.', 'eingeparkt' ),
+					'unfinished' => __( '%1$d vehicles are still to come. This continues by itself.', 'eingeparkt' ),
 				),
 			)
 		);
@@ -118,11 +118,11 @@ class WMDS_Admin {
 	public static function tabs() {
 		return array(
 			'overview'  => __( 'Overview', 'eingeparkt' ),
-			'settings'  => __( 'Settings', 'eingeparkt' ),
+			'enquiries' => __( 'Enquiry form', 'eingeparkt' ),
 			'design'    => __( 'Design', 'eingeparkt' ),
-			'enquiries' => __( 'Enquiries', 'eingeparkt' ),
-			'embed'     => __( 'Embedding', 'eingeparkt' ),
-			'tools'     => __( 'Tools & system', 'eingeparkt' ),
+			'embed'     => __( 'Add to pages', 'eingeparkt' ),
+			'settings'  => __( 'Settings', 'eingeparkt' ),
+			'tools'     => __( 'Help & technical', 'eingeparkt' ),
 		);
 	}
 
@@ -146,7 +146,6 @@ class WMDS_Admin {
 	public static function render() {
 		$status = WMDS_Status::get();
 		$tab    = self::current_tab();
-		$new    = WMDS_Leads::count_new();
 		?>
 		<div class="wrap wmds-wrap">
 			<div class="wmds-masthead">
@@ -157,9 +156,6 @@ class WMDS_Admin {
 						<a class="wmds-nav__tab"<?php echo $key === $tab ? ' aria-current="page"' : ''; ?>
 							href="<?php echo esc_url( WMDS_Status::settings_url( $key ) ); ?>">
 							<?php echo esc_html( $label ); ?>
-							<?php if ( 'enquiries' === $key && $new ) : ?>
-								<span class="wmds-tab-count"><?php echo esc_html( number_format_i18n( $new ) ); ?></span>
-							<?php endif; ?>
 						</a>
 					<?php endforeach; ?>
 				</nav>

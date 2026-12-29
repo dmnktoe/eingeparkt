@@ -254,7 +254,7 @@
 
 .wmds-metrics {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	margin: 20px 0 0;
 	padding: 0;
 	border-right: 1px solid var(--wmds-paint);
@@ -262,28 +262,120 @@
 }
 
 .wmds-metrics li {
-	display: flex;
-	flex-direction: column;
 	margin: 0;
-	padding: 4px 16px 26px;
 	border-left: 1px solid var(--wmds-paint);
 }
 
+.wmds-metrics li > * {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	height: 100%;
+	padding: 6px 18px 24px;
+	text-decoration: none;
+}
+
+.wmds-metrics a:hover {
+	background: #1a1a1a;
+}
+
+.wmds-metrics a:focus {
+	box-shadow: none;
+	outline: 0;
+}
+
+.wmds-metrics a:focus-visible {
+	outline: 2px solid #8fc3ff;
+	outline-offset: -2px;
+}
+
+.wmds-metrics a .wmds-metric-note {
+	color: #8fc3ff;
+}
+
+.wmds-metrics a:hover .wmds-metric-note {
+	text-decoration: underline;
+}
+
+.wmds-status-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 20px 0 0;
+}
+
+.wmds-status-actions .button.button:not(.button-primary) {
+	border-color: #262626;
+	background: #262626;
+	color: #fff;
+}
+
+.wmds-status-actions .button.button:not(.button-primary):hover {
+	border-color: #404040;
+	background: #404040;
+}
+
+.wmds-status-card .wmds-progress-text {
+	color: #d4d4d4;
+}
+
+.wmds-status-card .wmds-progress-bar span {
+	background: #6fb1ff;
+}
+
+.wmds-status-card .wmds-result {
+	max-width: 56ch;
+	border-radius: 6px;
+	color: #1d2327;
+}
+
+.wmds-tasks {
+	margin: 0;
+}
+
+.wmds-tasks li {
+	margin: 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.wmds-tasks a {
+	display: block;
+	padding: 11px 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.wmds-hint {
+	margin: 16px 0 0;
+	color: #50575e;
+}
+
+.wmds-hint strong {
+	display: block;
+	color: #1d2327;
+}
+
+.wmds-details summary {
+	padding: 2px 0;
+	color: var(--wmds-sign);
+	cursor: pointer;
+}
+
 .wmds-metric-label {
-	order: -1;
 	color: #b8b8b8;
 	font-size: 13px;
 }
 
 .wmds-metric-value {
 	margin-top: 4px;
-	font: 400 24px/1.3 var(--wmds-display);
+	color: #fff;
+	font: 400 30px/1.3 var(--wmds-display);
 }
 
 .wmds-metric-note {
 	margin-top: 4px;
 	color: #b8b8b8;
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .wmds-metrics time {
@@ -461,7 +553,7 @@
 	}
 
 	.wmds-metrics {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.wmds-card {
