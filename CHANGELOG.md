@@ -3,6 +3,13 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- Ticks and selected options in the settings were blue on blue and hard to see
+  in older WordPress versions.
+- On a phone, the field for the seller ID stuck out of its box.
+
 ## [1.1.0] – 2026-12-29
 
 A clearer admin for WordPress.
